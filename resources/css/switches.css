@@ -1,0 +1,2890 @@
+/* =========================================================
+   NETASSET - SWITCHES
+   ========================================================= */
+
+.switches-page {
+    width: 100%;
+    min-width: 0;
+    padding: 34px 24px 48px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.switches-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.switches-breadcrumb {
+    margin-bottom: 8px;
+    color: #496b8f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.switches-breadcrumb span {
+    margin: 0 7px;
+    color: #9aabbd;
+}
+
+.switches-page-header h1 {
+    margin: 0;
+    color: #071b35;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.switches-page-header p {
+    margin: 9px 0 0;
+    color: #66809f;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.switch-button {
+    min-height: 44px;
+    padding: 0 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease,
+        box-shadow 120ms ease,
+        transform 120ms ease;
+}
+
+.switch-button-primary {
+    background: #12b8ad;
+    border-color: #12b8ad;
+    color: #fff;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+}
+
+.switch-button-primary:hover {
+    background: #078f88;
+    border-color: #078f88;
+    box-shadow: 0 4px 10px rgba(7, 27, 53, 0.12);
+}
+
+.switch-button-primary:active {
+    transform: translateY(1px);
+}
+
+.switch-button-secondary {
+    background: #fff;
+    border-color: #d5e0eb;
+    color: #173454;
+}
+
+.switch-button-secondary:hover {
+    background: #f5f8fb;
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.switch-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background: #fff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+}
+
+.switch-summary-chip {
+    min-height: 92px;
+    padding: 18px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: #fff;
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+
+    color: #071b35;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.switch-summary-chip:last-child {
+    border-right: 0;
+}
+
+.switch-summary-chip:hover {
+    background: #fbfcfd;
+}
+
+.switch-summary-chip.active {
+    box-shadow: inset 0 -2px 0 #12b8ad;
+}
+
+.switch-summary-label {
+    margin-bottom: 7px;
+
+    color: #5c7694;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.switch-summary-chip strong {
+    color: #071b35;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.switch-toolbar {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) 165px 165px;
+    gap: 12px;
+
+    padding: 14px 20px;
+
+    background: #fff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+}
+
+.switch-search-wrapper {
+    min-width: 0;
+}
+
+.switch-search-input,
+.switch-filter {
+    width: 100%;
+    height: 44px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.switch-search-input {
+    padding: 0 14px 0 40px;
+}
+
+.switch-search-input::placeholder {
+    color: #8ba0b7;
+}
+
+.switch-search-input:focus,
+.switch-filter:focus {
+    border-color: #12b8ad;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+}
+
+.switch-filter {
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.switch-table-card {
+    overflow: hidden;
+
+    background: #fff;
+    border: 1px solid #d5e0eb;
+
+    border-radius: 0 0 10px 10px;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.025);
+}
+
+.switch-table-header {
+    min-height: 54px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #d5e0eb;
+}
+
+.switch-table-header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.switch-table-header strong {
+    color: #173454;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.switch-table-header span {
+    color: #7189a4;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.switch-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.switch-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.switch-table thead {
+    background: #f6f8fb;
+}
+
+.switch-table th {
+    height: 48px;
+    padding: 0 16px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    color: #5d7592;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.switch-table td {
+    height: 78px;
+    padding: 0 16px;
+
+    border-bottom: 1px solid #e0e7ef;
+
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+.switch-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.switch-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+/* =========================================================
+   SWITCH PRIMARY CELL
+   ========================================================= */
+
+.switch-primary-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.switch-primary-cell::before {
+    content: "SW";
+
+    width: 40px;
+    height: 40px;
+
+    flex: 0 0 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #e3f7f5;
+    color: #12a9a1;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.switch-primary-cell strong {
+    display: block;
+
+    color: #071b35;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.switch-primary-cell span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #7189a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+}
+
+/* =========================================================
+   MONOSPACE
+   ========================================================= */
+
+.switch-mono {
+    color: #294766;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+}
+
+/* =========================================================
+   ROLE BADGE
+   ========================================================= */
+
+.switch-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 26px;
+    padding: 0 10px;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.switch-badge-role {
+    background: #f7fafc;
+    border: 1px solid #cbd9e7;
+    color: #315477;
+}
+
+/* =========================================================
+   LIFECYCLE STATUS
+   ========================================================= */
+
+.switch-status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 26px;
+    padding: 0 10px;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.switch-status-active {
+    background: #e5f7ef;
+    color: #07885f;
+}
+
+.switch-status-maintenance {
+    background: #fff3d9;
+    color: #b56a00;
+}
+
+.switch-status-retired {
+    background: #eef1f4;
+    color: #607184;
+}
+
+.switch-status-unknown {
+    background: #f1f4f7;
+    color: #6b7d90;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.switch-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.switch-action-button {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border: 1px solid #d3dfeb;
+    border-radius: 7px;
+
+    color: #58718e;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+.switch-action-button:hover {
+    background: #f5f9fb;
+    border-color: #12b8ad;
+    color: #078f88;
+}
+
+.switch-action-danger:hover {
+    background: #fff5f5;
+    border-color: #e2a5a5;
+    color: #c44d4d;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.switch-empty-state {
+    height: 260px !important;
+
+    text-align: center !important;
+}
+
+.switch-empty-state > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.switch-empty-state strong {
+    color: #071b35;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.switch-empty-state span {
+    margin-top: 7px;
+    color: #7189a4;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.switch-modal {
+    width: min(820px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+
+    padding: 0;
+
+    border: 1px solid #d4dfeb;
+    border-radius: 12px;
+
+    background: #fff;
+
+    box-shadow: 0 24px 70px rgba(7, 27, 53, 0.24);
+
+    color: #071b35;
+
+    overflow: hidden;
+}
+
+.switch-modal::backdrop {
+    background: rgba(7, 27, 53, 0.46);
+    backdrop-filter: blur(3px);
+}
+
+.switch-modal-content {
+    display: flex;
+    flex-direction: column;
+
+    max-height: calc(100vh - 32px);
+}
+
+.switch-modal-header {
+    min-height: 82px;
+    padding: 18px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #d8e2ec;
+}
+
+.switch-modal-header span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #4d6b8d;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.switch-modal-header h2 {
+    margin: 0;
+
+    color: #071b35;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.switch-modal-close {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border: 1px solid #d4dfeb;
+    border-radius: 8px;
+
+    color: #4d6682;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.switch-modal-close:hover {
+    border-color: #12b8ad;
+    color: #078f88;
+}
+
+#switchForm {
+    overflow-y: auto;
+}
+
+/* =========================================================
+   FORM SECTIONS
+   ========================================================= */
+
+.switch-form-section {
+    padding: 22px;
+    border-bottom: 1px solid #d8e2ec;
+}
+
+.switch-form-section-title {
+    margin-bottom: 17px;
+
+    color: #4b6787;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.switch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.switch-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.switch-form-field > span {
+    color: #365575;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.switch-form-field > span em {
+    color: #12a9a1;
+    font-style: normal;
+}
+
+.switch-form-field input,
+.switch-form-field select,
+.switch-form-field textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+
+    outline: none;
+
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.switch-form-field input,
+.switch-form-field select {
+    height: 44px;
+    padding: 0 12px;
+}
+
+.switch-form-field textarea {
+    min-height: 90px;
+    padding: 11px 12px;
+    resize: vertical;
+}
+
+.switch-form-field input::placeholder,
+.switch-form-field textarea::placeholder {
+    color: #9aabbd;
+}
+
+.switch-form-field input:focus,
+.switch-form-field select:focus,
+.switch-form-field textarea:focus {
+    border-color: #12b8ad;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.11);
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.switch-modal-footer {
+    min-height: 70px;
+    padding: 13px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+
+    background: #fbfcfd;
+    border-top: 1px solid #d8e2ec;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .switches-page {
+        padding: 28px 24px 40px;
+    }
+
+    .switch-toolbar {
+        grid-template-columns: minmax(0, 1fr) 150px 150px;
+    }
+}
+
+@media (max-width: 850px) {
+    .switches-page-header {
+        flex-direction: column;
+    }
+
+    .switches-page-header .switch-button {
+        align-self: flex-start;
+    }
+
+    .switch-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .switch-summary-chip:nth-child(2) {
+        border-right: 0;
+    }
+
+    .switch-summary-chip:nth-child(-n + 2) {
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .switch-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .switches-page {
+        padding: 22px 14px 30px;
+    }
+
+    .switches-page-header h1 {
+        font-size: 30px;
+    }
+
+    .switch-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-summary-chip {
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .switch-summary-chip:last-child {
+        border-bottom: 0;
+    }
+
+    .switch-modal {
+        width: calc(100vw - 18px);
+        max-height: calc(100vh - 18px);
+    }
+
+    .switch-form-section {
+        padding: 18px;
+    }
+}
+
+.switch-search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.switch-search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.switch-search-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: #67819d;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.switch-search-input {
+    width: 100%;
+    padding: 0 14px 0 42px;
+}
+
+/* =========================================================
+   SWITCH ADD MODAL — CENTERED
+   ========================================================= */
+
+#addSwitchModal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(920px, calc(100vw - 32px));
+    max-width: 920px;
+
+    max-height: calc(100vh - 32px);
+
+    padding: 0;
+    border: 1px solid #d7e0eb;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    z-index: 1000;
+}
+
+#addSwitchModal::backdrop {
+    background: rgba(15, 35, 58, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+#addSwitchModal .switch-modal-content {
+    width: 100%;
+    max-width: none;
+
+    max-height: calc(100vh - 32px);
+
+    margin: 0;
+    padding: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SWITCH VIEW MODAL
+   ========================================================= */
+
+.switch-view-body {
+    padding: 0;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.switch-view-section {
+    padding: 28px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.switch-view-section:last-child {
+    border-bottom: none;
+}
+
+.switch-view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin-top: 20px;
+}
+
+.switch-view-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.switch-view-field span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.switch-view-field strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f2744;
+    word-break: break-word;
+}
+
+@media (max-width: 700px) {
+    .switch-view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-view-section {
+        padding: 22px 20px;
+    }
+}
+
+/* =========================================================
+   VIEW SWITCH MODAL - CENTERED
+   ========================================================= */
+
+#viewSwitchModal {
+    width: min(900px, calc(100vw - 40px));
+    max-width: 900px;
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #d9e1eb;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+#viewSwitchModal::backdrop {
+    background: rgba(7, 27, 53, 0.45);
+}
+
+#viewSwitchModal .switch-modal-content {
+    width: 100%;
+    max-height: calc(100vh - 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+}
+
+#viewSwitchModal .switch-modal-header {
+    flex-shrink: 0;
+}
+
+#viewSwitchModal .switch-view-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#viewSwitchModal .switch-modal-footer {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   SWITCH DIALOG POSITIONING
+   ========================================================= */
+
+dialog.switch-modal {
+    margin: auto;
+}
+
+dialog.switch-modal[open] {
+    position: fixed;
+    inset: 0;
+}
+
+/* =========================================================
+   SWITCH EDIT FORM
+   ========================================================= */
+
+.switch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin-top: 20px;
+}
+
+.switch-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.switch-form-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3f5d7d;
+}
+
+.switch-form-field input,
+.switch-form-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd8e8;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #0f2744;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.switch-form-field input:focus,
+.switch-form-field select:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+}
+
+.switch-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    padding: 16px 24px;
+
+    border-top: 1px solid #dfe6ee;
+    background: #ffffff;
+}
+
+.switch-button {
+    min-height: 40px;
+    padding: 0 16px;
+
+    border-radius: 7px;
+    border: 1px solid transparent;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.switch-button-primary {
+    background: #12b8ad;
+    border-color: #12b8ad;
+    color: #ffffff;
+}
+
+.switch-button-primary:hover {
+    background: #078f88;
+    border-color: #078f88;
+}
+
+.switch-button-secondary {
+    background: #ffffff;
+    border-color: #d9e1eb;
+    color: #071b35;
+}
+
+.switch-button-secondary:hover {
+    background: #f5f7fa;
+}
+
+@media (max-width: 700px) {
+    .switch-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.switch-detail-modal {
+    width: min(850px, 92vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 1px solid #d8e1eb;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.switch-detail-modal::backdrop {
+    background: rgba(15, 32, 52, 0.52);
+}
+
+.switch-detail-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    background: #fff;
+}
+
+.switch-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 28px 32px 22px;
+    border-bottom: 1px solid #d8e1eb;
+}
+
+.switch-detail-header span,
+.switch-detail-section h3,
+.switch-detail-grid span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #57708e;
+}
+
+.switch-detail-header h2 {
+    margin: 6px 0 4px;
+    font-size: 26px;
+    color: #10243d;
+}
+
+.switch-detail-header p {
+    margin: 0;
+    color: #66809d;
+    font-size: 13px;
+}
+
+.switch-detail-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d4dfeb;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 25px;
+    color: #526b87;
+    cursor: pointer;
+}
+
+.switch-detail-body {
+    overflow-y: auto;
+}
+
+.switch-detail-section {
+    padding: 26px 32px;
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.switch-detail-section h3 {
+    margin: 0 0 20px;
+    font-size: 12px;
+}
+
+.switch-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 48px;
+}
+
+.switch-detail-grid div {
+    min-width: 0;
+}
+
+.switch-detail-grid span {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.switch-detail-grid strong {
+    display: block;
+    color: #10243d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.switch-detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 24px;
+    border-top: 1px solid #d8e1eb;
+    background: #fff;
+}
+
+@media (max-width: 700px) {
+    .switch-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-detail-header,
+    .switch-detail-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* =========================================================
+   SWITCH DETAIL MODAL
+   ========================================================= */
+
+dialog#switchDetailModal {
+    width: 760px;
+    max-width: calc(100vw - 48px);
+
+    height: auto;
+    max-height: calc(100vh - 48px);
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 1px solid #d8e1eb;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+dialog#switchDetailModal::backdrop {
+    background: rgba(15, 32, 52, 0.52);
+}
+
+/* =========================================================
+   MODAL CONTAINER
+   ========================================================= */
+
+#switchDetailModal .switch-detail-modal-content {
+    width: 100%;
+    height: 100%;
+
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+#switchDetailModal .switch-detail-header {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 24px 28px 20px;
+
+    border-bottom: 1px solid #dce4ec;
+
+    background: #ffffff;
+}
+
+#switchDetailModal .switch-detail-header span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #58718e;
+}
+
+#switchDetailModal .switch-detail-header h2 {
+    margin: 0 0 5px;
+
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 700;
+
+    color: #10243d;
+}
+
+#switchDetailModal .switch-detail-header p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    color: #66809d;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+#switchDetailModal .switch-detail-close {
+    flex: 0 0 auto;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #d4dfeb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #526b87;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+#switchDetailModal .switch-detail-close:hover {
+    background: #f5f8fb;
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+#switchDetailModal .switch-detail-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+#switchDetailModal .switch-detail-section {
+    padding: 24px 28px;
+
+    border-bottom: 1px solid #e0e7ef;
+
+    background: #ffffff;
+}
+
+#switchDetailModal .switch-detail-section h3 {
+    margin: 0 0 18px;
+
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: #58718e;
+}
+
+/* =========================================================
+   DETAIL GRID
+   ========================================================= */
+
+#switchDetailModal .switch-detail-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    column-gap: 42px;
+    row-gap: 20px;
+}
+
+#switchDetailModal .switch-detail-grid > div {
+    min-width: 0;
+}
+
+#switchDetailModal .switch-detail-grid span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: #71869e;
+}
+
+#switchDetailModal .switch-detail-grid strong {
+    display: block;
+
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 600;
+
+    color: #10243d;
+
+    word-break: break-word;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+#switchDetailModal .switch-detail-footer {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 14px 20px;
+
+    border-top: 1px solid #dce4ec;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    dialog#switchDetailModal {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+
+        max-height: calc(100vh - 24px);
+
+        left: 50%;
+        top: 50%;
+
+        transform: translate(-50%, -50%);
+    }
+
+    #switchDetailModal .switch-detail-header,
+    #switchDetailModal .switch-detail-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    #switchDetailModal .switch-detail-grid {
+        grid-template-columns: 1fr;
+
+        column-gap: 0;
+    }
+}
+
+/* =========================================================
+   SWITCH PAGE — FINAL TABLE BALANCE
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   TABLE
+   --------------------------------------------------------- */
+
+.switch-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* ---------------------------------------------------------
+   COLUMN WIDTHS
+   --------------------------------------------------------- */
+
+/* Switch */
+.switch-table th:nth-child(1),
+.switch-table td:nth-child(1) {
+    width: 19%;
+    text-align: center;
+}
+
+/* Asset Code */
+.switch-table th:nth-child(2),
+.switch-table td:nth-child(2) {
+    width: 10%;
+    text-align: center;
+}
+
+/* Vendor / Model */
+.switch-table th:nth-child(3),
+.switch-table td:nth-child(3) {
+    width: 17%;
+    text-align: center;
+}
+
+/* Role */
+.switch-table th:nth-child(4),
+.switch-table td:nth-child(4) {
+    width: 8%;
+    text-align: center;
+}
+
+/* Management IP */
+.switch-table th:nth-child(5),
+.switch-table td:nth-child(5) {
+    width: 12%;
+    text-align: center;
+}
+
+/* Location */
+.switch-table th:nth-child(6),
+.switch-table td:nth-child(6) {
+    width: 16%;
+    text-align: center;
+}
+
+/* Lifecycle */
+.switch-table th:nth-child(7),
+.switch-table td:nth-child(7) {
+    width: 10%;
+    text-align: center;
+}
+
+/* Actions */
+.switch-table th:nth-child(8),
+.switch-table td:nth-child(8) {
+    width: 8%;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   CELL CONTENT — CENTERED & CONTROLLED
+   --------------------------------------------------------- */
+
+.switch-table td {
+    overflow: hidden;
+}
+
+.switch-table td:nth-child(1) .switch-primary-cell,
+.switch-table td:nth-child(3) .switch-primary-cell {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+}
+
+.switch-table td:nth-child(1) .switch-primary-cell {
+    transform: none;
+}
+
+.switch-table td:nth-child(3) .switch-primary-cell {
+    transform: none;
+}
+
+/* ---------------------------------------------------------
+   TEXT — PREVENT OVERFLOW
+   --------------------------------------------------------- */
+
+.switch-table td:nth-child(1) .switch-primary-cell > *,
+.switch-table td:nth-child(3) .switch-primary-cell > * {
+    min-width: 0;
+}
+
+.switch-table td:nth-child(1) strong,
+.switch-table td:nth-child(3) strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.switch-table td:nth-child(1) span,
+.switch-table td:nth-child(3) span {
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   MONOSPACE CELLS
+   --------------------------------------------------------- */
+
+.switch-table td:nth-child(2) .switch-mono,
+.switch-table td:nth-child(5) .switch-mono {
+    display: inline-block;
+    max-width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   ACTIONS
+   --------------------------------------------------------- */
+
+.switch-table td:nth-child(8) .switch-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE EDGE SPACING
+   ========================================================= */
+
+.switch-table th:first-child,
+.switch-table td:first-child {
+    padding-left: 28px;
+}
+
+.switch-table th:last-child,
+.switch-table td:last-child {
+    padding-right: 28px;
+}
+
+/* =========================================================
+   NETASSET — SWITCHES
+   FINAL VMS MASTER TEMPLATE
+   NOTE: VMS CSS remains untouched.
+   This block standardizes the SWITCH LIST PAGE only.
+   Modal/detail styles above are intentionally preserved.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   PAGE
+   --------------------------------------------------------- */
+.switches-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   TOOLBAR — VMS MASTER
+   --------------------------------------------------------- */
+.switch-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px 250px;
+    gap: 16px;
+    padding: 20px 22px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+}
+
+.switch-search-input,
+.switch-filter {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.switch-search-input {
+    padding-left: 42px;
+}
+
+.switch-filter {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.switch-search-input:focus,
+.switch-filter:focus {
+    border-color: #12b8b5;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ---------------------------------------------------------
+   SUMMARY / STATS — VMS MASTER
+   --------------------------------------------------------- */
+.switch-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.switch-summary-chip {
+    min-height: 110px;
+    padding: 24px 26px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: #ffffff;
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+    color: #092f54;
+    text-align: left;
+}
+
+.switch-summary-chip:last-child {
+    border-right: 0;
+}
+
+.switch-summary-chip:hover {
+    background: #ffffff;
+}
+
+.switch-summary-chip.active {
+    box-shadow: inset 0 -2px 0 #12b8b5;
+}
+
+.switch-summary-label {
+    margin-bottom: 7px;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.switch-summary-chip strong {
+    color: #092f54;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---------------------------------------------------------
+   TABLE CARD — VMS MASTER
+   --------------------------------------------------------- */
+.switch-table-card {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-radius: 0 0 10px 10px;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.switch-table-header {
+    min-height: 56px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d5e0eb;
+}
+
+.switch-table-header strong {
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.switch-table-header span {
+    color: #7189a4;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   TABLE — VMS MASTER
+   --------------------------------------------------------- */
+.switch-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.switch-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.switch-table thead {
+    background: #f7f9fc;
+}
+
+.switch-table th {
+    height: 56px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.switch-table td {
+    height: 92px;
+    padding: 16px 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e1e8ef;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.switch-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.switch-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+/* Balanced columns for the 8-column Switch table. */
+.switch-table th:nth-child(1),
+.switch-table td:nth-child(1) {
+    width: 10%;
+}
+
+.switch-table th:nth-child(2),
+.switch-table td:nth-child(2) {
+    width: 8%;
+}
+
+.switch-table th:nth-child(3),
+.switch-table td:nth-child(3) {
+    width: 13%;
+}
+
+.switch-table th:nth-child(4),
+.switch-table td:nth-child(4) {
+    width: 6%;
+}
+
+.switch-table th:nth-child(5),
+.switch-table td:nth-child(5) {
+    width: 8%;
+}
+
+.switch-table th:nth-child(6),
+.switch-table td:nth-child(6) {
+    width: 10%;
+}
+
+.switch-table th:nth-child(7),
+.switch-table td:nth-child(7) {
+    width: 8%;
+}
+
+.switch-table th:nth-child(8),
+.switch-table td:nth-child(8) {
+    width: 18%;
+}
+
+.switch-table th,
+.switch-table td {
+    text-align: center;
+}
+
+.switch-table td {
+    overflow: hidden;
+}
+
+.switch-table td:nth-child(1) .switch-primary-cell,
+.switch-table td:nth-child(3) .switch-primary-cell {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+}
+
+.switch-table td:nth-child(1) .switch-primary-cell > *,
+.switch-table td:nth-child(3) .switch-primary-cell > * {
+    min-width: 0;
+}
+
+.switch-table td:nth-child(1) strong,
+.switch-table td:nth-child(3) strong {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.switch-table td:nth-child(1) span,
+.switch-table td:nth-child(3) span,
+.switch-table td:nth-child(2) .switch-mono,
+.switch-table td:nth-child(5) .switch-mono {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.switch-table td:nth-child(2) .switch-mono,
+.switch-table td:nth-child(5) .switch-mono {
+    display: inline-block;
+    max-width: 100%;
+}
+
+/* ---------------------------------------------------------
+   SWITCH IDENTITY — VMS-SIZED VISUAL
+   --------------------------------------------------------- */
+.switch-primary-cell::before {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 9px;
+}
+
+/* ---------------------------------------------------------
+   STATUS — VMS MASTER
+   --------------------------------------------------------- */
+.switch-status-badge {
+    min-width: 88px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   ACTIONS — VMS MASTER
+   --------------------------------------------------------- */
+.switch-table td:nth-child(8) .switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.switch-action-button {
+    width: 76px;
+    min-width: 76px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.switch-action-button:hover {
+    background: #f5f8fb;
+    border-color: #cbdbea;
+    color: #173d62;
+}
+
+.switch-action-button:not(.switch-action-danger):hover {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.switch-action-danger:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+}
+
+/* ---------------------------------------------------------
+   FOOTER — VMS MASTER
+   --------------------------------------------------------- */
+.switch-table-card .switch-table-footer,
+.switch-footer {
+    min-height: 62px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-top: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+.switch-result-count {
+    color: #7189a4;
+    font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE — VMS MASTER STRUCTURE
+   --------------------------------------------------------- */
+@media (max-width: 1000px) {
+    .switches-page {
+        padding: 28px 24px 40px;
+    }
+
+    .switch-toolbar {
+        grid-template-columns: minmax(0, 1fr) 200px 200px;
+        gap: 14px;
+    }
+
+    .switch-summary-chip {
+        padding: 20px 22px;
+    }
+}
+
+@media (max-width: 800px) {
+    .switch-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .switch-summary-chip:nth-child(2) {
+        border-right: 0;
+    }
+
+    .switch-summary-chip:nth-child(-n + 2) {
+        border-bottom: 1px solid #d5e0eb;
+    }
+}
+
+@media (max-width: 700px) {
+    .switches-page {
+        padding: 24px 16px 32px;
+    }
+
+    .switch-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .switch-summary-chip {
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .switch-summary-chip:last-child {
+        border-bottom: 0;
+    }
+
+    .switch-table {
+        min-width: 1050px;
+    }
+
+    .switch-action-button {
+        width: 76px;
+        min-width: 76px;
+    }
+}
+
+/* =========================================================
+   NETASSET - SWITCHES FINAL TEMPLATE OVERRIDES
+   Keep existing HTML + JS unchanged.
+   These rules standardize the Switch page to the
+   Equipment / Server / OLT visual template.
+   ========================================================= */
+
+/* ---------- ACTION AREA ---------- */
+
+.switch-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.switch-table td:last-child .switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* ---------- ACTION BUTTON MASTER ---------- */
+
+.switch-table .switch-action-button {
+    width: 76px;
+    min-width: 76px;
+    height: 50px;
+    min-height: 50px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d3dfeb;
+    border-radius: 9px;
+
+    background: #f8fbfd;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease,
+        box-shadow 120ms ease,
+        transform 120ms ease;
+}
+
+/* Hide the old emoji/icon while keeping the HTML and JS intact. */
+.switch-table .switch-action-button {
+    font-size: 0;
+}
+
+.switch-table .switch-action-button::after {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* View */
+.switch-table .switch-action-button[data-action="view"] {
+    background: #f7fbff;
+    border-color: #cbdceb;
+    color: #173b61;
+}
+
+.switch-table .switch-action-button[data-action="view"]::after {
+    content: "View";
+}
+
+.switch-table .switch-action-button[data-action="view"]:hover {
+    background: #eef6fc;
+    border-color: #a9c2d9;
+    color: #123653;
+    box-shadow: 0 2px 6px rgba(7, 27, 53, 0.06);
+}
+
+/* Edit */
+.switch-table .switch-action-button[data-action="edit"] {
+    background: #effcfb;
+    border-color: #8edfd9;
+    color: #087f79;
+}
+
+.switch-table .switch-action-button[data-action="edit"]::after {
+    content: "Edit";
+}
+
+.switch-table .switch-action-button[data-action="edit"]:hover {
+    background: #e4f9f7;
+    border-color: #5fcfc8;
+    color: #056b66;
+    box-shadow: 0 2px 6px rgba(18, 184, 173, 0.1);
+}
+
+/* Delete */
+.switch-table .switch-action-button[data-action="delete"] {
+    background: #fff8f8;
+    border-color: #efbcbc;
+    color: #b62f2f;
+}
+
+.switch-table .switch-action-button[data-action="delete"]::after {
+    content: "Delete";
+}
+
+.switch-table .switch-action-button[data-action="delete"]:hover {
+    background: #fff0f0;
+    border-color: #e39a9a;
+    color: #9f2020;
+    box-shadow: 0 2px 6px rgba(190, 55, 55, 0.08);
+}
+
+/* ---------- BUTTON PRESS ---------- */
+
+.switch-table .switch-action-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* ---------- ACTION COLUMN ---------- */
+
+.switch-table th:last-child,
+.switch-table td:last-child {
+    width: 16%;
+    min-width: 252px;
+    padding-left: 12px;
+    padding-right: 20px;
+}
+
+/* ---------- TABLE CELLS / ROW RHYTHM ---------- */
+
+.switch-table tbody td {
+    height: 100px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    vertical-align: middle;
+}
+
+.switch-table thead th {
+    vertical-align: middle;
+}
+
+/* Keep technical values visually consistent with the master template. */
+.switch-table .switch-mono {
+    font-family: "IBM Plex Mono", monospace;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1050px) {
+    .switch-table td:last-child .switch-actions {
+        gap: 6px;
+    }
+
+    .switch-table .switch-action-button {
+        width: 70px;
+        min-width: 70px;
+        height: 46px;
+        min-height: 46px;
+    }
+
+    .switch-table th:last-child,
+    .switch-table td:last-child {
+        min-width: 226px;
+    }
+}
+
+@media (max-width: 850px) {
+    .switch-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .switch-table {
+        min-width: 1050px;
+    }
+}
+
+/* =========================================
+   DELETE SWITCH MODAL
+========================================= */
+
+.switch-delete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.switch-delete-modal.active {
+    display: flex;
+}
+
+.switch-delete-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 30, 45, 0.58);
+    backdrop-filter: blur(5px);
+}
+
+.switch-delete-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(860px, calc(100vw - 40px));
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.switch-delete-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 32px 36px 28px;
+    border-bottom: 1px solid #dbe3ea;
+}
+
+.switch-delete-eyebrow {
+    margin-bottom: 7px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #52718f;
+}
+
+.switch-delete-header h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0d2d4a;
+}
+
+.switch-delete-header p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #71869b;
+}
+
+/* X BUTTON */
+
+.switch-delete-close {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #cbd9e5;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #315775;
+    font-size: 29px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.switch-delete-close:hover {
+    background: #f4f8fb;
+    border-color: #9eb5c8;
+}
+
+/* CONTENT */
+
+.switch-delete-content {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 34px 36px;
+    border-bottom: 1px solid #dbe3ea;
+}
+
+.switch-delete-warning-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f3caca;
+    border-radius: 50%;
+    background: #fff6f6;
+    color: #c43f3f;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.switch-delete-content h3 {
+    margin: 0 0 8px;
+    color: #153b5b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.switch-delete-content p {
+    margin: 0;
+    color: #71869b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.switch-delete-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 36px;
+    background: #ffffff;
+}
+
+.switch-delete-cancel,
+.switch-delete-confirm {
+    min-width: 120px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.switch-delete-cancel {
+    border: 1px solid #cbd9e5;
+    background: #ffffff;
+    color: #294b68;
+}
+
+.switch-delete-cancel:hover {
+    background: #f5f8fa;
+}
+
+.switch-delete-confirm {
+    border: 1px solid #c43f3f;
+    background: #c43f3f;
+    color: #ffffff;
+}
+
+.switch-delete-confirm:hover {
+    background: #a93232;
+    border-color: #a93232;
+}
+
+.switch-actions .switch-action-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.switch-actions .switch-action-delete {
+    min-width: 78px !important;
+    width: auto !important;
+    height: 40px !important;
+    padding: 0 16px !important;
+    color: #b74747 !important;
+    background: #ffffff !important;
+    border: 1px solid #e3bcbc !important;
+    font-size: 13px !important;
+    text-indent: 0 !important;
+}
+
+.switch-actions .switch-action-delete::before,
+.switch-actions .switch-action-delete::after {
+    content: none !important;
+}
+
+/* =========================================================
+   DELETE SWITCH MODAL
+   ========================================================= */
+
+.switch-delete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+}
+
+.switch-delete-modal.is-open {
+    display: flex;
+}
+
+/* Overlay */
+
+.switch-delete-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(8, 25, 43, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+/* Dialog */
+
+.switch-delete-dialog {
+    position: relative;
+    z-index: 1;
+
+    width: min(860px, 100%);
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    box-shadow: 0 24px 70px rgba(15, 38, 63, 0.25);
+
+    overflow: hidden;
+
+    animation: switchDeleteModalIn 0.18s ease-out;
+}
+
+/* Header */
+
+.switch-delete-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 32px 36px 28px;
+
+    border-bottom: 1px solid #dbe4ee;
+}
+
+.switch-delete-eyebrow {
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    color: #55728f;
+}
+
+.switch-delete-header h2 {
+    margin: 0;
+
+    font-size: 28px;
+    line-height: 1.2;
+
+    color: #12385d;
+}
+
+.switch-delete-header p {
+    margin: 8px 0 0;
+
+    font-size: 14px;
+
+    color: #7189a3;
+}
+
+/* X Button */
+
+.switch-delete-close {
+    width: 50px;
+    height: 50px;
+
+    flex: 0 0 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #cbd9e8;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #466887;
+
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.switch-delete-close:hover {
+    background: #f5f8fb;
+
+    border-color: #9fb5ca;
+
+    color: #173f64;
+}
+
+/* Content */
+
+.switch-delete-content {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 22px;
+
+    padding: 32px 36px;
+}
+
+.switch-delete-warning-icon {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f3caca;
+
+    border-radius: 50%;
+
+    background: #fff5f5;
+
+    color: #c43d3d;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.switch-delete-content h3 {
+    margin: 2px 0 8px;
+
+    font-size: 18px;
+
+    color: #173b5f;
+}
+
+.switch-delete-content p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #7088a0;
+}
+
+/* Footer */
+
+.switch-delete-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding: 20px 36px;
+
+    border-top: 1px solid #dbe4ee;
+
+    background: #ffffff;
+}
+
+/* Cancel */
+
+.switch-delete-cancel {
+    min-width: 110px;
+
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cbd9e8;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #315674;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.switch-delete-cancel:hover {
+    background: #f6f9fc;
+}
+
+/* Confirm */
+
+.switch-delete-confirm {
+    min-width: 135px;
+
+    height: 46px;
+
+    padding: 0 22px;
+
+    border: 1px solid #c94a4a;
+
+    border-radius: 10px;
+
+    background: #c94a4a;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.switch-delete-confirm:hover {
+    background: #b63d3d;
+
+    border-color: #b63d3d;
+}
+
+/* Prevent body scrolling while modal is open */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Animation */
+
+@keyframes switchDeleteModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .switch-delete-modal {
+        padding: 16px;
+    }
+
+    .switch-delete-header {
+        padding: 24px;
+    }
+
+    .switch-delete-content {
+        padding: 24px;
+    }
+
+    .switch-delete-footer {
+        padding: 18px 24px;
+    }
+
+    .switch-delete-header h2 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   SWITCH DELETE BUTTON
+   ========================================= */
+
+.switch-action-button.switch-action-delete {
+    background-color: #fff1f1 !important;
+    color: #c93636 !important;
+    border: 1px solid #f0a5a5 !important;
+
+    border-radius: 10px !important;
+
+    min-width: 78px;
+    height: 54px;
+
+    padding: 0 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Hover */
+.switch-action-button.switch-action-delete:hover {
+    background-color: #ffe4e4 !important;
+    color: #b82d2d !important;
+    border-color: #e88989 !important;
+}
+
+/* Saat ditekan */
+.switch-action-button.switch-action-delete:active {
+    background-color: #ffdada !important;
+    color: #a92626 !important;
+}
+
+/* Jangan ada shadow */
+.switch-action-button.switch-action-delete {
+    box-shadow: none !important;
+}
+/* =========================================
+   ADDITIONAL INFORMATION SPACING
+   ========================================= */
+
+.switch-form-section .switch-form-field + .switch-form-field {
+    margin-top: 22px;
+}

@@ -1,0 +1,3070 @@
+/* ========================================================================== 
+   NETASSET — routers.css
+   FINAL SYNCED VERSION
+   Target: resources/views/routers/index.blade.php
+   Visual language: NETASSET admin / infrastructure management
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAGE SHELL
+   -------------------------------------------------------------------------- */
+
+.routers-page {
+    width: 100%;
+    min-width: 0;
+    color: var(--text, #071b35);
+}
+
+.routers-page .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 30px 40px;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS
+   -------------------------------------------------------------------------- */
+
+.router-button {
+    min-height: 40px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.router-button-primary {
+    background: var(--accent, #12b8ad);
+    border-color: var(--accent, #12b8ad);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(7, 27, 53, 0.08);
+}
+
+.router-button-primary:hover {
+    background: var(--accent-dark, #078f88);
+    border-color: var(--accent-dark, #078f88);
+}
+
+.router-button-primary:active {
+    background: var(--accent-dark, #078f88);
+    border-color: var(--accent-dark, #078f88);
+}
+
+.router-button-secondary {
+    background: #fff;
+    border-color: var(--border, #d9e1eb);
+    color: var(--text, #071b35);
+}
+
+.router-button-secondary:hover {
+    background: var(--bg, #f5f7fa);
+}
+
+.routers-page {
+    --accent: #12b8ad;
+    --accent-dark: #078f88;
+    --accent-soft: rgba(18, 184, 173, 0.12);
+
+    width: 100%;
+    min-width: 0;
+    color: var(--text, #071b35);
+}
+
+/* --------------------------------------------------------------------------
+   FLASH / VALIDATION
+   -------------------------------------------------------------------------- */
+
+.router-success-message,
+.router-error-message {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--border, #d9e1eb);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.router-success-message {
+    background: #effaf6;
+    border-color: #bde9d9;
+    color: #087354;
+}
+
+.router-error-message {
+    background: #fff5f5;
+    border-color: #f1c4c4;
+    color: #b42318;
+}
+
+.router-error-message strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.router-error-message ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   LIST CARD
+   -------------------------------------------------------------------------- */
+
+.router-list-card {
+    overflow: hidden;
+    background: var(--surface, #fff);
+    border: 1px solid var(--border, #d9e1eb);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(7, 27, 53, 0.035);
+}
+
+/* --------------------------------------------------------------------------
+   TOOLBAR — SYNCED TO .router-toolbar
+   -------------------------------------------------------------------------- */
+
+.router-toolbar {
+    min-height: 68px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border, #d9e1eb);
+    box-sizing: border-box;
+}
+
+.router-search-wrapper {
+    position: relative;
+    width: min(430px, 52%);
+    flex: 1 1 430px;
+}
+
+.router-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted, #60748e);
+    font-size: 18px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.router-search-input,
+.router-filter {
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    border: 1px solid var(--border, #cbd7e5);
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: var(--text, #071b35);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.router-search-input {
+    padding: 9px 12px 9px 36px;
+}
+
+.router-filter {
+    min-width: 150px;
+    padding: 9px 32px 9px 11px;
+}
+
+.router-search-input::placeholder {
+    color: #8798ad;
+}
+
+.router-search-input:focus,
+.router-filter:focus {
+    border-color: var(--accent, #1769aa);
+    box-shadow: 0 0 0 3px var(--accent-soft, rgba(23, 105, 170, 0.12));
+}
+
+.router-filter-wrapper {
+    flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   SUMMARY — SYNCED TO .router-summary-chip
+   -------------------------------------------------------------------------- */
+
+.router-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border, #d9e1eb);
+}
+
+.router-summary-chip {
+    min-width: 0;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    border: 0;
+    border-right: 1px solid var(--border, #d9e1eb);
+    background: #fff;
+    color: var(--text, #071b35);
+    text-align: left;
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+
+.router-summary-chip:last-child {
+    border-right: 0;
+}
+
+.router-summary-chip:hover,
+.router-summary-chip.active {
+    background: #f8fafc;
+}
+
+.router-summary-chip.active {
+    box-shadow: inset 0 -2px 0 var(--accent, #1769aa);
+}
+
+.router-summary-label {
+    color: var(--text-muted, #60748e);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.router-summary-chip strong {
+    color: var(--text, #071b35);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 23px;
+    font-weight: 650;
+    line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   TABLE — SYNCED TO .routers-table-wrapper / .routers-table
+   -------------------------------------------------------------------------- */
+
+.routers-table-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.routers-table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.routers-table th {
+    height: 45px;
+    padding: 0 16px;
+    background: var(--bg, #f5f7fa);
+    border-bottom: 1px solid var(--border, #d9e1eb);
+    color: var(--text-muted, #60748e);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.routers-table td {
+    height: 72px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border, #e1e7ee);
+    color: var(--text, #071b35);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.routers-table tbody tr {
+    transition: background 120ms ease;
+}
+
+.routers-table tbody tr:hover {
+    background: #fbfcfe;
+}
+
+.routers-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   TABLE COLUMN BALANCE — PROTOTYPE SYNC
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   TABLE COLUMN BALANCE
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   TABLE COLUMN BALANCE
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   TABLE COLUMN BALANCE
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   TABLE COLUMN BALANCE
+   -------------------------------------------------------------------------- */
+
+.routers-table th:nth-child(1),
+.routers-table td:nth-child(1) {
+    width: 19%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(2),
+.routers-table td:nth-child(2) {
+    width: 18%;
+    text-align: center;
+}
+
+.routers-table td:nth-child(1) .router-identity {
+    width: 100%;
+    justify-content: center;
+    transform: translateX(4px);
+}
+
+.routers-table td:nth-child(2) .router-hostname-cell {
+    width: 100%;
+    align-items: center;
+    transform: translateX(4px);
+}
+
+.routers-table th:nth-child(3),
+.routers-table td:nth-child(3) {
+    width: 12%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(4),
+.routers-table td:nth-child(4) {
+    width: 14%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(5),
+.routers-table td:nth-child(5) {
+    width: 11%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(6),
+.routers-table td:nth-child(6) {
+    width: 8%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(7),
+.routers-table td:nth-child(7) {
+    width: 8%;
+    text-align: center;
+}
+
+.routers-table th:nth-child(8),
+.routers-table td:nth-child(8) {
+    width: 10%;
+    text-align: center;
+}
+
+.routers-table th,
+.routers-table td {
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.routers-table td {
+    vertical-align: middle;
+}
+
+.router-identity {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.router-identity-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.router-identity-info strong {
+    overflow: hidden;
+    color: var(--text, #071b35);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-code-inline {
+    overflow: hidden;
+    color: var(--text-muted, #60748e);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-hostname-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.router-hostname-cell strong {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text, #071b35);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-role-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-location {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.router-location strong,
+.router-location span,
+.router-provider {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-location strong {
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.router-location span {
+    color: var(--text-muted, #60748e);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+}
+
+.router-provider {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.router-ip {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+
+    color: var(--text, #071b35);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    padding-right: 6px;
+    box-sizing: border-box;
+}
+
+.router-action-button {
+    width: 10px;
+    height: 10px;
+    min-width: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.router-delete-form {
+    display: contents;
+}
+
+.routers-table th {
+    padding: 11px 12px;
+}
+
+.routers-table td {
+    padding: 13px 12px;
+}
+/* --------------------------------------------------------------------------
+   ROUTER IDENTITY / CELLS
+   -------------------------------------------------------------------------- */
+
+.router-identity {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.router-avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--accent-soft, rgba(23, 105, 170, 0.1));
+    color: var(--accent-dark, #125486);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.router-identity-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.router-hostname-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.router-hostname-cell strong {
+    overflow: hidden;
+    color: var(--text, #071b35);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-hostname-cell .router-role-badge {
+    min-height: 21px;
+    padding: 0 7px;
+    font-size: 9px;
+}
+
+.router-code-inline {
+    color: var(--text-muted, #60748e);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.router-provider {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--text, #071b35);
+    font-size: 11px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-operational {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.router-operational::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.router-operational-up {
+    background: #eaf8f2;
+    color: #087354;
+}
+
+.router-operational-down {
+    background: #fcebea;
+    color: #a33a32;
+}
+
+.router-operational-maintenance {
+    background: #fff5df;
+    color: #a15c00;
+}
+
+.router-operational-unknown {
+    background: #eef1f4;
+    color: #607080;
+}
+
+.router-identity-info strong {
+    overflow: hidden;
+    color: var(--text, #071b35);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-identity-info span {
+    overflow: hidden;
+    color: var(--text-muted, #60748e);
+    font-size: 10px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-asset-code,
+.router-ip {
+    color: var(--text, #071b35);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.router-role-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 8px;
+    border: 1px solid #cbd7e5;
+    border-radius: 999px;
+    background: #f7f9fc;
+    color: #385572;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: capitalize;
+}
+
+.router-location {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.router-location strong {
+    overflow: hidden;
+    color: var(--text, #071b35);
+    font-size: 11px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.router-location span {
+    color: var(--text-muted, #60748e);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+}
+
+/* --------------------------------------------------------------------------
+   STATUS
+   -------------------------------------------------------------------------- */
+
+.router-status-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.router-status-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.router-status-active {
+    background: #eaf8f2;
+    color: #087354;
+}
+
+.router-status-maintenance {
+    background: #fff5df;
+    color: #a15c00;
+}
+
+.router-status-retired {
+    background: #eef1f4;
+    color: #607080;
+}
+
+.router-status-planned {
+    background: #edf4fb;
+    color: #1769aa;
+}
+
+.router-status-wrapper small {
+    color: var(--text-muted, #60748e);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIONS
+   -------------------------------------------------------------------------- */
+
+.router-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.router-delete-form {
+    margin: 0;
+}
+
+.router-action-button {
+    width: 20px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border, #d9e1eb);
+    border-radius: 6px;
+    background: #fff;
+    color: #60748e;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+.router-action-view:hover {
+    background: #eef6fd;
+    border-color: #b8d7ef;
+    color: #1769aa;
+}
+
+.router-action-edit:hover {
+    background: #fff7e8;
+    border-color: #ecd39c;
+    color: #9b6100;
+}
+
+.router-action-delete:hover {
+    background: #fff1f1;
+    border-color: #efc2c2;
+    color: #c92a2a;
+}
+
+/* --------------------------------------------------------------------------
+   EMPTY STATE / FOOTER
+   -------------------------------------------------------------------------- */
+
+.router-empty-state {
+    height: 220px;
+    text-align: center;
+}
+
+.router-empty-state > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.router-empty-state strong {
+    color: var(--text, #071b35);
+    font-size: 13px;
+}
+
+.router-empty-state span {
+    color: var(--text-muted, #60748e);
+    font-size: 11px;
+}
+
+.router-list-footer {
+    padding: 11px 18px;
+    border-top: 1px solid var(--border, #d9e1eb);
+    color: var(--text-muted, #60748e);
+    font-size: 10px;
+}
+
+.router-list-footer strong {
+    color: var(--text, #071b35);
+    font-family: "IBM Plex Mono", monospace;
+}
+
+/* --------------------------------------------------------------------------
+   MODALS — SYNCED TO .router-modal / .router-modal-dialog
+   -------------------------------------------------------------------------- */
+
+.router-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.router-modal.is-open,
+.router-modal[aria-hidden="false"] {
+    display: flex;
+}
+
+.router-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 27, 53, 0.44);
+    backdrop-filter: blur(2px);
+}
+
+.router-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(760px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d7e0ea;
+    border-radius: 12px;
+    background: #fff;
+    color: #071b35;
+    box-shadow: 0 24px 70px rgba(7, 27, 53, 0.22);
+}
+
+.router-view-dialog {
+    width: min(700px, calc(100vw - 40px));
+}
+
+.router-modal-header {
+    min-height: 74px;
+    padding: 16px 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #d9e1eb;
+    background: #fff;
+}
+
+.router-modal-eyebrow {
+    margin-bottom: 4px;
+    color: #60748e;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.router-modal-header h2 {
+    margin: 0;
+    color: #071b35;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.router-modal-header p {
+    margin: 4px 0 0;
+    color: #60748e;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.router-modal-close {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd7e5;
+    border-radius: 7px;
+    background: #fff;
+    color: #526b88;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.router-modal-close:hover {
+    background: #f4f7fb;
+    color: #071b35;
+}
+
+/* --------------------------------------------------------------------------
+   FORM
+   -------------------------------------------------------------------------- */
+
+.router-form {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.router-form-section {
+    padding: 19px 22px;
+    border-bottom: 1px solid #e2e8ef;
+}
+
+.router-form-section:last-of-type {
+    border-bottom: 0;
+}
+
+.router-form-section-title {
+    margin-bottom: 13px;
+    color: #385572;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.router-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 17px;
+}
+
+.router-form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.router-form-field label {
+    color: #385572;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.router-form-field input,
+.router-form-field select,
+.router-form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #cbd7e5;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #071b35;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.router-form-field textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.router-form-field input::placeholder,
+.router-form-field textarea::placeholder {
+    color: #94a2b3;
+}
+
+.router-form-field input:focus,
+.router-form-field select:focus,
+.router-form-field textarea:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+    outline: none;
+}
+
+.router-form-field input:disabled,
+.router-form-field select:disabled,
+.router-form-field textarea:disabled {
+    background: #f4f7fb;
+    color: #60748e;
+    cursor: not-allowed;
+}
+
+.router-form-field textarea {
+    display: block;
+}
+
+/* Description and notes are full-width by structure, not by changing Blade. */
+.router-form-section .router-form-field:has(textarea) {
+    width: 100%;
+}
+
+.router-modal-footer {
+    min-height: 68px;
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    box-sizing: border-box;
+    border-top: 1px solid #d9e1eb;
+    background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   VIEW DETAILS
+   -------------------------------------------------------------------------- */
+
+.router-details {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 0;
+}
+
+.router-detail-section {
+    padding: 18px 22px;
+    border-bottom: 1px solid #e2e8ef;
+}
+
+.router-detail-section:last-child {
+    border-bottom: 0;
+}
+
+.router-detail-section-title {
+    margin-bottom: 12px;
+    color: #385572;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.router-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 24px;
+}
+
+.router-detail-grid > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.router-detail-grid span {
+    color: #60748e;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.router-detail-grid strong {
+    overflow: hidden;
+    color: #071b35;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
+#viewRouterDescription,
+#viewRouterNotes {
+    margin: 0;
+    color: #526b88;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .routers-page .container {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .router-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .router-search-wrapper {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .router-filter-wrapper {
+        width: 100%;
+    }
+
+    .router-filter {
+        width: 100%;
+    }
+
+    .router-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .router-summary-chip:nth-child(2) {
+        border-right: 0;
+    }
+
+    .router-summary-chip:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border, #d9e1eb);
+    }
+}
+
+@media (max-width: 760px) {
+    .routers-page .container {
+        padding: 20px 14px 28px;
+    }
+
+    .router-page-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .router-page-heading h1 {
+        font-size: 26px;
+    }
+
+    .router-button-primary {
+        width: 100%;
+    }
+
+    .router-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .router-summary-chip,
+    .router-summary-chip:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--border, #d9e1eb);
+    }
+
+    .router-summary-chip:last-child {
+        border-bottom: 0;
+    }
+
+    .router-modal {
+        padding: 12px;
+    }
+
+    .router-modal-dialog,
+    .router-view-dialog {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+    }
+
+    .router-form-grid,
+    .router-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .router-modal-header,
+    .router-form-section,
+    .router-detail-section,
+    .router-modal-footer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .router-modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .router-modal-footer .router-button {
+        flex: 1 1 140px;
+    }
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-action-primary {
+    min-height: 40px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid #12b8ad;
+    border-radius: 7px;
+
+    background: #12b8ad;
+    color: #fff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.topbar-action-primary:hover {
+    background: #078f88;
+    border-color: #078f88;
+}
+
+.topbar-action-primary:active {
+    background: #078f88;
+    border-color: #078f88;
+}
+
+/* ==========================================================================
+   ROUTERS — FINAL VMS MASTER TEMPLATE SYNC
+   List-page sizing only. VMS remains the master template.
+   Modal/detail rules above are intentionally preserved.
+   ========================================================================== */
+
+.routers-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+.routers-page .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.routers-page .router-list-card {
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.routers-page .router-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 165px 165px;
+    gap: 16px;
+    min-height: 88px;
+    padding: 20px 22px;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #d5e0eb;
+    box-sizing: border-box;
+}
+
+.routers-page .router-search-wrapper {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+}
+
+.routers-page .router-search-input,
+.routers-page .router-filter {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    background: #fff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+.routers-page .router-search-input {
+    padding-left: 42px;
+    padding-right: 16px;
+}
+
+.routers-page .router-filter {
+    padding-left: 16px;
+    padding-right: 32px;
+}
+
+.routers-page .router-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 110px;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #d5e0eb;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.routers-page .router-summary-chip {
+    min-height: 110px;
+    padding: 24px 26px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    background: #fff;
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+}
+
+.routers-page .router-summary-chip:last-child {
+    border-right: 0;
+}
+
+.routers-page .router-summary-label {
+    margin: 0 0 8px;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
+}
+
+.routers-page .router-summary-chip strong {
+    color: #092f54;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.routers-page .routers-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.routers-page .routers-table {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.routers-page .routers-table thead {
+    background: #f6f8fb;
+}
+
+.routers-page .routers-table th {
+    height: 56px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.routers-page .routers-table td {
+    height: 92px;
+    padding: 16px 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e0e7ef;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.routers-page .routers-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.routers-page .routers-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+/* Balanced 8-column layout with a real action area for 3 × 76px controls. */
+.routers-page .routers-table th:nth-child(1),
+.routers-page .routers-table td:nth-child(1) {
+    width: 18%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(2),
+.routers-page .routers-table td:nth-child(2) {
+    width: 16%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(3),
+.routers-page .routers-table td:nth-child(3) {
+    width: 12%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(4),
+.routers-page .routers-table td:nth-child(4) {
+    width: 13%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(5),
+.routers-page .routers-table td:nth-child(5) {
+    width: 11%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(6),
+.routers-page .routers-table td:nth-child(6) {
+    width: 10%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(7),
+.routers-page .routers-table td:nth-child(7) {
+    width: 8%;
+    text-align: center;
+}
+.routers-page .routers-table th:nth-child(8),
+.routers-page .routers-table td:nth-child(8) {
+    width: 12%;
+    text-align: center;
+}
+
+.routers-page .router-identity,
+.routers-page .router-hostname-cell {
+    min-width: 0;
+}
+
+.routers-page .router-identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+}
+
+.routers-page .router-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 9px;
+}
+
+.routers-page .router-identity-info,
+.routers-page .router-hostname-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.routers-page .router-identity-info {
+    gap: 3px;
+}
+.routers-page .router-hostname-cell {
+    gap: 5px;
+}
+
+.routers-page .router-identity-info strong,
+.routers-page .router-hostname-cell strong {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.routers-page .router-identity-info span,
+.routers-page .router-code-inline {
+    max-width: 100%;
+    font-size: 10px;
+}
+
+.routers-page .router-location,
+.routers-page .router-provider {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.routers-page .router-location {
+    align-items: center;
+}
+
+.routers-page .router-location strong,
+.routers-page .router-location span,
+.routers-page .router-provider,
+.routers-page .router-ip {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.routers-page .router-status-wrapper {
+    align-items: center;
+}
+
+.routers-page .router-status-badge {
+    min-width: 88px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    justify-content: center;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.routers-page .router-operational {
+    min-height: 34px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.routers-page .router-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-right: 0;
+    white-space: nowrap;
+}
+
+.routers-page .router-action-button {
+    width: 40px;
+    min-width: 40px;
+    height: 10px;
+    min-height: 10px;
+    flex: 0 0 76px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #fff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.routers-page .router-action-view {
+    border-color: #cbdbea;
+    background: #fff;
+    color: #173d62;
+}
+
+.routers-page .router-action-view:hover {
+    border-color: #b9cadd;
+    background: #f7fafd;
+    color: #123653;
+}
+
+.routers-page .router-action-edit {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.routers-page .router-action-edit:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+}
+
+.routers-page .router-action-delete {
+    border-color: #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+.routers-page .router-action-delete:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+}
+
+.routers-page .router-list-footer {
+    min-height: 62px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-top: 1px solid #d5e0eb;
+    color: #66809f;
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .routers-page {
+        padding: 30px 24px 40px;
+    }
+    .routers-page .router-toolbar {
+        grid-template-columns: minmax(0, 1fr) 160px 160px;
+    }
+}
+
+@media (max-width: 850px) {
+    .routers-page .router-toolbar {
+        grid-template-columns: 1fr;
+    }
+    .routers-page .router-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .routers-page {
+        padding: 22px 14px 30px;
+    }
+    .routers-page .router-summary {
+        grid-template-columns: 1fr;
+    }
+    .routers-page .router-summary-chip {
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+    .routers-page .router-summary-chip:last-child {
+        border-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   NETASSET — ROUTERS FINAL TEMPLATE SYNC
+   CSS ONLY — HTML / JS / Blade structure remains unchanged.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIST CARD / TABLE
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-list-card {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.routers-page .router-toolbar {
+    min-height: 88px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #d5e0eb;
+    box-sizing: border-box;
+}
+
+.routers-page .router-summary {
+    border-bottom: 1px solid #d5e0eb;
+}
+
+.routers-page .router-summary-chip {
+    min-height: 118px;
+    padding: 28px 28px;
+    background: #ffffff;
+    border-radius: 0;
+    border-top: 0;
+    box-shadow: none;
+}
+
+.routers-page .router-summary-chip.active {
+    border-bottom: 3px solid #12b8b4;
+}
+
+.routers-page .routers-table-wrapper {
+    overflow-x: hidden;
+}
+
+.routers-page .routers-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.routers-page .routers-table thead th {
+    height: 62px;
+    padding: 0 18px;
+    background: #f7f9fc;
+    border-bottom: 1px solid #d5e0eb;
+    color: #56728f;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.routers-page .routers-table tbody td {
+    min-height: 100px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e0e7ef;
+    background: #ffffff;
+    color: #173b5d;
+    font-size: 13px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.routers-page .routers-table tbody tr:hover td {
+    background: #fbfdfd;
+}
+
+/* --------------------------------------------------------------------------
+   COLUMN BALANCE
+   -------------------------------------------------------------------------- */
+
+.routers-page .routers-table th:nth-child(1),
+.routers-page .routers-table td:nth-child(1) {
+    width: 15%;
+}
+
+.routers-page .routers-table th:nth-child(2),
+.routers-page .routers-table td:nth-child(2) {
+    width: 13%;
+}
+
+.routers-page .routers-table th:nth-child(3),
+.routers-page .routers-table td:nth-child(3) {
+    width: 13%;
+}
+
+.routers-page .routers-table th:nth-child(4),
+.routers-page .routers-table td:nth-child(4) {
+    width: 15%;
+}
+
+.routers-page .routers-table th:nth-child(5),
+.routers-page .routers-table td:nth-child(5) {
+    width: 15%;
+}
+
+.routers-page .routers-table th:nth-child(6),
+.routers-page .routers-table td:nth-child(6) {
+    width: 12%;
+}
+
+.routers-page .routers-table th:nth-child(7),
+.routers-page .routers-table td:nth-child(7) {
+    width: 10%;
+}
+
+.routers-page .routers-table th:nth-child(8),
+.routers-page .routers-table td:nth-child(8) {
+    width: 25%;
+}
+
+/* --------------------------------------------------------------------------
+   ROUTER IDENTITY
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-identity {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    text-align: left;
+}
+
+.routers-page .router-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+    background: #e3f7f5;
+    color: #12a9a1;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.routers-page .router-identity-info {
+    min-width: 0;
+}
+
+.routers-page .router-identity-info strong {
+    display: block;
+    overflow: hidden;
+    color: #071b35;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.routers-page .router-identity-info span {
+    display: block;
+    margin-top: 3px;
+    overflow: hidden;
+    color: #7189a4;
+    font-size: 10px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   TECHNICAL VALUES
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-asset-code,
+.routers-page .router-ip {
+    color: #294766;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+}
+
+.routers-page .router-ip {
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   ROLE BADGE
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 26px;
+    padding: 0 10px;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 999px;
+
+    background: #f7fafc;
+    color: #315477;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   LOCATION
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-location strong {
+    display: block;
+    color: #173b5d;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.routers-page .router-location span {
+    display: block;
+    margin-top: 3px;
+    color: #7189a4;
+    font-size: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   STATUS
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-status-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.routers-page .router-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    min-height: 34px;
+    padding: 0 14px;
+
+    box-sizing: border-box;
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.routers-page .router-status-active {
+    background: #e5f7ef;
+    border: 1px solid #9de0cf;
+    color: #07885f;
+}
+
+.routers-page .router-status-maintenance {
+    background: #fff3d9;
+    border: 1px solid #f1d08a;
+    color: #b56a00;
+}
+
+.routers-page .router-status-retired {
+    background: #eef1f4;
+    border: 1px solid #ccd6df;
+    color: #607184;
+}
+
+.routers-page .router-status-wrapper small {
+    color: #07885f;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIONS — SAME MASTER AS EQUIPMENT / SERVER / OLT
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.routers-page .router-action-button {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d3dfeb;
+    border-radius: 9px;
+
+    background: #f8fbfd;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 0;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease,
+        box-shadow 120ms ease,
+        transform 120ms ease;
+}
+
+/* Replace old emoji symbols visually; JS/HTML stays untouched. */
+
+.routers-page .router-action-button::after {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.routers-page .router-action-view {
+    background: #f7fbff;
+    border-color: #cbdceb;
+    color: #173b61;
+}
+
+.routers-page .router-action-view::after {
+    content: "View";
+}
+
+.routers-page .router-action-view:hover {
+    background: #eef6fc;
+    border-color: #a9c2d9;
+    color: #123653;
+    box-shadow: 0 2px 6px rgba(7, 27, 53, 0.06);
+}
+
+.routers-page .router-action-edit {
+    background: #effcfb;
+    border-color: #8edfd9;
+    color: #087f79;
+}
+
+.routers-page .router-action-edit::after {
+    content: "Edit";
+}
+
+.routers-page .router-action-edit:hover {
+    background: #e4f9f7;
+    border-color: #5fcfc8;
+    color: #056b66;
+    box-shadow: 0 2px 6px rgba(18, 184, 173, 0.1);
+}
+
+.routers-page .router-action-delete {
+    background: #fff8f8;
+    border-color: #efbcbc;
+    color: #b62f2f;
+}
+
+.routers-page .router-action-delete::after {
+    content: "Delete";
+}
+
+.routers-page .router-action-delete:hover {
+    background: #fff0f0;
+    border-color: #e39a9a;
+    color: #9f2020;
+    box-shadow: 0 2px 6px rgba(190, 55, 55, 0.08);
+}
+
+.routers-page .router-action-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+
+.routers-page .router-list-footer {
+    min-height: 62px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    border-top: 0;
+    background: #ffffff;
+
+    color: #7895b5;
+    font-size: 14px;
+}
+
+.routers-page .router-list-footer strong {
+    color: #071b35;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .routers-page .routers-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .routers-page .routers-table {
+        min-width: 1120px;
+    }
+}
+
+@media (max-width: 760px) {
+    .routers-page .router-actions {
+        gap: 6px;
+    }
+
+    .routers-page .router-action-button {
+        width: 20px;
+        min-width: 70px;
+        height: 46px;
+        min-height: 46px;
+    }
+}
+
+/* ==========================================================================
+   NETASSET — ROUTER MODAL FINAL FIX
+   Modal is outside .routers-page, therefore selectors must remain global.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   MODAL
+   -------------------------------------------------------------------------- */
+
+.router-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+}
+
+.router-modal.is-open,
+.router-modal[aria-hidden="false"] {
+    display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   OVERLAY
+   -------------------------------------------------------------------------- */
+
+.router-modal-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(7, 27, 53, 0.44);
+
+    backdrop-filter: blur(2px);
+}
+
+/* --------------------------------------------------------------------------
+   MODAL DIALOG
+   -------------------------------------------------------------------------- */
+
+.router-modal-dialog {
+    position: relative;
+    z-index: 1;
+
+    width: min(860px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #071b35;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.22),
+        0 4px 16px rgba(7, 27, 53, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER
+   -------------------------------------------------------------------------- */
+
+.router-modal-header {
+    min-height: 108px;
+
+    padding: 22px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.router-modal-header > div:first-child {
+    min-width: 0;
+}
+
+/* PHYSICAL ASSET */
+
+.router-modal-eyebrow {
+    margin: 0 0 5px;
+
+    color: #56728f;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+
+    text-transform: uppercase;
+}
+
+/* EDIT ROUTER */
+
+.router-modal-header h2 {
+    margin: 0;
+
+    color: #071b35;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+/* DESCRIPTION */
+
+.router-modal-header p {
+    margin: 5px 0 0;
+
+    color: #6a829c;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   CLOSE BUTTON
+   -------------------------------------------------------------------------- */
+
+.router-modal-close {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    flex: 0 0 42px;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #60748e;
+
+    font-family: "Inter", sans-serif;
+    font-size: 27px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.router-modal-close span {
+    display: block;
+
+    font-size: 27px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    transform: translateY(-1px);
+}
+
+.router-modal-close:hover {
+    background: #f6f9fc;
+
+    border-color: #b8cadb;
+
+    color: #173b5d;
+
+    box-shadow: 0 2px 6px rgba(7, 27, 53, 0.06);
+}
+
+.router-modal-close:active {
+    background: #eef3f8;
+
+    box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   FORM BODY
+   -------------------------------------------------------------------------- */
+
+.router-form {
+    min-height: 0;
+
+    max-height: calc(100vh - 184px);
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+/* scrollbar */
+
+.router-form::-webkit-scrollbar {
+    width: 10px;
+}
+
+.router-form::-webkit-scrollbar-track {
+    background: #f5f7fa;
+}
+
+.router-form::-webkit-scrollbar-thumb {
+    background: #aebbc8;
+
+    border-radius: 999px;
+
+    border: 2px solid #f5f7fa;
+}
+
+.router-form::-webkit-scrollbar-thumb:hover {
+    background: #91a1b0;
+}
+
+/* --------------------------------------------------------------------------
+   FORM SECTIONS
+   -------------------------------------------------------------------------- */
+
+.router-form-section {
+    padding: 24px 24px 26px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #dfe7ef;
+
+    background: #ffffff;
+}
+
+.router-form-section:last-of-type {
+    border-bottom: 0;
+}
+
+/* SECTION TITLE */
+
+.router-form-section-title {
+    margin: 0 0 17px;
+
+    color: #385572;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   FORM GRID
+   -------------------------------------------------------------------------- */
+
+.router-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 17px 20px;
+}
+
+/* --------------------------------------------------------------------------
+   FORM FIELD
+   -------------------------------------------------------------------------- */
+
+.router-form-field {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.router-form-field label {
+    color: #385572;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 650;
+
+    line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   INPUT / SELECT / TEXTAREA
+   -------------------------------------------------------------------------- */
+
+.router-form-field input,
+.router-form-field select,
+.router-form-field textarea {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 10px 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #173b5d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 120ms ease,
+        box-shadow 120ms ease,
+        background 120ms ease;
+}
+
+.router-form-field textarea {
+    min-height: 96px;
+}
+
+.router-form-field input:focus,
+.router-form-field select:focus,
+.router-form-field textarea:focus {
+    border-color: #12b8ad;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+
+    background: #ffffff;
+
+    outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+
+.router-modal-footer {
+    min-height: 76px;
+
+    padding: 14px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-top: 1px solid #dbe4ed;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER BUTTONS
+   -------------------------------------------------------------------------- */
+
+.router-modal-footer .router-button {
+    min-width: 112px;
+    min-height: 42px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+}
+
+.router-modal-footer .router-button-secondary {
+    background: #ffffff;
+
+    border-color: #cbd9e7;
+
+    color: #385572;
+}
+
+.router-modal-footer .router-button-secondary:hover {
+    background: #f6f9fc;
+}
+
+.router-modal-footer .router-button-primary {
+    min-width: 132px;
+
+    background: #12b8ad;
+
+    border-color: #12b8ad;
+
+    color: #ffffff;
+}
+
+.router-modal-footer .router-button-primary:hover {
+    background: #078f88;
+
+    border-color: #078f88;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+    .router-modal {
+        padding: 12px;
+    }
+
+    .router-modal-dialog {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        border-radius: 12px;
+    }
+
+    .router-modal-header {
+        min-height: 92px;
+
+        padding: 18px;
+    }
+
+    .router-modal-header h2 {
+        font-size: 21px;
+    }
+
+    .router-form-section {
+        padding: 20px 18px 22px;
+    }
+
+    .router-form-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .router-modal-footer {
+        padding: 12px 18px;
+    }
+}
+
+/* ==========================================================================
+   ROUTER EDIT MODAL — DESCRIPTION & NOTES SPACING FIX
+   ========================================================================== */
+
+/* Jarak antar field Description dan Notes */
+.routers-page .router-form-section .router-form-grid {
+    row-gap: 24px !important;
+}
+
+/* Description dan Notes dibuat lebih nyaman dibaca */
+.routers-page .router-form-section .router-form-field:has(textarea) {
+    gap: 7px !important;
+}
+
+/* Tinggi textarea */
+.routers-page .router-form-section .router-form-field textarea {
+    min-height: 105px !important;
+    margin: 0 !important;
+}
+
+/* Beri jarak tambahan khusus field setelah textarea */
+.routers-page
+    .router-form-section
+    .router-form-field:has(textarea)
+    + .router-form-field {
+    margin-top: 8px !important;
+}
+
+/* Label Notes jangan terlalu menempel dengan textarea sebelumnya */
+.routers-page
+    .router-form-section
+    .router-form-field
+    + .router-form-field
+    label {
+    margin-top: 0 !important;
+}
+
+/* ==========================================================================
+   ROUTER EDIT MODAL — DESCRIPTION / NOTES SPACING
+   ========================================================================== */
+
+/* Beri jarak antara field Description dan Notes */
+.router-form-field:has(textarea) + .router-form-field:has(textarea) {
+    margin-top: 30px !important;
+}
+
+/* Pastikan textarea tidak terlalu mepet dengan label */
+.router-form-field:has(textarea) {
+    gap: 10px;
+}
+
+/* Ukuran textarea tetap nyaman */
+.router-form-field:has(textarea) textarea {
+    min-height: 106px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   NETASSET — ROUTER DELETE CONFIRMATION MODAL
+   Custom website modal — NOT browser confirm()
+   ========================================================================== */
+
+.router-delete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.router-delete-modal.is-open {
+    display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   OVERLAY
+   -------------------------------------------------------------------------- */
+
+.router-delete-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(7, 27, 53, 0.52);
+    backdrop-filter: blur(4px);
+}
+
+/* --------------------------------------------------------------------------
+   DIALOG
+   -------------------------------------------------------------------------- */
+
+.router-delete-dialog {
+    position: relative;
+    z-index: 1;
+
+    width: min(860px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 14px;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.2),
+        0 8px 24px rgba(7, 27, 53, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER
+   -------------------------------------------------------------------------- */
+
+.router-delete-header {
+    min-height: 154px;
+
+    padding: 27px 34px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.router-delete-eyebrow {
+    margin-bottom: 6px;
+
+    color: #527291;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+.router-delete-header h2 {
+    margin: 0;
+
+    color: #092f54;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.router-delete-header p {
+    margin: 7px 0 0;
+
+    color: #66809f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   CLOSE BUTTON
+   -------------------------------------------------------------------------- */
+
+.router-delete-close {
+    width: 50px;
+    height: 50px;
+
+    flex: 0 0 50px;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbdbea;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #496b8d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 29px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+.router-delete-close:hover {
+    background: #f5f8fb;
+    border-color: #aebfd0;
+    color: #173b5d;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT
+   -------------------------------------------------------------------------- */
+
+.router-delete-content {
+    min-height: 125px;
+
+    padding: 29px 34px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.router-delete-warning-icon {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f2c7c7;
+    border-radius: 50%;
+
+    background: #fff5f5;
+    color: #c23a3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.router-delete-message {
+    min-width: 0;
+}
+
+.router-delete-message strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #173b5d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+.router-delete-message p {
+    margin: 0;
+
+    color: #7892ad;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+
+.router-delete-footer {
+    min-height: 86px;
+
+    padding: 18px 34px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    background: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   CANCEL
+   -------------------------------------------------------------------------- */
+
+.router-delete-cancel {
+    min-width: 102px;
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #365675;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+.router-delete-cancel:hover {
+    background: #f6f9fc;
+    border-color: #afc1d2;
+    color: #173b5d;
+}
+
+/* --------------------------------------------------------------------------
+   CONFIRM DELETE
+   -------------------------------------------------------------------------- */
+
+.router-delete-confirm {
+    min-width: 125px;
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #c44242;
+    border-radius: 9px;
+
+    background: #c44242;
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.router-delete-confirm:hover {
+    background: #ad3030;
+    border-color: #ad3030;
+
+    box-shadow: 0 3px 8px rgba(194, 58, 58, 0.18);
+}
+
+.router-delete-confirm:active {
+    background: #982727;
+    border-color: #982727;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+    .router-delete-modal {
+        padding: 14px;
+    }
+
+    .router-delete-dialog {
+        width: calc(100vw - 28px);
+        border-radius: 12px;
+    }
+
+    .router-delete-header {
+        min-height: 130px;
+        padding: 22px;
+    }
+
+    .router-delete-header h2 {
+        font-size: 23px;
+    }
+
+    .router-delete-content {
+        padding: 24px 22px;
+        align-items: flex-start;
+    }
+
+    .router-delete-footer {
+        padding: 16px 22px;
+    }
+
+    .router-delete-cancel,
+    .router-delete-confirm {
+        flex: 1;
+    }
+}

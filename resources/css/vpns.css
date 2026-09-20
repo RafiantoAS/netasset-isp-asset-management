@@ -1,0 +1,2954 @@
+/* ============================================================
+   NETASSET — VPN PAGE
+   Visual template aligned with VMs page
+   ============================================================ */
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.vpns-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN VPN CARD
+   ============================================================ */
+
+.vpns-page .vpn-main-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #cbdced;
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.vpns-page .vpn-toolbar {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 20px 22px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH INPUT
+   ============================================================ */
+
+.vpns-page .search-input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cbdced;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #183f63;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.vpns-page .search-input::placeholder {
+    color: #8ba5bf;
+}
+
+.vpns-page .search-input:focus {
+    border-color: #16b7b1;
+
+    box-shadow: 0 0 0 3px rgba(22, 183, 177, 0.1);
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+
+.vpns-page .filter-select {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdced;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #183f63;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.vpns-page .filter-select:focus {
+    border-color: #16b7b1;
+
+    box-shadow: 0 0 0 3px rgba(22, 183, 177, 0.1);
+}
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+
+.vpns-page .vpn-stats {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   STAT CARD
+   ============================================================ */
+
+/* =========================================================
+   VPN STAT CARDS
+========================================================= */
+
+.vpn-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #d7e2ee;
+}
+
+.vpns-page .vpn-stats {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.vpns-page .vpn-stats .stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: background-color 0.18s ease;
+}
+
+.vpns-page .vpn-stats .stat-card:last-child {
+    border-right: none;
+}
+
+.vpns-page .vpn-stats .stat-card:hover {
+    background: #fbfdff;
+}
+
+/* Label */
+
+.vpn-stats .stat-label {
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #53769c;
+    letter-spacing: 0.3px;
+}
+
+/* Number */
+
+.vpn-stats .stat-value {
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 700;
+    color: #064b7f;
+}
+
+/* =========================================================
+   ACTIVE / SELECTED CARD
+========================================================= */
+
+/* =========================================================
+   ACTIVE STAT CARD
+========================================================= */
+
+.vpn-stats .stat-card.active {
+    background: #ffffff;
+}
+
+.vpn-stats .stat-card.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 4px;
+    background: #16b5a6;
+}
+
+.vpn-stats .stat-card:hover {
+    background: #ffffff;
+}
+
+.vpn-stats .stat-card.active:hover {
+    background: #ffffff;
+}
+
+/* Keyboard accessibility */
+
+.vpn-stats .stat-card:focus-visible {
+    outline: 2px solid #16b5a6;
+    outline-offset: -2px;
+}
+/* ============================================================
+   STAT LABEL
+   ============================================================ */
+
+.vpns-page .stat-label {
+    margin-bottom: 16px;
+
+    color: #537398;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   STAT VALUE
+   ============================================================ */
+
+.vpns-page .stat-value {
+    color: #124875;
+
+    font-family: "Space Grotesk", "Inter", sans-serif;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+.vpns-page .vpn-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.vpns-page .vpn-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+/* ============================================================
+   TABLE HEADER
+   ============================================================ */
+
+.vpns-page .vpn-table thead th {
+    height: 52px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7fafd;
+
+    color: #567496;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE ROW
+   ============================================================ */
+
+.vpns-page .vpn-table tbody tr {
+    background: #ffffff;
+
+    transition: background-color 0.15s ease;
+}
+
+.vpns-page .vpn-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   TABLE CELLS
+   ============================================================ */
+.vpns-page .vpn-table tbody td {
+    height: 84px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #183c61;
+
+    font-size: 14px;
+
+    vertical-align: middle;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   COLUMN WIDTHS
+   ============================================================ */
+
+/* NAME */
+.vpns-page .vpn-table th:nth-child(1),
+.vpns-page .vpn-table td:nth-child(1) {
+    width: 15%;
+    text-align: center;
+}
+
+/* TYPE */
+.vpns-page .vpn-table th:nth-child(2),
+.vpns-page .vpn-table td:nth-child(2) {
+    width: 10%;
+    text-align: center;
+}
+
+/* ENDPOINT */
+.vpns-page .vpn-table th:nth-child(3),
+.vpns-page .vpn-table td:nth-child(3) {
+    width: 10%;
+    text-align: center;
+}
+
+/* PEER */
+.vpns-page .vpn-table th:nth-child(4),
+.vpns-page .vpn-table td:nth-child(4) {
+    width: 13%;
+    text-align: center;
+}
+
+/* STATUS */
+.vpns-page .vpn-table th:nth-child(5),
+.vpns-page .vpn-table td:nth-child(5) {
+    width: 8%;
+    text-align: center;
+}
+
+/* ACTIONS */
+.vpns-page .vpn-table th:nth-child(6),
+.vpns-page .vpn-table td:nth-child(6) {
+    width: 17%;
+    text-align: center;
+}
+/* ============================================================
+   VPN NAME
+   ============================================================ */
+
+.vpns-page .vpn-name {
+    color: #154c78;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.vpns-page .vpn-description {
+    max-width: 270px;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    color: #7892aa;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+   ============================================================ */
+
+.vpns-page .technical-value {
+    color: #244e70;
+
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+    font-size: 13px;
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+
+.vpns-page .status-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 82px;
+
+    height: 30px;
+
+    padding: 0 11px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    box-sizing: border-box;
+}
+
+/* ACTIVE */
+
+.vpns-page .status-active {
+    color: #087a73;
+
+    background: #e6f8f6;
+
+    border: 1px solid #b8e6e1;
+}
+
+/* INACTIVE */
+
+.vpns-page .status-inactive {
+    color: #85651c;
+
+    background: #fff8df;
+
+    border: 1px solid #ead99c;
+}
+
+/* DISABLED */
+
+.vpns-page .status-disabled {
+    color: #8a4b55;
+
+    background: #fff0f2;
+
+    border: 1px solid #edc7cd;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+/* ============================================================
+   VPN — ACTION BUTTONS
+   MASTER TEMPLATE — SAME AS LICENSE
+   View / Edit / Delete
+   ============================================================ */
+
+.vpns-page .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   BASE BUTTON
+   ============================================================ */
+
+.vpns-page .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 70px;
+    height: 44px;
+
+    padding: 0 15px;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* ============================================================
+   VIEW — BLUE / SLATE
+   ============================================================ */
+
+.vpns-page .action-btn:not(.action-edit):not(.action-delete) {
+    border: 1px solid #c7d4e2;
+
+    background: #f6f8fb;
+
+    color: #315a80;
+}
+
+.vpns-page .action-btn:not(.action-edit):not(.action-delete):hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #173f65;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   EDIT — TEAL / GREEN
+   ============================================================ */
+
+.vpns-page .action-edit {
+    border: 1px solid #8ddbd5;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.vpns-page .action-edit:hover {
+    border-color: #12b8b5;
+
+    background: #d9f7f4;
+
+    color: #056d69;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE — RED
+   ============================================================ */
+
+.vpns-page .action-delete {
+    border: 1px solid #e5bcbc;
+
+    background: #fff5f5;
+
+    color: #b33b3b;
+}
+
+.vpns-page .action-delete:hover {
+    border-color: #d88f8f;
+
+    background: #ffeaea;
+
+    color: #9f2f2f;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   ACTIVE / CLICK
+   ============================================================ */
+
+.vpns-page .action-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* ============================================================
+   DELETE FORM
+   ============================================================ */
+
+.vpns-page .action-buttons form {
+    display: inline-flex;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+/* ============================================================
+   KEEP BUTTONS ALIGNED
+   ============================================================ */
+
+.vpns-page .action-buttons a,
+.vpns-page .action-buttons button {
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   ACTION COLUMN
+   ============================================================ */
+
+.vpns-page .vpn-table td:last-child {
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   DELETE FORM
+   ============================================================ */
+
+.vpns-page .delete-vpn-form {
+    display: inline-flex;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   ============================================================ */
+
+.vpns-page .vpn-table-footer {
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 24px;
+
+    background: #ffffff;
+
+    color: #7892aa;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+
+#vpnTableBody tr#emptyVpnRow {
+    width: 100%;
+}
+
+#vpnTableBody tr#emptyVpnRow td.empty-state {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 190px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* ============================================================
+   SUCCESS MESSAGE
+   ============================================================ */
+
+.vpns-page .success-message {
+    margin-bottom: 18px;
+
+    padding: 14px 18px;
+
+    border: 1px solid #b8e6e1;
+
+    border-radius: 9px;
+
+    background: #effbf9;
+
+    color: #087a73;
+
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   VALIDATION ERROR
+   ============================================================ */
+
+.vpns-page .form-error-summary {
+    margin-bottom: 18px;
+
+    padding: 16px 20px;
+
+    border: 1px solid #edc7cd;
+
+    border-radius: 9px;
+
+    background: #fff5f6;
+
+    color: #8f414c;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    box-sizing: border-box;
+}
+
+.vpns-page .form-error-summary strong {
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+.vpns-page .form-error-summary ul {
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+/* ============================================================
+   VPN MODALS
+   CREATE / VIEW / EDIT
+   ============================================================ */
+
+dialog.vpn-modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(900px, calc(100vw - 48px));
+
+    max-width: 900px;
+
+    height: auto;
+
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.2);
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL BACKDROP
+   ============================================================ */
+
+dialog.vpn-modal::backdrop {
+    background: rgba(7, 27, 45, 0.48);
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   MODAL LAYOUT
+   ============================================================ */
+
+/* ============================================================
+   MODAL LAYOUT
+   ============================================================ */
+
+/* ============================================================
+   VPN MODAL
+   ============================================================ */
+
+dialog.vpn-modal {
+    width: min(980px, calc(100vw - 48px));
+    max-width: 980px;
+
+    max-height: calc(100vh - 48px);
+
+    padding: 0;
+    margin: auto;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+/*
+ * Hanya modal yang sedang terbuka yang menggunakan flex.
+ */
+dialog.vpn-modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.vpn-modal-header {
+    flex: 0 0 auto;
+
+    padding: 28px 32px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   MODAL BODY
+   ============================================================ */
+
+dialog.vpn-modal form,
+dialog.vpn-modal > .detail-section {
+    min-height: 0;
+}
+
+/*
+ * Form modal dapat melakukan scrolling.
+ */
+dialog.vpn-modal > form {
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/*
+ * View modal juga harus dapat scrolling.
+ *
+ * Karena detail-section berada langsung di dalam dialog,
+ * kita buat area detail menjadi scrollable.
+ */
+dialog.vpn-modal > .detail-section {
+    overflow-y: auto;
+}
+
+/* ============================================================
+   MODAL FOOTER
+   ============================================================ */
+
+dialog.vpn-modal .form-footer,
+dialog.vpn-modal .detail-footer {
+    flex: 0 0 auto;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--border-color);
+}
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+dialog.vpn-modal .vpn-modal-header {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 28px 30px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL HEADER TEXT
+   ============================================================ */
+
+dialog.vpn-modal .vpn-modal-header .breadcrumb {
+    margin-bottom: 8px;
+
+    color: #52779b;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+dialog.vpn-modal .vpn-modal-header h2 {
+    margin: 0;
+
+    color: #164a75;
+
+    font-family: "Space Grotesk", "Inter", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+dialog.vpn-modal .vpn-modal-header p {
+    margin: 8px 0 0;
+
+    color: #7894ae;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   MODAL CLOSE
+   ============================================================ */
+
+dialog.vpn-modal .modal-close {
+    flex: 0 0 auto;
+
+    width: 42px;
+
+    height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #cbdced;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #58728c;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+dialog.vpn-modal .modal-close:hover {
+    border-color: #a8bfd4;
+
+    background: #f7fafc;
+
+    color: #234b6c;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+dialog.vpn-modal form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-height: 0;
+
+    max-height: none;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM SECTION
+   ============================================================ */
+
+dialog.vpn-modal .form-section {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM SECTION TITLE
+   ============================================================ */
+
+dialog.vpn-modal .form-section-title {
+    margin-bottom: 22px;
+
+    color: #537398;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+
+dialog.vpn-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 24px;
+}
+
+/* ============================================================
+   FORM GROUP
+   ============================================================ */
+
+dialog.vpn-modal .form-group {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+/* ============================================================
+   FORM LABEL
+   ============================================================ */
+
+dialog.vpn-modal .form-group label {
+    margin-bottom: 8px;
+
+    color: #345b7c;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   FORM INPUT
+   ============================================================ */
+
+dialog.vpn-modal .form-group input,
+dialog.vpn-modal .form-group select,
+dialog.vpn-modal .form-group textarea {
+    width: 100%;
+
+    border: 1px solid #cbdced;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #244d6e;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+dialog.vpn-modal .form-group input,
+dialog.vpn-modal .form-group select {
+    height: 48px;
+
+    padding: 0 14px;
+}
+
+dialog.vpn-modal .form-group textarea {
+    min-height: 110px;
+
+    padding: 13px 14px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   INPUT FOCUS
+   ============================================================ */
+
+dialog.vpn-modal .form-group input:focus,
+dialog.vpn-modal .form-group select:focus,
+dialog.vpn-modal .form-group textarea:focus {
+    border-color: #16b7b1;
+
+    box-shadow: 0 0 0 3px rgba(22, 183, 177, 0.1);
+}
+
+/* ============================================================
+   INPUT PLACEHOLDER
+   ============================================================ */
+
+dialog.vpn-modal .form-group input::placeholder,
+dialog.vpn-modal .form-group textarea::placeholder {
+    color: #9aafc2;
+}
+
+/* ============================================================
+   DETAIL SECTION
+   ============================================================ */
+
+dialog.vpn-modal .detail-section {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DETAIL SECTION TITLE
+   ============================================================ */
+
+dialog.vpn-modal .detail-section-title {
+    margin-bottom: 22px;
+
+    color: #537398;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   DETAIL GRID
+   ============================================================ */
+
+dialog.vpn-modal .detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 28px;
+}
+
+/* ============================================================
+   DETAIL ITEM
+   ============================================================ */
+
+dialog.vpn-modal .detail-item {
+    min-width: 0;
+}
+
+/* ============================================================
+   DETAIL LABEL
+   ============================================================ */
+
+dialog.vpn-modal .detail-label {
+    margin-bottom: 7px;
+
+    color: #7892aa;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   DETAIL VALUE
+   ============================================================ */
+
+dialog.vpn-modal .detail-value {
+    min-height: 22px;
+
+    color: #214d70;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   DETAIL TEXT
+   ============================================================ */
+
+dialog.vpn-modal .detail-text {
+    min-height: 30px;
+
+    color: #365d7d;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   MODAL FOOTER
+   ============================================================ */
+
+dialog.vpn-modal .form-footer,
+dialog.vpn-modal .detail-footer {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 18px 30px;
+
+    background: #ffffff;
+
+    border-top: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL PRIMARY BUTTON
+   ============================================================ */
+
+dialog.vpn-modal .primary-btn {
+    min-height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 18px;
+
+    border: 1px solid #16b7b1;
+
+    border-radius: 8px;
+
+    background: #16b7b1;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+dialog.vpn-modal .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+}
+
+/* ============================================================
+   MODAL SCROLLBAR
+   ============================================================ */
+
+dialog.vpn-modal::-webkit-scrollbar,
+dialog.vpn-modal form::-webkit-scrollbar {
+    width: 10px;
+}
+
+dialog.vpn-modal::-webkit-scrollbar-track,
+dialog.vpn-modal form::-webkit-scrollbar-track {
+    background: #f3f7fa;
+}
+
+dialog.vpn-modal::-webkit-scrollbar-thumb,
+dialog.vpn-modal form::-webkit-scrollbar-thumb {
+    background: #b7c9da;
+
+    border-radius: 999px;
+
+    border: 2px solid #f3f7fa;
+}
+
+dialog.vpn-modal::-webkit-scrollbar-thumb:hover,
+dialog.vpn-modal form::-webkit-scrollbar-thumb:hover {
+    background: #8fa7bc;
+}
+
+/* ============================================================
+   FIREFOX SCROLLBAR
+   ============================================================ */
+
+dialog.vpn-modal,
+dialog.vpn-modal form {
+    scrollbar-width: auto;
+
+    scrollbar-color: #b7c9da #f3f7fa;
+}
+
+/* ============================================================
+   RESPONSIVE — 1100px
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .vpns-page {
+        padding-left: 24px;
+
+        padding-right: 24px;
+    }
+
+    .vpns-page .vpn-table {
+        min-width: 1000px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 1000px
+   ============================================================ */
+
+@media (max-width: 1000px) {
+    .vpns-page .vpn-toolbar {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px;
+    }
+
+    .vpns-page .vpn-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vpns-page .vpn-stats .stat-card {
+        border-right: 1px solid #d5e0eb;
+
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .vpns-page .vpn-stats .stat-card:nth-child(2),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-right: none;
+    }
+
+    .vpns-page .vpn-stats .stat-card:nth-child(3),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-bottom: none;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 700px
+   ============================================================ */
+
+@media (max-width: 700px) {
+    .vpns-page {
+        padding: 24px 18px 40px;
+    }
+
+    /* TOOLBAR */
+
+    .vpns-page .vpn-toolbar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 18px;
+    }
+
+    /* STATS */
+
+    .vpns-page .vpn-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .vpns-page .vpn-stats .stat-card,
+    .vpns-page .vpn-stats .stat-card:nth-child(1),
+    .vpns-page .vpn-stats .stat-card:nth-child(2),
+    .vpns-page .vpn-stats .stat-card:nth-child(3),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-right: none;
+
+        border-bottom: 1px solid #d5e0eb;
+
+        border-radius: 0;
+    }
+
+    .vpns-page .vpn-stats .stat-card:first-child {
+        border-radius: 12px 12px 0 0;
+    }
+
+    .vpns-page .vpn-stats .stat-card:last-child {
+        border-bottom: none;
+
+        border-radius: 0 0 12px 12px;
+    }
+
+    /* TABLE */
+
+    .vpns-page .vpn-table {
+        min-width: 1000px;
+    }
+
+    .vpns-page .vpn-table th,
+    .vpns-page .vpn-table td {
+        padding-left: 18px;
+
+        padding-right: 18px;
+    }
+
+    /* MODAL */
+
+    dialog.vpn-modal {
+        width: calc(100vw - 20px);
+
+        max-width: none;
+
+        height: calc(100vh - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 10px;
+    }
+
+    dialog.vpn-modal .vpn-modal-header {
+        padding: 20px;
+    }
+
+    dialog.vpn-modal .vpn-modal-header h2 {
+        font-size: 22px;
+    }
+
+    dialog.vpn-modal .vpn-modal-header p {
+        font-size: 13px;
+    }
+
+    dialog.vpn-modal .modal-close {
+        flex-basis: 42px;
+
+        width: 42px;
+
+        height: 42px;
+
+        font-size: 25px;
+    }
+
+    /* FORM / DETAIL */
+
+    dialog.vpn-modal .form-section,
+    dialog.vpn-modal .detail-section {
+        padding: 22px 20px;
+    }
+
+    dialog.vpn-modal .form-grid,
+    dialog.vpn-modal .detail-grid {
+        grid-template-columns: 1fr;
+
+        row-gap: 18px;
+    }
+
+    /* FOOTER */
+
+    dialog.vpn-modal .form-footer,
+    dialog.vpn-modal .detail-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+        padding: 16px 20px;
+    }
+
+    dialog.vpn-modal .form-footer .action-btn,
+    dialog.vpn-modal .form-footer .primary-btn,
+    dialog.vpn-modal .detail-footer .action-btn,
+    dialog.vpn-modal .detail-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   VPN MODAL BODY
+   ============================================================ */
+
+.vpn-modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   MODAL SCROLLBAR
+   ============================================================ */
+
+.vpn-modal-body {
+    scrollbar-width: thin;
+}
+
+.vpn-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.vpn-modal-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.vpn-modal-body::-webkit-scrollbar-thumb {
+    background: #b8c7d9;
+    border-radius: 999px;
+}
+
+.vpn-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #94a8bd;
+}
+
+/* =========================================================
+   VPN TABLE — CENTER ALIGNMENT
+   ========================================================= */
+
+.vpn-table th,
+.vpn-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Name column */
+.vpn-table th:first-child,
+.vpn-table td:first-child {
+    text-align: center;
+}
+
+/* Status */
+.vpn-table td .status-badge {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Actions */
+.vpn-table td:last-child {
+    text-align: center;
+}
+
+.vpn-table .table-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Keep technical values centered */
+.vpn-table .mono,
+.vpn-table .ip-address,
+.vpn-table .endpoint,
+.vpn-table .peer {
+    text-align: center;
+}
+
+/* =========================================================
+   VPN STAT CARDS — ACTIVE INDICATOR ONLY
+   ========================================================= */
+
+.vpn-stat-card {
+    position: relative;
+    background: #ffffff;
+}
+
+/* Remove active card background */
+.vpn-stat-card.active {
+    background: #ffffff;
+}
+
+/* Green indicator underneath selected card */
+.vpn-stat-card.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #12b8b0;
+}
+
+/* Center NAME header only */
+.vpn-table thead th:first-child {
+    text-align: center !important;
+}
+
+/* FIX EMPTY TABLE ROW */
+#vpnTableBody tr#emptyVpnRow {
+    display: table-row !important;
+}
+
+#vpnTableBody tr#emptyVpnRow td.empty-state {
+    display: table-cell !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 190px !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* ============================================================
+   NETASSET — VPN
+   FINAL VISUAL TEMPLATE ALIGNMENT
+   Source of truth: VMs page
+   ============================================================ */
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.vpns-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .vpn-main-card {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TOOLBAR
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .vpn-toolbar {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH
+   Match VMs
+   ============================================================ */
+
+.vpns-page .search-input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.vpns-page .search-input::placeholder {
+    color: #91a8c1;
+}
+
+.vpns-page .search-input:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   FILTER
+   Match VMs
+   ============================================================ */
+
+.vpns-page .filter-select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.vpns-page .filter-select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   STATISTICS
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .vpn-stats {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   STAT CARD
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .vpn-stats .stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: background-color 0.18s ease;
+}
+
+.vpns-page .vpn-stats .stat-card:last-child {
+    border-right: none;
+}
+
+.vpns-page .vpn-stats .stat-card:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   ACTIVE STAT CARD
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-stats .stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+
+    transition: background-color 0.18s ease;
+}
+
+.vpns-page .vpn-stats .stat-card.active::after {
+    background: #12b8b5;
+}
+
+/* ============================================================
+   STAT LABEL
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-stats .stat-label {
+    margin-bottom: 12px;
+
+    color: #5b789b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+
+    line-height: 1.3;
+}
+
+/* ============================================================
+   STAT VALUE
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-stats .stat-value {
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 31px;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+.vpns-page .vpn-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.vpns-page .vpn-table {
+    width: 100%;
+
+    min-width: 1000px;
+
+    border-collapse: collapse;
+
+    border-spacing: 0;
+
+    table-layout: fixed;
+}
+
+/* ============================================================
+   TABLE HEADER
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-table thead th {
+    height: 52px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7fafd;
+
+    color: #567496;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE ROW
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-table tbody tr {
+    background: #ffffff;
+
+    transition: background-color 0.15s ease;
+}
+
+.vpns-page .vpn-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   TABLE CELLS
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-table tbody td {
+    height: 84px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #183c61;
+
+    font-size: 14px;
+
+    vertical-align: middle;
+
+    box-sizing: border-box;
+}
+
+.vpns-page .vpn-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================
+   VPN NAME
+   Match VM typography
+   ============================================================ */
+
+.vpns-page .vpn-name {
+    color: #0c3358;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   VPN DESCRIPTION
+   Match VM typography
+   ============================================================ */
+
+.vpns-page .vpn-description {
+    margin-top: 5px;
+
+    color: #7891ad;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+   Match VMs
+   ============================================================ */
+
+.vpns-page .technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   STATUS BADGE
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 82px;
+
+    height: 30px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   Match VMs geometry
+   ============================================================ */
+
+.vpns-page .action-buttons {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 7px;
+
+    flex-wrap: nowrap;
+}
+
+.vpns-page .action-buttons form {
+    margin: 0;
+}
+
+.vpns-page .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 62px;
+
+    min-height: 38px;
+
+    padding: 0 11px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   Match VMs
+   ============================================================ */
+
+.vpns-page .vpn-table-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    min-height: 58px;
+
+    padding: 0 22px;
+
+    border-top: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #718aa6;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   RESPONSIVE — 1100px
+   Match VMs
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .vpns-page {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .vpns-page .vpn-table {
+        min-width: 1000px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 1000px
+   Match VMs
+   ============================================================ */
+
+@media (max-width: 1000px) {
+    .vpns-page .vpn-toolbar {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px;
+    }
+
+    .vpns-page .vpn-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vpns-page .vpn-stats .stat-card {
+        border-right: 1px solid #d5e0eb;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .vpns-page .vpn-stats .stat-card:nth-child(2),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-right: none;
+    }
+
+    .vpns-page .vpn-stats .stat-card:nth-child(3),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-bottom: none;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 700px
+   Match VMs
+   ============================================================ */
+
+@media (max-width: 700px) {
+    .vpns-page {
+        padding: 24px 18px 40px;
+    }
+
+    .vpns-page .vpn-toolbar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 18px;
+    }
+
+    .vpns-page .vpn-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .vpns-page .vpn-stats .stat-card,
+    .vpns-page .vpn-stats .stat-card:nth-child(1),
+    .vpns-page .vpn-stats .stat-card:nth-child(2),
+    .vpns-page .vpn-stats .stat-card:nth-child(3),
+    .vpns-page .vpn-stats .stat-card:nth-child(4) {
+        border-right: none;
+
+        border-bottom: 1px solid #d5e0eb;
+
+        border-radius: 0;
+    }
+
+    .vpns-page .vpn-stats .stat-card:first-child {
+        border-radius: 12px 12px 0 0;
+    }
+
+    .vpns-page .vpn-stats .stat-card:last-child {
+        border-bottom: none;
+
+        border-radius: 0 0 12px 12px;
+    }
+
+    .vpns-page .vpn-table {
+        min-width: 1000px;
+    }
+
+    .vpns-page .vpn-table th,
+    .vpns-page .vpn-table td {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* =========================================================
+   VPN ACTION BUTTONS — SOFT STYLE
+   ========================================================= */
+
+.vpns-page .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+/* VIEW */
+.vpns-page .action-view {
+    border: 1px solid #cbd7e5 !important;
+    background: #f5f7fa !important;
+    color: #334e68 !important;
+    box-shadow: none;
+    transition: all 0.18s ease;
+}
+
+.vpns-page .action-view:hover {
+    border-color: #b8c7d8 !important;
+    background: #edf1f5 !important;
+    color: #243b53 !important;
+    box-shadow: 0 3px 9px rgba(51, 78, 104, 0.1);
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.vpns-page .action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+    box-shadow: none;
+    transition: all 0.18s ease;
+}
+
+.vpns-page .action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.vpns-page .action-delete {
+    border: 1px solid #efb5b5 !important;
+    background: #fff5f5 !important;
+    color: #c53030 !important;
+    box-shadow: none;
+    transition: all 0.18s ease;
+}
+
+.vpns-page .action-delete:hover {
+    border-color: #e58b8b !important;
+    background: #ffebeb !important;
+    color: #b42323 !important;
+    box-shadow: 0 3px 9px rgba(197, 48, 48, 0.12);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE VPN MODAL
+   NETASSET — FINAL
+   ============================================================ */
+
+dialog#deleteVpnModal {
+    position: fixed !important;
+
+    width: min(720px, calc(100vw - 40px)) !important;
+    max-width: 720px !important;
+
+    height: fit-content !important;
+    min-height: 0 !important;
+
+    max-height: calc(100vh - 80px) !important;
+
+    margin: auto !important;
+    padding: 0 !important;
+
+    border: 1px solid #d3dfec !important;
+    border-radius: 14px !important;
+
+    background: #ffffff !important;
+
+    box-shadow:
+        0 24px 60px rgba(13, 43, 72, 0.22),
+        0 8px 24px rgba(13, 43, 72, 0.1) !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   BACKDROP
+   ============================================================ */
+
+dialog#deleteVpnModal::backdrop {
+    background: rgba(7, 27, 45, 0.52) !important;
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+
+.delete-vpn-card {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    width: 100% !important;
+
+    height: fit-content !important;
+    min-height: 0 !important;
+
+    background: #ffffff !important;
+
+    overflow: hidden !important;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.delete-vpn-header {
+    display: flex !important;
+
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+
+    gap: 20px;
+
+    padding: 26px 32px 24px !important;
+
+    border-bottom: 1px solid #d9e3ed !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Breadcrumb */
+
+.delete-vpn-breadcrumb {
+    margin-bottom: 8px !important;
+
+    color: #52779b !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px !important;
+
+    line-height: 1.4 !important;
+}
+
+/* Title */
+
+.delete-vpn-header h2 {
+    margin: 0 !important;
+
+    color: #164a75 !important;
+
+    font-family: "Space Grotesk", "Inter", sans-serif;
+
+    font-size: 25px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.2 !important;
+}
+
+/* Subtitle */
+
+.delete-vpn-header p {
+    margin: 8px 0 0 !important;
+
+    color: #7894ae !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+.delete-vpn-close {
+    flex: 0 0 42px !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #cbdced !important;
+
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+
+    color: #58728c !important;
+
+    font-size: 24px !important;
+    font-weight: 400 !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.delete-vpn-close:hover {
+    border-color: #a8bfd4 !important;
+
+    background: #f7fafc !important;
+
+    color: #234b6c !important;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+.delete-vpn-body {
+    padding: 28px 32px 24px !important;
+
+    background: #ffffff !important;
+
+    overflow-y: auto !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   CONFIRMATION BOX
+   ============================================================ */
+
+.delete-vpn-body .delete-confirmation-box {
+    padding: 24px 26px !important;
+
+    border: 1px solid #efc2c2 !important;
+
+    border-radius: 10px !important;
+
+    background: #fff7f7 !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Title */
+
+.delete-confirmation-title {
+    margin-bottom: 15px !important;
+
+    color: #bd3b3b !important;
+
+    font-family: "Space Grotesk", "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 0.08em !important;
+}
+
+/* Text */
+
+.delete-confirmation-text {
+    margin: 0 0 12px !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   VPN NAME
+   ============================================================ */
+
+.delete-vpn-resource {
+    display: block !important;
+
+    width: 100% !important;
+
+    padding: 13px 16px !important;
+
+    margin-bottom: 16px !important;
+
+    border: 1px solid #efbebe !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    color: #b33b3b !important;
+
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+
+    overflow-wrap: anywhere !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Warning text */
+
+.delete-confirmation-warning {
+    margin: 0 !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.6 !important;
+}
+
+/* ============================================================
+   WARNING BOX
+   ============================================================ */
+
+.delete-vpn-warning {
+    margin-top: 14px !important;
+
+    padding: 13px 16px !important;
+
+    border: 1px solid #d4e0eb !important;
+
+    border-radius: 8px !important;
+
+    background: #f7fafd !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px !important;
+
+    line-height: 1.5 !important;
+
+    box-sizing: border-box !important;
+}
+
+.delete-vpn-warning strong {
+    color: #315a80 !important;
+
+    font-weight: 700 !important;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.delete-vpn-footer {
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    padding: 18px 30px !important;
+
+    border-top: 1px solid #d9e3ed !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   DELETE FORM
+   ============================================================ */
+
+.delete-vpn-confirm-form {
+    display: contents !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+/* ============================================================
+   CANCEL
+   ============================================================ */
+
+.delete-vpn-cancel {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 100px !important;
+
+    height: 44px !important;
+
+    padding: 0 20px !important;
+
+    border: 1px solid #cbdbea !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    color: #173d62 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 600 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+.delete-vpn-cancel:hover {
+    border-color: #9fb4ca !important;
+
+    background: #f7f9fc !important;
+}
+
+/* ============================================================
+   DELETE CONFIRM
+   ============================================================ */
+
+.delete-vpn-confirm-btn {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 125px !important;
+
+    height: 44px !important;
+
+    padding: 0 20px !important;
+
+    border: 1px solid #c43b3b !important;
+
+    border-radius: 9px !important;
+
+    background: #c43b3b !important;
+
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.delete-vpn-confirm-btn:hover {
+    border-color: #a92f2f !important;
+
+    background: #a92f2f !important;
+
+    box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+    dialog#deleteVpnModal {
+        width: calc(100vw - 32px) !important;
+
+        max-width: none !important;
+
+        max-height: calc(100vh - 32px) !important;
+    }
+
+    .delete-vpn-header {
+        padding: 22px 24px 20px !important;
+    }
+
+    .delete-vpn-body {
+        padding: 22px 24px 18px !important;
+    }
+
+    .delete-vpn-footer {
+        padding: 15px 24px !important;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog#deleteVpnModal {
+        width: calc(100vw - 20px) !important;
+
+        max-height: calc(100vh - 20px) !important;
+
+        border-radius: 11px !important;
+    }
+
+    .delete-vpn-header {
+        padding: 20px !important;
+    }
+
+    .delete-vpn-body {
+        padding: 20px !important;
+    }
+
+    .delete-vpn-footer {
+        flex-direction: column !important;
+
+        padding: 14px 20px !important;
+    }
+
+    .delete-vpn-cancel,
+    .delete-vpn-confirm-btn {
+        width: 100% !important;
+    }
+}

@@ -1,0 +1,3468 @@
+/* ============================================================
+   NETASSET — CERTIFICATES
+   VISUAL TEMPLATE: LICENSES
+   ============================================================ */
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.certificates-page {
+    width: 100%;
+    min-width: 0;
+
+    padding: 36px 30px 45px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+
+.certificates-page .certificate-content {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+
+.certificates-page .certificate-panel {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FILTER ROW
+   ============================================================ */
+
+.certificates-page .certificate-filter-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px
+        250px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH / FILTER CONTAINERS
+   ============================================================ */
+
+.certificates-page .certificate-search,
+.certificates-page .certificate-filter {
+    min-width: 0;
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH INPUT
+   ============================================================ */
+
+.certificates-page .certificate-search input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.certificates-page .certificate-search input::placeholder {
+    color: #91a8c1;
+}
+
+.certificates-page .certificate-search input:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   FILTER SELECT
+   ============================================================ */
+
+.certificates-page .certificate-filter select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.certificates-page .certificate-filter select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   SUCCESS MESSAGE
+   ============================================================ */
+
+.certificates-page .success-message {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #a9e5df;
+    border-radius: 9px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   ERROR SUMMARY
+   ============================================================ */
+
+.certificates-page .form-error-summary {
+    margin-bottom: 20px;
+
+    padding: 15px 18px;
+
+    border: 1px solid #e2caca;
+    border-radius: 9px;
+
+    background: #fff7f7;
+
+    color: #9b3f3f;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.certificates-page .form-error-summary strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+}
+
+.certificates-page .form-error-summary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* ============================================================
+   STATISTICS
+   ============================================================ */
+
+.certificates-page .certificate-stats {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   STAT CARD
+   ============================================================ */
+
+.certificates-page .certificate-stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: background-color 0.18s ease;
+}
+
+.certificates-page .certificate-stat-card:last-child {
+    border-right: none;
+}
+
+.certificates-page .certificate-stat-card:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   ACTIVE STAT
+   ============================================================ */
+
+.certificates-page .certificate-stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+
+    transition: background-color 0.18s ease;
+}
+
+.certificates-page .certificate-stat-card.active-stat::after {
+    background: #12b8b5;
+}
+
+/* ============================================================
+   STAT LABEL
+   ============================================================ */
+
+.certificates-page .certificate-stat-card .stat-label {
+    margin-bottom: 12px;
+
+    color: #5b789b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+
+    line-height: 1.3;
+}
+
+/* ============================================================
+   STAT VALUE
+   ============================================================ */
+
+.certificates-page .certificate-stat-card .stat-value {
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 31px;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+.certificates-page .certificate-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.certificates-page .certificate-table {
+    width: 100%;
+
+    min-width: 1100px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+
+    font-family: "Inter", sans-serif;
+}
+
+/* ============================================================
+   TABLE HEADER
+   ============================================================ */
+
+.certificates-page .certificate-table thead th {
+    height: 56px;
+
+    padding: 0 24px;
+
+    background: #f8fafc;
+
+    border-bottom: 1px solid #d6e0eb;
+
+    color: #537398;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+
+    text-transform: uppercase;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE BODY
+   ============================================================ */
+
+.certificates-page .certificate-table tbody tr {
+    background: #ffffff;
+
+    transition: background 0.15s ease;
+}
+
+.certificates-page .certificate-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   TABLE CELLS
+   ============================================================ */
+
+.certificates-page .certificate-table tbody td {
+    height: 92px;
+
+    padding: 16px 24px;
+
+    border-bottom: 1px solid #dfe7ef;
+
+    color: #12375d;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    box-sizing: border-box;
+}
+
+.certificates-page .certificate-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================
+   COLUMN WIDTHS
+   ============================================================ */
+
+/* CERTIFICATE */
+
+.certificates-page .certificate-table th:nth-child(1),
+.certificates-page .certificate-table td:nth-child(1) {
+    width: 16%;
+}
+
+/* TYPE */
+
+.certificates-page .certificate-table th:nth-child(2),
+.certificates-page .certificate-table td:nth-child(2) {
+    width: 8%;
+}
+
+/* ISSUER */
+
+.certificates-page .certificate-table th:nth-child(3),
+.certificates-page .certificate-table td:nth-child(3) {
+    width: 10%;
+}
+
+/* VALID UNTIL */
+
+.certificates-page .certificate-table th:nth-child(4),
+.certificates-page .certificate-table td:nth-child(4) {
+    width: 8%;
+}
+
+/* LIFECYCLE */
+
+.certificates-page .certificate-table th:nth-child(5),
+.certificates-page .certificate-table td:nth-child(5) {
+    width: 10%;
+}
+
+/* STATUS */
+
+.certificates-page .certificate-table th:nth-child(6),
+.certificates-page .certificate-table td:nth-child(6) {
+    width: 10%;
+}
+
+/* ACTIONS */
+
+.certificates-page .certificate-table th:nth-child(7),
+.certificates-page .certificate-table td:nth-child(7) {
+    width: 17%;
+}
+
+/* ============================================================
+   CERTIFICATE COLUMN
+   ============================================================ */
+
+.certificates-page .certificate-table td:first-child {
+    text-align: left;
+}
+
+/* ============================================================
+   CERTIFICATE PRIMARY
+   ============================================================ */
+
+.certificates-page .certificate-primary {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   CERTIFICATE SECONDARY
+   ============================================================ */
+
+.certificates-page .certificate-secondary {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #173f66;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   DOMAIN
+   ============================================================ */
+
+.certificates-page .certificate-domain {
+    display: block;
+
+    color: #7891ad;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+   ============================================================ */
+
+.certificates-page .technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+
+.certificates-page .lifecycle-badge,
+.certificates-page .status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 82px;
+    height: 34px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   LIFECYCLE — DEFAULT
+   ============================================================ */
+
+.certificates-page .lifecycle-badge {
+    border: 1px solid #cbdceb;
+
+    background: #f8fbfd;
+
+    color: #587494;
+}
+
+/* ============================================================
+   LIFECYCLE — ACTIVE
+   ============================================================ */
+
+.certificates-page .lifecycle-badge.lifecycle-active {
+    border-color: #c5dfef;
+
+    background: #f5f9fd;
+
+    color: #52779b;
+}
+
+/* ============================================================
+   LIFECYCLE — PROVISIONED
+   ============================================================ */
+
+.certificates-page .lifecycle-badge.lifecycle-provisioned {
+    border-color: #c5dfef;
+
+    background: #f5f9fd;
+
+    color: #52779b;
+}
+
+/* ============================================================
+   LIFECYCLE — RETIRED
+   ============================================================ */
+
+.certificates-page .lifecycle-badge.lifecycle-retired {
+    border-color: #d7dce2;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* ============================================================
+   STATUS — ACTIVE
+   ============================================================ */
+
+.certificates-page .status-badge.status-active {
+    border: 1px solid #a9e5df;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   STATUS — INACTIVE
+   ============================================================ */
+
+.certificates-page .status-badge.status-inactive {
+    border: 1px solid #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* ============================================================
+   STATUS — DISABLED
+   ============================================================ */
+
+.certificates-page .status-badge.status-disabled {
+    border: 1px solid #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* ============================================================
+   STATUS — EXPIRING SOON
+   ============================================================ */
+
+.certificates-page .status-badge.status-expiring_soon {
+    border: 1px solid #e5d99f;
+
+    background: #fffdf2;
+
+    color: #7a6a35;
+}
+
+/* ============================================================
+   STATUS — EXPIRED
+   ============================================================ */
+
+.certificates-page .status-badge.status-expired {
+    border: 1px solid #f0d0c7;
+
+    background: #fff6f2;
+
+    color: #b65337;
+}
+
+/* ============================================================
+   ACTION AREA
+   ============================================================ */
+
+.certificates-page .table-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ACTION FORM
+   ============================================================ */
+
+.certificates-page .table-actions form {
+    display: flex;
+
+    align-items: center;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+/* ============================================================
+   ACTION BUTTON
+   ============================================================ */
+
+.certificates-page .table-actions .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 68px;
+    height: 46px;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #12375d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* ============================================================
+   VIEW
+   ============================================================ */
+
+.certificates-page .table-actions .view-btn:hover {
+    background: #f7fbff;
+
+    border-color: #b8cde2;
+
+    color: #12375d;
+}
+
+/* ============================================================
+   EDIT
+   ============================================================ */
+
+.certificates-page .table-actions .edit-btn:hover {
+    background: #f5fffe;
+
+    border-color: #12b8b5;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.certificates-page .table-actions .delete-btn {
+    border-color: #e7caca;
+
+    color: #b33b3b;
+}
+
+.certificates-page .table-actions .delete-btn:hover {
+    background: #fff8f8;
+
+    border-color: #dcaeae;
+
+    color: #9b3f3f;
+}
+
+/* ============================================================
+   ACTIVE PRESS
+   ============================================================ */
+
+.certificates-page .table-actions .action-btn:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.certificates-page .empty-state {
+    height: 150px;
+
+    padding: 0 24px !important;
+
+    color: #7891ad !important;
+
+    font-size: 14px !important;
+
+    text-align: center !important;
+
+    vertical-align: middle !important;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   ============================================================ */
+
+.certificates-page .certificate-table-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    min-height: 62px;
+
+    padding: 0 22px;
+
+    border-top: 0;
+
+    background: #ffffff;
+
+    color: #7895b5;
+
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+dialog.certificate-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(900px, calc(100vw - 40px));
+
+    max-width: 900px;
+
+    max-height: calc(100vh - 40px);
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    z-index: 9999;
+}
+
+/* ============================================================
+   MODAL BACKDROP
+   ============================================================ */
+
+dialog.certificate-modal::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   MODAL CONTAINER
+   ============================================================ */
+
+.certificates-page .certificate-modal-container {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.certificates-page .certificate-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL BREADCRUMB
+   ============================================================ */
+
+.certificates-page .modal-breadcrumb {
+    margin: 0 0 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   MODAL TITLE
+   ============================================================ */
+
+.certificates-page .certificate-modal-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   MODAL DESCRIPTION
+   ============================================================ */
+
+.certificates-page .certificate-modal-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   MODAL CLOSE
+   ============================================================ */
+
+.certificates-page .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.certificates-page .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   MODAL FORM
+   ============================================================ */
+
+.certificates-page .certificate-modal form {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL FORM BODY
+   ============================================================ */
+
+.certificates-page .certificate-form-body,
+.certificates-page .certificate-detail-body {
+    width: 100%;
+
+    max-height: calc(100vh - 190px);
+
+    overflow-y: auto;
+
+    padding: 26px 30px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM SECTION
+   ============================================================ */
+
+.certificates-page .form-section,
+.certificates-page .certificate-detail-section {
+    width: 100%;
+
+    padding: 26px 0;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+.certificates-page .form-section:first-child,
+.certificates-page .certificate-detail-section:first-child {
+    padding-top: 0;
+}
+
+.certificates-page .form-section:last-child,
+.certificates-page .certificate-detail-section:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   FORM SECTION TITLE
+   ============================================================ */
+
+.certificates-page .form-section-title,
+.certificates-page .certificate-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+
+.certificates-page .form-grid,
+.certificates-page .certificate-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM GROUP
+   ============================================================ */
+
+.certificates-page .form-group {
+    min-width: 0;
+}
+
+/* ============================================================
+   FORM LABEL
+   ============================================================ */
+
+.certificates-page .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.certificates-page .form-group label span {
+    color: #b33b3b;
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+
+.certificates-page .form-group input,
+.certificates-page .form-group select,
+.certificates-page .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* ============================================================
+   INPUT + SELECT
+   ============================================================ */
+
+.certificates-page .form-group input,
+.certificates-page .form-group select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+.certificates-page .form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   PLACEHOLDER
+   ============================================================ */
+
+.certificates-page .form-group input::placeholder,
+.certificates-page .form-group textarea::placeholder {
+    color: #91a8c1;
+
+    opacity: 1;
+}
+
+/* ============================================================
+   FORM FOCUS
+   ============================================================ */
+
+.certificates-page .form-group input:focus,
+.certificates-page .form-group select:focus,
+.certificates-page .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   MODAL FOOTER
+   ============================================================ */
+
+.certificates-page .certificate-modal-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SECONDARY BUTTON
+   ============================================================ */
+
+.certificates-page .certificate-modal-footer .secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.certificates-page .certificate-modal-footer .secondary-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+   ============================================================ */
+
+.certificates-page .certificate-modal-footer .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #12b8ad;
+
+    border-radius: 9px;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.certificates-page .certificate-modal-footer .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+
+    box-shadow: 0 3px 8px rgba(7, 27, 53, 0.12);
+}
+
+/* ============================================================
+   DETAIL ITEMS
+   ============================================================ */
+
+.certificates-page .detail-item {
+    min-width: 0;
+}
+
+/* ============================================================
+   DETAIL LABEL
+   ============================================================ */
+
+.certificates-page .detail-label {
+    margin: 0 0 7px;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   DETAIL VALUE
+   ============================================================ */
+
+.certificates-page .detail-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   DETAIL TECHNICAL VALUE
+   ============================================================ */
+
+.certificates-page .detail-value.technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+}
+
+/* ============================================================
+   DETAIL TEXT
+   ============================================================ */
+
+.certificates-page .certificate-detail-text {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   MODAL SCROLLBAR
+   ============================================================ */
+
+.certificates-page .certificate-form-body::-webkit-scrollbar,
+.certificates-page .certificate-detail-body::-webkit-scrollbar,
+dialog.certificate-modal::-webkit-scrollbar {
+    width: 9px;
+}
+
+.certificates-page .certificate-form-body::-webkit-scrollbar-track,
+.certificates-page .certificate-detail-body::-webkit-scrollbar-track,
+dialog.certificate-modal::-webkit-scrollbar-track {
+    background: #f5f8fb;
+}
+
+.certificates-page .certificate-form-body::-webkit-scrollbar-thumb,
+.certificates-page .certificate-detail-body::-webkit-scrollbar-thumb,
+dialog.certificate-modal::-webkit-scrollbar-thumb {
+    background: #b9c9d9;
+
+    border-radius: 999px;
+
+    border: 2px solid #f5f8fb;
+}
+
+.certificates-page .certificate-form-body::-webkit-scrollbar-thumb:hover,
+.certificates-page .certificate-detail-body::-webkit-scrollbar-thumb:hover,
+dialog.certificate-modal::-webkit-scrollbar-thumb:hover {
+    background: #8fa6bc;
+}
+
+/* ============================================================
+   FIREFOX SCROLLBAR
+   ============================================================ */
+
+dialog.certificate-modal,
+.certificates-page .certificate-form-body,
+.certificates-page .certificate-detail-body {
+    scrollbar-width: auto;
+
+    scrollbar-color: #b7c9da #f3f7fa;
+}
+
+/* ============================================================
+   RESPONSIVE — 1200px
+   ============================================================ */
+
+@media (max-width: 1200px) {
+    .certificates-page {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .certificates-page .certificate-filter-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            210px
+            210px;
+    }
+
+    .certificates-page .certificate-table {
+        min-width: 1050px;
+    }
+
+    .certificates-page .certificate-table thead th,
+    .certificates-page .certificate-table tbody td {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 1000px
+   ============================================================ */
+
+@media (max-width: 1000px) {
+    .certificates-page .certificate-filter-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px;
+    }
+
+    .certificates-page .certificate-search {
+        grid-column: 1 / -1;
+    }
+
+    .certificates-page .certificate-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .certificates-page .certificate-stat-card {
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .certificates-page .certificate-stat-card:nth-child(3) {
+        border-right: none;
+    }
+
+    .certificates-page .certificate-stat-card:nth-child(4),
+    .certificates-page .certificate-stat-card:nth-child(5) {
+        border-bottom: none;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 700px
+   ============================================================ */
+
+@media (max-width: 700px) {
+    .certificates-page {
+        padding: 24px 18px 40px;
+    }
+
+    /* FILTER */
+
+    .certificates-page .certificate-filter-row {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+    .certificates-page .certificate-search {
+        grid-column: auto;
+    }
+
+    /* STATS */
+
+    .certificates-page .certificate-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .certificates-page .certificate-stat-card,
+    .certificates-page .certificate-stat-card:nth-child(1),
+    .certificates-page .certificate-stat-card:nth-child(2),
+    .certificates-page .certificate-stat-card:nth-child(3),
+    .certificates-page .certificate-stat-card:nth-child(4),
+    .certificates-page .certificate-stat-card:nth-child(5) {
+        min-height: 88px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d5e0eb;
+
+        border-radius: 0;
+    }
+
+    .certificates-page .certificate-stat-card:first-child {
+        border-radius: 10px 10px 0 0;
+    }
+
+    .certificates-page .certificate-stat-card:last-child {
+        border-bottom: none;
+
+        border-radius: 0 0 10px 10px;
+    }
+
+    /* TABLE */
+
+    .certificates-page .certificate-table {
+        min-width: 1050px;
+    }
+
+    /* ACTIONS */
+
+    .certificates-page .table-actions {
+        gap: 7px;
+    }
+
+    .certificates-page .table-actions .action-btn {
+        min-width: 64px;
+
+        height: 44px;
+
+        padding: 0 11px;
+
+        font-size: 13px;
+    }
+
+    /* MODAL */
+
+    dialog.certificate-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 10px;
+    }
+
+    .certificates-page .certificate-modal-header {
+        padding: 20px;
+    }
+
+    .certificates-page .certificate-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .certificates-page .certificate-form-body,
+    .certificates-page .certificate-detail-body {
+        padding: 22px 20px;
+    }
+
+    .certificates-page .certificate-modal-footer {
+        padding: 16px 20px;
+    }
+
+    .certificates-page .form-grid,
+    .certificates-page .certificate-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 480px
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .certificates-page {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* STAT */
+
+    .certificates-page .certificate-stat-card {
+        padding: 20px 22px;
+    }
+
+    .certificates-page .certificate-stat-card .stat-value {
+        font-size: 31px;
+    }
+
+    /* ACTION */
+
+    .certificates-page .table-actions {
+        gap: 6px;
+    }
+
+    .certificates-page .table-actions .action-btn {
+        min-width: 62px;
+
+        height: 42px;
+
+        padding: 0 9px;
+
+        font-size: 12px;
+    }
+
+    /* MODAL */
+
+    dialog.certificate-modal {
+        width: calc(100vw - 20px);
+    }
+
+    .certificates-page .certificate-modal-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .certificates-page .certificate-modal-footer .secondary-btn,
+    .certificates-page .certificate-modal-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   CERTIFICATES — ACTION BUTTONS PREMIUM OVERRIDE
+   View / Edit / Delete
+   ============================================================ */
+
+.certificates-page .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   BASE BUTTON
+   ============================================================ */
+
+.certificates-page .action-buttons .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 74px;
+    height: 44px;
+
+    padding: 0 16px;
+
+    border-radius: 9px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 650;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* ============================================================
+   VIEW — SLATE / GRAY
+   ============================================================ */
+
+.certificates-page .action-buttons .action-view {
+    border: 1px solid #b9c6d4;
+
+    background: #f3f6f9;
+
+    color: #40566d;
+
+    box-shadow: 0 1px 2px rgba(15, 40, 65, 0.04);
+}
+
+.certificates-page .action-buttons .action-view:hover {
+    border-color: #8799ac;
+
+    background: #e8edf2;
+
+    color: #243f59;
+
+    box-shadow: 0 4px 10px rgba(47, 70, 92, 0.12);
+
+    transform: translateY(-1px);
+}
+
+.certificates-page .action-buttons .action-view:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   EDIT — GREEN
+   ============================================================ */
+
+.certificates-page .action-buttons .action-edit {
+    border: 1px solid #82d4c8;
+
+    background: #e9faf7;
+
+    color: #087f78;
+
+    box-shadow: 0 1px 2px rgba(8, 127, 120, 0.05);
+}
+
+.certificates-page .action-buttons .action-edit:hover {
+    border-color: #12b8ad;
+
+    background: #d9f7f2;
+
+    color: #056d67;
+
+    box-shadow: 0 5px 14px rgba(18, 184, 173, 0.2);
+
+    transform: translateY(-1px);
+}
+
+.certificates-page .action-buttons .action-edit:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   DELETE — RED
+   ============================================================ */
+
+.certificates-page .action-buttons .action-delete {
+    border: 1px solid #e3aaaa;
+
+    background: #fff3f3;
+
+    color: #b23f3f;
+
+    box-shadow: 0 1px 2px rgba(178, 63, 63, 0.05);
+}
+
+.certificates-page .action-buttons .action-delete:hover {
+    border-color: #d96d6d;
+
+    background: #ffe6e6;
+
+    color: #9e2929;
+
+    box-shadow: 0 5px 14px rgba(178, 63, 63, 0.18);
+
+    transform: translateY(-1px);
+}
+
+.certificates-page .action-buttons .action-delete:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   KEEP ALL BUTTONS SAME VISUAL HEIGHT
+   ============================================================ */
+
+.certificates-page .action-buttons form {
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+}
+
+/* ============================================================
+   ACTION COLUMN
+   ============================================================ */
+
+.certificates-page .certificates-table th:last-child,
+.certificates-page .certificates-table td:last-child {
+    width: 250px;
+
+    text-align: center;
+}
+
+/* ============================================================
+   EXTRA EMPHASIS ON ACTION HEADER
+   ============================================================ */
+
+.certificates-page .certificates-table thead th:last-child {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   CERTIFICATES — ACTION BUTTONS PREMIUM OVERRIDE
+   VIEW / EDIT / DELETE
+   ========================================================= */
+
+.certificate-table .table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* Semua tombol */
+.certificate-table .table-actions .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 72px;
+    height: 44px;
+
+    padding: 0 15px;
+
+    border-radius: 9px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   VIEW — NEUTRAL / PREMIUM
+   ========================================================= */
+
+.certificate-table .table-actions .view-btn {
+    border: 1px solid #cbd5df;
+
+    background: #f5f7f9;
+
+    color: #41566d;
+
+    box-shadow: 0 1px 2px rgba(15, 35, 55, 0.04);
+}
+
+.certificate-table .table-actions .view-btn:hover {
+    border-color: #aebdca;
+
+    background: #e9eef3;
+
+    color: #243f59;
+
+    box-shadow: 0 3px 8px rgba(15, 35, 55, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   EDIT BUTTON — SOFT STYLE
+   ========================================================= */
+/* =========================================================
+   FORM WRAPPER — PREVENT DELETE FROM DROPPING
+   ========================================================= */
+
+.certificate-table .table-actions form {
+    display: inline-flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   ACTIVE
+   ========================================================= */
+
+.certificate-table .table-actions .action-btn:active {
+    transform: translateY(0);
+
+    box-shadow: 0 1px 3px rgba(15, 35, 55, 0.08);
+}
+
+/* =========================================================
+   ACTION COLUMN — GIVE BUTTONS ENOUGH ROOM
+   ========================================================= */
+
+.certificate-table th:last-child,
+.certificate-table td:last-child {
+    width: 300px;
+    min-width: 300px;
+}
+
+/* =========================================================
+   FINAL ALIGNMENT
+   ========================================================= */
+
+.certificate-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* =========================================================
+   CERTIFICATES — SOFT EDIT BUTTON
+   ========================================================= */
+
+/* ============================================================
+   CERTIFICATES — FINAL ACTION BUTTON TEMPLATE
+   View / Edit / Delete
+   ============================================================ */
+
+.certificates-page .table-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+/* BASE */
+.certificates-page .table-actions .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 70px !important;
+    min-width: 70px !important;
+    height: 44px !important;
+
+    padding: 0 12px !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+    text-align: center !important;
+
+    cursor: pointer !important;
+    white-space: nowrap !important;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* ============================================================
+   VIEW — LIGHT BLUE
+   ============================================================ */
+
+.certificates-page .table-actions .view-btn {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.certificates-page .table-actions .view-btn:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ============================================================
+   EDIT — SOFT TEAL
+   ============================================================ */
+
+.certificates-page .table-actions .edit-btn {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+
+    box-shadow: 0 1px 2px rgba(18, 184, 181, 0.06) !important;
+}
+
+.certificates-page .table-actions .edit-btn:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ============================================================
+   DELETE — SOFT RED
+   ============================================================ */
+
+.certificates-page .table-actions .delete-btn {
+    border: 1px solid #e5bcbc !important;
+    background: #fff5f5 !important;
+    color: #b33b3b !important;
+
+    box-shadow: 0 1px 2px rgba(179, 59, 59, 0.05) !important;
+}
+
+.certificates-page .table-actions .delete-btn:hover {
+    border-color: #d88f8f !important;
+    background: #ffeaea !important;
+    color: #9f2f2f !important;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ============================================================
+   ACTIVE
+   ============================================================ */
+
+.certificates-page .table-actions .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   NETASSET CERTIFICATES — MODAL TEMPLATE
+   VIEW / ADD / EDIT
+   ============================================================ */
+
+/* ============================================================
+   MODAL WINDOW — LARGE NETASSET TEMPLATE
+   ============================================================ */
+
+dialog.certificate-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(1100px, calc(100vw - 60px));
+
+    height: 88vh;
+    max-height: 900px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+/* ============================================================
+   MODAL CONTAINER
+   ============================================================ */
+
+dialog.certificate-modal .certificate-modal-container {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+dialog.certificate-modal .certificate-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* HEADER CONTENT */
+
+dialog.certificate-modal .certificate-modal-header > div:first-child {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+/* BREADCRUMB */
+
+dialog.certificate-modal .modal-breadcrumb {
+    margin: 0 0 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* TITLE */
+
+dialog.certificate-modal .certificate-modal-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.01em;
+}
+
+/* DESCRIPTION */
+
+dialog.certificate-modal .certificate-modal-header p {
+    margin: 8px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+dialog.certificate-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 27px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+dialog.certificate-modal .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+dialog.certificate-modal form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+dialog.certificate-modal .certificate-form-body,
+dialog.certificate-modal .certificate-detail-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    width: 100%;
+
+    max-height: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 30px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+
+dialog.certificate-modal .form-section,
+dialog.certificate-modal .certificate-detail-section {
+    width: 100%;
+
+    padding: 26px 0;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+dialog.certificate-modal .form-section:first-child,
+dialog.certificate-modal .certificate-detail-section:first-child {
+    padding-top: 26px;
+}
+
+dialog.certificate-modal .form-section:last-child,
+dialog.certificate-modal .certificate-detail-section:last-child {
+    border-bottom: none;
+
+    padding-bottom: 30px;
+}
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+
+dialog.certificate-modal .form-section-title,
+dialog.certificate-modal .certificate-section-title {
+    margin: 0 0 20px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+
+dialog.certificate-modal .form-grid,
+dialog.certificate-modal .certificate-detail-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 26px;
+
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM GROUP
+   ============================================================ */
+
+dialog.certificate-modal .form-group {
+    min-width: 0;
+}
+
+/* ============================================================
+   LABEL
+   ============================================================ */
+
+dialog.certificate-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+dialog.certificate-modal .form-group label span {
+    color: #b33b3b;
+}
+
+/* ============================================================
+   INPUT / SELECT / TEXTAREA
+   ============================================================ */
+
+dialog.certificate-modal .form-group input,
+dialog.certificate-modal .form-group select,
+dialog.certificate-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* INPUT / SELECT */
+
+dialog.certificate-modal .form-group input,
+dialog.certificate-modal .form-group select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+/* TEXTAREA */
+
+dialog.certificate-modal .form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* FOCUS */
+
+dialog.certificate-modal .form-group input:focus,
+dialog.certificate-modal .form-group select:focus,
+dialog.certificate-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   DETAIL VIEW
+   ============================================================ */
+
+dialog.certificate-modal .detail-item {
+    min-width: 0;
+}
+
+dialog.certificate-modal .detail-label {
+    margin: 0 0 7px;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+dialog.certificate-modal .detail-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+dialog.certificate-modal .detail-value.technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+}
+
+dialog.certificate-modal .certificate-detail-text {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+dialog.certificate-modal .certificate-modal-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SECONDARY BUTTON
+   ============================================================ */
+
+dialog.certificate-modal .certificate-modal-footer .secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+
+    height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+dialog.certificate-modal .certificate-modal-footer .secondary-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+   ============================================================ */
+
+dialog.certificate-modal .certificate-modal-footer .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #12b8ad;
+
+    border-radius: 9px;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+}
+
+dialog.certificate-modal .certificate-modal-footer .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+dialog.certificate-modal .certificate-form-body::-webkit-scrollbar,
+dialog.certificate-modal .certificate-detail-body::-webkit-scrollbar {
+    width: 9px;
+}
+
+dialog.certificate-modal .certificate-form-body::-webkit-scrollbar-track,
+dialog.certificate-modal .certificate-detail-body::-webkit-scrollbar-track {
+    background: #f5f8fb;
+}
+
+dialog.certificate-modal .certificate-form-body::-webkit-scrollbar-thumb,
+dialog.certificate-modal .certificate-detail-body::-webkit-scrollbar-thumb {
+    background: #b9c9d9;
+
+    border-radius: 999px;
+
+    border: 2px solid #f5f8fb;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+    dialog.certificate-modal {
+        width: calc(100vw - 24px);
+
+        max-height: calc(100vh - 24px);
+
+        border-radius: 10px;
+    }
+
+    dialog.certificate-modal .certificate-modal-header {
+        padding: 20px;
+    }
+
+    dialog.certificate-modal .certificate-modal-header h2 {
+        font-size: 23px;
+    }
+
+    dialog.certificate-modal .certificate-form-body,
+    dialog.certificate-modal .certificate-detail-body {
+        padding: 0 20px;
+    }
+
+    dialog.certificate-modal .form-grid,
+    dialog.certificate-modal .certificate-detail-grid {
+        grid-template-columns: 1fr;
+
+        row-gap: 18px;
+    }
+
+    dialog.certificate-modal .certificate-modal-footer {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    dialog.certificate-modal {
+        width: calc(100vw - 20px);
+    }
+
+    dialog.certificate-modal .certificate-modal-header {
+        gap: 14px;
+
+        padding: 18px;
+    }
+
+    dialog.certificate-modal .modal-close-btn {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 24px;
+    }
+
+    dialog.certificate-modal .certificate-form-body,
+    dialog.certificate-modal .certificate-detail-body {
+        padding: 0 18px;
+    }
+
+    dialog.certificate-modal .certificate-modal-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+        padding: 16px 18px;
+    }
+
+    dialog.certificate-modal .certificate-modal-footer .secondary-btn,
+    dialog.certificate-modal .certificate-modal-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   MODAL BODY
+   ============================================================ */
+
+dialog.certificate-modal .certificate-form-body,
+dialog.certificate-modal .certificate-detail-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    width: 100%;
+
+    max-height: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 34px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DETAIL GRID — TABLE STYLE
+   ============================================================ */
+
+dialog.certificate-modal .certificate-detail-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+
+    border-top: 1px solid #e1e8ef;
+
+    box-sizing: border-box;
+}
+
+dialog.certificate-modal .certificate-detail-grid .detail-item {
+    min-width: 0;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid #e1e8ef;
+
+    box-sizing: border-box;
+}
+
+/* LEFT COLUMN */
+
+dialog.certificate-modal .certificate-detail-grid .detail-item:nth-child(odd) {
+    border-right: 1px solid #e1e8ef;
+}
+
+/* LABEL */
+
+dialog.certificate-modal .detail-label {
+    margin: 0 0 8px;
+
+    color: #6d89a7;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    letter-spacing: 0.7px;
+
+    text-transform: uppercase;
+}
+
+/* VALUE */
+
+dialog.certificate-modal .detail-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   NETASSET — DELETE CERTIFICATE MODAL
+   ============================================================ */
+
+dialog.certificate-delete-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(680px, calc(100vw - 50px));
+
+    max-width: 680px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 10000;
+}
+
+/* ============================================================
+   BACKDROP
+   ============================================================ */
+
+dialog.certificate-delete-modal::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.certificate-delete-container {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.certificate-delete-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 26px 30px 24px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* HEADER CONTENT */
+
+.certificate-delete-header > div:first-child {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+/* BREADCRUMB */
+
+.certificate-delete-breadcrumb {
+    margin: 0 0 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* TITLE */
+
+.certificate-delete-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.01em;
+}
+
+/* DESCRIPTION */
+
+.certificate-delete-header p {
+    margin: 8px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+.certificate-delete-close {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 27px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.certificate-delete-close:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+.certificate-delete-body {
+    width: 100%;
+
+    padding: 28px 30px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+
+.certificate-delete-section-title {
+    margin: 0 0 18px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   CERTIFICATE CARD
+   ============================================================ */
+
+.certificate-delete-card {
+    width: 100%;
+
+    padding: 20px 22px;
+
+    border: 1px solid #e5bcbc;
+
+    border-radius: 10px;
+
+    background: #fff7f7;
+
+    box-sizing: border-box;
+}
+
+/* LABEL */
+
+.certificate-delete-label {
+    margin-bottom: 8px;
+
+    color: #a06b6b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+/* CODE */
+
+.certificate-delete-code {
+    margin-bottom: 5px;
+
+    color: #8f3030;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* NAME */
+
+.certificate-delete-name {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   WARNING
+   ============================================================ */
+
+.certificate-delete-warning {
+    margin-top: 14px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #d9e3ed;
+
+    border-radius: 9px;
+
+    background: #f8fafc;
+
+    color: #647b93;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    box-sizing: border-box;
+}
+
+.certificate-delete-warning-title {
+    margin-bottom: 5px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.certificate-delete-warning-text {
+    color: #647b93;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.certificate-delete-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   CANCEL BUTTON
+   ============================================================ */
+
+.certificate-delete-cancel {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 100px;
+
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cbdceb;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.certificate-delete-cancel:hover {
+    border-color: #9eb3c8;
+
+    background: #f5f9fc;
+
+    color: #173f65;
+}
+/* ============================================================
+   DELETE BUTTON
+   ============================================================ */
+
+.certificate-delete-confirm {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 160px;
+
+    height: 46px;
+
+    padding: 0 22px;
+
+    border: 1px solid #d88f8f;
+
+    border-radius: 9px;
+
+    background: #b33b3b;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.certificate-delete-confirm:hover {
+    border-color: #9f2f2f;
+
+    background: #9f2f2f;
+
+    box-shadow: 0 4px 12px rgba(179, 59, 59, 0.18);
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+    dialog.certificate-delete-modal {
+        width: calc(100vw - 24px);
+
+        max-width: none;
+
+        border-radius: 10px;
+    }
+
+    .certificate-delete-header {
+        padding: 20px;
+    }
+
+    .certificate-delete-header h2 {
+        font-size: 23px;
+    }
+
+    .certificate-delete-body {
+        padding: 24px 20px;
+    }
+
+    .certificate-delete-footer {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    dialog.certificate-delete-modal {
+        width: calc(100vw - 20px);
+    }
+
+    .certificate-delete-header {
+        gap: 14px;
+
+        padding: 18px;
+    }
+
+    .certificate-delete-close {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 24px;
+    }
+
+    .certificate-delete-body {
+        padding: 22px 18px;
+    }
+
+    .certificate-delete-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+        padding: 16px 18px;
+    }
+
+    .certificate-delete-footer button {
+        width: 100%;
+    }
+}

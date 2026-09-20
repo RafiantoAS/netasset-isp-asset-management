@@ -1,0 +1,714 @@
+.report-page {
+    width: 100%;
+    max-width: 1490px;
+    margin: 0 auto;
+    padding: 34px 38px 60px;
+    box-sizing: border-box;
+}
+
+.report-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.report-header > div:first-child {
+    min-width: 0;
+}
+
+.report-actions {
+    flex-shrink: 0;
+}
+
+.report-eyebrow {
+    margin-bottom: 8px;
+    color: #0faeaa;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.report-title {
+    margin: 0;
+    color: #0b2341;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.report-description {
+    margin: 8px 0 0;
+    color: #68809d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   REPORT HEADER ACTIONS
+========================================= */
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: nowrap;
+    margin-left: 32px;
+}
+
+.report-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d3dfeb !important;
+    border-radius: 10px !important;
+
+    background: #ffffff;
+    color: #173b61;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* -----------------------------------------
+   SECONDARY
+----------------------------------------- */
+
+.report-actions .report-btn-secondary {
+    display: inline-flex !important;
+
+    background: #ffffff !important;
+    color: #173b61 !important;
+
+    border: 1px solid #d3dfeb !important;
+}
+
+.report-actions .report-btn-secondary:hover {
+    background: #f7fafc !important;
+    border-color: #b9cada !important;
+    color: #102f51 !important;
+
+    box-shadow: 0 2px 8px rgba(16, 47, 81, 0.06);
+
+    transform: translateY(-1px);
+}
+
+/* -----------------------------------------
+   PRIMARY / EXPORT EXCEL
+----------------------------------------- */
+
+.report-actions .report-btn-primary {
+    display: inline-flex !important;
+
+    background: #14b8b1 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #14b8b1 !important;
+}
+
+.report-actions .report-btn-primary:hover {
+    background: #10aaa4 !important;
+    border-color: #10aaa4 !important;
+
+    box-shadow: 0 4px 12px rgba(16, 184, 176, 0.2);
+
+    transform: translateY(-1px);
+}
+
+/* -----------------------------------------
+   FOCUS
+----------------------------------------- */
+
+.report-actions .report-btn:focus-visible {
+    outline: 3px solid rgba(16, 184, 176, 0.2);
+    outline-offset: 2px;
+}
+
+/* -----------------------------------------
+   DISABLED
+----------------------------------------- */
+
+.report-actions .report-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.report-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 34px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #d8e3ee;
+    border-radius: 10px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.report-meta > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.report-meta-label {
+    color: #7188a3;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.report-meta-value {
+    color: #193b60;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #d6e2ee;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.report-stat {
+    min-height: 108px;
+    padding: 20px 22px;
+    border-right: 1px solid #d6e2ee;
+    box-sizing: border-box;
+}
+
+.report-stat:last-child {
+    border-right: none;
+}
+
+.report-stat-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #617b99;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+.report-stat-value {
+    display: block;
+    color: #0a294d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.report-panel {
+    overflow: hidden;
+    border: 1px solid #d6e2ee;
+    border-radius: 11px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(19, 55, 91, 0.035);
+}
+
+.report-panel-header {
+    display: flex;
+    align-items: center;
+    min-height: 82px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #dbe5ef;
+    box-sizing: border-box;
+}
+
+.report-panel-header h2 {
+    margin: 0;
+    color: #102f51;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.report-panel-header p {
+    margin: 5px 0 0;
+    color: #7087a1;
+    font-size: 12px;
+}
+
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.report-table thead th {
+    padding: 13px 18px;
+    border-bottom: 1px solid #d6e2ee;
+    background: #f4f7fa;
+    color: #5f7895;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.report-table tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #e1e8f0;
+    color: #203e60;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.report-table td strong {
+    color: #102d4d;
+    font-weight: 600;
+}
+
+.report-code {
+    color: #284a6c;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.report-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.report-status-active {
+    background: #e7f7f1;
+    color: #087d63;
+}
+
+.report-status-maintenance {
+    background: #fff4df;
+    color: #a96800;
+}
+
+.report-status-retired {
+    background: #f0f2f5;
+    color: #667085;
+}
+
+.report-status-available {
+    background: #e8f7f6;
+    color: #078c86;
+}
+
+.report-status-unknown {
+    background: #eef2f6;
+    color: #66758a;
+}
+
+.report-empty {
+    padding: 55px 20px !important;
+    color: #7187a0 !important;
+    text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .report-page {
+        padding: 28px 24px 50px;
+    }
+
+    .report-header {
+        flex-direction: column;
+    }
+
+    .report-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 800px) {
+    .report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .report-stat:nth-child(-n + 2) {
+        border-bottom: 1px solid #d6e2ee;
+    }
+}
+
+@media (max-width: 560px) {
+    .report-page {
+        padding: 22px 15px 40px;
+    }
+
+    .report-title {
+        font-size: 28px;
+    }
+
+    .report-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+    }
+
+    .report-actions .report-btn {
+        width: 100%;
+    }
+
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-stat {
+        border-right: none;
+        border-bottom: 1px solid #d6e2ee;
+    }
+
+    .report-stat:last-child {
+        border-bottom: none;
+    }
+}
+
+/* =========================================
+   FORCE REPORT HEADER ACTIONS
+========================================= */
+
+.report-header .report-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+}
+
+.report-header .report-actions .report-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 18px !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 10px !important;
+    border: 1px solid #d3dfeb !important;
+
+    background: #ffffff !important;
+    color: #173b61 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+.report-header .report-actions .report-btn-primary {
+    background: #14b8b1 !important;
+    border-color: #14b8b1 !important;
+    color: #ffffff !important;
+}
+
+.report-header .report-actions .report-btn-secondary {
+    background: #ffffff !important;
+    border-color: #d3dfeb !important;
+    color: #173b61 !important;
+}
+
+.report-header .report-actions .report-btn:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================
+   REPORT TOPBAR ACTIONS
+========================================= */
+
+.topbar-action-secondary,
+.topbar-action-primary {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-radius: 10px !important;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* SECONDARY */
+
+.topbar-action-secondary {
+    background: #ffffff !important;
+    color: #173b61 !important;
+    border: 1px solid #d3dfeb !important;
+}
+
+.topbar-action-secondary:hover {
+    background: #f7fafc !important;
+    border-color: #b9cada !important;
+    color: #102f51 !important;
+
+    box-shadow: 0 2px 8px rgba(16, 47, 81, 0.06);
+    transform: translateY(-1px);
+}
+
+/* PRIMARY */
+
+.topbar-action-primary {
+    background: #14b8b1 !important;
+    color: #ffffff !important;
+    border: 1px solid #14b8b1 !important;
+}
+
+.topbar-action-primary:hover {
+    background: #10aaa4 !important;
+    border-color: #10aaa4 !important;
+
+    box-shadow: 0 4px 12px rgba(16, 184, 176, 0.2);
+    transform: translateY(-1px);
+}
+
+/* FOCUS */
+
+.topbar-action-secondary:focus-visible,
+.topbar-action-primary:focus-visible {
+    outline: 3px solid rgba(16, 184, 176, 0.2);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   EXPORT PDF BUTTON
+========================================= */
+
+.topbar-action-pdf {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #dc3545 !important;
+    border-radius: 10px !important;
+
+    background: #dc3545 !important;
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.topbar-action-pdf:hover {
+    background: #c82333 !important;
+    border-color: #c82333 !important;
+
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+
+    transform: translateY(-1px);
+}
+
+.topbar-action-pdf:focus-visible {
+    outline: 3px solid rgba(220, 53, 69, 0.2);
+    outline-offset: 2px;
+}
+
+/* ================================
+   REPORT EXPORT BUTTONS
+================================ */
+
+.report-btn-primary {
+    background: #12b8b5;
+    color: #ffffff;
+    border: 1px solid #12b8b5;
+}
+
+.report-btn-primary:hover {
+    background: #0fa5a2;
+    border-color: #0fa5a2;
+}
+
+/* PDF EXPORT */
+
+.report-btn-pdf {
+    background: #e63946;
+    color: #ffffff;
+    border: 1px solid #e63946;
+}
+
+.report-btn-pdf:hover {
+    background: #c92f3b;
+    border-color: #c92f3b;
+}
+
+/* ========================================
+   REPORT ACTION BUTTONS
+======================================== */
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.report-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+/* BACK TO REPORTS */
+.report-actions .report-btn-secondary {
+    background: #ffffff;
+    color: #0b2a4a;
+    border: 1px solid #d7e2ed;
+}
+
+.report-actions .report-btn-secondary:hover {
+    background: #f5f8fb;
+}
+
+/* EXPORT EXCEL */
+.report-actions .report-btn-primary {
+    background: #13b8b8;
+    color: #ffffff;
+    border: 1px solid #13b8b8;
+}
+
+.report-actions .report-btn-primary:hover {
+    background: #0fa5a5;
+    border-color: #0fa5a5;
+}
+
+/* ========================================
+   EXPORT PDF
+======================================== */
+
+.report-actions .report-btn-pdf {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border: 1px solid #dc3545 !important;
+}
+
+.report-actions .report-btn-pdf:hover {
+    background: #c82333 !important;
+    border-color: #c82333 !important;
+    color: #ffffff !important;
+}
+
+/* ========================================
+   EXPORT PDF - RED
+======================================== */
+
+.report-page .report-actions a.report-btn.report-btn-pdf {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    border: 1px solid #dc3545 !important;
+}
+
+.report-page .report-actions a.report-btn.report-btn-pdf:hover {
+    background-color: #c82333 !important;
+    color: #ffffff !important;
+    border-color: #c82333 !important;
+}

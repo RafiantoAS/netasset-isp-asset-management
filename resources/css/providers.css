@@ -1,0 +1,2285 @@
+/* =========================================================
+   NETASSET — PROVIDERS PAGE
+   FINAL CSS
+   Synced with providers/index.blade.php
+   Visual reference: Customers / Users / Departments template
+   ========================================================= */
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.providers-page {
+    width: 100%;
+    min-width: 0;
+
+    padding: 36px 30px 45px;
+
+    box-sizing: border-box;
+}
+
+.providers-page .page-content {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.providers-page .provider-success-message {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #a9e5df;
+    border-radius: 9px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.providers-page .provider-list-card {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.providers-page .provider-toolbar {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 274px;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.providers-page .provider-search {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.providers-page .provider-search-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: #7893ae;
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+.providers-page .provider-search input {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px 0 44px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.providers-page .provider-search input::placeholder {
+    color: #91a8c1;
+}
+
+.providers-page .provider-search input:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   STATUS FILTER
+   ========================================================= */
+/* =========================================================
+   STATUS FILTER
+   ========================================================= */
+
+.providers-page .provider-filter {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.providers-page .provider-filter label {
+    display: none;
+}
+
+.providers-page .provider-filter select {
+    display: block;
+
+    width: 100%;
+    height: 52px;
+
+    margin: 0;
+    padding: 0 40px 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.providers-page .provider-filter select:hover {
+    border-color: #b7c9dc;
+}
+
+.providers-page .provider-filter select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.providers-page .provider-summary {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SUMMARY CHIP
+   ========================================================= */
+
+.providers-page .provider-summary-chip {
+    position: relative;
+
+    min-width: 0;
+    min-height: 120px;
+
+    padding: 26px 30px;
+
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    color: inherit;
+
+    font-family: "Inter", sans-serif;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition: background-color 0.18s ease;
+}
+
+.providers-page .provider-summary-chip:last-child {
+    border-right: none;
+}
+
+.providers-page .provider-summary-chip:hover {
+    background: #fbfdff;
+}
+
+.providers-page .provider-summary-chip::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+
+    transition: background-color 0.18s ease;
+}
+
+.providers-page .provider-summary-chip.active::after {
+    background: #12b8b5;
+}
+
+/* =========================================================
+   SUMMARY LABEL
+   ========================================================= */
+
+.providers-page .provider-summary-chip span {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: #5b789b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   SUMMARY VALUE
+   ========================================================= */
+
+.providers-page .provider-summary-chip strong {
+    display: block;
+
+    margin: 0;
+
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+   ========================================================= */
+
+.providers-page .provider-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PROVIDER TABLE
+   ========================================================= */
+
+.providers-page .provider-table {
+    width: 100%;
+
+    min-width: 1120px;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.providers-page .provider-table thead tr {
+    height: 60px;
+}
+
+.providers-page .provider-table thead th {
+    height: 60px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7fafd;
+
+    color: #567496;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.providers-page .provider-table tbody td {
+    height: 100px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #183c61;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    box-sizing: border-box;
+}
+
+.providers-page .provider-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.providers-page .provider-table tbody tr:hover td {
+    background: #fbfdff;
+}
+
+/* =========================================================
+   COLUMN WIDTHS
+   ========================================================= */
+
+/* PROVIDER */
+.providers-page .provider-table th:nth-child(1) {
+    text-align: center;
+    width: 20%;
+}
+
+.providers-page .provider-table td:nth-child(1) {
+    width: 15%;
+
+    text-align: left;
+}
+
+/* TYPE */
+
+.providers-page .provider-table th:nth-child(2),
+.providers-page .provider-table td:nth-child(2) {
+    width: 10%;
+
+    text-align: center;
+}
+
+/* ASN */
+
+.providers-page .provider-table th:nth-child(3),
+.providers-page .provider-table td:nth-child(3) {
+    width: 10%;
+
+    text-align: center;
+}
+
+/* CONTACT */
+
+.providers-page .provider-table th:nth-child(4),
+.providers-page .provider-table td:nth-child(4) {
+    width: 15%;
+
+    text-align: center;
+}
+
+/* STATUS */
+
+.providers-page .provider-table th:nth-child(5),
+.providers-page .provider-table td:nth-child(5) {
+    width: 10%;
+
+    text-align: center;
+}
+
+/* ACTIONS */
+/* ACTIONS */
+
+.providers-page .provider-table th:nth-child(6),
+.providers-page .provider-table td:nth-child(6) {
+    width: 20%;
+
+    text-align: center;
+}
+
+/* =========================================================
+   PROVIDER IDENTITY
+   ========================================================= */
+
+.providers-page .provider-identity {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+/* =========================================================
+   PROVIDER AVATAR
+   ========================================================= */
+
+.providers-page .provider-avatar {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #a8dfe0;
+    border-radius: 9px;
+
+    background: #effafa;
+
+    color: #07979a;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROVIDER IDENTITY COPY
+   ========================================================= */
+
+.providers-page .provider-identity-copy {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+.providers-page .provider-name {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #0c3e68;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.providers-page .provider-contact-secondary {
+    display: block;
+
+    max-width: 100%;
+
+    margin-top: 4px;
+
+    overflow: hidden;
+
+    color: #7893ae;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   PROVIDER TYPE
+   ========================================================= */
+
+.providers-page .provider-type-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 60px;
+    min-height: 38px;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d2dfeb;
+    border-radius: 8px;
+
+    background: #f8fbfe;
+
+    color: #52749a;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ASN
+   ========================================================= */
+
+.providers-page .provider-asn {
+    color: #52749a;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.providers-page .provider-contact {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.providers-page .provider-contact-name {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #173f66;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.providers-page .provider-contact-email {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #7893ae;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+.providers-page .provider-status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 96px;
+    min-height: 38px;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d3dce6;
+    border-radius: 999px;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.providers-page .provider-status-dot {
+    display: inline-block;
+
+    flex: 0 0 7px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+.providers-page .provider-status-badge.provider-status-active {
+    border-color: #c9ebdf;
+
+    background: #eaf8f3;
+
+    color: #188b70;
+}
+
+.providers-page .provider-status-badge.provider-status-inactive {
+    border-color: #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.providers-page .provider-list-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 62px;
+
+    padding: 0 24px;
+
+    border-top: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #718aa6;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.providers-page .provider-list-footer strong {
+    color: #52749a;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.providers-page .provider-pagination {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.providers-page .pagination-pages {
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+}
+
+.providers-page .pagination-button,
+.providers-page .pagination-page {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #52749a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.providers-page .pagination-page.active {
+    border-color: #12b8b5;
+
+    background: #effafa;
+
+    color: #087f7b;
+}
+
+.providers-page .pagination-button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   =========================================================
+   PROVIDER FORM MODAL
+   =========================================================
+   ========================================================= */
+
+dialog.provider-dialog {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(900px, calc(100vw - 48px));
+
+    max-width: 900px;
+
+    height: min(860px, calc(100vh - 48px));
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+dialog.provider-dialog::backdrop,
+dialog.provider-details-dialog::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(2px);
+}
+
+/* =========================================================
+   DIALOG HEADER
+   ========================================================= */
+
+.provider-dialog .provider-dialog-header,
+.provider-details-dialog .provider-details-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.provider-dialog-eyebrow {
+    margin-bottom: 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    line-height: 1.3;
+}
+
+.provider-dialog .provider-dialog-header h2,
+.provider-details-dialog .provider-details-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+.provider-dialog .provider-dialog-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.provider-dialog-close {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.provider-dialog-close:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* =========================================================
+   FORM SECTION
+   ========================================================= */
+
+.provider-dialog .provider-form-section {
+    width: 100%;
+
+    min-height: 0;
+
+    max-height: calc(100vh - 250px);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 28px 30px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.provider-dialog .provider-form-section::-webkit-scrollbar {
+    width: 8px;
+}
+
+.provider-dialog .provider-form-section::-webkit-scrollbar-track {
+    background: #f7faff;
+}
+
+.provider-dialog .provider-form-section::-webkit-scrollbar-thumb {
+    background: #cbdceb;
+
+    border-radius: 999px;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.provider-dialog .provider-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   FORM FIELD
+   ========================================================= */
+
+.provider-dialog .provider-field {
+    min-width: 0;
+}
+
+.provider-dialog .provider-field-wide {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.provider-dialog .provider-field label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   FORM INPUTS
+   ========================================================= */
+
+.provider-dialog .provider-field input,
+.provider-dialog .provider-field select,
+.provider-dialog .provider-field textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.provider-dialog .provider-field input,
+.provider-dialog .provider-field select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+.provider-dialog .provider-field textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+.provider-dialog .provider-field input::placeholder,
+.provider-dialog .provider-field textarea::placeholder {
+    color: #91a8c1;
+
+    opacity: 1;
+}
+
+.provider-dialog .provider-field input:focus,
+.provider-dialog .provider-field select:focus,
+.provider-dialog .provider-field textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.provider-dialog .provider-form-actions,
+.provider-details-dialog .provider-details-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   MODAL BUTTONS
+   ========================================================= */
+
+.provider-dialog .provider-button,
+.provider-details-dialog .provider-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.provider-dialog .provider-button-secondary,
+.provider-details-dialog .provider-button-secondary {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: #52749a;
+}
+
+.provider-dialog .provider-button-secondary:hover,
+.provider-details-dialog .provider-button-secondary:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #315a80;
+}
+
+.provider-dialog .provider-button-primary,
+.provider-details-dialog .provider-button-primary {
+    border: 1px solid #12a9a5;
+
+    background: #12b8b5;
+
+    color: #ffffff;
+}
+
+.provider-dialog .provider-button-primary:hover,
+.provider-details-dialog .provider-button-primary:hover {
+    border-color: #0fa19e;
+
+    background: #0fa9a6;
+
+    color: #ffffff;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+}
+
+/* =========================================================
+   =========================================================
+   PROVIDER DETAILS MODAL
+   =========================================================
+   ========================================================= */
+
+dialog.provider-details-dialog {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(820px, calc(100vw - 48px));
+
+    max-width: 820px;
+
+    max-height: calc(100vh - 48px);
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+/* =========================================================
+   DETAILS SECTION
+   ========================================================= */
+
+.provider-details-dialog .provider-details-section {
+    max-height: calc(100vh - 230px);
+
+    overflow-y: auto;
+
+    padding: 28px 30px;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.provider-details-dialog .provider-details-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 24px;
+}
+
+.provider-details-dialog .provider-detail-item {
+    min-width: 0;
+}
+
+.provider-details-dialog .provider-detail-item-wide {
+    grid-column: 1 / -1;
+}
+
+.provider-details-dialog .provider-detail-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #315a80;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.provider-details-dialog .provider-detail-item strong {
+    display: block;
+
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d6e2ef;
+    border-radius: 9px;
+
+    background: #fbfdff;
+
+    color: #173f66;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* =========================================================
+   FOCUS VISIBLE
+   ========================================================= */
+
+.providers-page button:focus-visible,
+.providers-page input:focus-visible,
+.providers-page select:focus-visible,
+.providers-page textarea:focus-visible,
+.provider-dialog button:focus-visible,
+.provider-dialog input:focus-visible,
+.provider-dialog select:focus-visible,
+.provider-dialog textarea:focus-visible,
+.provider-details-dialog button:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.5);
+
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE — 1200px
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .providers-page {
+        padding: 32px 24px 40px;
+    }
+
+    .providers-page .provider-toolbar {
+        grid-template-columns: minmax(0, 1fr) 240px;
+    }
+
+    .providers-page .provider-filter select {
+        width: 100%;
+    }
+
+    .providers-page .provider-table {
+        min-width: 1120px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+/* =========================================================
+   RESPONSIVE — 680px
+   ========================================================= */
+
+@media (max-width: 680px) {
+    .providers-page {
+        padding: 24px 16px 32px;
+    }
+
+    .providers-page .provider-toolbar {
+        grid-template-columns: 1fr;
+
+        padding: 16px;
+    }
+
+    .providers-page .provider-filter {
+        justify-content: stretch;
+
+        width: 100%;
+    }
+
+    .providers-page .provider-filter label {
+        display: none;
+    }
+
+    .providers-page .provider-filter select {
+        width: 100%;
+    }
+
+    .providers-page .provider-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .providers-page .provider-summary-chip {
+        min-height: 88px;
+
+        padding: 18px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .providers-page .provider-summary-chip:last-child {
+        border-bottom: none;
+    }
+
+    .providers-page .provider-summary-chip strong {
+        font-size: 26px;
+    }
+
+    .providers-page .provider-table {
+        min-width: 1120px;
+    }
+
+    .providers-page .provider-list-footer {
+        padding: 0 18px;
+    }
+
+    dialog.provider-dialog,
+    dialog.provider-details-dialog {
+        width: calc(100vw - 20px);
+
+        max-width: none;
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 12px;
+    }
+
+    .provider-dialog .provider-dialog-header,
+    .provider-details-dialog .provider-details-header {
+        padding: 20px;
+    }
+
+    .provider-dialog .provider-form-section,
+    .provider-details-dialog .provider-details-section {
+        padding: 20px;
+    }
+
+    .provider-dialog .provider-form-actions,
+    .provider-details-dialog .provider-details-actions {
+        padding: 16px 20px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .providers-page .provider-row-actions {
+        gap: 6px !important;
+    }
+
+    /* =========================================================
+   BASE ROW ACTION BUTTON
+   ========================================================= */
+
+    .providers-page .provider-row-action {
+        display: inline-flex !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 82px !important;
+        min-width: 82px !important;
+        max-width: 82px !important;
+
+        height: 46px !important;
+        min-height: 46px !important;
+        max-height: 46px !important;
+
+        padding: 0 12px !important;
+
+        box-sizing: border-box !important;
+
+        border-radius: 9px !important;
+
+        font-family: "Inter", sans-serif !important;
+
+        font-size: 14px !important;
+        font-weight: 600 !important;
+
+        line-height: 1 !important;
+
+        text-decoration: none !important;
+
+        cursor: pointer !important;
+
+        transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease,
+            color 0.18s ease,
+            box-shadow 0.18s ease !important;
+    }
+    .provider-dialog .provider-form-actions,
+    .provider-details-dialog .provider-details-actions {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .provider-dialog .provider-button,
+    .provider-details-dialog .provider-button {
+        width: 100%;
+    }
+
+    .provider-dialog .provider-dialog-header,
+    .provider-details-dialog .provider-details-header {
+        gap: 12px;
+    }
+
+    .provider-dialog .provider-dialog-header h2,
+    .provider-details-dialog .provider-details-header h2 {
+        font-size: 22px;
+    }
+
+    .provider-dialog-close {
+        flex: 0 0 40px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 24px;
+    }
+}
+
+/* =========================================================
+   VIEW BUTTON
+   ========================================================= */
+
+.providers-button-view {
+    border: 1px solid #cbdbea !important;
+    background: #f1f4f7 !important;
+    color: #173d62 !important;
+}
+
+.providers-button-view:hover {
+    background: #e5eaef !important;
+    border-color: #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+/* =========================================================
+   PROVIDER ROW ACTIONS
+   SINKRON DENGAN providers.blade.php
+========================================================= */
+
+.providers-page .provider-row-actions {
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 8px !important;
+
+    flex-wrap: nowrap !important;
+
+    white-space: nowrap !important;
+}
+
+/* =========================================================
+   BASE ROW ACTION BUTTON
+========================================================= */
+
+/* =========================================================
+   BASE ROW ACTION BUTTON
+   ========================================================= */
+
+.providers-page .provider-row-action {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 82px !important;
+    min-width: 82px !important;
+    max-width: 82px !important;
+
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+
+    padding: 0 12px !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* =========================================================
+   VIEW
+   Blade:
+   .provider-row-actions > .provider-row-action
+   (BUTTON PERTAMA)
+========================================================= */
+
+.providers-page .provider-row-actions > .provider-row-action:nth-child(1) {
+    border: 1px solid #cbdbea !important;
+
+    /* GREY BACKGROUND */
+    background: #f5f7fa !important;
+
+    color: #173d62 !important;
+}
+
+.providers-page
+    .provider-row-actions
+    > .provider-row-action:nth-child(1):hover {
+    border-color: #b7c9dc !important;
+
+    background: #e9eef3 !important;
+
+    color: #173d62 !important;
+
+    box-shadow: 0 2px 6px rgba(23, 61, 98, 0.06) !important;
+}
+
+/* =========================================================
+   EDIT
+   Blade:
+   .provider-row-actions > .provider-row-action
+   (BUTTON KEDUA)
+========================================================= */
+
+.providers-page .provider-row-actions > .provider-row-action:nth-child(2) {
+    border: 1px solid #8ddbd5 !important;
+
+    background: #e9faf8 !important;
+
+    color: #087f7b !important;
+}
+
+.providers-page
+    .provider-row-actions
+    > .provider-row-action:nth-child(2):hover {
+    border-color: #12b8b5 !important;
+
+    background: #d9f7f4 !important;
+
+    color: #056d69 !important;
+
+    box-shadow: 0 2px 6px rgba(18, 184, 181, 0.08) !important;
+}
+
+/* =========================================================
+   DELETE
+   Blade:
+   .provider-delete-form
+   >
+   .provider-row-action-danger
+========================================================= */
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+
+.providers-page .provider-row-actions > .provider-row-action-danger {
+    border: 1px solid #f0bcbc !important;
+
+    background: #fff8f8 !important;
+
+    color: #c43f3f !important;
+}
+
+.providers-page .provider-row-actions > .provider-row-action-danger:hover {
+    border-color: #e28f8f !important;
+
+    background: #ffeded !important;
+
+    color: #a92f2f !important;
+
+    box-shadow: 0 2px 6px rgba(179, 59, 59, 0.07) !important;
+}
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.providers-page .provider-row-action:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.providers-page .provider-row-action:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.45) !important;
+    outline-offset: 2px !important;
+}
+
+/* =========================================================
+   DELETE PROVIDER MODAL
+   ========================================================= */
+
+/* =========================================================
+   DIALOG
+   ========================================================= */
+
+dialog.provider-delete-dialog {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(640px, calc(100vw - 48px));
+
+    max-width: 640px;
+
+    max-height: calc(100vh - 48px);
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 99999;
+}
+
+/* =========================================================
+   BACKDROP
+   ========================================================= */
+
+dialog.provider-delete-dialog::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 26px 30px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.provider-delete-header-content {
+    min-width: 0;
+}
+
+.provider-delete-eyebrow {
+    margin-bottom: 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    line-height: 1.3;
+}
+
+.provider-delete-dialog .provider-delete-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+.provider-delete-dialog .provider-delete-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.provider-delete-close {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.provider-delete-close:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-body {
+    width: 100%;
+
+    padding: 28px 30px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PROVIDER IDENTITY
+   ========================================================= */
+
+.provider-delete-identity {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    width: 100%;
+
+    min-height: 92px;
+
+    padding: 16px;
+
+    border: 1px solid #d6e3ef;
+
+    border-radius: 10px;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.provider-delete-avatar {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 50px;
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid #a8dfe0;
+
+    border-radius: 9px;
+
+    background: #effafa;
+
+    color: #07979a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   IDENTITY COPY
+   ========================================================= */
+
+.provider-delete-identity-copy {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+.provider-delete-identity-copy strong {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #0c3e68;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.provider-delete-identity-copy span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #7893ae;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   WARNING
+   ========================================================= */
+
+.provider-delete-warning {
+    width: 100%;
+
+    margin-top: 22px;
+
+    padding: 16px 18px;
+
+    border: 1px solid #f0caca;
+
+    border-radius: 10px;
+
+    background: #fff8f8;
+
+    box-sizing: border-box;
+}
+
+.provider-delete-warning strong {
+    display: block;
+
+    margin: 0;
+
+    color: #b43d3d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.provider-delete-warning p {
+    margin: 7px 0 0;
+
+    color: #986060;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 82px;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CONFIRM FORM
+   ========================================================= */
+
+.provider-delete-confirm-form {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+}
+
+/* =========================================================
+   BUTTON BASE
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 130px;
+
+    min-height: 46px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* =========================================================
+   CANCEL
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-button-cancel {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: #52749a;
+}
+
+.provider-delete-dialog .provider-delete-button-cancel:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #315a80;
+}
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+
+.provider-delete-dialog .provider-delete-button-danger {
+    min-width: 160px;
+
+    border: 1px solid #dc5555;
+
+    background: #e45454;
+
+    color: #ffffff;
+}
+
+.provider-delete-dialog .provider-delete-button-danger:hover {
+    border-color: #ca4444;
+
+    background: #d94848;
+
+    color: #ffffff;
+
+    box-shadow: 0 3px 9px rgba(228, 84, 84, 0.18);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 680px) {
+    dialog.provider-delete-dialog {
+        width: calc(100vw - 20px);
+
+        max-width: none;
+
+        max-height: calc(100vh - 20px);
+    }
+
+    .provider-delete-dialog .provider-delete-header {
+        padding: 20px;
+    }
+
+    .provider-delete-dialog .provider-delete-body {
+        padding: 20px;
+    }
+
+    .provider-delete-dialog .provider-delete-footer {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .providers-page .provider-toolbar {
+        grid-template-columns: minmax(0, 1fr) 210px;
+    }
+
+    .providers-page .provider-filter {
+        width: 100%;
+    }
+
+    .providers-page .provider-filter select {
+        width: 100%;
+    }
+
+    .providers-page .provider-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .provider-dialog .provider-form-grid,
+    .provider-details-dialog .provider-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-dialog .provider-field-wide,
+    .provider-details-dialog .provider-detail-item-wide {
+        grid-column: auto;
+    }
+}

@@ -1,0 +1,2557 @@
+/* ============================================================
+   NETASSET — IP POOLS
+   Synced with VMS list-page template.
+   VMS CSS remains untouched; this file adopts its final measurements.
+   ============================================================ */
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+.ip-pools-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.ip-pools-page .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.ip-pools-page .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 8px;
+    color: #496b8f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ip-pools-page .breadcrumb span {
+    margin: 0 7px;
+}
+
+.ip-pools-page .breadcrumb span:first-child {
+    margin-left: 0;
+}
+.ip-pools-page .breadcrumb span:last-child {
+    margin-right: 0;
+}
+
+.ip-pools-page .page-title {
+    margin: 0;
+    color: #071b35;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.ip-pools-page .page-description {
+    margin: 9px 0 0;
+    color: #66809f;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+   ============================================================ */
+.ip-pools-page .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid #12b8ad;
+    border-radius: 8px;
+    background: #12b8ad;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.ip-pools-page .primary-btn:hover {
+    background: #078f88;
+    border-color: #078f88;
+}
+
+.ip-pools-page .primary-btn:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   MESSAGES
+   ============================================================ */
+.ip-pools-page .success-message {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #a9e5df;
+    border-radius: 9px;
+    background: #e9faf8;
+    color: #087f7b;
+    font-size: 13px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+.ip-pools-page .content-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TOOLBAR — SAME AS VMS
+   ============================================================ */
+.ip-pools-page .table-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+    align-items: center;
+    padding: 20px 22px;
+    border-bottom: 1px solid #d9e3ed;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.ip-pools-page .search-wrapper {
+    min-width: 0;
+}
+
+.ip-pools-page .table-toolbar input,
+.ip-pools-page .table-toolbar select {
+    width: 100%;
+    height: 48px;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    padding: 0 16px;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.ip-pools-page .table-toolbar input::placeholder {
+    color: #91a8c1;
+}
+
+.ip-pools-page .table-toolbar input:focus,
+.ip-pools-page .table-toolbar select:focus {
+    border-color: #12b8b5;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+.ip-pools-page .table-toolbar select {
+    cursor: pointer;
+}
+
+/* ============================================================
+   STATISTICS — SAME AS VMS
+   ============================================================ */
+.ip-pools-page .ip-pool-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.ip-pools-page .ip-pool-stat-card {
+    position: relative;
+    min-width: 0;
+    min-height: 110px;
+    padding: 24px 26px;
+    border-right: 1px solid #d5e0eb;
+    background: #ffffff;
+    box-sizing: border-box;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.18s ease;
+}
+
+.ip-pools-page .ip-pool-stat-card:last-child {
+    border-right: none;
+}
+.ip-pools-page .ip-pool-stat-card:hover {
+    background: #fbfdff;
+}
+
+.ip-pools-page .ip-pool-stat-card::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: transparent;
+    transition: background-color 0.18s ease;
+}
+
+.ip-pools-page .ip-pool-stat-card.active-card::after {
+    background: #12b8b5;
+}
+
+.ip-pools-page .stat-label {
+    margin: 0 0 8px;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.ip-pools-page .stat-value {
+    margin: 0;
+    color: #092f54;
+    font-family: "Inter", sans-serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABLE HEADER / OPTIONAL SECTION HEADER
+   ============================================================ */
+.ip-pools-page .table-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #d9e3ed;
+}
+
+.ip-pools-page .table-header h2 {
+    margin: 0;
+    color: #173c60;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ip-pools-page .table-header p {
+    margin: 5px 0 0;
+    color: #7891ad;
+    font-size: 13px;
+}
+
+/* ============================================================
+   TABLE — SAME FINAL MEASUREMENTS AS VMS
+   ============================================================ */
+.ip-pools-page .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.ip-pools-page .data-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.ip-pools-page .data-table th,
+.ip-pools-page .data-table td {
+    box-sizing: border-box;
+}
+
+.ip-pools-page .data-table thead th {
+    height: 56px;
+    padding: 0 22px;
+    background: #f8fafc;
+    border-bottom: 1px solid #d6e0eb;
+    color: #537398;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.ip-pools-page .data-table tbody tr {
+    background: #ffffff;
+    transition: background 0.15s ease;
+}
+
+.ip-pools-page .data-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+.ip-pools-page .data-table tbody td {
+    height: 92px;
+    padding: 16px 22px;
+    border-bottom: 1px solid #dfe7ef;
+    background: #ffffff;
+    color: #12375d;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.ip-pools-page .data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* NAME / COLUMN WIDTHS */
+.ip-pools-page .data-table th:nth-child(1),
+.ip-pools-page .data-table td:nth-child(1) {
+    width: 25%;
+    text-align: center;
+}
+
+.ip-pools-page .data-table th:nth-child(2),
+.ip-pools-page .data-table td:nth-child(2) {
+    width: 17%;
+    text-align: center;
+}
+
+.ip-pools-page .data-table th:nth-child(3),
+.ip-pools-page .data-table td:nth-child(3) {
+    width: 16%;
+    text-align: center;
+}
+
+.ip-pools-page .data-table th:nth-child(4),
+.ip-pools-page .data-table td:nth-child(4) {
+    width: 10%;
+    text-align: center;
+}
+
+/* STATUS / ACTIONS follow the VMS right-side spacing model. */
+.ip-pools-page .data-table th:nth-child(5),
+.ip-pools-page .data-table td:nth-child(5) {
+    width: 135px;
+    text-align: center;
+}
+
+.ip-pools-page .data-table th:nth-child(6),
+.ip-pools-page .data-table td:nth-child(6) {
+    width: 265px;
+    text-align: center;
+}
+
+.ip-pools-page .data-table td:nth-child(6) {
+    padding-left: 16px;
+    padding-right: 24px;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+   ============================================================ */
+.ip-pools-page .technical-text {
+    color: #193f64;
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+.ip-pools-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.ip-pools-page .status-available {
+    border: 1px solid #a9e5df;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.ip-pools-page .status-assigned {
+    border: 1px solid #cbdcf0;
+    background: #edf5fc;
+    color: #35658d;
+}
+
+.ip-pools-page .status-reserved {
+    border: 1px solid #e4d7a8;
+    background: #fff9e8;
+    color: #8b6d16;
+}
+
+.ip-pools-page .status-disabled {
+    border: 1px solid #d3dce6;
+    background: #f3f6f9;
+    color: #647b93;
+}
+
+/* ============================================================
+   ACTIONS — SAME FINAL VMS STYLE
+   ============================================================ */
+
+/* ============================================================
+   EMPTY STATE / FOOTER
+   ============================================================ */
+.ip-pools-page .empty-state {
+    height: 150px;
+    padding: 0 20px !important;
+    color: #7891ad !important;
+    font-size: 14px !important;
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.ip-pools-page .table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 62px;
+    padding: 0 22px;
+    border-top: 0;
+    background: #ffffff;
+    color: #7895b5;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+/* ============================================================
+   RESPONSIVE — LIST PAGE
+   ============================================================ */
+@media (max-width: 1000px) {
+    .ip-pools-page .ip-pool-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ip-pools-page .ip-pool-stat-card {
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .ip-pools-page .ip-pool-stat-card:nth-child(2n) {
+        border-right: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .ip-pools-page .table-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-pools-page .page-header {
+        flex-direction: column;
+    }
+
+    .ip-pools-page .page-header .primary-btn {
+        width: 100%;
+    }
+
+    .ip-pools-page .ip-pool-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-pools-page .ip-pool-stat-card,
+    .ip-pools-page .ip-pool-stat-card:nth-child(2n) {
+        border-right: none;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .ip-pools-page .ip-pool-stat-card:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .ip-pools-page {
+        padding: 24px 18px 40px;
+    }
+
+    .ip-pools-page .data-table {
+        min-width: 1050px;
+    }
+
+    .ip-pools-page .data-table thead th,
+    .ip-pools-page .data-table tbody td {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* ============================================================
+   MODALS
+   Kept from the existing working IP Pool modal implementation.
+   ============================================================
+
+/* ============================================================
+   IP ADDRESS MODAL — EQUIPMENT STYLE
+   Final override for Add / View / Edit
+============================================================ */
+
+.ip-pools-page .ip-pool-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(900px, calc(100vw - 64px));
+    max-width: 900px;
+
+    height: min(720px, calc(100vh - 64px));
+    max-height: calc(100vh - 64px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 0;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+.ip-pools-page .ip-pool-modal::backdrop {
+    background: rgba(7, 24, 41, 0.58);
+}
+
+/* ============================================================
+   MODAL CONTENT
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .ip-pool-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   MODAL HEADER
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .ip-pool-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.ip-pools-page .ip-pool-modal .ip-pool-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0b2d4f;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 27px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.ip-pools-page .ip-pool-modal .ip-pool-modal-header p {
+    margin: 0;
+
+    color: #6c86a3;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.ip-pools-page .ip-pool-modal .modal-close-btn:hover {
+    background: #f5f8fb;
+
+    border-color: #12b8b3;
+
+    color: #078b84;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .ip-pool-form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   FORM SECTIONS
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-section {
+    padding: 27px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+}
+
+.ip-pools-page .ip-pool-modal .form-section:last-of-type {
+    border-bottom: 0;
+}
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-section-title {
+    margin: 0 0 21px;
+
+    color: #58779a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 24px;
+}
+
+/* ============================================================
+   FORM GROUP
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-group {
+    min-width: 0;
+}
+
+.ip-pools-page .ip-pool-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   LABEL
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #31597d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+/* ============================================================
+   INPUT / SELECT / TEXTAREA
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-group input,
+.ip-pools-page .ip-pool-modal .form-group select,
+.ip-pools-page .ip-pool-modal .form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* INPUT + SELECT */
+
+.ip-pools-page .ip-pool-modal .form-group input,
+.ip-pools-page .ip-pool-modal .form-group select {
+    height: 48px;
+
+    padding: 0 14px;
+}
+
+/* TEXTAREA */
+
+.ip-pools-page .ip-pool-modal .form-group textarea {
+    min-height: 105px;
+
+    padding: 12px 14px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   FOCUS
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .form-group input:focus,
+.ip-pools-page .ip-pool-modal .form-group select:focus,
+.ip-pools-page .ip-pool-modal .form-group textarea:focus {
+    border-color: #12b8b3;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.1);
+}
+
+.ip-pools-page .ip-pool-modal .form-group input::placeholder,
+.ip-pools-page .ip-pool-modal .form-group textarea::placeholder {
+    color: #8aa0b8;
+}
+
+/* ============================================================
+   VIEW MODAL
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .view-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.ip-pools-page .ip-pool-modal .view-item {
+    min-width: 0;
+}
+
+.ip-pools-page .ip-pool-modal .view-item label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #31597d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.ip-pools-page .ip-pool-modal .modal-value {
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+.ip-pools-page .ip-pool-modal .modal-text {
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   MODAL FOOTER
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .ip-pool-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-height: 72px;
+
+    padding: 16px 32px;
+
+    border-top: 1px solid #d4e0ec;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   SECONDARY BUTTON
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-pools-page .ip-pool-modal .secondary-btn:hover {
+    background: #f5f8fb;
+
+    border-color: #12b8b3;
+
+    color: #078b84;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #12b8ad;
+
+    border-radius: 8px;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-pools-page .ip-pool-modal .primary-btn:hover {
+    background: #078f88;
+
+    border-color: #078f88;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+.ip-pools-page .ip-pool-modal .ip-pool-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ip-pools-page .ip-pool-modal .ip-pool-form::-webkit-scrollbar-track {
+    background: #f1f4f8;
+}
+
+.ip-pools-page .ip-pool-modal .ip-pool-form::-webkit-scrollbar-thumb {
+    background: #c4d0dc;
+
+    border-radius: 8px;
+}
+
+.ip-pools-page .ip-pool-modal .ip-pool-form::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+    .ip-pools-page .ip-pool-modal {
+        width: calc(100vw - 32px);
+
+        height: calc(100vh - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    .ip-pools-page .ip-pool-modal .ip-pool-modal-header {
+        padding: 22px 24px;
+    }
+
+    .ip-pools-page .ip-pool-modal .form-section {
+        padding: 24px;
+    }
+
+    .ip-pools-page .ip-pool-modal .ip-pool-modal-footer {
+        padding: 15px 24px;
+    }
+
+    .ip-pools-page .ip-pool-modal .form-grid,
+    .ip-pools-page .ip-pool-modal .view-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .ip-pools-page .ip-pool-modal {
+        width: calc(100vw - 20px);
+
+        height: calc(100vh - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    .ip-pools-page .ip-pool-modal .ip-pool-modal-header {
+        padding: 20px;
+    }
+
+    .ip-pools-page .ip-pool-modal .form-section {
+        padding: 21px 20px;
+    }
+
+    .ip-pools-page .ip-pool-modal .ip-pool-modal-footer {
+        padding: 14px 20px;
+    }
+}
+
+/* ============================================================
+   IP ADDRESS MODALS — GLOBAL FINAL OVERRIDE
+   IMPORTANT:
+   Add/View/Edit dialogs are not guaranteed to be inside
+   .ip-pools-page, so modal styling must target dialog
+   directly.
+============================================================ */
+
+dialog.ip-pool-modal {
+    position: fixed;
+
+    width: min(900px, calc(100vw - 64px));
+    max-width: 900px;
+
+    height: min(720px, calc(100vh - 64px));
+    max-height: calc(100vh - 64px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+dialog.ip-pool-modal::backdrop {
+    background: rgba(7, 24, 41, 0.58);
+}
+
+/* ============================================================
+   MODAL CONTENT
+============================================================ */
+
+dialog.ip-pool-modal .ip-pool-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+dialog.ip-pool-modal .ip-pool-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex: 0 0 auto;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+}
+
+dialog.ip-pool-modal .ip-pool-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+dialog.ip-pool-modal .ip-pool-modal-header p {
+    margin: 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+dialog.ip-pool-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+dialog.ip-pool-modal .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    color: #087f7b;
+
+    background: #f5fffe;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+
+dialog.ip-pool-modal .ip-pool-form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+}
+
+/* ============================================================
+   FORM SECTION
+============================================================ */
+
+dialog.ip-pool-modal .form-section {
+    padding: 26px 32px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-modal .form-section:last-of-type {
+    border-bottom: none;
+}
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+dialog.ip-pool-modal .form-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+dialog.ip-pool-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+}
+
+/* ============================================================
+   FORM GROUP
+============================================================ */
+
+dialog.ip-pool-modal .form-group {
+    min-width: 0;
+
+    width: 100%;
+}
+
+dialog.ip-pool-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   LABEL
+============================================================ */
+
+dialog.ip-pool-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   INPUT / SELECT
+============================================================ */
+
+dialog.ip-pool-modal .form-group input,
+dialog.ip-pool-modal .form-group select {
+    display: block;
+
+    width: 100%;
+
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+}
+
+/* ============================================================
+   TEXTAREA
+============================================================ */
+
+dialog.ip-pool-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    min-height: 105px;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+/* ============================================================
+   FOCUS
+============================================================ */
+
+dialog.ip-pool-modal .form-group input:focus,
+dialog.ip-pool-modal .form-group select:focus,
+dialog.ip-pool-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+dialog.ip-pool-modal .form-group input::placeholder,
+dialog.ip-pool-modal .form-group textarea::placeholder {
+    color: #8aa0b8;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+dialog.ip-pool-modal .ip-pool-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    min-height: 72px;
+
+    padding: 14px 32px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+dialog.ip-pool-modal .secondary-btn,
+dialog.ip-pool-modal .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-modal .secondary-btn {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: #173d62;
+}
+
+dialog.ip-pool-modal .secondary-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+dialog.ip-pool-modal .primary-btn {
+    border: 1px solid #12b8ad;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+}
+
+dialog.ip-pool-modal .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+}
+
+/* ============================================================
+   VIEW VALUES
+============================================================ */
+
+dialog.ip-pool-modal .modal-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+dialog.ip-pool-modal .modal-text {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.ip-pool-modal {
+        width: calc(100vw - 32px);
+
+        height: calc(100vh - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-pool-modal .ip-pool-modal-header {
+        padding: 22px 24px;
+    }
+
+    dialog.ip-pool-modal .form-section {
+        padding: 24px;
+    }
+
+    dialog.ip-pool-modal .ip-pool-modal-footer {
+        padding: 14px 24px;
+    }
+
+    dialog.ip-pool-modal .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+dialog.ip-pool-modal .form-section:has(.modal-text) {
+    padding-top: 26px;
+    padding-bottom: 24px;
+    min-height: 0;
+    height: auto;
+}
+
+dialog.ip-pool-modal .form-section:has(.modal-text) .form-section-title {
+    margin-bottom: 10px;
+}
+
+dialog.ip-pool-modal .form-section:has(.modal-text) .modal-text {
+    margin-top: 0;
+    min-height: 0;
+    height: auto;
+}
+
+/* ============================================================
+   VIEW MODAL — DESCRIPTION / NOTES ALIGNMENT
+============================================================ */
+
+body > .ip-pool-modal .form-section > .modal-text {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+
+/* ============================================================
+   FINAL SMALL SPACING FIX — MATCH VMS
+   ============================================================ */
+
+.ip-pools-page .stat-label {
+    margin-bottom: 14px;
+}
+
+.ip-pools-page .stat-value {
+    margin: 0;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   MASTER TEMPLATE — LICENSES
+   ============================================================ */
+
+.ip-pools-page .ip-pool-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.ip-pools-page .ip-pool-actions form {
+    display: inline-flex;
+
+    margin: 0;
+
+    padding: 0;
+
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   BASE ACTION BUTTON
+   ============================================================ */
+
+.ip-pools-page .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 70px;
+    height: 44px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* ============================================================
+   VIEW
+   ============================================================ */
+
+.ip-pools-page .action-view {
+    border-color: #c7d4e2;
+
+    background: #f6f8fb;
+
+    color: #315a80;
+}
+
+.ip-pools-page .action-view:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #173f65;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   EDIT
+   ============================================================ */
+
+.ip-pools-page .action-edit {
+    border-color: #8ddbd5;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.ip-pools-page .action-edit:hover {
+    border-color: #12b8b5;
+
+    background: #d9f7f4;
+
+    color: #056d69;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.ip-pools-page .action-delete {
+    border-color: #e5bcbc;
+
+    background: #fff5f5;
+
+    color: #b33b3b;
+}
+
+.ip-pools-page .action-delete:hover {
+    border-color: #d88f8f;
+
+    background: #ffeaea;
+
+    color: #9f2f2f;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   ACTIVE / CLICK
+   ============================================================ */
+
+.ip-pools-page .action-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* ============================================================
+   ACTION ELEMENT ALIGNMENT
+   ============================================================ */
+
+.ip-pools-page .ip-pool-actions a,
+.ip-pools-page .ip-pool-actions button {
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   DELETE IP POOL MODAL
+============================================================ */
+
+dialog.ip-pool-delete-modal {
+    position: fixed;
+
+    width: min(620px, calc(100vw - 64px));
+    max-width: 620px;
+
+    height: auto;
+    max-height: min(620px, calc(100vh - 64px));
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+dialog.ip-pool-delete-modal::backdrop {
+    background: rgba(7, 24, 41, 0.58);
+}
+
+/* ============================================================
+   DELETE MODAL CONTENT
+============================================================ */
+
+/* ============================================================
+   DELETE MODAL CONTENT — FINAL COMPACT FIX
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: calc(100vh - 64px);
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE MODAL BODY — COMPACT
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+    flex: 0 1 auto;
+
+    min-height: 0;
+
+    height: auto;
+
+    padding: 28px 32px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE MODAL HEADER
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex: 0 0 auto;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 27px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-header p {
+    margin: 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+dialog.ip-pool-delete-modal .delete-modal-close-btn:hover {
+    border-color: #d88f8f;
+
+    background: #fff5f5;
+
+    color: #b33b3b;
+}
+
+/* ============================================================
+   DELETE MODAL BODY
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    padding: 28px 32px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE WARNING BOX
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-warning-box {
+    padding: 22px 24px;
+
+    border: 1px solid #e5bcbc;
+
+    border-radius: 10px;
+
+    background: #fff7f7;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   WARNING TITLE
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-warning-title {
+    margin-bottom: 12px;
+
+    color: #a63232;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   WARNING TEXT
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-warning-text {
+    margin-bottom: 8px;
+
+    color: #5e7187;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   IP POOL NAME
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-ip-pool-name {
+    margin-bottom: 14px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e5bcbc;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #9f2f2f;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    word-break: break-word;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   WARNING DESCRIPTION
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-warning-description {
+    color: #6e7884;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+   DELETE CONFIRM NOTE
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-confirm-note {
+    margin-top: 20px;
+
+    padding: 15px 17px;
+
+    border: 1px solid #d9e3ed;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: #647b93;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-delete-modal .delete-confirm-note strong {
+    color: #315a80;
+}
+
+/* ============================================================
+   DELETE MODAL FOOTER
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    min-height: 72px;
+
+    padding: 14px 32px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   CANCEL BUTTON
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+dialog.ip-pool-delete-modal .delete-secondary-btn:hover {
+    border-color: #9eb3c8;
+
+    background: #f5f8fb;
+
+    color: #173d62;
+}
+
+/* ============================================================
+   CONFIRM DELETE BUTTON
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-confirm-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #d88f8f;
+
+    border-radius: 8px;
+
+    background: #b33b3b;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+dialog.ip-pool-delete-modal .delete-confirm-btn:hover {
+    border-color: #9f2f2f;
+
+    background: #9f2f2f;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.16);
+
+    transform: translateY(-1px);
+}
+
+dialog.ip-pool-delete-modal .delete-confirm-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* ============================================================
+   DELETE MODAL SCROLLBAR
+============================================================ */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+dialog.ip-pool-delete-modal
+    .ip-pool-delete-modal-body::-webkit-scrollbar-track {
+    background: #f1f4f8;
+}
+
+dialog.ip-pool-delete-modal
+    .ip-pool-delete-modal-body::-webkit-scrollbar-thumb {
+    background: #c4d0dc;
+
+    border-radius: 999px;
+}
+
+dialog.ip-pool-delete-modal
+    .ip-pool-delete-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* Firefox */
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+    scrollbar-width: thin;
+
+    scrollbar-color: #c4d0dc #f1f4f8;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-header {
+        padding: 22px 24px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 24px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-header {
+        padding: 20px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 20px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 20px;
+
+        flex-wrap: wrap;
+    }
+
+    dialog.ip-pool-delete-modal .delete-secondary-btn,
+    dialog.ip-pool-delete-modal .delete-confirm-btn {
+        flex: 1;
+
+        min-width: 0;
+    }
+}
+
+/* ============================================================
+   VIEW MODAL — FINAL SCROLL FIX
+============================================================ */
+
+/* ============================================================
+   VIEW MODAL — FINAL SCROLLBAR FIX
+============================================================ */
+
+/* View content becomes the ONLY scrolling area */
+dialog.ip-pool-modal .ip-pool-view-content {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    width: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c4d0dc #f1f4f8;
+}
+
+/* Chrome / Edge / Safari */
+dialog.ip-pool-modal .ip-pool-view-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+dialog.ip-pool-modal .ip-pool-view-content::-webkit-scrollbar-track {
+    background: #f1f4f8;
+}
+
+dialog.ip-pool-modal .ip-pool-view-content::-webkit-scrollbar-thumb {
+    background: #c4d0dc;
+    border-radius: 999px;
+}
+
+dialog.ip-pool-modal .ip-pool-view-content::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* Prevent the inner form from creating a second scroll area */
+dialog.ip-pool-modal .ip-pool-view-content .ip-pool-form {
+    overflow: visible;
+    height: auto;
+    min-height: 0;
+}
+
+/* ============================================================
+   DELETE IP POOL MODAL — FINAL SIZE
+============================================================ */
+
+dialog.ip-pool-delete-modal {
+    position: fixed;
+
+    width: min(620px, calc(100vw - 64px));
+
+    max-width: 620px;
+
+    height: auto;
+
+    max-height: calc(100vh - 64px);
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE MODAL — FINAL HEIGHT OVERRIDE
+   Removes unwanted empty space below footer.
+============================================================ */
+
+dialog.ip-pool-delete-modal {
+    height: auto !important;
+
+    max-height: calc(100vh - 64px) !important;
+
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    height: auto !important;
+
+    max-height: calc(100vh - 64px) !important;
+
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+    flex: 0 1 auto !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    max-height: calc(100vh - 250px);
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+    flex: 0 0 auto !important;
+
+    min-height: 72px;
+
+    height: auto;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE MODAL — RESPONSIVE FINAL
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-content {
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-header {
+        padding: 22px 24px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 24px;
+
+        max-height: calc(100vh - 220px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-content {
+        max-height: calc(100vh - 20px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-header {
+        padding: 20px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 20px;
+
+        max-height: calc(100vh - 210px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 20px;
+
+        flex-wrap: wrap;
+    }
+
+    dialog.ip-pool-delete-modal .delete-secondary-btn,
+    dialog.ip-pool-delete-modal .delete-confirm-btn {
+        flex: 1;
+
+        min-width: 0;
+    }
+}
+/* ============================================================
+   DELETE IP POOL MODAL — FINAL HEIGHT FIX
+   Remove unnecessary empty space below footer
+============================================================ */
+
+dialog.ip-pool-delete-modal {
+    width: min(620px, calc(100vw - 64px));
+    max-width: 620px;
+
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: min(620px, calc(100vh - 64px));
+
+    margin: auto;
+    padding: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+    flex: 0 0 auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 28px 32px;
+
+    box-sizing: border-box;
+    overflow: visible !important;
+}
+
+dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+    flex: 0 0 auto !important;
+
+    min-height: 72px;
+    height: auto;
+
+    padding: 14px 32px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   DELETE MODAL — TIGHT CONTENT HEIGHT
+============================================================ */
+
+dialog.ip-pool-delete-modal .delete-warning-box {
+    margin: 0;
+}
+
+dialog.ip-pool-delete-modal .delete-confirm-note {
+    margin-top: 20px;
+}
+
+/* ============================================================
+   DELETE MODAL — MOBILE
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 32px);
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 24px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog.ip-pool-delete-modal {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        border-radius: 11px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-body {
+        padding: 20px;
+    }
+
+    dialog.ip-pool-delete-modal .ip-pool-delete-modal-footer {
+        padding: 14px 20px;
+    }
+}

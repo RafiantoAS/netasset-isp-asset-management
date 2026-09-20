@@ -1,0 +1,2272 @@
+/* =========================================================
+   NETASSET — SERVERS PAGE — CLEANED
+   Page layout rules consolidated; CRUD/modal styles preserved.
+   ========================================================= */
+
+/* =========================================================
+   NETASSET SERVER PAGE - FINAL LAYOUT FIX
+   ========================================================= */
+
+.servers-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 34px 40px 48px;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.servers-page-header {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 0 0 28px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.servers-page-header-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.servers-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+.servers-breadcrumb strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.servers-page-title {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+}
+
+.servers-page-subtitle {
+    margin: 10px 0 0;
+    max-width: 850px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.servers-page-action {
+    flex: 0 0 auto;
+    padding-top: 8px;
+}
+
+.servers-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #12b8b0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.servers-add-button:hover {
+    background: #0fa59e;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.servers-add-button:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   INVENTORY CONTAINER
+   ========================================================= */
+
+.servers-inventory {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d8e2ee;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.servers-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d8e2ee;
+    background: #ffffff;
+}
+
+.servers-search {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.servers-search input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 16px 0 44px;
+    border: 1px solid #ccd9e7;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.servers-search input::placeholder {
+    color: #94a3b8;
+}
+
+.servers-search input:focus {
+    border-color: #12b8b0;
+    box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.1);
+}
+
+.servers-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.servers-status-filter {
+    flex: 0 0 190px;
+    width: 190px;
+    height: 48px;
+    padding: 0 38px 0 14px;
+    border: 1px solid #ccd9e7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+}
+
+.servers-status-filter:focus {
+    border-color: #12b8b0;
+    box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.1);
+}
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.servers-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    border-bottom: 1px solid #d8e2ee;
+}
+
+.servers-stat {
+    position: relative;
+    min-width: 0;
+    min-height: 104px;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-right: 1px solid #d8e2ee;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.servers-stat:last-child {
+    border-right: 0;
+}
+
+.servers-stat:hover {
+    background: #f8fafc;
+}
+
+.servers-stat.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: #12b8b0;
+}
+
+.servers-stat-label {
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.servers-stat-value {
+    color: #0f172a;
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.servers-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.servers-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.servers-table thead {
+    background: #f8fafc;
+}
+
+.servers-table th {
+    height: 52px;
+    padding: 0 18px;
+    border-bottom: 1px solid #d8e2ee;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+.servers-table td {
+    padding: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.servers-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.servers-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.servers-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================================
+   SERVER IDENTITY
+   ========================================================= */
+
+.server-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 210px;
+}
+
+.server-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #e7f8f7;
+    color: #12a9a2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.server-name {
+    color: #0f172a;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.server-subname {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.server-hardware {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.server-hardware-vendor {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.server-hardware-model {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.server-mono {
+    color: #334155;
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.server-status,
+.server-operational {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.server-status {
+    min-height: 28px;
+    padding: 0 11px;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    background: #f8fafc;
+    font-size: 11px;
+}
+
+.server-status.active {
+    border-color: #b7eadc;
+    background: #e7f8f1;
+    color: #087f68;
+}
+
+.server-status.maintenance {
+    border-color: #f1d9a6;
+    background: #fff7df;
+    color: #a16207;
+}
+
+.server-status.retired {
+    border-color: #dbe2ea;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.server-operational {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.server-operational.up {
+    color: #07866f;
+}
+
+.server-operational.down {
+    color: #dc2626;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.server-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.server-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #d6e1ec;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #54708d;
+    cursor: pointer;
+    font-size: 14px;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.server-action:hover {
+    border-color: #12b8b0;
+    background: #f0fbfa;
+    color: #087f79;
+}
+
+.server-action.delete:hover {
+    border-color: #efb4b4;
+    background: #fff5f5;
+    color: #dc2626;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.servers-empty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.servers-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #e7f8f7;
+    color: #12a9a2;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.servers-empty-title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.servers-empty-text {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.servers-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 48px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.servers-result-count {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLE — BALANCED COLUMN DISTRIBUTION
+   ========================================================= */
+
+.servers-table th:nth-child(1),
+.servers-table td:nth-child(1) {
+    width: 19%;
+}
+
+.servers-table th:nth-child(2),
+.servers-table td:nth-child(2) {
+    width: 18%;
+}
+
+.servers-table th:nth-child(3),
+.servers-table td:nth-child(3) {
+    width: 10%;
+}
+
+.servers-table th:nth-child(4),
+.servers-table td:nth-child(4) {
+    width: 12%;
+}
+
+.servers-table th:nth-child(5),
+.servers-table td:nth-child(5) {
+    width: 13%;
+}
+
+.servers-table th:nth-child(6),
+.servers-table td:nth-child(6) {
+    width: 9%;
+}
+
+.servers-table th:nth-child(7),
+.servers-table td:nth-child(7) {
+    width: 9%;
+}
+
+.servers-table th:nth-child(8),
+.servers-table td:nth-child(8) {
+    width: 10%;
+}
+
+/* Center the grouped content in the first two columns. */
+
+.servers-table td:nth-child(1) .server-identity {
+    width: 100%;
+    justify-content: center;
+}
+
+.servers-table td:nth-child(2) .server-hardware {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Keep long values from forcing the table wider. */
+
+.servers-table td:nth-child(1),
+.servers-table td:nth-child(2),
+.servers-table td:nth-child(4),
+.servers-table td:nth-child(5) {
+    overflow: hidden;
+}
+
+.servers-table td:nth-child(1) .server-name,
+.servers-table td:nth-child(2) .server-hardware-model {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Actions should sit directly under the ACTIONS heading. */
+
+.server-actions {
+    justify-content: center;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .servers-page {
+        padding: 28px 24px 40px;
+    }
+
+    .servers-page-header {
+        gap: 20px;
+    }
+
+    .servers-stat {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    .servers-page {
+        padding: 24px 16px 32px;
+    }
+
+    .servers-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .servers-page-action {
+        padding-top: 0;
+    }
+
+    .servers-add-button {
+        width: 100%;
+    }
+
+    .servers-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .servers-status-filter {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .servers-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .servers-stat:nth-child(2) {
+        border-right: 0;
+    }
+
+    .servers-stat:nth-child(1),
+    .servers-stat:nth-child(2) {
+        border-bottom: 1px solid #d8e2ee;
+    }
+}
+
+/* =========================================================
+   MODALS — PRESERVED FROM ORIGINAL
+   ========================================================= */
+
+/* =========================================================
+   ADD SERVER MODAL
+   ========================================================= */
+
+/* =========================================================
+   ADD SERVER MODAL
+   ========================================================= */
+
+dialog.server-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(900px, calc(100vw - 48px));
+    max-width: 900px;
+
+    height: min(820px, calc(100vh - 48px));
+    max-height: calc(100vh - 48px);
+
+    padding: 0;
+
+    border: 1px solid #dbe4ee;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+
+    color: #16324f;
+}
+
+dialog.server-modal::backdrop {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+}
+
+/* =========================================================
+   MODAL CONTENT
+   ========================================================= */
+
+.server-modal-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.server-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 24px 28px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    flex-shrink: 0;
+}
+
+.server-modal-eyebrow {
+    margin-bottom: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #58779b;
+}
+
+.server-modal-header h2 {
+    margin: 0;
+
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: #102a43;
+}
+
+.server-modal-header p {
+    margin: 6px 0 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: #6b84a1;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.server-modal-close {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #d5e0ec;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #16324f;
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.server-modal-close:hover {
+    background: #f5f8fb;
+    border-color: #c5d4e3;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.server-form {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 28px 24px;
+}
+
+/* =========================================================
+   FORM SECTIONS
+   ========================================================= */
+
+.server-form-section {
+    padding: 24px 0;
+
+    border-bottom: 1px solid #e5ebf2;
+}
+
+.server-form-section:last-of-type {
+    border-bottom: none;
+}
+
+.server-form-section-title {
+    margin-bottom: 18px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: #58779b;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.server-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 16px 20px;
+}
+
+.server-form-field {
+    min-width: 0;
+}
+
+.server-form-field.full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.server-form-field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #385675;
+}
+
+.server-form-field label span {
+    color: #0faaa8;
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.server-form-field input,
+.server-form-field select,
+.server-form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid #cfdae7;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #16324f;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.server-form-field input,
+.server-form-field select {
+    height: 42px;
+
+    padding: 0 12px;
+}
+
+.server-form-field textarea {
+    min-height: 86px;
+
+    padding: 11px 12px;
+
+    resize: vertical;
+}
+
+.server-form-field input::placeholder,
+.server-form-field textarea::placeholder {
+    color: #9aacc0;
+}
+
+.server-form-field input:focus,
+.server-form-field select:focus,
+.server-form-field textarea:focus {
+    border-color: #16b8b4;
+
+    box-shadow: 0 0 0 3px rgba(22, 184, 180, 0.1);
+}
+
+/* =========================================================
+   FORM FOOTER
+   ========================================================= */
+
+.server-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 22px;
+}
+
+.server-form-cancel,
+.server-form-submit {
+    height: 40px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.server-form-cancel {
+    border: 1px solid #d4dfeb;
+
+    background: #ffffff;
+
+    color: #36536f;
+}
+
+.server-form-cancel:hover {
+    background: #f5f8fb;
+}
+
+.server-form-submit {
+    border: 1px solid #10aaa7;
+
+    background: #10aaa7;
+
+    color: #ffffff;
+}
+
+.server-form-submit:hover {
+    background: #0d9996;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    dialog.server-modal {
+        width: calc(100vw - 24px);
+        height: calc(100vh - 24px);
+        max-height: calc(100vh - 24px);
+
+        border-radius: 12px;
+    }
+
+    .server-modal-header {
+        padding: 20px;
+    }
+
+    .server-form {
+        padding: 0 20px 20px;
+    }
+
+    .server-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .server-form-field.full {
+        grid-column: auto;
+    }
+
+    .server-form-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .server-form-cancel,
+    .server-form-submit {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   MODAL RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .server-modal {
+        width: calc(100vw - 24px);
+        max-height: 94vh;
+        border-radius: 12px;
+    }
+
+    .server-modal-content {
+        max-height: 94vh;
+    }
+
+    .server-modal-header {
+        padding: 22px;
+    }
+
+    .server-form {
+        padding: 0 22px 22px;
+    }
+
+    .server-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .server-form-field.full {
+        grid-column: auto;
+    }
+
+    .server-form-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .server-form-cancel,
+    .server-form-submit {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SERVER VIEW MODAL
+   ========================================================= */
+
+.server-view-modal {
+    width: min(900px, calc(100vw - 40px));
+    max-width: 900px;
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.server-view-modal::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.server-view-modal .server-modal-content {
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.server-view-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px;
+}
+
+.server-view-section {
+    padding: 0 0 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.server-view-section:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.server-view-section-title {
+    margin-bottom: 18px;
+    color: #476887;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.server-view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 36px;
+}
+
+.server-view-item {
+    min-width: 0;
+}
+
+.server-view-item span,
+.server-view-text span {
+    display: block;
+    margin-bottom: 6px;
+    color: #7187a0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.server-view-item strong {
+    display: block;
+    color: #102a43;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.server-view-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.server-view-text p {
+    margin: 0;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid #d9e3ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334e68;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.server-view-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 16px 32px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .server-view-modal {
+        width: calc(100vw - 20px);
+        max-height: 94vh;
+    }
+
+    .server-view-body {
+        padding: 22px;
+    }
+
+    .server-view-grid,
+    .server-view-text {
+        grid-template-columns: 1fr;
+    }
+
+    .server-view-footer {
+        padding: 14px 22px;
+    }
+}
+
+/* =========================================================
+
+/* ============================================================
+   FINAL VMS MASTER TEMPLATE OVERRIDE — SERVERS LIST PAGE
+   VMS CSS is the immutable master. Modal styles above remain intact.
+   ============================================================ */
+
+/* PAGE */
+.servers-page {
+    width: 100%;
+    padding: 36px 30px 45px !important;
+    box-sizing: border-box;
+}
+
+/* ONE CONTINUOUS INVENTORY CARD */
+.servers-inventory {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 10px !important;
+    background: #ffffff;
+}
+
+/* TOOLBAR */
+.servers-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 250px !important;
+    gap: 16px !important;
+    align-items: center;
+    padding: 20px 22px !important;
+    border-bottom: 1px solid #d5e0eb !important;
+    box-sizing: border-box;
+}
+
+.servers-search input,
+.servers-status-filter {
+    height: 48px !important;
+    box-sizing: border-box;
+    border: 1px solid #cddceb !important;
+    border-radius: 9px !important;
+}
+
+.servers-search input {
+    padding: 0 16px 0 44px !important;
+}
+
+.servers-status-filter {
+    width: 100% !important;
+    flex: none !important;
+    padding: 0 38px 0 16px !important;
+}
+
+/* STATS — exact VMS geometry */
+.servers-statistics {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100%;
+    border-bottom: 1px solid #d5e0eb !important;
+}
+
+.servers-stat {
+    min-width: 0;
+    min-height: 110px !important;
+    height: 110px;
+    padding: 24px 26px !important;
+    box-sizing: border-box;
+    border-right: 1px solid #d5e0eb !important;
+}
+
+.servers-stat-label {
+    margin-bottom: 12px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+}
+
+.servers-stat-value {
+    font-size: 31px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+}
+
+/* VMS-style active underline */
+.servers-stat.active::after {
+    height: 3px !important;
+    bottom: -1px !important;
+}
+
+/* TABLE */
+.servers-table-wrapper {
+    width: 100%;
+    overflow-x: hidden !important;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
+
+.servers-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+
+.servers-table th {
+    height: 56px !important;
+    padding: 0 22px !important;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+}
+
+.servers-table td {
+    height: 92px !important;
+    padding: 16px 22px !important;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e0e7ef !important;
+    font-size: 14px !important;
+}
+
+.servers-table tbody tr:last-child td {
+    border-bottom: 1px solid #e0e7ef !important;
+}
+
+/* BALANCED 8-COLUMN SERVER TABLE */
+.servers-table th:nth-child(1),
+.servers-table td:nth-child(1) {
+    width: 8%;
+    text-align: center;
+}
+.servers-table th:nth-child(2),
+.servers-table td:nth-child(2) {
+    width: 7%;
+    text-align: center;
+}
+.servers-table th:nth-child(3),
+.servers-table td:nth-child(3) {
+    width: 5%;
+    text-align: center;
+}
+.servers-table th:nth-child(4),
+.servers-table td:nth-child(4) {
+    width: 5%;
+    text-align: center;
+}
+.servers-table th:nth-child(5),
+.servers-table td:nth-child(5) {
+    width: 5%;
+    text-align: center;
+}
+.servers-table th:nth-child(6),
+.servers-table td:nth-child(6) {
+    width: 5%;
+    text-align: center;
+}
+.servers-table th:nth-child(7),
+.servers-table td:nth-child(7) {
+    width: 5%;
+    text-align: center;
+}
+.servers-table th:nth-child(8),
+.servers-table td:nth-child(8) {
+    width: 11%;
+    text-align: center;
+}
+
+/* Preserve readable server content inside fixed columns */
+.servers-table td:nth-child(1),
+.servers-table td:nth-child(2),
+.servers-table td:nth-child(4),
+.servers-table td:nth-child(5) {
+    overflow: hidden;
+}
+
+.server-identity {
+    min-width: 0 !important;
+    width: 100%;
+}
+
+.server-name,
+.server-hardware-model,
+.server-subname {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.server-name {
+    white-space: nowrap;
+}
+
+.server-hardware {
+    min-width: 0;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.server-hardware-vendor,
+.server-hardware-model {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* STATUS — VMS size */
+.server-status {
+    min-width: 88px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+}
+
+/* ACTIONS — VMS soft-button size */
+.server-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.server-action,
+.servers-table .action-btn.danger {
+    flex: 0 0 76px;
+    width: 76px !important;
+    min-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+/* Convert the existing icon-only buttons into VMS-style labels
+   without changing the Blade/JS structure. */
+.servers-table .server-action {
+    font-size: 0 !important;
+}
+
+.servers-table .server-action::after {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.servers-table .server-action:nth-child(1)::after {
+    content: "View";
+}
+.servers-table .server-action:nth-child(2)::after {
+    content: "Edit";
+}
+.servers-table .action-btn.danger::after {
+    content: "Delete";
+}
+
+.servers-table .server-action:not(.delete):hover {
+    border-color: #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.servers-table .action-btn.danger {
+    border-color: #e8baba !important;
+    background: #fff7f7 !important;
+    color: #b33a3a !important;
+}
+
+.servers-table .action-btn.danger:hover {
+    border-color: #d99a9a !important;
+    background: #ffeded !important;
+    color: #a52f2f !important;
+}
+
+/* FOOTER — exact VMS height */
+.servers-footer {
+    min-height: 62px !important;
+    height: 62px !important;
+    padding: 0 22px !important;
+    box-sizing: border-box;
+    border-top: 0 !important;
+}
+
+.servers-result-count {
+    font-size: 12px !important;
+}
+
+/* DESKTOP: no horizontal scrollbar */
+@media (min-width: 1001px) {
+    .servers-table-wrapper {
+        overflow-x: hidden !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — SERVER LIST — FINAL VISUAL STANDARD
+   CSS ONLY — HTML / Blade / JS selectors preserved.
+   Visual reference: Equipment / VMS master.
+   ============================================================ */
+
+/* Inventory card */
+.servers-inventory {
+    border: 1px solid #d5e0eb !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+}
+
+/* Toolbar */
+.servers-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 250px !important;
+    gap: 16px !important;
+    align-items: center;
+    padding: 20px 22px !important;
+    border-bottom: 1px solid #d5e0eb !important;
+    background: #fff !important;
+}
+
+.servers-search input,
+.servers-status-filter {
+    height: 48px !important;
+    border: 1px solid #cddceb !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+}
+
+.servers-search input {
+    padding: 0 16px 0 44px !important;
+}
+
+.servers-status-filter {
+    width: 100% !important;
+    padding: 0 38px 0 16px !important;
+}
+
+/* Statistics */
+.servers-statistics {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    border-bottom: 1px solid #d5e0eb !important;
+}
+
+.servers-stat {
+    min-height: 110px !important;
+    height: 110px !important;
+    padding: 24px 26px !important;
+    border-right: 1px solid #d5e0eb !important;
+    background: #fff !important;
+}
+
+.servers-stat-label {
+    margin-bottom: 12px !important;
+    color: #58779b !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+}
+
+.servers-stat-value {
+    color: #102a43 !important;
+    font-size: 31px !important;
+    font-weight: 700 !important;
+}
+
+.servers-stat.active::after {
+    height: 3px !important;
+    bottom: -1px !important;
+    background: #12b8b4 !important;
+}
+
+/* Table geometry */
+.servers-table-wrapper {
+    overflow-x: hidden !important;
+}
+
+.servers-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.servers-table thead {
+    background: #f7f9fc !important;
+}
+
+.servers-table th {
+    height: 56px !important;
+    padding: 0 18px !important;
+    border-bottom: 1px solid #d5e0eb !important;
+    color: #58779b !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-align: center !important;
+}
+
+.servers-table td {
+    height: 100px !important;
+    padding: 16px 18px !important;
+    border-bottom: 1px solid #e0e7ef !important;
+    color: #16324f !important;
+    font-size: 14px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.servers-table tbody tr:hover {
+    background: #fbfdff !important;
+}
+
+/* Eight columns — sized to leave enough room for 3 action buttons */
+.servers-table th:nth-child(1),
+.servers-table td:nth-child(1) {
+    width: 11% !important;
+}
+.servers-table th:nth-child(2),
+.servers-table td:nth-child(2) {
+    width: 13% !important;
+}
+.servers-table th:nth-child(3),
+.servers-table td:nth-child(3) {
+    width: 10% !important;
+}
+.servers-table th:nth-child(4),
+.servers-table td:nth-child(4) {
+    width: 8% !important;
+}
+.servers-table th:nth-child(5),
+.servers-table td:nth-child(5) {
+    width: 9% !important;
+}
+.servers-table th:nth-child(6),
+.servers-table td:nth-child(6) {
+    width: 8% !important;
+}
+.servers-table th:nth-child(7),
+.servers-table td:nth-child(7) {
+    width: 7% !important;
+}
+.servers-table th:nth-child(8),
+.servers-table td:nth-child(8) {
+    width: 18% !important;
+}
+
+/* Asset cell — clean Equipment-like stacked content */
+.server-identity {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.server-icon {
+    display: none !important;
+}
+
+.server-name {
+    color: #102a43 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.server-subname {
+    margin-top: 4px !important;
+    color: #7187a0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+/* Vendor / model stacked like Equipment */
+.server-hardware {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.server-hardware-vendor {
+    color: #16324f !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+.server-hardware-model {
+    color: #7187a0 !important;
+    font-size: 12px !important;
+}
+
+.server-hardware + .server-subname {
+    margin-top: 5px !important;
+    color: #7187a0 !important;
+    font-size: 11px !important;
+}
+
+.server-mono {
+    color: #334e68 !important;
+    font-family:
+        "IBM Plex Mono", "SFMono-Regular", Consolas, monospace !important;
+    font-size: 12px !important;
+}
+
+/* Status */
+.server-status {
+    min-width: 88px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
+    box-sizing: border-box;
+    font-size: 11px !important;
+}
+
+.server-status.active {
+    border-color: #9edfdc !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.server-status.maintenance {
+    border-color: #f0d08e !important;
+    background: #fff6df !important;
+    color: #a16207 !important;
+}
+
+.server-status.retired {
+    border-color: #cbd5e1 !important;
+    background: #f4f6f8 !important;
+    color: #64748b !important;
+}
+
+.server-operational {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* Actions — exact soft-button treatment */
+.server-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+.server-action,
+.servers-table .action-btn.danger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 15px !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* Existing HTML contains icons; visually replace them with template labels. */
+.servers-table .server-action {
+    font-size: 0 !important;
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.servers-table .server-action::after {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.servers-table .server-action[data-action="view"]::after {
+    content: "View";
+}
+
+.servers-table .server-action[data-action="edit"]::after {
+    content: "Edit";
+}
+
+.servers-table .server-action[data-action="view"]:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+.servers-table .server-action[data-action="edit"] {
+    border-color: #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.servers-table .server-action[data-action="edit"]:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+.servers-table .action-btn.danger {
+    border: 1px solid #e5bcbc !important;
+    background: #fff5f5 !important;
+    color: #b33b3b !important;
+    font-size: 0 !important;
+}
+
+.servers-table .action-btn.danger::after {
+    content: "Delete";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.servers-table .action-btn.danger:hover {
+    border-color: #d88f8f !important;
+    background: #ffeaea !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+.server-action:active,
+.servers-table .action-btn.danger:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* Footer */
+.servers-footer {
+    min-height: 62px !important;
+    height: 62px !important;
+    padding: 0 22px !important;
+    border-top: 0 !important;
+    background: #fff !important;
+}
+
+.servers-result-count {
+    color: #64748b !important;
+    font-size: 12px !important;
+}
+
+/* Keep modal / form responsive behavior intact */
+@media (max-width: 760px) {
+    .servers-toolbar {
+        grid-template-columns: 1fr !important;
+    }
+
+    .servers-status-filter {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .servers-table-wrapper {
+        overflow-x: auto !important;
+    }
+
+    .servers-table {
+        min-width: 1050px !important;
+    }
+}
+
+/* =========================================================
+   SERVER DELETE BUTTON
+   ========================================================= */
+
+.server-action-delete {
+    min-width: 76px;
+    height: 54px;
+
+    padding: 0 18px;
+
+    border: 1px solid #f0a3a3;
+    border-radius: 10px;
+
+    background: #fff7f7;
+    color: #b42318;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.server-action-delete:hover {
+    background: #fff1f1;
+    border-color: #e87c7c;
+    color: #a61b1b;
+}
+
+.server-action-delete:active {
+    background: #ffe8e8;
+}
+
+/* =========================================================
+   DELETE SERVER MODAL
+   ========================================================= */
+
+.server-delete-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+}
+
+.server-delete-modal.is-open {
+    display: flex;
+}
+
+/* Overlay */
+
+.server-delete-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(7, 20, 38, 0.58);
+
+    backdrop-filter: blur(3px);
+}
+
+/* Dialog */
+
+.server-delete-dialog {
+    position: relative;
+
+    width: min(520px, 100%);
+
+    background: #ffffff;
+
+    border: 1px solid #d9e2ee;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 24px 70px rgba(15, 34, 58, 0.22),
+        0 8px 24px rgba(15, 34, 58, 0.1);
+
+    overflow: hidden;
+
+    z-index: 1;
+
+    animation: serverDeleteModalIn 0.18s ease-out;
+}
+
+@keyframes serverDeleteModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   DELETE HEADER
+   ========================================================= */
+
+.server-delete-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 26px 28px 22px;
+
+    border-bottom: 1px solid #e1e8f0;
+}
+
+.server-delete-eyebrow {
+    margin-bottom: 7px;
+
+    color: #5c7898;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.server-delete-header h2 {
+    margin: 0;
+
+    color: #071a35;
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.server-delete-header p {
+    margin: 7px 0 0;
+
+    color: #72849a;
+
+    font-size: 13px;
+}
+
+/* Close */
+
+.server-delete-close {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-left: 20px;
+
+    border: 1px solid #cfdeed;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #526b86;
+
+    font-size: 25px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.server-delete-close:hover {
+    background: #f5f8fb;
+    border-color: #b8cadd;
+    color: #071a35;
+}
+
+/* =========================================================
+   DELETE CONTENT
+   ========================================================= */
+
+.server-delete-content {
+    display: flex;
+
+    gap: 17px;
+
+    padding: 28px;
+}
+
+.server-delete-warning-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 1px solid #f0aaaa;
+    border-radius: 50%;
+
+    background: #fff3f3;
+    color: #c62828;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.server-delete-content h3 {
+    margin: 1px 0 7px;
+
+    color: #10243f;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.server-delete-content h3 span {
+    color: #b42318;
+}
+
+.server-delete-content p {
+    margin: 0;
+
+    color: #6f8197;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   DELETE FOOTER
+   ========================================================= */
+
+.server-delete-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 18px 28px;
+
+    border-top: 1px solid #e1e8f0;
+
+    background: #fbfcfe;
+}
+
+.server-delete-footer form {
+    margin: 0;
+}
+
+/* Cancel */
+
+.server-delete-cancel {
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cfdeed;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #183452;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.server-delete-cancel:hover {
+    background: #f4f7fa;
+    border-color: #b8cadd;
+}
+
+/* Confirm */
+
+.server-delete-confirm {
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #e67b7b;
+    border-radius: 9px;
+
+    background: #fff1f1;
+    color: #b42318;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.server-delete-confirm:hover {
+    background: #ffe3e3;
+    border-color: #d95f5f;
+    color: #981b1b;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .server-delete-modal {
+        padding: 16px;
+    }
+
+    .server-delete-header {
+        padding: 22px;
+    }
+
+    .server-delete-content {
+        padding: 22px;
+    }
+
+    .server-delete-footer {
+        padding: 16px 22px;
+    }
+
+    .server-delete-dialog {
+        border-radius: 14px;
+    }
+}
+
+.servers-table .server-action[data-action="delete"]::after {
+    content: "Delete";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.servers-table .server-action[data-action="delete"] {
+    border: 1px solid #e5bcbc !important;
+    background: #fff5f5 !important;
+    color: #b33b3b !important;
+}
+
+.servers-table .server-action[data-action="delete"]:hover {
+    border-color: #d88f8f !important;
+    background: #ffeaea !important;
+    color: #9f2f2f !important;
+}

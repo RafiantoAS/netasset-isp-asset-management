@@ -1,0 +1,7672 @@
+/* =========================================================
+   NETASSET — DASHBOARD
+   Enterprise ISP Asset Management Dashboard
+========================================================= */
+
+/* =========================================================
+   ROOT / PAGE
+========================================================= */
+
+.dashboard-page {
+    width: 100%;
+    min-height: calc(100vh - 78px);
+
+    padding: 22px 28px 30px;
+
+    background: #f5f8fc;
+    color: #173b61;
+
+    box-sizing: border-box;
+}
+
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DASHBOARD HEADER
+========================================================= */
+
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.dashboard-header-copy {
+    min-width: 0;
+}
+
+.dashboard-eyebrow {
+    color: #527292;
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+.dashboard-header-copy p {
+    margin: 5px 0 0;
+
+    color: #173b61;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dashboard-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    color: #5d7894;
+    font-size: 10px;
+}
+
+.dashboard-date-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    color: #1677db;
+    font-size: 13px;
+}
+
+.dashboard-date strong {
+    display: block;
+
+    color: #173b61;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dashboard-date span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #7890a8;
+    font-size: 9px;
+}
+
+/* =========================================================
+   KPI CARDS
+========================================================= */
+
+.dashboard-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.dashboard-kpi-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 94px;
+
+    padding: 15px 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce7f2;
+    border-radius: 9px;
+
+    box-shadow: 0 1px 3px rgba(15, 42, 67, 0.035);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.dashboard-kpi-card:hover {
+    transform: translateY(-1px);
+
+    border-color: #cdddeb;
+
+    box-shadow: 0 4px 12px rgba(23, 59, 97, 0.07);
+}
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    margin-right: 13px;
+
+    border-radius: 9px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.kpi-total .kpi-icon {
+    background: #eaf4ff;
+    color: #1976e8;
+}
+
+.kpi-active .kpi-icon {
+    background: #e8faf3;
+    color: #16b87f;
+}
+
+.kpi-maintenance .kpi-icon {
+    background: #fff5df;
+    color: #f0a51a;
+}
+
+.kpi-retired .kpi-icon {
+    background: #fff0f1;
+    color: #ef4d59;
+}
+
+.kpi-content {
+    min-width: 0;
+}
+
+.kpi-label {
+    display: block;
+
+    color: #496784;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.kpi-value-row {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.kpi-value-row strong {
+    color: #102a43;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.05;
+}
+
+.kpi-trend {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 2px 5px;
+
+    border-radius: 4px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.kpi-trend.positive {
+    background: #e8faf3;
+    color: #0aa875;
+}
+
+.kpi-trend.negative {
+    background: #fff0f1;
+    color: #ef4d59;
+}
+
+.kpi-content small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #7890a8;
+    font-size: 9px;
+}
+
+/* =========================================================
+   GENERIC CARD
+========================================================= */
+
+.dashboard-card {
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #dce7f2;
+    border-radius: 9px;
+
+    box-shadow: 0 1px 3px rgba(15, 42, 67, 0.025);
+
+    overflow: hidden;
+}
+
+.dashboard-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 14px 17px 10px;
+}
+
+.dashboard-card-header h2 {
+    margin: 0;
+
+    color: #173b61;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.dashboard-card-header span:not(.health-indicator) {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #7b91a8;
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   CARD ACTION / VIEW ALL
+========================================================= */
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    padding: 4px 7px;
+
+    color: #1677db;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.view-all:hover {
+    color: #0d62b9;
+
+    background: #f1f7fd;
+
+    border-radius: 5px;
+}
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.dashboard-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    padding: 5px 8px;
+
+    background: #f7fbff;
+
+    border: 1px solid #d9e7f5;
+    border-radius: 5px;
+
+    color: #426582;
+
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.dashboard-select:hover {
+    background: #edf6ff;
+    border-color: #bdd9f3;
+}
+
+.dashboard-select span {
+    margin: 0 !important;
+
+    color: #6f89a1 !important;
+
+    font-size: 10px !important;
+}
+
+/* =========================================================
+   ANALYTICS GRID
+========================================================= */
+
+.dashboard-chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(225px, 0.65fr);
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+/* =========================================================
+   DONUT CHART
+========================================================= */
+
+.distribution-content {
+    display: grid;
+
+    grid-template-columns: 150px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-height: 175px;
+
+    padding: 0 17px 16px;
+}
+
+.dashboard-donut {
+    position: relative;
+
+    width: 140px;
+    height: 140px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 0 0 1px rgba(210, 224, 238, 0.8),
+        0 8px 18px rgba(23, 59, 97, 0.1);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-donut:hover {
+    transform: scale(1.035);
+
+    box-shadow:
+        0 0 0 1px rgba(25, 118, 232, 0.18),
+        0 10px 24px rgba(23, 59, 97, 0.14);
+}
+
+/* =========================================================
+   ASSET DISTRIBUTION DONUT
+========================================================= */
+
+.asset-donut {
+    background: conic-gradient(
+        #1976e8 0 var(--router),
+        #25a9df var(--router) calc(var(--router) + var(--switch)),
+        #7657d9 calc(var(--router) + var(--switch))
+            calc(var(--router) + var(--switch) + var(--server)),
+        #18b889 calc(var(--router) + var(--switch) + var(--server))
+            calc(var(--router) + var(--switch) + var(--server) + var(--olt)),
+        #f2a51a calc(var(--router) + var(--switch) + var(--server) + var(--olt))
+            calc(
+                var(--router) + var(--switch) + var(--server) + var(--olt) +
+                    var(--equipment)
+            ),
+        #ef5350
+            calc(
+                var(--router) + var(--switch) + var(--server) + var(--olt) +
+                    var(--equipment)
+            )
+            100%
+    );
+}
+
+/* =========================================================
+   LIFECYCLE DONUT
+========================================================= */
+
+.lifecycle-donut {
+    background: conic-gradient(
+        #16b87f 0 var(--active),
+        #f2b233 var(--active) calc(var(--active) + var(--maintenance)),
+        #ef4d59 calc(var(--active) + var(--maintenance)) 100%
+    );
+}
+
+/* =========================================================
+   DONUT CENTER
+========================================================= */
+
+.dashboard-donut::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 28px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 1px #edf2f7,
+        0 3px 8px rgba(23, 59, 97, 0.06);
+}
+
+.donut-center {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.donut-center strong {
+    color: #173b61;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.1;
+}
+
+.donut-center span {
+    margin-top: 3px;
+
+    color: #7890a8;
+
+    font-size: 9px;
+}
+
+/* =========================================================
+   LEGEND
+========================================================= */
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.legend-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        32px
+        40px;
+
+    align-items: center;
+
+    gap: 7px;
+
+    min-height: 19px;
+}
+
+.legend-name {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 7px;
+
+    color: #496784;
+
+    font-size: 10px;
+}
+
+.legend-name > span:last-child {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.legend-row strong {
+    color: #173b61;
+
+    font-size: 10px;
+
+    text-align: right;
+}
+
+.legend-row small {
+    color: #7c91a8;
+
+    font-size: 9px;
+
+    text-align: right;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 2px;
+
+    background: #9ab1c8;
+}
+
+.legend-dot.router {
+    background: #1976e8;
+}
+
+.legend-dot.switch {
+    background: #25a9df;
+}
+
+.legend-dot.server {
+    background: #7657d9;
+}
+
+.legend-dot.olt {
+    background: #18b889;
+}
+
+.legend-dot.equipment {
+    background: #f2a51a;
+}
+
+.legend-dot.rack {
+    background: #ef5350;
+}
+
+.legend-dot.active {
+    background: #16b87f;
+}
+
+.legend-dot.maintenance {
+    background: #f2b233;
+}
+
+.legend-dot.retired {
+    background: #ef4d59;
+}
+
+.legend-dot.unassigned {
+    background: #c9d0d8;
+}
+
+/* =========================================================
+   SYSTEM HEALTH
+========================================================= */
+
+.health-indicator {
+    width: 9px !important;
+    height: 9px !important;
+
+    margin-top: 4px !important;
+
+    border-radius: 50%;
+
+    background: #16b87f;
+
+    box-shadow: 0 0 0 3px #e8faf3;
+}
+
+.health-list {
+    display: flex;
+    flex-direction: column;
+
+    padding: 2px 17px 14px;
+}
+
+.health-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    min-height: 31px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.health-row:last-child {
+    border-bottom: 0;
+}
+
+.health-name {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    color: #395a79;
+
+    font-size: 10px;
+}
+
+.health-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 13px;
+    height: 13px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e8faf3;
+    color: #0aa875;
+
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.health-status {
+    flex-shrink: 0;
+
+    padding: 3px 6px;
+
+    border-radius: 4px;
+
+    background: #e8faf3;
+
+    color: #0b9d6c;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESOURCE GRID
+========================================================= */
+
+.resource-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+.resource-card {
+    padding-bottom: 12px;
+}
+
+.resource-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 13px 14px 10px;
+}
+
+.resource-title {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.resource-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+.resource-icon.physical {
+    background: #eaf4ff;
+    color: #1976e8;
+}
+
+.resource-icon.network {
+    background: #e8f8ff;
+    color: #1599d0;
+}
+
+.resource-icon.virtual {
+    background: #f1ebff;
+    color: #8255df;
+}
+
+.resource-title h2 {
+    margin: 0;
+
+    color: #173b61;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.resource-title span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #7890a8;
+
+    font-size: 9px;
+}
+
+/* =========================================================
+   RESOURCE ITEMS
+========================================================= */
+
+.resource-items {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+
+    padding: 0 10px;
+}
+
+.resource-item {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 68px;
+
+    padding: 7px 4px;
+
+    background: #f8fbff;
+
+    border: 1px solid #e2edf7;
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.resource-item:hover {
+    background: #f1f8ff;
+
+    border-color: #c5ddf2;
+
+    transform: translateY(-1px);
+}
+
+.resource-item:hover .resource-item-name {
+    color: #1677db;
+}
+
+.resource-item:hover strong {
+    color: #1677db;
+}
+
+.resource-item:hover .resource-item-name {
+    color: #1677db;
+}
+
+.resource-item:hover strong {
+    color: #1677db;
+}
+
+.resource-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 19px;
+
+    margin-bottom: 3px;
+
+    color: #1677db;
+
+    font-size: 13px;
+}
+
+.resource-item-name {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #4c6a87;
+
+    font-size: 8px;
+
+    text-align: center;
+}
+
+.resource-item strong {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #173b61;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   OPERATIONAL GRID
+========================================================= */
+
+.dashboard-three-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+/* =========================================================
+   IP POOL UTILIZATION
+========================================================= */
+
+.utilization-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 3px 17px 16px;
+}
+
+.utilization-row {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.utilization-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: #496784;
+
+    font-size: 10px;
+}
+
+.utilization-label strong {
+    color: #5d7894;
+
+    font-size: 9px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+
+    overflow: hidden;
+
+    background: #e8eef5;
+
+    border-radius: 999px;
+}
+
+.progress-fill {
+    height: 100%;
+
+    min-width: 2px;
+
+    border-radius: inherit;
+
+    background: #20b99a;
+
+    transition: width 0.25s ease;
+}
+
+.progress-fill.normal {
+    background: #20b99a;
+}
+
+.progress-fill.warning {
+    background: #f7b733;
+}
+
+.progress-fill.danger {
+    background: #ef5350;
+}
+
+/* =========================================================
+   OPERATIONAL ATTENTION
+========================================================= */
+
+.attention-list {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 17px 14px;
+}
+
+.attention-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 31px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.attention-row:last-child {
+    border-bottom: 0;
+}
+
+.attention-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 15px;
+
+    flex-shrink: 0;
+
+    color: #f2a900;
+
+    font-size: 11px;
+}
+
+.attention-label {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #466581;
+
+    font-size: 10px;
+}
+
+.attention-row strong {
+    min-width: 20px;
+
+    padding: 3px 5px;
+
+    border-radius: 5px;
+
+    background: #fff1f2;
+
+    color: #ed4d58;
+
+    font-size: 9px;
+
+    text-align: center;
+}
+
+/* =========================================================
+   LOCATION OVERVIEW
+========================================================= */
+
+.location-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    padding: 3px 17px 16px;
+}
+
+.location-row {
+    display: grid;
+
+    grid-template-columns: 82px minmax(0, 1fr) 36px;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.location-label {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+}
+
+.location-label span {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #496784;
+
+    font-size: 10px;
+}
+
+.location-label strong {
+    display: none;
+}
+
+.location-progress {
+    height: 6px;
+
+    overflow: hidden;
+
+    background: #e8eef5;
+
+    border-radius: 999px;
+}
+
+.location-progress > div {
+    height: 100%;
+
+    min-width: 2px;
+
+    border-radius: inherit;
+
+    background: #16b8aa;
+}
+
+.location-row small {
+    color: #647e99;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    text-align: right;
+}
+
+/* =========================================================
+   PROVIDER DISTRIBUTION
+========================================================= */
+
+.provider-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    padding: 3px 17px 16px;
+}
+
+.provider-row {
+    display: grid;
+
+    grid-template-columns:
+        68px
+        minmax(0, 1fr)
+        28px
+        36px;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.provider-name {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #496784;
+
+    font-size: 10px;
+}
+
+.provider-bar {
+    height: 7px;
+
+    overflow: hidden;
+
+    background: #e8eef5;
+
+    border-radius: 999px;
+}
+
+.provider-bar > div {
+    height: 100%;
+
+    min-width: 2px;
+
+    border-radius: inherit;
+
+    background: #239fe0;
+}
+
+.provider-row strong {
+    color: #173b61;
+
+    font-size: 9px;
+
+    text-align: right;
+}
+
+.provider-row small {
+    color: #7c91a8;
+
+    font-size: 8px;
+
+    text-align: right;
+}
+
+/* =========================================================
+   ASSIGNMENT OVERVIEW
+========================================================= */
+
+.assignment-content {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+.assignment-donut {
+    background: conic-gradient(
+        #16b87f 0 var(--assigned),
+        #c9d0d8 var(--assigned) 100%
+    );
+
+    width: 110px;
+    height: 110px;
+}
+
+.assignment-donut::after {
+    inset: 23px;
+}
+
+.assignment-donut .donut-center strong {
+    font-size: 16px;
+}
+
+.assignment-donut .donut-center span {
+    font-size: 8px;
+}
+
+.assignment-content .chart-legend {
+    gap: 10px;
+}
+
+/* =========================================================
+   NETWORK TOPOLOGY
+========================================================= */
+
+.topology-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+
+    padding: 3px 12px 0;
+}
+
+.topology-stat {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 68px;
+
+    padding: 8px 4px;
+
+    text-align: center;
+
+    background: #f7fbff;
+
+    border: 1px solid #e2edf7;
+    border-radius: 6px;
+}
+
+.topology-stat span {
+    color: #58728e;
+
+    font-size: 8px;
+}
+
+.topology-stat strong {
+    margin-top: 4px;
+
+    color: #173b61;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.topology-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: calc(100% - 24px);
+
+    margin: 9px 12px 13px;
+
+    padding: 9px;
+
+    background: #dcecff;
+
+    border-radius: 6px;
+
+    color: #1473d5;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.topology-button:hover {
+    background: #cfe5ff;
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   RECENT ACTIVITY
+========================================================= */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 17px 14px;
+}
+
+.activity-row {
+    display: grid;
+
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 34px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.activity-row:last-child {
+    border-bottom: 0;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    color: #18aee3;
+
+    font-size: 8px;
+}
+
+.activity-main {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.activity-main strong {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #395a79;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.activity-main span {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    margin-top: 1px;
+
+    color: #8498ad;
+
+    font-size: 8px;
+}
+
+.activity-row time {
+    color: #8498ad;
+
+    font-size: 8px;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   QUICK ACCESS
+========================================================= */
+
+.quick-access-grid {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 8px;
+
+    padding: 2px 17px 14px;
+}
+
+.quick-action {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 72px;
+
+    padding: 7px 4px;
+
+    border: 1px solid #dce7f2;
+
+    border-radius: 7px;
+
+    background: #f8fbff;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.quick-action:hover {
+    transform: translateY(-1px);
+
+    border-color: #bdd9f3;
+
+    box-shadow: 0 3px 8px rgba(23, 119, 219, 0.08);
+}
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    margin-bottom: 4px;
+
+    border-radius: 6px;
+
+    background: #eaf4ff;
+
+    color: #1677db;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.quick-action strong {
+    color: #173b61;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.quick-action small {
+    margin-top: 2px;
+
+    color: #7890a8;
+
+    font-size: 7px;
+
+    text-align: center;
+}
+
+.quick-asset .quick-action-icon {
+    background: #eaf4ff;
+    color: #1976e8;
+}
+
+.quick-ip .quick-action-icon {
+    background: #e8faf3;
+    color: #16b87f;
+}
+
+.quick-location .quick-action-icon {
+    background: #fff5df;
+    color: #ed9f18;
+}
+
+.quick-provider .quick-action-icon {
+    background: #f1ebff;
+    color: #8255df;
+}
+
+.quick-customer .quick-action-icon {
+    background: #fff0f1;
+    color: #ef4d59;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.dashboard-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 4px 3px 0;
+
+    color: #8a9bae;
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (max-width: 1400px) {
+    .dashboard-page {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .dashboard-chart-grid {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(210px, 0.62fr);
+    }
+
+    .distribution-content {
+        grid-template-columns: 130px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .dashboard-donut {
+        width: 125px;
+        height: 125px;
+    }
+
+    .dashboard-donut::after {
+        inset: 25px;
+    }
+
+    .assignment-donut {
+        width: 100px;
+        height: 100px;
+    }
+
+    .assignment-donut::after {
+        inset: 21px;
+    }
+}
+
+/* =========================================================
+   MEDIUM DESKTOP / TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+    .dashboard-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-chart-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .system-health-card {
+        grid-column: 1 / -1;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-three-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-access-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+    .dashboard-page {
+        padding: 18px 16px 25px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .dashboard-date {
+        align-self: flex-start;
+    }
+
+    .dashboard-chart-grid,
+    .dashboard-three-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .system-health-card {
+        grid-column: auto;
+    }
+
+    .resource-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .assignment-content {
+        grid-template-columns: 120px minmax(0, 1fr);
+    }
+
+    .quick-access-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .dashboard-page {
+        padding: 15px 12px 22px;
+    }
+
+    .dashboard-kpis {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-kpi-card {
+        min-height: 86px;
+    }
+
+    .dashboard-header-copy p {
+        font-size: 12px;
+    }
+
+    .distribution-content {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-donut {
+        width: 135px;
+        height: 135px;
+
+        margin-bottom: 5px;
+    }
+
+    .chart-legend {
+        width: 100%;
+    }
+
+    .resource-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .location-row {
+        grid-template-columns: 75px minmax(0, 1fr) 34px;
+    }
+
+    .provider-row {
+        grid-template-columns:
+            60px
+            minmax(0, 1fr)
+            25px
+            34px;
+    }
+
+    .assignment-content {
+        grid-template-columns: 1fr;
+    }
+
+    .assignment-donut {
+        margin-bottom: 5px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 4px;
+    }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+    .dashboard-kpi-card {
+        padding: 13px;
+    }
+
+    .kpi-icon {
+        width: 39px;
+        height: 39px;
+
+        margin-right: 10px;
+    }
+
+    .kpi-value-row strong {
+        font-size: 22px;
+    }
+
+    .resource-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-access-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topology-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topology-stat {
+        min-height: 52px;
+    }
+}
+
+/* =========================================================
+   NETASSET — PHASE 1
+   VISUAL FOUNDATION
+   Premium Enterprise Dashboard Foundation
+========================================================= */
+
+/* =========================================================
+   COLOR + SURFACE FOUNDATION
+========================================================= */
+
+.dashboard-page {
+    background: linear-gradient(180deg, #f7faff 0%, #f3f7fc 100%);
+
+    color: #102a43;
+}
+
+/* =========================================================
+   DASHBOARD HEADER REFINEMENT
+========================================================= */
+
+.dashboard-header {
+    margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+    color: #0b2545;
+    letter-spacing: -0.7px;
+}
+
+.dashboard-header-subtitle {
+    color: #4d6b89;
+}
+
+.dashboard-header-description {
+    color: #7188a0;
+}
+
+/* =========================================================
+   CARD FOUNDATION
+========================================================= */
+
+.dashboard-card,
+.dashboard-stat-card {
+    border: 1px solid #d9e5f1;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    box-shadow:
+        0 1px 2px rgba(15, 42, 67, 0.025),
+        0 4px 14px rgba(15, 42, 67, 0.025);
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* =========================================================
+   CARD HOVER
+========================================================= */
+
+.dashboard-card:hover,
+.dashboard-stat-card:hover {
+    border-color: #cbdceb;
+
+    box-shadow:
+        0 2px 4px rgba(15, 42, 67, 0.035),
+        0 8px 20px rgba(15, 42, 67, 0.045);
+}
+
+/* =========================================================
+   CARD HEADERS
+========================================================= */
+
+.dashboard-card-header {
+    position: relative;
+
+    padding: 17px 18px 12px;
+}
+
+.dashboard-card-title {
+    color: #12385f;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.15px;
+}
+
+.dashboard-card-subtitle {
+    color: #7890a8;
+}
+
+/* =========================================================
+   CARD TITLE ACCENT
+========================================================= */
+
+.dashboard-card-title-wrap {
+    position: relative;
+}
+
+.dashboard-card-title-wrap::before {
+    content: "";
+
+    position: absolute;
+    left: -10px;
+    top: 2px;
+
+    width: 3px;
+    height: 14px;
+
+    border-radius: 999px;
+
+    background: #1677db;
+
+    opacity: 0.9;
+}
+
+/* =========================================================
+   VIEW ALL BUTTON — PREMIUM FOUNDATION
+========================================================= */
+
+.dashboard-view-all {
+    border: 1px solid #d4e3f2;
+
+    background: #f8fbff;
+    color: #1473d5;
+
+    box-shadow: 0 1px 2px rgba(23, 119, 219, 0.025);
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-view-all:hover {
+    background: #eef7ff;
+    border-color: #bcd8f0;
+
+    box-shadow: 0 3px 8px rgba(23, 119, 219, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   STAT CARD FOUNDATION
+========================================================= */
+
+.dashboard-stat-card {
+    min-height: 112px;
+
+    padding: 19px;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   STAT CARD TOP ACCENT
+========================================================= */
+
+.dashboard-stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #dcecff;
+}
+
+/* =========================================================
+   STAT ICON FOUNDATION
+========================================================= */
+
+.dashboard-stat-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* =========================================================
+   STAT TYPOGRAPHY
+========================================================= */
+
+.dashboard-stat-label {
+    color: #52708e;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-stat-value {
+    color: #0b2949;
+
+    font-size: 27px;
+    font-weight: 750;
+
+    letter-spacing: -0.5px;
+}
+
+.dashboard-stat-description {
+    color: #7a91a8;
+}
+
+/* =========================================================
+   SECTION SPACING
+========================================================= */
+
+.dashboard-stat-grid {
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.dashboard-analytics-grid,
+.dashboard-resource-grid,
+.dashboard-info-grid,
+.dashboard-bottom-grid {
+    gap: 15px;
+}
+
+/* =========================================================
+   SUBTLE SECTION DEPTH
+========================================================= */
+
+.dashboard-chart-body,
+.dashboard-health-list,
+.dashboard-resource-items,
+.dashboard-progress-list,
+.dashboard-attention-list,
+.dashboard-location-list,
+.dashboard-provider-list,
+.dashboard-assignment-layout,
+.dashboard-topology-content,
+.dashboard-activity-list,
+.dashboard-quick-access {
+    position: relative;
+}
+
+/* =========================================================
+   MINI RESOURCE / DATA SURFACES
+========================================================= */
+
+.dashboard-resource-item,
+.dashboard-topology-stat,
+.dashboard-quick-action {
+    background: linear-gradient(180deg, #fbfdff 0%, #f6faff 100%);
+
+    border-color: #dce8f4;
+
+    box-shadow: 0 1px 2px rgba(15, 42, 67, 0.018);
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.dashboard-resource-item:hover,
+.dashboard-topology-stat:hover {
+    border-color: #c7ddef;
+
+    background: #f8fbff;
+
+    box-shadow: 0 4px 10px rgba(23, 119, 219, 0.055);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   RESOURCE TEXT FOUNDATION
+========================================================= */
+
+.dashboard-resource-name {
+    color: #59738f;
+}
+
+.dashboard-resource-value {
+    color: #12385f;
+}
+
+/* =========================================================
+   TOPOLOGY STAT FOUNDATION
+========================================================= */
+
+.dashboard-topology-stat {
+    padding: 11px 6px;
+}
+
+.dashboard-topology-stat-label {
+    color: #617b96;
+}
+
+.dashboard-topology-stat-value {
+    color: #12385f;
+    font-size: 13px;
+}
+
+/* =========================================================
+   PROGRESS TRACKS
+========================================================= */
+
+.dashboard-progress-track,
+.dashboard-location-track,
+.dashboard-provider-track {
+    background: #e5edf5;
+
+    box-shadow: inset 0 1px 2px rgba(15, 42, 67, 0.035);
+}
+
+/* =========================================================
+   LIST DIVIDERS
+========================================================= */
+
+.dashboard-health-item,
+.dashboard-attention-item,
+.dashboard-activity-item {
+    border-bottom-color: #e8eef5;
+}
+
+/* =========================================================
+   QUICK ACCESS FOUNDATION
+========================================================= */
+
+.dashboard-quick-action {
+    min-height: 82px;
+
+    border-radius: 8px;
+
+    background: linear-gradient(180deg, #fbfdff 0%, #f5f9fe 100%);
+}
+
+.dashboard-quick-action:hover {
+    border-color: #bcd8f1;
+
+    background: #f8fbff;
+
+    box-shadow: 0 5px 14px rgba(23, 119, 219, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.dashboard-quick-label {
+    color: #12385f;
+}
+
+.dashboard-quick-description {
+    color: #7890a8;
+}
+
+/* =========================================================
+   FOOTER FOUNDATION
+========================================================= */
+
+.dashboard-footer {
+    color: #8296aa;
+}
+
+/* =========================================================
+   GLOBAL MICRO-POLISH
+========================================================= */
+
+.dashboard-page button,
+.dashboard-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dashboard-page ::selection {
+    background: #d9ecff;
+    color: #0b2949;
+}
+
+/* =========================================================
+   LARGE DESKTOP — FOUNDATION
+========================================================= */
+
+@media (min-width: 1351px) {
+    .dashboard-page {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+/* =========================================================
+   NETASSET — PHASE 2
+   COLOR IDENTITY
+   Domain colors + semantic status colors
+========================================================= */
+
+/* =========================================================
+   COLOR TOKENS
+========================================================= */
+
+:root {
+    --net-blue: #1677db;
+    --net-blue-dark: #0d5fba;
+    --net-blue-soft: #eaf4ff;
+
+    --net-cyan: #159fc4;
+    --net-cyan-dark: #087fa4;
+    --net-cyan-soft: #e8f8fc;
+
+    --net-green: #16b887;
+    --net-green-dark: #079b70;
+    --net-green-soft: #e8faf3;
+
+    --net-purple: #7655e8;
+    --net-purple-dark: #6040cf;
+    --net-purple-soft: #f1edff;
+
+    --net-orange: #f0a51a;
+    --net-orange-dark: #d88900;
+    --net-orange-soft: #fff5df;
+
+    --net-red: #ef4d59;
+    --net-red-dark: #d93643;
+    --net-red-soft: #fff0f1;
+
+    --net-slate: #647b92;
+    --net-slate-dark: #455c73;
+    --net-slate-soft: #eef3f7;
+}
+
+/* =========================================================
+   STAT CARD — COLOR IDENTITY
+========================================================= */
+
+.dashboard-stat-card.blue {
+    --stat-color: var(--net-blue);
+    --stat-soft: var(--net-blue-soft);
+}
+
+.dashboard-stat-card.green {
+    --stat-color: var(--net-green);
+    --stat-soft: var(--net-green-soft);
+}
+
+.dashboard-stat-card.orange {
+    --stat-color: var(--net-orange);
+    --stat-soft: var(--net-orange-soft);
+}
+
+.dashboard-stat-card.red {
+    --stat-color: var(--net-red);
+    --stat-soft: var(--net-red-soft);
+}
+
+/* =========================================================
+   STAT ICONS
+========================================================= */
+
+.dashboard-stat-card.blue .dashboard-stat-icon {
+    background: var(--net-blue-soft);
+    color: var(--net-blue);
+}
+
+.dashboard-stat-card.green .dashboard-stat-icon {
+    background: var(--net-green-soft);
+    color: var(--net-green);
+}
+
+.dashboard-stat-card.orange .dashboard-stat-icon {
+    background: var(--net-orange-soft);
+    color: var(--net-orange);
+}
+
+.dashboard-stat-card.red .dashboard-stat-icon {
+    background: var(--net-red-soft);
+    color: var(--net-red);
+}
+
+/* =========================================================
+   STAT CARD TOP ACCENTS
+========================================================= */
+
+.dashboard-stat-card.blue::before {
+    background: linear-gradient(90deg, #1677db, #5ba8f1);
+}
+
+.dashboard-stat-card.green::before {
+    background: linear-gradient(90deg, #16b887, #55d5aa);
+}
+
+.dashboard-stat-card.orange::before {
+    background: linear-gradient(90deg, #f0a51a, #f7c65c);
+}
+
+.dashboard-stat-card.red::before {
+    background: linear-gradient(90deg, #ef4d59, #f77b84);
+}
+
+/* =========================================================
+   STAT CARD HOVER COLOR
+========================================================= */
+
+.dashboard-stat-card.blue:hover {
+    border-color: #bfdaf4;
+    box-shadow:
+        0 4px 8px rgba(22, 119, 219, 0.045),
+        0 10px 24px rgba(22, 119, 219, 0.07);
+}
+
+.dashboard-stat-card.green:hover {
+    border-color: #bce8d8;
+    box-shadow:
+        0 4px 8px rgba(22, 184, 135, 0.045),
+        0 10px 24px rgba(22, 184, 135, 0.065);
+}
+
+.dashboard-stat-card.orange:hover {
+    border-color: #f0dbac;
+    box-shadow:
+        0 4px 8px rgba(240, 165, 26, 0.045),
+        0 10px 24px rgba(240, 165, 26, 0.065);
+}
+
+.dashboard-stat-card.red:hover {
+    border-color: #f1c7ca;
+    box-shadow:
+        0 4px 8px rgba(239, 77, 89, 0.045),
+        0 10px 24px rgba(239, 77, 89, 0.065);
+}
+
+/* =========================================================
+   RESOURCE GROUP — PHYSICAL
+========================================================= */
+
+.dashboard-resource-card.physical {
+    --resource-color: var(--net-blue);
+    --resource-soft: var(--net-blue-soft);
+}
+
+.dashboard-resource-card.physical .dashboard-resource-icon {
+    color: var(--net-blue);
+}
+
+/* =========================================================
+   RESOURCE GROUP — NETWORK
+========================================================= */
+
+.dashboard-resource-card.network {
+    --resource-color: var(--net-cyan);
+    --resource-soft: var(--net-cyan-soft);
+}
+
+.dashboard-resource-card.network .dashboard-resource-icon {
+    color: var(--net-cyan);
+}
+
+/* =========================================================
+   RESOURCE GROUP — VIRTUAL
+========================================================= */
+
+.dashboard-resource-card.virtual {
+    --resource-color: var(--net-purple);
+    --resource-soft: var(--net-purple-soft);
+}
+
+.dashboard-resource-card.virtual .dashboard-resource-icon {
+    color: var(--net-purple);
+}
+
+/* =========================================================
+   RESOURCE GROUP TITLE ACCENTS
+========================================================= */
+
+.dashboard-resource-card.physical .dashboard-card-title-wrap::before {
+    background: var(--net-blue);
+}
+
+.dashboard-resource-card.network .dashboard-card-title-wrap::before {
+    background: var(--net-cyan);
+}
+
+.dashboard-resource-card.virtual .dashboard-card-title-wrap::before {
+    background: var(--net-purple);
+}
+
+/* =========================================================
+   RESOURCE MINI CARDS
+========================================================= */
+
+.dashboard-resource-card.physical .dashboard-resource-item:hover {
+    border-color: #bcd9f3;
+    background: #f5faff;
+}
+
+.dashboard-resource-card.network .dashboard-resource-item:hover {
+    border-color: #b8e2ed;
+    background: #f4fcfe;
+}
+
+.dashboard-resource-card.virtual .dashboard-resource-item:hover {
+    border-color: #d3c8f5;
+    background: #faf8ff;
+}
+
+/* =========================================================
+   RESOURCE ICON BACKGROUNDS
+========================================================= */
+
+.dashboard-resource-card.physical .dashboard-resource-icon {
+    color: var(--net-blue);
+}
+
+.dashboard-resource-card.network .dashboard-resource-icon {
+    color: var(--net-cyan);
+}
+
+.dashboard-resource-card.virtual .dashboard-resource-icon {
+    color: var(--net-purple);
+}
+
+/* =========================================================
+   RESOURCE VALUES
+========================================================= */
+
+.dashboard-resource-card.physical .dashboard-resource-value {
+    color: #155fa8;
+}
+
+.dashboard-resource-card.network .dashboard-resource-value {
+    color: #087d9d;
+}
+
+.dashboard-resource-card.virtual .dashboard-resource-value {
+    color: #6545c9;
+}
+
+/* =========================================================
+   CHART COLOR HELPERS
+========================================================= */
+
+.dashboard-chart-blue {
+    color: var(--net-blue);
+}
+
+.dashboard-chart-green {
+    color: var(--net-green);
+}
+
+.dashboard-chart-cyan {
+    color: var(--net-cyan);
+}
+
+.dashboard-chart-purple {
+    color: var(--net-purple);
+}
+
+.dashboard-chart-orange {
+    color: var(--net-orange);
+}
+
+.dashboard-chart-red {
+    color: var(--net-red);
+}
+
+.dashboard-chart-slate {
+    color: var(--net-slate);
+}
+
+/* =========================================================
+   DONUT CENTER — STRONGER VISUAL IDENTITY
+========================================================= */
+
+.dashboard-donut-center strong {
+    color: #0d2948;
+}
+
+.dashboard-donut-center span {
+    color: #7188a0;
+}
+
+/* =========================================================
+   LEGEND COLOR DOTS
+========================================================= */
+
+.dashboard-legend-dot.blue {
+    background: var(--net-blue);
+}
+
+.dashboard-legend-dot.green {
+    background: var(--net-green);
+}
+
+.dashboard-legend-dot.cyan {
+    background: var(--net-cyan);
+}
+
+.dashboard-legend-dot.purple {
+    background: var(--net-purple);
+}
+
+.dashboard-legend-dot.orange {
+    background: var(--net-orange);
+}
+
+.dashboard-legend-dot.red {
+    background: var(--net-red);
+}
+
+.dashboard-legend-dot.slate {
+    background: var(--net-slate);
+}
+
+/* =========================================================
+   ASSET LIFECYCLE COLORS
+========================================================= */
+
+.dashboard-lifecycle-active {
+    color: var(--net-green);
+}
+
+.dashboard-lifecycle-maintenance {
+    color: var(--net-orange);
+}
+
+.dashboard-lifecycle-retired {
+    color: var(--net-red);
+}
+
+/* =========================================================
+   SYSTEM HEALTH
+========================================================= */
+
+.dashboard-health-dot {
+    background: var(--net-green);
+
+    box-shadow: 0 0 0 3px var(--net-green-soft);
+}
+
+.dashboard-health-status {
+    background: var(--net-green-soft);
+    color: var(--net-green-dark);
+}
+
+/* =========================================================
+   SYSTEM HEALTH ROW
+========================================================= */
+
+.dashboard-health-item:hover {
+    background: #fbfdff;
+}
+
+.dashboard-health-name {
+    color: #355675;
+}
+
+/* =========================================================
+   PROGRESS COLORS
+========================================================= */
+
+.dashboard-progress-bar {
+    background: linear-gradient(90deg, #16b887, #2bc59a);
+}
+
+.dashboard-progress-bar.warning {
+    background: linear-gradient(90deg, #f0a51a, #f6bd42);
+}
+
+.dashboard-progress-bar.danger {
+    background: linear-gradient(90deg, #ef4d59, #f36d77);
+}
+
+/* =========================================================
+   LOCATION COLORS
+========================================================= */
+
+.dashboard-location-bar {
+    background: linear-gradient(90deg, #13aeb2, #22c3b2);
+}
+
+/* =========================================================
+   PROVIDER COLORS
+========================================================= */
+
+.dashboard-provider-bar {
+    background: linear-gradient(90deg, #159fd0, #35b5e0);
+}
+
+/* =========================================================
+   OPERATIONAL ATTENTION
+========================================================= */
+
+.dashboard-attention-icon {
+    color: var(--net-orange);
+}
+
+.dashboard-attention-icon.danger {
+    color: var(--net-red);
+}
+
+.dashboard-attention-count {
+    background: var(--net-red-soft);
+    color: var(--net-red-dark);
+
+    border: 1px solid #f9d9dc;
+}
+
+/* =========================================================
+   ASSIGNMENT COLORS
+========================================================= */
+
+.dashboard-assignment-dot.green {
+    background: var(--net-green);
+}
+
+.dashboard-assignment-dot.slate {
+    background: #c7d0da;
+}
+
+/* =========================================================
+   ASSIGNMENT DONUT
+========================================================= */
+
+.dashboard-assignment-center strong {
+    color: #12385f;
+}
+
+.dashboard-assignment-center span {
+    color: #7890a8;
+}
+
+/* =========================================================
+   TOPOLOGY — CYAN / GREEN / PURPLE IDENTITY
+========================================================= */
+
+.dashboard-topology-stat:nth-child(1) .dashboard-topology-stat-icon {
+    color: var(--net-blue);
+}
+
+.dashboard-topology-stat:nth-child(2) .dashboard-topology-stat-icon {
+    color: var(--net-green);
+}
+
+.dashboard-topology-stat:nth-child(3) .dashboard-topology-stat-icon {
+    color: var(--net-purple);
+}
+
+/* =========================================================
+   TOPOLOGY BUTTON
+========================================================= */
+
+.dashboard-topology-button {
+    background: linear-gradient(135deg, #e1efff, #d7eaff);
+
+    color: #116bc7;
+
+    border: 1px solid #c9e0f7;
+}
+
+.dashboard-topology-button:hover {
+    background: linear-gradient(135deg, #d5e9ff, #cde4ff);
+
+    border-color: #b7d6f4;
+
+    box-shadow: 0 4px 10px rgba(22, 119, 219, 0.09);
+}
+
+/* =========================================================
+   RECENT ACTIVITY
+========================================================= */
+
+.dashboard-activity-dot {
+    background: var(--net-cyan);
+
+    box-shadow: 0 0 0 3px var(--net-cyan-soft);
+}
+
+.dashboard-activity-item:hover {
+    background: #fbfdff;
+}
+
+/* =========================================================
+   QUICK ACCESS — DOMAIN COLORS
+========================================================= */
+
+.dashboard-quick-action:nth-child(1) {
+    --quick-color: var(--net-blue);
+    --quick-soft: var(--net-blue-soft);
+}
+
+.dashboard-quick-action:nth-child(2) {
+    --quick-color: var(--net-green);
+    --quick-soft: var(--net-green-soft);
+}
+
+.dashboard-quick-action:nth-child(3) {
+    --quick-color: var(--net-orange);
+    --quick-soft: var(--net-orange-soft);
+}
+
+.dashboard-quick-action:nth-child(4) {
+    --quick-color: var(--net-purple);
+    --quick-soft: var(--net-purple-soft);
+}
+
+.dashboard-quick-action:nth-child(5) {
+    --quick-color: var(--net-red);
+    --quick-soft: var(--net-red-soft);
+}
+
+/* =========================================================
+   QUICK ACCESS ICONS
+========================================================= */
+
+.dashboard-quick-action:nth-child(1) .dashboard-quick-icon {
+    color: var(--net-blue);
+}
+
+.dashboard-quick-action:nth-child(2) .dashboard-quick-icon {
+    color: var(--net-green);
+}
+
+.dashboard-quick-action:nth-child(3) .dashboard-quick-icon {
+    color: var(--net-orange);
+}
+
+.dashboard-quick-action:nth-child(4) .dashboard-quick-icon {
+    color: var(--net-purple);
+}
+
+.dashboard-quick-action:nth-child(5) .dashboard-quick-icon {
+    color: var(--net-red);
+}
+
+/* =========================================================
+   QUICK ACCESS COLOR SURFACES
+========================================================= */
+
+.dashboard-quick-action:nth-child(1) .dashboard-quick-icon {
+    background: var(--net-blue-soft);
+    border-radius: 7px;
+}
+
+.dashboard-quick-action:nth-child(2) .dashboard-quick-icon {
+    background: var(--net-green-soft);
+    border-radius: 7px;
+}
+
+.dashboard-quick-action:nth-child(3) .dashboard-quick-icon {
+    background: var(--net-orange-soft);
+    border-radius: 7px;
+}
+
+.dashboard-quick-action:nth-child(4) .dashboard-quick-icon {
+    background: var(--net-purple-soft);
+    border-radius: 7px;
+}
+
+.dashboard-quick-action:nth-child(5) .dashboard-quick-icon {
+    background: var(--net-red-soft);
+    border-radius: 7px;
+}
+
+/* =========================================================
+   QUICK ACCESS HOVER
+========================================================= */
+
+.dashboard-quick-action:nth-child(1):hover {
+    border-color: #bcd9f3;
+    background: #f5faff;
+}
+
+.dashboard-quick-action:nth-child(2):hover {
+    border-color: #bce8d8;
+    background: #f5fcf9;
+}
+
+.dashboard-quick-action:nth-child(3):hover {
+    border-color: #f1dcaf;
+    background: #fffaf0;
+}
+
+.dashboard-quick-action:nth-child(4):hover {
+    border-color: #d5caf5;
+    background: #faf8ff;
+}
+
+.dashboard-quick-action:nth-child(5):hover {
+    border-color: #f0c9cd;
+    background: #fff8f8;
+}
+
+/* =========================================================
+   DASHBOARD FOOTER ACCENT
+========================================================= */
+
+.dashboard-footer::before {
+    content: "";
+
+    width: 5px;
+    height: 5px;
+
+    margin-right: 5px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+
+    background: var(--net-green);
+
+    box-shadow: 0 0 0 3px var(--net-green-soft);
+}
+
+/* =========================================================
+   NETASSET DASHBOARD — PHASE 3
+   DEPTH • VISUAL HIERARCHY • PREMIUM INTERACTION
+========================================================= */
+
+/* =========================================================
+   PREMIUM CARD DEPTH
+========================================================= */
+
+.dashboard-card,
+.dashboard-stat-card {
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.dashboard-card:hover {
+    border-color: #c9dff3;
+    box-shadow:
+        0 5px 18px rgba(16, 42, 67, 0.055),
+        0 1px 3px rgba(16, 42, 67, 0.035);
+}
+
+.dashboard-stat-card {
+    overflow: hidden;
+}
+
+.dashboard-stat-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: #dcecff;
+
+    opacity: 0;
+
+    transition: opacity 0.18s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #c8ddef;
+
+    box-shadow:
+        0 8px 20px rgba(16, 42, 67, 0.07),
+        0 2px 5px rgba(16, 42, 67, 0.04);
+}
+
+.dashboard-stat-card:hover::before {
+    opacity: 1;
+}
+
+/* =========================================================
+   STAT CARD COLOR IDENTITY
+========================================================= */
+
+.dashboard-stat-card.blue::before {
+    background: #1976e8;
+}
+
+.dashboard-stat-card.green::before {
+    background: #16b87f;
+}
+
+.dashboard-stat-card.orange::before {
+    background: #f0a51a;
+}
+
+.dashboard-stat-card.red::before {
+    background: #ef4d59;
+}
+
+/* =========================================================
+   STAT ICON PREMIUM EFFECT
+========================================================= */
+
+.dashboard-stat-icon {
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-icon {
+    transform: scale(1.05);
+
+    box-shadow: 0 4px 10px rgba(16, 42, 67, 0.08);
+}
+
+/* =========================================================
+   STAT VALUE EMPHASIS
+========================================================= */
+
+.dashboard-stat-value {
+    letter-spacing: -0.6px;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-value {
+    letter-spacing: -0.8px;
+}
+
+/* =========================================================
+   CARD HEADER ENHANCEMENT
+========================================================= */
+
+.dashboard-card-header {
+    position: relative;
+}
+
+.dashboard-card-title {
+    position: relative;
+}
+
+.dashboard-card-title::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 3px;
+    height: 13px;
+
+    margin-right: 7px;
+
+    vertical-align: -2px;
+
+    border-radius: 3px;
+
+    background: #1677db;
+}
+
+/* =========================================================
+   CHART CONTAINER
+========================================================= */
+
+.dashboard-chart-body {
+    position: relative;
+}
+
+.dashboard-donut,
+.dashboard-assignment-donut {
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.dashboard-card:hover .dashboard-donut,
+.dashboard-card:hover .dashboard-assignment-donut {
+    transform: scale(1.025);
+}
+
+/* =========================================================
+   DONUT CENTER
+========================================================= */
+
+.dashboard-donut-center strong,
+.dashboard-assignment-center strong {
+    letter-spacing: -0.4px;
+}
+
+.dashboard-donut-center span,
+.dashboard-assignment-center span {
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+}
+
+/* =========================================================
+   LEGEND INTERACTION
+========================================================= */
+
+.dashboard-legend-item,
+.dashboard-assignment-row {
+    padding: 3px 4px;
+
+    border-radius: 5px;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-legend-item:hover,
+.dashboard-assignment-row:hover {
+    background: #f5f9fd;
+    transform: translateX(2px);
+}
+
+/* =========================================================
+   RESOURCE CARDS
+========================================================= */
+
+.dashboard-resource-card {
+    position: relative;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.dashboard-resource-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #c8ddef;
+
+    box-shadow: 0 6px 16px rgba(16, 42, 67, 0.055);
+}
+
+/* =========================================================
+   RESOURCE ITEMS
+========================================================= */
+
+.dashboard-resource-item {
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.dashboard-resource-item:hover {
+    transform: translateY(-2px);
+
+    background: #ffffff;
+
+    border-color: #c5dcf2;
+
+    box-shadow: 0 3px 9px rgba(22, 119, 219, 0.07);
+}
+
+.dashboard-resource-item:hover .dashboard-resource-icon {
+    transform: scale(1.08);
+}
+
+.dashboard-resource-icon {
+    transition: transform 0.15s ease;
+}
+
+/* =========================================================
+   PROGRESS BARS — MORE POWERFUL
+========================================================= */
+
+.dashboard-progress-track,
+.dashboard-location-track,
+.dashboard-provider-track {
+    box-shadow: inset 0 1px 2px rgba(16, 42, 67, 0.045);
+}
+
+.dashboard-progress-bar,
+.dashboard-location-bar,
+.dashboard-provider-bar {
+    position: relative;
+
+    transition:
+        width 0.5s ease,
+        filter 0.2s ease;
+}
+
+.dashboard-progress-bar::after,
+.dashboard-location-bar::after,
+.dashboard-provider-bar::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 18px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    opacity: 0.8;
+}
+
+/* =========================================================
+   OPERATIONAL ATTENTION
+========================================================= */
+
+.dashboard-attention-item {
+    transition:
+        background 0.15s ease,
+        padding-left 0.15s ease;
+}
+
+.dashboard-attention-item:hover {
+    background: #fbfdff;
+    padding-left: 4px;
+}
+
+.dashboard-attention-count {
+    box-shadow: 0 1px 3px rgba(239, 77, 89, 0.08);
+}
+
+/* =========================================================
+   SYSTEM HEALTH
+========================================================= */
+
+.dashboard-health-item {
+    transition: background 0.15s ease;
+}
+
+.dashboard-health-item:hover {
+    background: #fbfdff;
+}
+
+.dashboard-health-dot {
+    box-shadow: 0 0 0 3px rgba(25, 185, 130, 0.08);
+}
+
+/* =========================================================
+   NETWORK TOPOLOGY — FEATURE CARD
+========================================================= */
+
+.dashboard-topology-stat {
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.dashboard-topology-stat:hover {
+    transform: translateY(-2px);
+
+    background: #ffffff;
+
+    border-color: #c5dcf2;
+
+    box-shadow: 0 4px 10px rgba(22, 119, 219, 0.06);
+}
+
+.dashboard-topology-stat-icon {
+    transition: transform 0.15s ease;
+}
+
+.dashboard-topology-stat:hover .dashboard-topology-stat-icon {
+    transform: scale(1.1);
+}
+
+.dashboard-topology-button {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.dashboard-topology-button:hover {
+    transform: translateY(-1px);
+
+    background: #cfe5ff;
+
+    box-shadow: 0 4px 10px rgba(20, 115, 213, 0.1);
+}
+
+/* =========================================================
+   RECENT ACTIVITY
+========================================================= */
+
+.dashboard-activity-item {
+    transition: background 0.15s ease;
+}
+
+.dashboard-activity-item:hover {
+    background: #fbfdff;
+}
+
+.dashboard-activity-dot {
+    box-shadow: 0 0 0 3px rgba(24, 174, 227, 0.08);
+}
+
+/* =========================================================
+   QUICK ACCESS — ACTION TILES
+========================================================= */
+
+.dashboard-quick-action {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+
+.dashboard-quick-action::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #1677db;
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform 0.18s ease;
+}
+
+.dashboard-quick-action:hover {
+    transform: translateY(-3px);
+
+    background: #ffffff;
+
+    border-color: #bfd8ef;
+
+    box-shadow: 0 7px 16px rgba(16, 42, 67, 0.065);
+}
+
+.dashboard-quick-action:hover::before {
+    transform: scaleX(1);
+}
+
+.dashboard-quick-icon {
+    transition:
+        transform 0.18s ease,
+        filter 0.18s ease;
+}
+
+.dashboard-quick-action:hover .dashboard-quick-icon {
+    transform: translateY(-2px) scale(1.08);
+}
+
+/* =========================================================
+   VIEW ALL BUTTON
+========================================================= */
+
+.dashboard-view-all {
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-view-all:hover {
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   HEADER DATE / UPDATE AREA
+========================================================= */
+
+.dashboard-header-actions {
+    color: #496784;
+}
+
+.dashboard-header-actions strong {
+    color: #173b61;
+}
+
+/* =========================================================
+   SUBTLE SECTION SEPARATION
+========================================================= */
+
+.dashboard-info-grid,
+.dashboard-bottom-grid {
+    position: relative;
+}
+
+/* =========================================================
+   PREMIUM FOCUS
+========================================================= */
+
+.dashboard-card:focus-within,
+.dashboard-stat-card:focus-within {
+    border-color: #9fc8eb;
+
+    box-shadow: 0 0 0 3px rgba(22, 119, 219, 0.08);
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card,
+    .dashboard-stat-card,
+    .dashboard-resource-card,
+    .dashboard-resource-item,
+    .dashboard-quick-action,
+    .dashboard-donut,
+    .dashboard-assignment-donut,
+    .dashboard-topology-stat {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PHASE 4 — DATA VISUALIZATION
+   DONUT CHART COLOR SYSTEM
+========================================================= */
+
+.dashboard-donut {
+    position: relative;
+
+    width: 140px;
+    height: 140px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 0 0 1px rgba(210, 224, 238, 0.8),
+        0 8px 18px rgba(23, 59, 97, 0.1);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-donut:hover {
+    transform: scale(1.035);
+
+    box-shadow:
+        0 0 0 1px rgba(25, 118, 232, 0.18),
+        0 10px 24px rgba(23, 59, 97, 0.14);
+}
+
+.dashboard-donut:hover {
+    transform: scale(1.025);
+
+    box-shadow:
+        0 0 0 1px rgba(22, 119, 219, 0.15),
+        0 7px 18px rgba(15, 42, 67, 0.08);
+}
+
+.dashboard-donut::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 28px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 1px #edf2f7,
+        0 3px 8px rgba(23, 59, 97, 0.06);
+}
+
+/* Stronger center typography */
+
+.dashboard-donut-center strong {
+    letter-spacing: -0.4px;
+}
+
+.dashboard-donut-center span {
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   LEGEND COLOR CODING
+========================================================= */
+
+.dashboard-legend-dot {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+    transition: transform 0.15s ease;
+}
+
+.dashboard-legend-item:hover .dashboard-legend-dot {
+    transform: scale(1.25);
+}
+
+.dashboard-legend-item {
+    padding: 3px 5px;
+    border-radius: 5px;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-legend-item:hover {
+    background: #f7fbff;
+    transform: translateX(2px);
+}
+
+.dashboard-legend-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-legend-percent {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   RESOURCE COLOR IDENTITY
+========================================================= */
+
+.dashboard-resource-card {
+    position: relative;
+}
+
+.dashboard-resource-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: #dcecff;
+}
+
+/* Physical */
+
+.dashboard-resource-card.physical::before {
+    background: #1976e8;
+}
+
+.dashboard-resource-card.physical .dashboard-resource-icon {
+    color: #1976e8;
+}
+
+/* Network */
+
+.dashboard-resource-card.network::before {
+    background: #16b8aa;
+}
+
+.dashboard-resource-card.network .dashboard-resource-icon {
+    color: #16b8aa;
+}
+
+/* Virtual */
+
+.dashboard-resource-card.virtual::before {
+    background: #8157e8;
+}
+
+.dashboard-resource-card.virtual .dashboard-resource-icon {
+    color: #8157e8;
+}
+
+.dashboard-resource-item {
+    position: relative;
+
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.dashboard-resource-item:hover {
+    transform: translateY(-2px);
+
+    border-color: #bdd9f3;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 10px rgba(23, 119, 219, 0.08);
+}
+
+.dashboard-resource-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   PREMIUM PROGRESS BARS
+========================================================= */
+
+.dashboard-progress-track,
+.dashboard-location-track,
+.dashboard-provider-track {
+    position: relative;
+
+    box-shadow: inset 0 1px 2px rgba(15, 42, 67, 0.06);
+}
+
+.dashboard-progress-bar,
+.dashboard-location-bar,
+.dashboard-provider-bar {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        width 0.5s ease,
+        filter 0.2s ease;
+}
+
+.dashboard-progress-bar::after,
+.dashboard-location-bar::after,
+.dashboard-provider-bar::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0)
+    );
+
+    transform: translateX(-100%);
+}
+
+.dashboard-progress-item:hover .dashboard-progress-bar::after,
+.dashboard-location-item:hover .dashboard-location-bar::after,
+.dashboard-provider-item:hover .dashboard-provider-bar::after {
+    animation: dashboard-bar-shine 0.8s ease;
+}
+
+@keyframes dashboard-bar-shine {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   RESOURCE UTILIZATION STATES
+========================================================= */
+
+.dashboard-progress-bar.healthy {
+    background: #19b982;
+}
+
+.dashboard-progress-bar.warning {
+    background: #f5b82e;
+}
+
+.dashboard-progress-bar.danger {
+    background: #ef5350;
+}
+
+.dashboard-progress-value.healthy {
+    color: #0b9d6c;
+}
+
+.dashboard-progress-value.warning {
+    color: #c78900;
+}
+
+.dashboard-progress-value.danger {
+    color: #d93643;
+}
+
+/* =========================================================
+   OPERATIONAL ATTENTION — COLOR STATES
+========================================================= */
+
+.dashboard-attention-item {
+    position: relative;
+
+    padding: 2px 4px;
+
+    border-radius: 5px;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-attention-item:hover {
+    background: #fffaf2;
+    transform: translateX(2px);
+}
+
+.dashboard-attention-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    background: #fff6df;
+}
+
+.dashboard-attention-icon.danger {
+    background: #fff0f1;
+}
+
+.dashboard-attention-count {
+    min-width: 22px;
+
+    padding: 3px 6px;
+
+    border: 1px solid #ffd9dd;
+
+    box-shadow: 0 1px 2px rgba(239, 77, 89, 0.05);
+}
+
+/* =========================================================
+   ASSIGNMENT STATUS
+========================================================= */
+
+.dashboard-assignment-donut {
+    box-shadow:
+        0 0 0 1px rgba(220, 231, 242, 0.65),
+        0 5px 14px rgba(15, 42, 67, 0.05);
+}
+
+.dashboard-assignment-row {
+    padding: 3px 5px;
+
+    border-radius: 5px;
+
+    transition: background 0.15s ease;
+}
+
+.dashboard-assignment-row:hover {
+    background: #f7fbff;
+}
+
+.dashboard-assignment-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   NETWORK TOPOLOGY VISUAL
+========================================================= */
+
+.dashboard-topology-stat {
+    position: relative;
+
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.dashboard-topology-stat:hover {
+    transform: translateY(-2px);
+
+    border-color: #bdd9f3;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 10px rgba(23, 119, 219, 0.07);
+}
+
+.dashboard-topology-stat-icon {
+    transition: transform 0.15s ease;
+}
+
+.dashboard-topology-stat:hover .dashboard-topology-stat-icon {
+    transform: scale(1.12);
+}
+
+.dashboard-topology-button {
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid #c7def7;
+
+    box-shadow: 0 2px 5px rgba(23, 119, 219, 0.05);
+}
+
+.dashboard-topology-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 10px rgba(23, 119, 219, 0.1);
+}
+
+/* =========================================================
+   QUICK ACCESS COLOR IDENTITY
+========================================================= */
+
+.dashboard-quick-action {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.dashboard-quick-action:nth-child(1) .dashboard-quick-icon {
+    color: #1976e8;
+}
+
+.dashboard-quick-action:nth-child(2) .dashboard-quick-icon {
+    color: #16b87f;
+}
+
+.dashboard-quick-action:nth-child(3) .dashboard-quick-icon {
+    color: #f0a51a;
+}
+
+.dashboard-quick-action:nth-child(4) .dashboard-quick-icon {
+    color: #8157e8;
+}
+
+.dashboard-quick-action:nth-child(5) .dashboard-quick-icon {
+    color: #ef4d59;
+}
+
+.dashboard-quick-action:hover {
+    transform: translateY(-2px);
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 14px rgba(15, 42, 67, 0.07);
+}
+
+/* =========================================================
+   PHASE 5 — MICRO INTERACTION & ENTERPRISE POLISH
+========================================================= */
+
+/* =========================================================
+   CARD MICRO INTERACTION
+========================================================= */
+
+.dashboard-card {
+    position: relative;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.dashboard-card:hover {
+    border-color: #d2e2f1;
+
+    box-shadow: 0 5px 18px rgba(15, 42, 67, 0.055);
+}
+
+/* =========================================================
+   DASHBOARD INTERACTIVE CARDS
+   ========================================================= */
+
+.dashboard-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    will-change: transform, box-shadow;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(20, 184, 166, 0.08);
+}
+
+/* =========================================================
+   CARD HEADER POLISH
+========================================================= */
+
+.dashboard-card-header {
+    position: relative;
+}
+
+.dashboard-card-header h2 {
+    transition: color 0.15s ease;
+}
+
+.dashboard-card:hover .dashboard-card-header h2 {
+    color: #126cc7;
+}
+
+.dashboard-card-header > div > span {
+    transition: color 0.15s ease;
+}
+
+/* =========================================================
+   VIEW ALL MICRO INTERACTION
+========================================================= */
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.view-all:hover {
+    color: #0f6dcc;
+
+    transform: translateX(2px);
+}
+
+.view-all::first-letter {
+    transition: transform 0.15s ease;
+}
+
+/* =========================================================
+   RESOURCE ITEM INTERACTION
+========================================================= */
+
+.resource-item {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.resource-item::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: #1976e8;
+
+    transform: scaleY(0);
+
+    transform-origin: center;
+
+    transition: transform 0.16s ease;
+}
+
+.resource-item:hover {
+    transform: translateY(-2px);
+
+    background: #ffffff;
+
+    border-color: #c9dff3;
+
+    box-shadow: 0 4px 12px rgba(15, 42, 67, 0.055);
+}
+
+.resource-item:hover .resource-item-name {
+    color: #1677db;
+}
+
+.resource-item:hover strong {
+    color: #1677db;
+}
+
+.resource-item:hover::before {
+    transform: scaleY(1);
+}
+
+.resource-item-icon {
+    transition:
+        transform 0.16s ease,
+        color 0.16s ease;
+}
+
+.resource-item:hover .resource-item-icon {
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   NETWORK TOPOLOGY INTERACTION
+========================================================= */
+
+.topology-stat {
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.topology-stat:hover {
+    transform: translateY(-2px);
+
+    border-color: #c5dcf2;
+
+    box-shadow: 0 4px 12px rgba(23, 119, 219, 0.07);
+}
+
+.topology-stat strong {
+    transition:
+        color 0.16s ease,
+        transform 0.16s ease;
+}
+
+.topology-stat:hover strong {
+    color: #126cc7;
+}
+
+.topology-button {
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        background 0.16s ease;
+}
+
+.topology-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(23, 119, 219, 0.1);
+}
+
+.topology-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   OPERATIONAL ATTENTION
+========================================================= */
+
+.attention-row {
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.attention-row:hover {
+    background: #fffaf3;
+
+    transform: translateX(2px);
+}
+
+.attention-icon {
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.attention-row:hover .attention-icon {
+    transform: scale(1.08);
+}
+
+.attention-row strong {
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.attention-row:hover strong {
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   SYSTEM HEALTH PULSE
+========================================================= */
+
+.health-indicator {
+    position: relative;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #19b982;
+
+    box-shadow: 0 0 0 3px rgba(25, 185, 130, 0.1);
+}
+
+.health-indicator::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -4px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(25, 185, 130, 0.25);
+
+    animation: health-pulse 2.2s ease-out infinite;
+}
+
+@keyframes health-pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+
+    70% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   DATA TYPOGRAPHY
+========================================================= */
+
+.kpi-value-row strong,
+.resource-item strong,
+.topology-stat strong,
+.attention-row strong,
+.legend-row strong {
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -0.25px;
+
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.dashboard-kpi-card:hover .kpi-value-row strong {
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   KPI CARD INTERACTION
+========================================================= */
+
+.dashboard-kpi-card {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.dashboard-kpi-card::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.42),
+        transparent
+    );
+
+    transform: skewX(-18deg);
+
+    pointer-events: none;
+}
+
+.dashboard-kpi-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #cbddec;
+
+    box-shadow: 0 7px 18px rgba(15, 42, 67, 0.065);
+}
+
+.dashboard-kpi-card:hover::after {
+    animation: kpi-shine 0.7s ease;
+}
+
+@keyframes kpi-shine {
+    from {
+        left: -120%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+/* =========================================================
+   PRESS STATES
+========================================================= */
+
+.dashboard-kpi-card:active,
+.resource-item:active,
+.topology-stat:active,
+.quick-action:active {
+    transform: translateY(0) scale(0.995);
+}
+
+.view-all:active,
+.topology-button:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   QUICK ACCESS INTERACTION
+========================================================= */
+
+.quick-action {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.quick-action::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 2px;
+
+    background: #1976e8;
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform 0.18s ease;
+}
+
+.quick-action:hover {
+    transform: translateY(-2px);
+
+    background: #ffffff;
+
+    border-color: #c8ddef;
+
+    box-shadow: 0 5px 14px rgba(15, 42, 67, 0.06);
+}
+
+.quick-action:hover::before {
+    transform: scaleX(1);
+}
+
+.quick-action-icon {
+    transition:
+        transform 0.16s ease,
+        color 0.16s ease;
+}
+
+.quick-action:hover .quick-action-icon {
+    transform: scale(1.12);
+}
+
+/* =========================================================
+   RECENT ACTIVITY
+========================================================= */
+
+.activity-row {
+    transition:
+        background 0.15s ease,
+        padding-left 0.15s ease;
+}
+
+.activity-row:hover {
+    background: #f8fbff;
+
+    padding-left: 4px;
+}
+
+.activity-icon {
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.activity-row:hover .activity-icon {
+    transform: scale(1.08);
+}
+
+.activity-row time {
+    font-variant-numeric: tabular-nums;
+
+    transition: color 0.15s ease;
+}
+
+.activity-row:hover time {
+    color: #5f7893;
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card,
+    .dashboard-kpi-card,
+    .resource-item,
+    .topology-stat,
+    .topology-button,
+    .quick-action,
+    .view-all,
+    .activity-row,
+    .attention-row,
+    .health-indicator::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   DASHBOARD LOADING STATE
+========================================================= */
+
+.dashboard-loading {
+    position: relative;
+
+    overflow: hidden;
+
+    color: transparent !important;
+
+    background: #edf3f8;
+
+    border-radius: 5px;
+}
+
+.dashboard-loading::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    transform: translateX(-100%);
+
+    animation: dashboard-loading-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes dashboard-loading-shimmer {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   DASHBOARD ENTRANCE
+========================================================= */
+
+.dashboard-page {
+    animation: dashboard-enter 0.35s ease-out both;
+}
+
+@keyframes dashboard-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   NETASSET — PHASE 6A
+   KPI CARDS — ENTERPRISE POWER
+========================================================= */
+
+/* =========================================================
+   KPI GRID
+========================================================= */
+
+.dashboard-kpis {
+    gap: 16px;
+}
+
+/* =========================================================
+   KPI CARD — PREMIUM SURFACE
+========================================================= */
+
+.dashboard-kpi-card {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 116px;
+    padding: 20px 20px;
+
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #ffffff 0%, #fbfdff 72%, #f5f9fe 100%);
+
+    border: 1px solid #d8e5f1;
+    border-radius: 11px;
+
+    box-shadow:
+        0 2px 5px rgba(15, 42, 67, 0.025),
+        0 8px 20px rgba(15, 42, 67, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* =========================================================
+   KPI TOP ACCENT
+========================================================= */
+
+.dashboard-kpi-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    border-radius: 11px 11px 0 0;
+
+    background: var(--kpi-color);
+}
+
+/* =========================================================
+   KPI BACKGROUND GLOW
+========================================================= */
+
+.dashboard-kpi-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -58px;
+    bottom: -72px;
+
+    border-radius: 50%;
+
+    background: var(--kpi-soft);
+
+    opacity: 0.65;
+
+    z-index: -1;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+/* =========================================================
+   KPI COLOR IDENTITY
+========================================================= */
+
+.dashboard-kpi-card.kpi-total {
+    --kpi-color: #1976e8;
+    --kpi-soft: #eaf4ff;
+}
+
+.dashboard-kpi-card.kpi-active {
+    --kpi-color: #16b887;
+    --kpi-soft: #e8faf3;
+}
+
+.dashboard-kpi-card.kpi-maintenance {
+    --kpi-color: #f0a51a;
+    --kpi-soft: #fff5df;
+}
+
+.dashboard-kpi-card.kpi-retired {
+    --kpi-color: #ef4d59;
+    --kpi-soft: #fff0f1;
+}
+
+/* =========================================================
+   KPI HOVER
+========================================================= */
+
+.dashboard-kpi-card:hover {
+    transform: translateY(-2px);
+
+    border-color: color-mix(in srgb, var(--kpi-color) 24%, #d8e5f1);
+
+    box-shadow:
+        0 5px 12px rgba(15, 42, 67, 0.045),
+        0 12px 26px color-mix(in srgb, var(--kpi-color) 8%, transparent);
+}
+
+.dashboard-kpi-card:hover::after {
+    transform: scale(1.35);
+
+    opacity: 0.9;
+}
+
+/* =========================================================
+   KPI ICON
+========================================================= */
+
+.dashboard-kpi-card .kpi-icon {
+    position: relative;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-right: 13px;
+
+    border-radius: 10px;
+
+    background: var(--kpi-soft);
+    color: var(--kpi-color);
+
+    border: 1px solid color-mix(in srgb, var(--kpi-color) 12%, transparent);
+
+    font-size: 20px;
+    font-weight: 700;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* subtle icon shine */
+
+.dashboard-kpi-card .kpi-icon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    top: -6px;
+    right: -6px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.dashboard-kpi-card:hover .kpi-icon {
+    transform: scale(1.06);
+
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--kpi-color) 12%, transparent);
+}
+
+/* =========================================================
+   KPI CONTENT
+========================================================= */
+
+.dashboard-kpi-card .kpi-content {
+    min-width: 0;
+}
+
+/* =========================================================
+   KPI LABEL
+========================================================= */
+
+.dashboard-kpi-card .kpi-label {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #58728d;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.15px;
+}
+
+/* =========================================================
+   KPI VALUE ROW
+========================================================= */
+
+.dashboard-kpi-card .kpi-value-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* =========================================================
+   KPI NUMBER
+========================================================= */
+
+.dashboard-kpi-card .kpi-value-row strong {
+    color: #102a43;
+
+    font-size: 28px;
+    font-weight: 750;
+
+    line-height: 1;
+
+    letter-spacing: -0.8px;
+
+    transition: color 0.18s ease;
+}
+
+.dashboard-kpi-card:hover .kpi-value-row strong {
+    color: var(--kpi-color);
+}
+
+/* =========================================================
+   KPI TREND
+========================================================= */
+
+.dashboard-kpi-card .kpi-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+
+    min-height: 21px;
+
+    padding: 3px 7px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+/* POSITIVE */
+
+.dashboard-kpi-card .kpi-trend.positive {
+    background: #e8faf3;
+    color: #079b70;
+
+    border: 1px solid #d2f3e7;
+}
+
+/* NEGATIVE */
+
+.dashboard-kpi-card .kpi-trend.negative {
+    background: #fff0f1;
+    color: #d93643;
+
+    border: 1px solid #f9dadd;
+}
+
+/* =========================================================
+   KPI DESCRIPTION
+========================================================= */
+
+.dashboard-kpi-card .kpi-content small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #8094a8;
+
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   INDIVIDUAL KPI ACCENT
+========================================================= */
+
+.dashboard-kpi-card.kpi-total .kpi-icon {
+    box-shadow: 0 3px 10px rgba(25, 118, 232, 0.08);
+}
+
+.dashboard-kpi-card.kpi-active .kpi-icon {
+    box-shadow: 0 3px 10px rgba(22, 184, 135, 0.08);
+}
+
+.dashboard-kpi-card.kpi-maintenance .kpi-icon {
+    box-shadow: 0 3px 10px rgba(240, 165, 26, 0.08);
+}
+
+.dashboard-kpi-card.kpi-retired .kpi-icon {
+    box-shadow: 0 3px 10px rgba(239, 77, 89, 0.08);
+}
+
+/* =========================================================
+   KPI RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .dashboard-kpi-card {
+        min-height: 108px;
+        padding: 17px;
+    }
+
+    .dashboard-kpi-card .kpi-value-row strong {
+        font-size: 25px;
+    }
+
+    .dashboard-kpi-card .kpi-icon {
+        width: 43px;
+        height: 43px;
+
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-kpi-card {
+        min-height: 92px;
+        padding: 15px;
+    }
+
+    .dashboard-kpi-card .kpi-value-row strong {
+        font-size: 24px;
+    }
+
+    .dashboard-kpi-card .kpi-icon {
+        width: 42px;
+        height: 42px;
+
+        margin-right: 11px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-kpi-card,
+    .dashboard-kpi-card::after,
+    .dashboard-kpi-card .kpi-icon,
+    .dashboard-kpi-card .kpi-value-row strong {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PHASE 6B — ANALYTICS CARDS
+   Asset Distribution / Lifecycle / System Health
+========================================================= */
+
+/* =========================================================
+   ANALYTICS CARD BASE
+========================================================= */
+
+.dashboard-chart-grid .dashboard-card {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.dashboard-chart-grid .dashboard-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: linear-gradient(90deg, #1976e8, #24b6a5);
+
+    opacity: 0.9;
+}
+
+.dashboard-chart-grid .dashboard-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #cbddec;
+
+    box-shadow: 0 8px 20px rgba(15, 42, 67, 0.06);
+}
+
+/* =========================================================
+   ANALYTICS CARD HEADER
+========================================================= */
+
+.dashboard-chart-grid .dashboard-card-header {
+    padding: 17px 18px 12px;
+}
+
+.dashboard-chart-grid .dashboard-card-header h2 {
+    margin: 0;
+
+    color: #173b61;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: -0.15px;
+}
+
+.dashboard-chart-grid .dashboard-card-header span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #7a91a9;
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   ANALYTICS SELECT
+========================================================= */
+
+.dashboard-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #d9e6f2;
+    border-radius: 6px;
+
+    background: #f8fbff;
+
+    color: #47708f;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.dashboard-select:hover {
+    background: #eef7ff;
+
+    border-color: #bdd8ef;
+
+    color: #1677db;
+}
+
+.dashboard-select span {
+    margin-top: 0 !important;
+
+    color: inherit !important;
+
+    font-size: 11px !important;
+}
+
+/* =========================================================
+   DISTRIBUTION CONTENT
+========================================================= */
+
+.distribution-content {
+    display: grid;
+
+    grid-template-columns: 150px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-height: 165px;
+
+    padding: 0 18px 18px;
+}
+
+/* =========================================================
+   DONUT
+========================================================= */
+
+.dashboard-donut {
+    position: relative;
+
+    width: 140px;
+    height: 140px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 0 0 1px rgba(210, 224, 238, 0.8),
+        0 8px 18px rgba(23, 59, 97, 0.1);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-donut:hover {
+    transform: scale(1.035);
+
+    box-shadow:
+        0 0 0 1px rgba(25, 118, 232, 0.18),
+        0 10px 24px rgba(23, 59, 97, 0.14);
+}
+
+.dashboard-chart-grid .dashboard-card:hover .dashboard-donut {
+    transform: scale(1.025);
+}
+
+/* =========================================================
+   DONUT CENTER
+========================================================= */
+
+.donut-center {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.donut-center strong {
+    color: #102a43;
+
+    font-size: 21px;
+    font-weight: 750;
+
+    line-height: 1;
+
+    letter-spacing: -0.5px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.donut-center span {
+    margin-top: 5px;
+
+    color: #8195aa;
+
+    font-size: 9px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.45px;
+}
+
+/* =========================================================
+   LEGEND
+========================================================= */
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.legend-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        auto;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-height: 27px;
+
+    padding: 4px 6px;
+
+    border-radius: 5px;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.legend-row:hover {
+    background: #f7fbff;
+
+    transform: translateX(2px);
+}
+
+.legend-name {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    color: #466581;
+
+    font-size: 10px;
+}
+
+.legend-name > span:last-child {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.legend-row strong {
+    color: #173b61;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.legend-row small {
+    min-width: 36px;
+
+    color: #8195aa;
+
+    font-size: 9px;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   LEGEND DOTS
+========================================================= */
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 3px;
+
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.legend-row:hover .legend-dot {
+    transform: scale(1.18);
+}
+
+/* Asset types */
+
+.legend-dot.router {
+    background: #1976e8;
+}
+
+.legend-dot.switch {
+    background: #24a6e0;
+}
+
+.legend-dot.server {
+    background: #7557d9;
+}
+
+.legend-dot.olt {
+    background: #13b995;
+}
+
+.legend-dot.equipment {
+    background: #f0a51a;
+}
+
+.legend-dot.rack {
+    background: #ef5350;
+}
+
+/* Lifecycle */
+
+.legend-dot.active {
+    background: #18b889;
+}
+
+.legend-dot.maintenance {
+    background: #f2aa20;
+}
+
+.legend-dot.retired {
+    background: #ef5350;
+}
+
+.legend-dot.unassigned {
+    background: #c8d4df;
+}
+
+/* =========================================================
+   ASSET DISTRIBUTION DONUT
+========================================================= */
+
+.asset-donut {
+    background: conic-gradient(
+        #1976e8 0 var(--router),
+        #25a9df var(--router) calc(var(--router) + var(--switch)),
+        #7657d9 calc(var(--router) + var(--switch))
+            calc(var(--router) + var(--switch) + var(--server)),
+        #18b889 calc(var(--router) + var(--switch) + var(--server))
+            calc(var(--router) + var(--switch) + var(--server) + var(--olt)),
+        #f2a51a calc(var(--router) + var(--switch) + var(--server) + var(--olt))
+            calc(
+                var(--router) + var(--switch) + var(--server) + var(--olt) +
+                    var(--equipment)
+            ),
+        #ef5350
+            calc(
+                var(--router) + var(--switch) + var(--server) + var(--olt) +
+                    var(--equipment)
+            )
+            100%
+    );
+}
+
+.asset-donut::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 28px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow: inset 0 0 0 1px #edf3f8;
+}
+
+/* =========================================================
+   LIFECYCLE DONUT
+========================================================= */
+
+.lifecycle-donut {
+    background: conic-gradient(
+        #18b889 0 var(--active),
+        #f2aa20 var(--active) calc(var(--active) + var(--maintenance)),
+        #ef5350 calc(var(--active) + var(--maintenance)) 100%
+    );
+
+    box-shadow: 0 5px 16px rgba(24, 184, 137, 0.08);
+}
+
+.lifecycle-donut::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 28px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow: inset 0 0 0 1px #edf3f8;
+}
+
+/* =========================================================
+   SYSTEM HEALTH
+========================================================= */
+
+.system-health-card::before {
+    background: linear-gradient(90deg, #18b889, #31cda0) !important;
+}
+
+.system-health-card:hover {
+    border-color: #c5e8dc !important;
+}
+
+.health-list {
+    display: flex;
+    flex-direction: column;
+
+    padding: 2px 18px 17px;
+}
+
+.health-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 34px;
+
+    border-bottom: 1px solid #edf2f7;
+
+    transition:
+        background 0.15s ease,
+        padding-left 0.15s ease;
+}
+
+.health-row:last-child {
+    border-bottom: 0;
+}
+
+.health-row:hover {
+    background: #f8fcfa;
+
+    padding-left: 4px;
+}
+
+.health-name {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    color: #466581;
+
+    font-size: 10px;
+}
+
+.health-dot {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e7faf3;
+
+    color: #0ca875;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    box-shadow: 0 0 0 2px #f5fcf9;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.health-row:hover .health-dot {
+    transform: scale(1.08);
+
+    box-shadow: 0 0 0 3px #edf9f5;
+}
+
+.health-status {
+    flex-shrink: 0;
+
+    padding: 4px 8px;
+
+    border: 1px solid #d7f0e7;
+    border-radius: 5px;
+
+    background: #effbf7;
+
+    color: #0b9d6c;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   HEALTH HEADER INDICATOR
+========================================================= */
+
+.health-indicator {
+    position: relative;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #18b889;
+
+    box-shadow: 0 0 0 3px #e6f8f2;
+}
+
+.health-indicator::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -4px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(24, 184, 137, 0.25);
+
+    animation: health-pulse 2.2s ease-out infinite;
+}
+
+/* =========================================================
+   PHASE 6B — ANALYTICS RESPONSIVE
+========================================================= */
+
+@media (max-width: 1350px) {
+    .distribution-content {
+        grid-template-columns: 140px minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .dashboard-donut {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .distribution-content {
+        grid-template-columns: 145px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .distribution-content {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .dashboard-donut {
+        width: 135px;
+        height: 135px;
+    }
+
+    .chart-legend {
+        width: 100%;
+    }
+
+    .system-health-card {
+        min-height: auto;
+    }
+}
+
+/* =========================================================
+   ASSIGNMENT OVERVIEW — FINAL SPACING POLISH
+========================================================= */
+
+.assignment-content {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 10px;
+
+    align-items: center;
+
+    padding: 0 12px 14px;
+}
+
+.assignment-donut {
+    width: 100px;
+    height: 100px;
+
+    margin: 0 auto;
+}
+
+.assignment-donut::after {
+    inset: 21px;
+}
+
+.assignment-content .chart-legend {
+    gap: 8px;
+}
+
+/* =========================================================
+   STEP 7 — ASSIGNMENT OVERVIEW FINAL POLISH
+========================================================= */
+
+.assignment-overview-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    min-height: 170px;
+}
+
+.assignment-overview-content .assignment-donut {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.assignment-overview-content .chart-legend {
+    margin: 0;
+    gap: 14px;
+}
+
+/* =========================================================
+   RESOURCE CARD — TITLE HOVER
+   ========================================================= */
+
+.resource-card .resource-header h2 {
+    color: #173b61;
+    transition: color 0.15s ease;
+}
+
+.resource-card:hover .resource-header h2 {
+    color: #126cc7;
+}
+
+/* =========================================================
+   RESOURCE CARD — GROUP COLORS
+   ========================================================= */
+
+.resource-card .resource-icon.physical {
+    color: #1976e8;
+}
+
+.resource-card .resource-icon.network {
+    color: #13a8c7;
+}
+
+.resource-card .resource-icon.virtual {
+    color: #7557d9;
+}
+
+/* =========================================================
+   RESOURCE CARD — MINI ITEM HOVER
+   ========================================================= */
+
+.resource-card .resource-item {
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.resource-card .resource-item:hover {
+    transform: translateY(-2px);
+    background: #f7fbff;
+    border-color: #c9dff3;
+    box-shadow: 0 4px 12px rgba(15, 42, 67, 0.055);
+}
+
+/* =========================================================
+   RESOURCE CARD — TITLE / SUBTITLE
+   ========================================================= */
+
+.resource-card .resource-header h2,
+.resource-card .resource-header span {
+    transition: color 0.15s ease;
+}
+
+.resource-card:hover .resource-header h2 {
+    color: #126cc7;
+}
+
+/* =========================================================
+   RESOURCE CARD — VIEW ALL
+   ========================================================= */
+
+.resource-card .view-all {
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.resource-card .view-all:hover {
+    color: #0f6dcc;
+    transform: translateX(2px);
+}
+
+/* =========================================================
+   RESOURCE CARD — TITLE HOVER
+   ========================================================= */
+
+.resource-card .resource-header h2 {
+    color: #173b61;
+    transition: color 0.15s ease;
+}
+
+.resource-card:hover .resource-header h2 {
+    color: #126cc7;
+}
+
+/* =========================================================
+   RESOURCE CARD — GROUP COLORS
+   ========================================================= */
+
+.resource-card .resource-icon.physical {
+    color: #1976e8;
+}
+
+.resource-card .resource-icon.network {
+    color: #13a8c7;
+}
+
+.resource-card .resource-icon.virtual {
+    color: #7557d9;
+}
+
+/* =========================================================
+   RESOURCE CARD — MINI ITEM HOVER
+   ========================================================= */
+
+.resource-card .resource-item {
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.resource-card .resource-item:hover {
+    transform: translateY(-2px);
+    background: #f7fbff;
+    border-color: #c9dff3;
+    box-shadow: 0 4px 12px rgba(15, 42, 67, 0.055);
+}
+
+/* =========================================================
+   RESOURCE CARD — TITLE / SUBTITLE
+   ========================================================= */
+
+.resource-card .resource-header h2,
+.resource-card .resource-header span {
+    transition: color 0.15s ease;
+}
+
+.resource-card:hover .resource-header h2 {
+    color: #126cc7;
+}
+
+/* =========================================================
+   RESOURCE CARD — VIEW ALL
+   ========================================================= */
+
+.resource-card .view-all {
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.resource-card .view-all:hover {
+    color: #0f6dcc;
+    transform: translateX(2px);
+}
+
+/* =========================================================
+   DASHBOARD TOPBAR DATE
+   ========================================================= */
+
+.dashboard-topbar-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 4px;
+}
+
+.dashboard-topbar-date-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #1685e5;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.dashboard-topbar-date-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.dashboard-topbar-date-content strong {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #173b61;
+    white-space: nowrap;
+}
+
+.dashboard-topbar-date-content span {
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #7890aa;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   DASHBOARD — UNIFIED CARD HOVER
+   Semua main dashboard cards menggunakan interaction
+   yang konsisten dengan Asset Distribution.
+========================================================= */
+
+.dashboard-kpi-card,
+.dashboard-chart-grid .dashboard-card,
+.resource-card,
+.dashboard-three-grid .dashboard-card,
+.dashboard-bottom-grid .dashboard-card,
+.dashboard-info-grid .dashboard-card,
+.dashboard-activity-card,
+.dashboard-quick-access-card {
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.dashboard-kpi-card:hover,
+.dashboard-chart-grid .dashboard-card:hover,
+.resource-card:hover,
+.dashboard-three-grid .dashboard-card:hover,
+.dashboard-bottom-grid .dashboard-card:hover,
+.dashboard-info-grid .dashboard-card:hover,
+.dashboard-activity-card:hover,
+.dashboard-quick-access-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #cbddec;
+
+    box-shadow: 0 8px 20px rgba(15, 42, 67, 0.06);
+}
+
+/* =========================================================
+   UNIFIED CARD TITLE HOVER
+========================================================= */
+
+.dashboard-kpi-card .kpi-label,
+.dashboard-chart-grid .dashboard-card-header h2,
+.resource-card .resource-header h2,
+.dashboard-three-grid .dashboard-card-header h2,
+.dashboard-bottom-grid .dashboard-card-header h2,
+.dashboard-info-grid .dashboard-card-header h2 {
+    transition: color 0.18s ease;
+}
+
+.dashboard-chart-grid .dashboard-card:hover .dashboard-card-header h2,
+.resource-card:hover .resource-header h2,
+.dashboard-three-grid .dashboard-card:hover .dashboard-card-header h2,
+.dashboard-bottom-grid .dashboard-card:hover .dashboard-card-header h2,
+.dashboard-info-grid .dashboard-card:hover .dashboard-card-header h2 {
+    color: #126cc7;
+}
+
+/* =========================================================
+   SMART PROGRESS BAR
+   ========================================================= */
+
+.dashboard-progress {
+    position: relative;
+    height: 7px;
+    width: 100%;
+    background: #e8eef5;
+    border-radius: 999px;
+    overflow: visible;
+}
+
+.dashboard-progress-fill {
+    position: relative;
+    height: 100%;
+    width: var(--progress, 0%);
+    border-radius: inherit;
+
+    background: var(--progress-color, #20b8b0);
+
+    box-shadow:
+        0 0 5px
+            color-mix(in srgb, var(--progress-color, #20b8b0) 45%, transparent),
+        0 0 12px
+            color-mix(in srgb, var(--progress-color, #20b8b0) 20%, transparent);
+
+    transition:
+        width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+    );
+
+    transform: translateX(-100%);
+    animation: progressShimmer 2.8s infinite;
+}
+
+@keyframes progressShimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    55%,
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Low */
+.progress-low {
+    --progress-color: #22b8cf;
+}
+
+/* Normal */
+.progress-normal {
+    --progress-color: #14b8a6;
+}
+
+/* Warning */
+.progress-warning {
+    --progress-color: #f59e0b;
+}
+
+/* Critical */
+.progress-critical {
+    --progress-color: #f97316;
+}
+
+/* Full */
+.progress-full {
+    --progress-color: #ef4444;
+}
+
+.progress-full .dashboard-progress-fill {
+    animation: fullProgressPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes fullProgressPulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 5px rgba(239, 68, 68, 0.45),
+            0 0 12px rgba(239, 68, 68, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 9px rgba(239, 68, 68, 0.7),
+            0 0 22px rgba(239, 68, 68, 0.35);
+    }
+}
+
+.progress-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--progress-color, #64748b);
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.progress-row:hover .progress-value {
+    text-shadow: 0 0 8px
+        color-mix(in srgb, var(--progress-color, #14b8a6) 45%, transparent);
+}
+
+.provider-progress .dashboard-progress-fill {
+    --progress-color: #2196d2;
+}
+
+.provider-row:hover .dashboard-progress-fill {
+    box-shadow:
+        0 0 7px rgba(33, 150, 210, 0.55),
+        0 0 16px rgba(33, 150, 210, 0.22);
+}
+
+.provider-row:hover .provider-value {
+    color: #1683c4;
+
+    text-shadow: 0 0 7px rgba(33, 150, 210, 0.35);
+}
+
+.location-progress .dashboard-progress-fill {
+    --progress-color: #14b8a6;
+}
+
+.location-row {
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.location-row:hover {
+    transform: translateX(3px);
+}
+
+.location-row:hover .dashboard-progress-fill {
+    box-shadow:
+        0 0 7px rgba(20, 184, 166, 0.55),
+        0 0 16px rgba(20, 184, 166, 0.22);
+}
+
+.attention-row {
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    border-radius: 8px;
+}
+
+.attention-row:hover {
+    transform: translateX(3px);
+    background: #fafcff;
+    box-shadow:
+        inset 3px 0 0 #f59e0b,
+        0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.attention-count {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.attention-row:hover .attention-count {
+    transform: scale(1.08);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.18);
+}
+
+.topology-stat {
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.topology-stat:hover {
+    transform: translateY(-3px);
+
+    border-color: #8ec5ff;
+
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.08),
+        0 0 12px rgba(37, 99, 235, 0.08);
+}
+
+.topology-button {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.topology-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 14px rgba(37, 99, 235, 0.12),
+        0 0 12px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================================================
+   NETASSET DASHBOARD — PREMIUM INTERACTION & VISUAL UPGRADE
+   ========================================================= */
+
+/* =========================================================
+   1. UNIVERSAL DASHBOARD CARD HOVER
+   ========================================================= */
+
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease,
+        background 0.28s ease;
+}
+
+.dashboard-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity 0.28s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.dashboard-card:hover::after {
+    opacity: 1;
+}
+
+/* =========================================================
+   2. IP POOL UTILIZATION
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.utilization-list) {
+    border-color: #d7e7f8;
+}
+
+.dashboard-three-grid > .dashboard-card:has(.utilization-list):hover {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 12px 28px rgba(14, 165, 233, 0.12),
+        0 0 0 1px rgba(14, 165, 233, 0.08),
+        0 0 24px rgba(14, 165, 233, 0.08);
+}
+
+/* IP pool rows */
+
+.utilization-row {
+    position: relative;
+    padding: 8px 0 12px;
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.utilization-row:hover {
+    transform: translateX(3px);
+    padding-left: 3px;
+}
+
+/* Label */
+
+.utilization-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.utilization-label span {
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.utilization-row:hover .utilization-label span {
+    color: #0284c7;
+    transform: translateX(2px);
+}
+
+.utilization-label strong {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.utilization-row:hover .utilization-label strong {
+    color: #0284c7;
+    text-shadow: 0 0 10px rgba(14, 165, 233, 0.28);
+}
+
+/* Track */
+
+.progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #edf3f8, #e5edf5);
+
+    border-radius: 999px;
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Fill */
+
+.progress-fill {
+    position: relative;
+    height: 100%;
+    min-width: 3px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(90deg, #06b6d4, #0ea5e9, #2563eb);
+
+    box-shadow:
+        0 0 8px rgba(14, 165, 233, 0.35),
+        0 0 18px rgba(14, 165, 233, 0.16);
+
+    animation: dashboardProgressIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Moving shine */
+
+.progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60px;
+
+    width: 50px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    animation: progressShimmer 2.4s ease-in-out infinite;
+}
+
+/* Normal */
+
+.progress-fill.normal {
+    background: linear-gradient(90deg, #06b6d4, #0ea5e9, #2563eb);
+
+    box-shadow:
+        0 0 8px rgba(14, 165, 233, 0.42),
+        0 0 18px rgba(14, 165, 233, 0.16);
+}
+
+/* Warning */
+
+.progress-fill.warning {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316);
+
+    box-shadow:
+        0 0 8px rgba(245, 158, 11, 0.48),
+        0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+/* Danger */
+
+.progress-fill.danger,
+.progress-fill.critical {
+    background: linear-gradient(90deg, #ef4444, #f97316, #dc2626);
+
+    box-shadow:
+        0 0 8px rgba(239, 68, 68, 0.5),
+        0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+/* Full */
+
+.progress-fill[style*="100%"] {
+    background: linear-gradient(90deg, #ef4444, #f43f5e, #dc2626);
+
+    box-shadow:
+        0 0 10px rgba(239, 68, 68, 0.55),
+        0 0 24px rgba(239, 68, 68, 0.24);
+}
+
+/* =========================================================
+   3. LOCATION OVERVIEW
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.location-list):hover {
+    border-color: #14b8a6;
+
+    box-shadow:
+        0 12px 28px rgba(20, 184, 166, 0.12),
+        0 0 0 1px rgba(20, 184, 166, 0.08),
+        0 0 24px rgba(20, 184, 166, 0.08);
+}
+
+.location-row {
+    position: relative;
+    padding: 7px 0 11px;
+
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.location-row:hover {
+    transform: translateX(3px);
+    padding-left: 3px;
+}
+
+.location-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 7px;
+}
+
+.location-label span {
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.location-row:hover .location-label span {
+    color: #0f9f91;
+    transform: translateX(2px);
+}
+
+.location-label strong {
+    font-family: "IBM Plex Mono", monospace;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.location-row:hover .location-label strong {
+    color: #0f9f91;
+
+    text-shadow: 0 0 10px rgba(20, 184, 166, 0.28);
+}
+
+/* Track */
+
+.location-progress {
+    position: relative;
+
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #edf3f8, #e4edf3);
+
+    border-radius: 999px;
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Fill */
+
+.location-progress > div {
+    position: relative;
+
+    height: 100%;
+    min-width: 3px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(90deg, #14b8a6, #06b6a4, #0d9488);
+
+    box-shadow:
+        0 0 8px rgba(20, 184, 166, 0.45),
+        0 0 18px rgba(20, 184, 166, 0.18);
+
+    animation: dashboardProgressIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.location-progress > div::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -60px;
+
+    width: 55px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    animation: progressShimmer 2.5s ease-in-out infinite;
+}
+
+.location-row small {
+    display: block;
+
+    margin-top: 5px;
+
+    text-align: right;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.location-row:hover small {
+    color: #0d9488;
+
+    text-shadow: 0 0 8px rgba(20, 184, 166, 0.25);
+}
+
+/* Full location */
+
+.location-progress > div[style*="100%"] {
+    background: linear-gradient(90deg, #f59e0b, #f97316, #ef4444);
+
+    box-shadow:
+        0 0 10px rgba(245, 158, 11, 0.5),
+        0 0 22px rgba(239, 68, 68, 0.18);
+}
+
+/* =========================================================
+   4. PROVIDER DISTRIBUTION
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.provider-list):hover {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 12px 28px rgba(59, 130, 246, 0.12),
+        0 0 0 1px rgba(59, 130, 246, 0.08),
+        0 0 24px rgba(59, 130, 246, 0.08);
+}
+
+.provider-row {
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.provider-row:hover {
+    transform: translateX(3px);
+}
+
+.provider-name {
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.provider-row:hover .provider-name {
+    color: #2563eb;
+    transform: translateX(2px);
+}
+
+/* Provider track */
+
+.provider-bar {
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #edf3f8, #e5edf5);
+
+    border-radius: 999px;
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Provider fill */
+
+.provider-bar > div {
+    position: relative;
+
+    height: 100%;
+    min-width: 3px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9, #2563eb);
+
+    box-shadow:
+        0 0 8px rgba(14, 165, 233, 0.45),
+        0 0 18px rgba(37, 99, 235, 0.18);
+
+    animation: dashboardProgressIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.provider-bar > div::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -60px;
+
+    width: 55px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    animation: progressShimmer 2.6s ease-in-out infinite;
+}
+
+.provider-row strong,
+.provider-row small {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.provider-row:hover strong,
+.provider-row:hover small {
+    color: #2563eb;
+
+    text-shadow: 0 0 8px rgba(37, 99, 235, 0.22);
+}
+
+/* =========================================================
+   5. NETWORK TOPOLOGY — MAJOR VISUAL UPGRADE
+   ========================================================= */
+
+.topology-card {
+    position: relative;
+
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 55%, #f2f7ff 100%);
+
+    border: 1px solid #d8e6f5;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Decorative glow */
+
+.topology-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -90px;
+    right: -70px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.16),
+        rgba(59, 130, 246, 0.04) 45%,
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.topology-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 15px 32px rgba(37, 99, 235, 0.13),
+        0 0 0 1px rgba(59, 130, 246, 0.08),
+        0 0 28px rgba(59, 130, 246, 0.1);
+}
+
+/* Header */
+
+.topology-card .dashboard-card-header {
+    position: relative;
+    z-index: 2;
+}
+
+.topology-card h2 {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.topology-card:hover h2 {
+    color: #2563eb;
+
+    text-shadow: 0 0 14px rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================================
+   TOPOLOGY STAT BOXES
+   ========================================================= */
+
+.topology-stats {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.topology-stat {
+    position: relative;
+
+    min-height: 82px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    border: 1px solid #dce9f7;
+
+    background: linear-gradient(145deg, #fafdff, #f3f8fd);
+
+    transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease;
+}
+
+/* Decorative top line */
+
+.topology-stat::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(90deg, #38bdf8, #2563eb);
+
+    opacity: 0.85;
+}
+
+/* Glow */
+
+.topology-stat::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    bottom: -55px;
+    right: -35px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.14),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.topology-stat:hover {
+    transform: translateY(-4px);
+
+    border-color: #60a5fa;
+
+    background: linear-gradient(145deg, #ffffff, #eef6ff);
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.11),
+        0 0 18px rgba(59, 130, 246, 0.08);
+}
+
+.topology-stat span {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    color: #64748b;
+
+    transition: color 0.25s ease;
+}
+
+.topology-stat strong {
+    position: relative;
+    z-index: 2;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 23px;
+
+    line-height: 1;
+
+    color: #123b67;
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.topology-stat:hover strong {
+    transform: scale(1.08);
+
+    color: #2563eb;
+
+    text-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
+}
+
+/* =========================================================
+   DIFFERENT COLORS FOR EACH TOPOLOGY STAT
+   ========================================================= */
+
+/* Relationships */
+
+.topology-stat:nth-child(1)::before {
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+}
+
+.topology-stat:nth-child(1)::after {
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.16),
+        transparent 70%
+    );
+}
+
+.topology-stat:nth-child(1):hover {
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 8px 20px rgba(139, 92, 246, 0.12),
+        0 0 20px rgba(139, 92, 246, 0.08);
+}
+
+.topology-stat:nth-child(1):hover strong {
+    color: #7c3aed;
+
+    text-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+}
+
+/* Interfaces */
+
+.topology-stat:nth-child(2)::before {
+    background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+}
+
+.topology-stat:nth-child(2)::after {
+    background: radial-gradient(
+        circle,
+        rgba(6, 182, 212, 0.16),
+        transparent 70%
+    );
+}
+
+.topology-stat:nth-child(2):hover {
+    border-color: #22d3ee;
+
+    box-shadow:
+        0 8px 20px rgba(6, 182, 212, 0.12),
+        0 0 20px rgba(6, 182, 212, 0.08);
+}
+
+.topology-stat:nth-child(2):hover strong {
+    color: #0891b2;
+
+    text-shadow: 0 0 12px rgba(8, 145, 178, 0.25);
+}
+
+/* Connections */
+
+.topology-stat:nth-child(3)::before {
+    background: linear-gradient(90deg, #10b981, #14b8a6);
+}
+
+.topology-stat:nth-child(3)::after {
+    background: radial-gradient(
+        circle,
+        rgba(16, 185, 129, 0.16),
+        transparent 70%
+    );
+}
+
+.topology-stat:nth-child(3):hover {
+    border-color: #34d399;
+
+    box-shadow:
+        0 8px 20px rgba(16, 185, 129, 0.12),
+        0 0 20px rgba(16, 185, 129, 0.08);
+}
+
+.topology-stat:nth-child(3):hover strong {
+    color: #059669;
+
+    text-shadow: 0 0 12px rgba(5, 150, 105, 0.25);
+}
+
+/* =========================================================
+   TOPOLOGY BUTTON
+   ========================================================= */
+
+.topology-button {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 38px;
+
+    margin-top: 12px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    color: #2563eb;
+
+    background: linear-gradient(90deg, #e8f2ff, #dbeafe);
+
+    border: 1px solid #c9def5;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Shine */
+
+.topology-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+.topology-button:hover {
+    transform: translateY(-2px);
+
+    color: #1d4ed8;
+
+    background: linear-gradient(90deg, #dbeafe, #bfdbfe);
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 7px 18px rgba(37, 99, 235, 0.18),
+        0 0 18px rgba(59, 130, 246, 0.1);
+}
+
+.topology-button:hover::before {
+    left: 130%;
+}
+
+/* =========================================================
+   6. GENERAL VIEW ALL HOVER
+   ========================================================= */
+
+.view-all {
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease,
+        text-shadow 0.2s ease;
+}
+
+.view-all:hover {
+    transform: translateX(3px);
+
+    color: #2563eb;
+
+    text-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+}
+
+/* =========================================================
+   7. KEYFRAME ANIMATIONS
+   ========================================================= */
+
+@keyframes dashboardProgressIn {
+    from {
+        width: 0 !important;
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes progressShimmer {
+    0% {
+        left: -60px;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   8. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card,
+    .topology-stat,
+    .topology-button,
+    .utilization-row,
+    .location-row,
+    .provider-row {
+        transition: none;
+    }
+
+    .progress-fill,
+    .location-progress > div,
+    .provider-bar > div,
+    .progress-fill::after,
+    .location-progress > div::after,
+    .provider-bar > div::after {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   NETASSET — FINAL DASHBOARD INTERACTION SYSTEM
+   Unified Futuristic Card + Progress Animation
+   ========================================================= */
+
+/* =========================================================
+   1. UNIVERSAL MAIN CARD HOVER
+   ========================================================= */
+
+.dashboard-kpi-card,
+.dashboard-chart-grid > .dashboard-card,
+.resource-card,
+.dashboard-three-grid > .dashboard-card,
+.dashboard-bottom-grid > .dashboard-card {
+    position: relative;
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease;
+}
+
+/* Main hover */
+
+.dashboard-kpi-card:hover,
+.dashboard-chart-grid > .dashboard-card:hover,
+.resource-card:hover,
+.dashboard-three-grid > .dashboard-card:hover,
+.dashboard-bottom-grid > .dashboard-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #bcd8ee;
+
+    box-shadow:
+        0 12px 28px rgba(15, 42, 67, 0.08),
+        0 0 0 1px rgba(22, 119, 219, 0.035);
+}
+
+/* =========================================================
+   2. SOFT AURA AROUND CARD
+   ========================================================= */
+
+.dashboard-chart-grid > .dashboard-card::after,
+.dashboard-three-grid > .dashboard-card::after,
+.dashboard-bottom-grid > .dashboard-card::after,
+.resource-card::after,
+.dashboard-kpi-card::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    opacity: 0;
+
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-chart-grid > .dashboard-card:hover::after,
+.dashboard-three-grid > .dashboard-card:hover::after,
+.dashboard-bottom-grid > .dashboard-card:hover::after,
+.resource-card:hover::after,
+.dashboard-kpi-card:hover::after {
+    opacity: 1;
+}
+
+/* =========================================================
+   3. CARD TITLE HOVER
+   ========================================================= */
+
+.dashboard-chart-grid > .dashboard-card .dashboard-card-header h2,
+.dashboard-three-grid > .dashboard-card .dashboard-card-header h2,
+.dashboard-bottom-grid > .dashboard-card .dashboard-card-header h2,
+.resource-card .resource-header h2 {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.dashboard-chart-grid > .dashboard-card:hover .dashboard-card-header h2,
+.dashboard-three-grid > .dashboard-card:hover .dashboard-card-header h2,
+.dashboard-bottom-grid > .dashboard-card:hover .dashboard-card-header h2,
+.resource-card:hover .resource-header h2 {
+    color: #126cc7;
+
+    text-shadow: 0 0 10px rgba(18, 108, 199, 0.12);
+}
+
+/* =========================================================
+   4. KPI CARDS — MORE FUTURISTIC
+   ========================================================= */
+
+.dashboard-kpi-card {
+    overflow: hidden;
+}
+
+.dashboard-kpi-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    opacity: 0.9;
+
+    transition:
+        height 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.dashboard-kpi-card:hover::before {
+    height: 4px;
+    opacity: 1;
+}
+
+/* Total */
+
+.dashboard-kpi-card.kpi-total::before {
+    background: linear-gradient(90deg, #38bdf8, #1677db);
+}
+
+.dashboard-kpi-card.kpi-total:hover {
+    border-color: #8ec5ff;
+
+    box-shadow:
+        0 12px 28px rgba(22, 119, 219, 0.11),
+        0 0 24px rgba(22, 119, 219, 0.08);
+}
+
+/* Active */
+
+.dashboard-kpi-card.kpi-active::before {
+    background: linear-gradient(90deg, #2dd4a0, #10b981);
+}
+
+.dashboard-kpi-card.kpi-active:hover {
+    border-color: #82dfbf;
+
+    box-shadow:
+        0 12px 28px rgba(16, 185, 129, 0.11),
+        0 0 24px rgba(16, 185, 129, 0.08);
+}
+
+/* Maintenance */
+
+.dashboard-kpi-card.kpi-maintenance::before {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.dashboard-kpi-card.kpi-maintenance:hover {
+    border-color: #f5d58a;
+
+    box-shadow:
+        0 12px 28px rgba(245, 158, 11, 0.11),
+        0 0 24px rgba(245, 158, 11, 0.08);
+}
+
+/* Retired */
+
+.dashboard-kpi-card.kpi-retired::before {
+    background: linear-gradient(90deg, #fb7185, #ef4444);
+}
+
+.dashboard-kpi-card.kpi-retired:hover {
+    border-color: #f5a7af;
+
+    box-shadow:
+        0 12px 28px rgba(239, 68, 68, 0.11),
+        0 0 24px rgba(239, 68, 68, 0.08);
+}
+
+/* =========================================================
+   5. KPI ICON ANIMATION
+   ========================================================= */
+
+.dashboard-kpi-card .kpi-icon {
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
+}
+
+.dashboard-kpi-card:hover .kpi-icon {
+    transform: translateY(-2px) scale(1.06);
+
+    box-shadow: 0 6px 16px rgba(22, 119, 219, 0.1);
+}
+
+/* =========================================================
+   6. IP POOL UTILIZATION
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.utilization-list) {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-three-grid > .dashboard-card:has(.utilization-list):hover {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 12px 30px rgba(14, 165, 233, 0.13),
+        0 0 0 1px rgba(14, 165, 233, 0.08),
+        0 0 28px rgba(14, 165, 233, 0.08);
+}
+
+/* =========================================================
+   7. IP POOL ROW
+   ========================================================= */
+
+.utilization-row {
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.utilization-row:hover {
+    transform: translateX(4px);
+
+    padding-left: 3px;
+}
+
+/* Text */
+
+.utilization-label span,
+.utilization-label strong {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.utilization-row:hover .utilization-label span {
+    color: #0284c7;
+}
+
+.utilization-row:hover .utilization-label strong {
+    color: #0284c7;
+
+    text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+}
+
+/* =========================================================
+   8. IP PROGRESS BAR
+   ========================================================= */
+
+.progress-track {
+    position: relative;
+
+    background: linear-gradient(90deg, #edf3f8, #e4edf5);
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Actual Blade class = progress-fill */
+
+.progress-fill {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* =========================================================
+   9. IP PROGRESS COLORS
+   ========================================================= */
+
+.progress-fill.normal {
+    background: linear-gradient(90deg, #06b6d4, #0ea5e9, #2563eb);
+
+    box-shadow:
+        0 0 8px rgba(14, 165, 233, 0.45),
+        0 0 20px rgba(14, 165, 233, 0.18);
+}
+
+.progress-fill.warning {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316);
+
+    box-shadow:
+        0 0 9px rgba(245, 158, 11, 0.5),
+        0 0 22px rgba(245, 158, 11, 0.2);
+}
+
+.progress-fill.danger {
+    background: linear-gradient(90deg, #ef4444, #f97316, #dc2626);
+
+    box-shadow:
+        0 0 10px rgba(239, 68, 68, 0.55),
+        0 0 24px rgba(239, 68, 68, 0.22);
+}
+
+/* =========================================================
+   10. PROGRESS SHINE
+   ========================================================= */
+
+.progress-fill::after,
+.location-progress > div::after,
+.provider-bar > div::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -70px;
+
+    width: 55px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    animation: dashboardProgressShine 3s ease-in-out infinite;
+}
+
+@keyframes dashboardProgressShine {
+    0% {
+        left: -70px;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   11. LOCATION OVERVIEW — CARD
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.location-list) {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-three-grid > .dashboard-card:has(.location-list):hover {
+    border-color: #14b8a6;
+
+    box-shadow:
+        0 12px 30px rgba(20, 184, 166, 0.13),
+        0 0 0 1px rgba(20, 184, 166, 0.08),
+        0 0 28px rgba(20, 184, 166, 0.08);
+}
+
+/* =========================================================
+   12. LOCATION ROW
+   ========================================================= */
+
+.location-row {
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.location-row:hover {
+    transform: translateX(4px);
+
+    padding-left: 3px;
+}
+
+/* Location text */
+
+.location-label span,
+.location-label strong,
+.location-row small {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.location-row:hover .location-label span,
+.location-row:hover .location-label strong,
+.location-row:hover small {
+    color: #0d9488;
+
+    text-shadow: 0 0 9px rgba(20, 184, 166, 0.25);
+}
+
+/* =========================================================
+   13. LOCATION PROGRESS
+   ========================================================= */
+
+.location-progress {
+    position: relative;
+
+    background: linear-gradient(90deg, #edf3f8, #e4edf3);
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.location-progress > div {
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #14b8a6, #06b6a4, #0d9488);
+
+    box-shadow:
+        0 0 8px rgba(20, 184, 166, 0.48),
+        0 0 20px rgba(20, 184, 166, 0.18);
+
+    transition:
+        width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.location-row:hover .location-progress > div {
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 0 10px rgba(20, 184, 166, 0.65),
+        0 0 24px rgba(20, 184, 166, 0.25);
+}
+
+/* =========================================================
+   14. PROVIDER DISTRIBUTION — CARD
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.provider-list) {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-three-grid > .dashboard-card:has(.provider-list):hover {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 12px 30px rgba(59, 130, 246, 0.13),
+        0 0 0 1px rgba(59, 130, 246, 0.08),
+        0 0 28px rgba(59, 130, 246, 0.08);
+}
+
+/* =========================================================
+   15. PROVIDER ROW
+   ========================================================= */
+
+.provider-row {
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.provider-row:hover {
+    transform: translateX(4px);
+
+    padding-left: 3px;
+}
+
+/* Provider text */
+
+.provider-name,
+.provider-row strong,
+.provider-row small {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.provider-row:hover .provider-name,
+.provider-row:hover strong,
+.provider-row:hover small {
+    color: #2563eb;
+
+    text-shadow: 0 0 9px rgba(37, 99, 235, 0.22);
+}
+
+/* =========================================================
+   16. PROVIDER BAR
+   ========================================================= */
+
+.provider-bar {
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #edf3f8, #e5edf5);
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.provider-bar > div {
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9, #2563eb);
+
+    box-shadow:
+        0 0 8px rgba(14, 165, 233, 0.48),
+        0 0 20px rgba(37, 99, 235, 0.18);
+
+    transition:
+        width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.provider-row:hover .provider-bar > div {
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 0 10px rgba(14, 165, 233, 0.65),
+        0 0 24px rgba(37, 99, 235, 0.25);
+}
+
+/* =========================================================
+   17. OPERATIONAL ATTENTION
+   ========================================================= */
+
+.dashboard-three-grid > .dashboard-card:has(.attention-list):hover {
+    border-color: #f2c15d;
+
+    box-shadow:
+        0 12px 30px rgba(245, 158, 11, 0.1),
+        0 0 0 1px rgba(245, 158, 11, 0.06),
+        0 0 25px rgba(245, 158, 11, 0.06);
+}
+
+.attention-row {
+    transition:
+        transform 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.attention-row:hover {
+    transform: translateX(4px);
+
+    background: #fffaf2;
+
+    box-shadow:
+        inset 3px 0 0 #f59e0b,
+        0 4px 12px rgba(245, 158, 11, 0.06);
+}
+
+.attention-row strong {
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.attention-row:hover strong {
+    transform: scale(1.08);
+
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.18);
+}
+
+/* =========================================================
+   18. ASSIGNMENT OVERVIEW
+   ========================================================= */
+
+.dashboard-three-grid > .assignment-card:hover {
+    border-color: #c4d1df;
+
+    box-shadow:
+        0 12px 28px rgba(71, 85, 105, 0.1),
+        0 0 22px rgba(71, 85, 105, 0.05);
+}
+
+.assignment-card .assignment-donut {
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.assignment-card:hover .assignment-donut {
+    transform: scale(1.035);
+
+    filter: brightness(1.02);
+
+    box-shadow:
+        0 0 0 1px rgba(148, 163, 184, 0.25),
+        0 8px 22px rgba(71, 85, 105, 0.12);
+}
+
+/* =========================================================
+   19. NETWORK TOPOLOGY — COLORFUL FEATURE CARD
+   ========================================================= */
+
+.topology-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 55%, #f1f7ff 100%);
+
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.topology-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 16px 34px rgba(37, 99, 235, 0.14),
+        0 0 0 1px rgba(59, 130, 246, 0.08),
+        0 0 30px rgba(59, 130, 246, 0.1);
+}
+
+/* =========================================================
+   20. TOPOLOGY STATS
+   ========================================================= */
+
+.topology-stat {
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease;
+}
+
+.topology-stat:hover {
+    transform: translateY(-5px) scale(1.015);
+}
+
+/* Relationships */
+
+.topology-stat:nth-child(1):hover {
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 9px 22px rgba(139, 92, 246, 0.14),
+        0 0 20px rgba(139, 92, 246, 0.1);
+}
+
+/* Interfaces */
+
+.topology-stat:nth-child(2):hover {
+    border-color: #22d3ee;
+
+    box-shadow:
+        0 9px 22px rgba(6, 182, 212, 0.14),
+        0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+/* Connections */
+
+.topology-stat:nth-child(3):hover {
+    border-color: #34d399;
+
+    box-shadow:
+        0 9px 22px rgba(16, 185, 129, 0.14),
+        0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+/* =========================================================
+   21. TOPOLOGY NUMBER
+   ========================================================= */
+
+.topology-stat strong {
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.topology-stat:hover strong {
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   22. TOPOLOGY BUTTON
+   ========================================================= */
+
+.topology-button {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.topology-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.18),
+        0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+/* =========================================================
+   23. RESOURCE CARDS
+   ========================================================= */
+
+.resource-card {
+    overflow: hidden;
+
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px rgba(15, 42, 67, 0.08);
+}
+
+/* Resource icon */
+
+.resource-card .resource-icon {
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.resource-card:hover .resource-icon {
+    transform: translateY(-2px) scale(1.06);
+}
+
+/* =========================================================
+   24. RESOURCE MINI ITEMS
+   ========================================================= */
+
+.resource-item {
+    position: relative;
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.resource-item:hover {
+    transform: translateY(-3px);
+
+    border-color: #b9d8f3;
+
+    background: #f7fbff;
+
+    box-shadow: 0 6px 14px rgba(22, 119, 219, 0.08);
+}
+
+.resource-item-icon {
+    transition:
+        transform 0.22s ease,
+        color 0.22s ease;
+}
+
+.resource-item:hover .resource-item-icon {
+    transform: scale(1.12);
+}
+
+/* =========================================================
+   25. VIEW ALL
+   ========================================================= */
+
+.view-all {
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease,
+        text-shadow 0.2s ease;
+}
+
+.view-all:hover {
+    transform: translateX(4px);
+
+    color: #126cc7;
+
+    text-shadow: 0 0 10px rgba(37, 99, 235, 0.22);
+}
+
+/* =========================================================
+   26. SYSTEM HEALTH
+   ========================================================= */
+
+.system-health-card:hover {
+    border-color: #8ed9c2;
+
+    box-shadow:
+        0 12px 28px rgba(16, 185, 129, 0.1),
+        0 0 24px rgba(16, 185, 129, 0.06);
+}
+
+.health-row {
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.health-row:hover {
+    transform: translateX(3px);
+
+    background: #f7fcfa;
+}
+
+.health-dot {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.health-row:hover .health-dot {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 0 3px #e5f8f1,
+        0 0 10px rgba(16, 185, 129, 0.18);
+}
+
+/* =========================================================
+   27. RECENT ACTIVITY
+   ========================================================= */
+
+.activity-row {
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.activity-row:hover {
+    transform: translateX(3px);
+
+    background: #f9fcff;
+}
+
+.activity-icon {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.activity-row:hover .activity-icon {
+    transform: scale(1.12);
+
+    box-shadow: 0 0 0 3px rgba(24, 174, 227, 0.08);
+}
+
+/* =========================================================
+   28. QUICK ACCESS
+   ========================================================= */
+
+.quick-action {
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.quick-action:hover {
+    transform: translateY(-4px);
+
+    border-color: #bcd8f0;
+
+    box-shadow: 0 8px 18px rgba(23, 119, 219, 0.1);
+}
+
+.quick-action-icon {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.quick-action:hover .quick-action-icon {
+    transform: translateY(-2px) scale(1.08);
+
+    box-shadow: 0 5px 12px rgba(22, 119, 219, 0.1);
+}
+
+/* =========================================================
+   29. CARD LOAD / ENTRANCE
+   ========================================================= */
+
+.dashboard-kpi-card,
+.dashboard-chart-grid > .dashboard-card,
+.resource-card,
+.dashboard-three-grid > .dashboard-card,
+.dashboard-bottom-grid > .dashboard-card {
+    animation: dashboardCardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dashboardCardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   30. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-kpi-card,
+    .dashboard-chart-grid > .dashboard-card,
+    .resource-card,
+    .dashboard-three-grid > .dashboard-card,
+    .dashboard-bottom-grid > .dashboard-card,
+    .topology-stat,
+    .progress-fill,
+    .location-progress > div,
+    .provider-bar > div {
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

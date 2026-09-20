@@ -1,0 +1,3108 @@
+/* =========================================================
+   NETASSET — DEPARTMENTS
+   Departments Index Page
+   FINAL UI SYNC — VMS MASTER TEMPLATE
+   ========================================================= */
+
+/* =========================================================
+   01. PAGE VARIABLES
+   ========================================================= */
+
+.departments-page {
+    --department-navy: #092f54;
+    --department-text: #173c62;
+    --department-muted: #7895b5;
+    --department-border: #d5e0eb;
+    --department-soft: #dfe7ef;
+    --department-bg: #f4f7fa;
+    --department-card: #ffffff;
+    --department-accent: #12b8b5;
+    --department-accent-dark: #087f7b;
+    --department-accent-soft: #e9faf8;
+    --department-success: #21845f;
+    --department-success-bg: #eaf8f2;
+
+    width: 100%;
+    min-height: 100vh;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+
+    background: var(--department-bg);
+    color: var(--department-text);
+}
+
+.departments-page *,
+.departments-page *::before,
+.departments-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   02. CONTENT / MAIN CARD
+   ========================================================= */
+
+.department-content {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0 auto;
+}
+
+.department-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   03. TOPBAR ACTION
+   ========================================================= */
+
+.topbar-action-primary {
+    min-height: 39px;
+    padding: 0 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--department-accent);
+    border-radius: 7px;
+
+    background: var(--department-accent);
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.topbar-action-primary:hover {
+    border-color: var(--department-accent-dark);
+    background: var(--department-accent-dark);
+}
+
+.topbar-action-primary:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   04. TOOLBAR — VMS MASTER
+   ========================================================= */
+
+.department-toolbar {
+    width: 100%;
+    min-height: 76px;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 274px;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   05. SEARCH — VMS MASTER
+   ========================================================= */
+
+.department-search {
+    position: relative;
+
+    width: 100%;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.department-search:focus-within {
+    border-color: #12b8b5;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.08);
+}
+
+.department-search-icon {
+    width: 40px;
+    height: 100%;
+    flex: 0 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8ca5be;
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.department-search input {
+    width: 100%;
+    height: 100%;
+    padding: 0 16px 0 0;
+
+    border: 0;
+    outline: none;
+    background: transparent;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.department-search input::placeholder {
+    color: #91a8c1;
+}
+
+/* =========================================================
+   06. FILTER — VMS MASTER
+   ========================================================= */
+
+/* =========================================================
+   06. FILTER — VMS MASTER
+   ========================================================= */
+.department-filter {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: stretch;
+}
+
+.department-filter label {
+    display: none;
+}
+
+.department-filter select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+
+    margin: 0;
+    padding: 0 16px;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.department-filter select:hover {
+    border-color: #b7c9dc;
+}
+
+.department-filter select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.08);
+}
+
+/* =========================================================
+   07. STATISTICS — VMS MASTER
+   ========================================================= */
+
+.department-stats {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+.department-stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-right: 1px solid #d5e0eb;
+    background: #ffffff;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: background-color 0.18s ease;
+}
+
+.department-stat-card:last-child {
+    border-right: none;
+}
+
+.department-stat-card:hover {
+    background: #fbfdff;
+}
+
+.department-stat-card::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+    transition: background-color 0.18s ease;
+}
+
+.department-stat-card.active-stat::after {
+    background: #12b8b5;
+}
+
+.department-stat-card .stat-label {
+    margin: 0 0 12px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+.department-stat-card .stat-value {
+    margin: 0;
+
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* =========================================================
+   08. TABLE WRAPPER / CARD
+   ========================================================= */
+
+.department-table-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    background: #ffffff;
+}
+
+.department-table {
+    width: 100%;
+    min-width: 1050px;
+
+    margin: 0;
+    padding: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   09. TABLE HEADER — VMS MASTER
+   ========================================================= */
+
+.department-table thead {
+    background: #f8fafc;
+}
+
+.department-table thead tr {
+    height: 56px;
+}
+
+.department-table thead th {
+    height: 56px;
+    padding: 0 22px;
+
+    background: #f8fafc;
+    border-bottom: 1px solid #d6e0eb;
+
+    color: #537398;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   10. COLUMN ALIGNMENT
+   ========================================================= */
+
+.department-table th:nth-child(1),
+.department-table td:nth-child(1),
+.department-table th:nth-child(2),
+.department-table td:nth-child(2),
+.department-table th:nth-child(3),
+.department-table td:nth-child(3) {
+    text-align: left;
+}
+
+.department-table th:nth-child(4),
+.department-table td:nth-child(4),
+.department-table th:nth-child(5),
+.department-table td:nth-child(5) {
+    text-align: center;
+}
+
+/* =========================================================
+   11. TABLE BODY — VMS MASTER
+   ========================================================= */
+
+.department-table tbody tr {
+    background: #ffffff;
+    transition: background 0.15s ease;
+}
+
+.department-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+.department-table tbody td {
+    height: 92px;
+    padding: 16px 22px;
+
+    border-bottom: 1px solid #dfe7ef;
+
+    color: #12375d;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.department-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* =========================================================
+   12. COLUMN WIDTHS
+   ========================================================= */
+
+.department-table th:nth-child(1),
+.department-table td:nth-child(1) {
+    width: 8%;
+    text-align: center;
+}
+
+.department-table th:nth-child(2),
+.department-table td:nth-child(2) {
+    width: 20%;
+    text-align: center;
+}
+
+.department-table th:nth-child(3),
+.department-table td:nth-child(3) {
+    width: 20%;
+    text-align: center;
+}
+
+.department-table th:nth-child(4),
+.department-table td:nth-child(4) {
+    width: 8%;
+    text-align: center;
+}
+
+.department-table th:nth-child(5),
+.department-table td:nth-child(5) {
+    width: 17%;
+    text-align: center;
+}
+
+/* =========================================================
+   13. CODE
+   ========================================================= */
+
+.department-code {
+    display: inline-block;
+
+    color: #607b95;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   14. DEPARTMENT IDENTITY — VMS SCALE
+   ========================================================= */
+
+.department-identity {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.department-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cde4e4;
+    border-radius: 9px;
+
+    background: #e9faf8;
+    color: #087f7b;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.department-identity-copy {
+    min-width: 0;
+}
+
+/* =========================================================
+   15. DEPARTMENT NAME
+   ========================================================= */
+
+.department-name {
+    display: block;
+
+    overflow: hidden;
+
+    color: #0f355b;
+
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   16. DESCRIPTION
+   ========================================================= */
+
+.department-description {
+    display: block;
+
+    max-width: 360px;
+    overflow: hidden;
+
+    color: #7c9abb;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   17. STATUS — VMS MASTER
+   ========================================================= */
+
+.department-status-badge {
+    min-width: 88px;
+    height: 34px;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    white-space: nowrap;
+}
+
+.department-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.department-status-active {
+    background: var(--department-success-bg);
+    color: var(--department-success);
+}
+
+.department-status-active .department-status-dot {
+    background: #20b77f;
+}
+
+.department-status-inactive {
+    background: #f1f3f5;
+    color: #7b8793;
+}
+
+.department-status-inactive .department-status-dot {
+    background: #9aa9b7;
+}
+
+/* =========================================================
+   18. ACTIONS — VMS MASTER
+   ========================================================= */
+
+.department-table-actions {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.department-table-actions form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+.department-action-btn {
+    width: 76px;
+    min-width: 76px;
+    height: 44px;
+
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173d62;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.department-action-btn:hover,
+.department-action-view:hover {
+    border-color: #cbdbea;
+    background: #f7fafc;
+    color: #173d62;
+    box-shadow: 0 3px 9px rgba(23, 61, 98, 0.08);
+    transform: translateY(-1px);
+}
+
+.department-action-edit {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.department-action-edit:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+.department-action-delete {
+    border-color: #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+.department-action-delete:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+    box-shadow: 0 3px 9px rgba(179, 58, 58, 0.1);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   19. TABLE FOOTER — VMS MASTER
+   ========================================================= */
+
+.department-table-footer {
+    min-height: 62px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 22px;
+
+    border-top: 0;
+    background: #ffffff;
+
+    color: #7895b5;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+.department-table-footer strong {
+    margin: 0 3px;
+    color: #607b95;
+    font-weight: 600;
+}
+
+/* =========================================================
+   20. EMPTY STATE
+   ========================================================= */
+
+.department-empty-state {
+    min-height: 150px;
+    padding: 54px 20px !important;
+
+    color: #8497a9 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+
+    text-align: center !important;
+}
+
+/* =========================================================
+   21. FOCUS
+   ========================================================= */
+
+.departments-page button:focus-visible,
+.departments-page a:focus-visible,
+.departments-page input:focus-visible,
+.departments-page textarea:focus-visible,
+.departments-page select:focus-visible {
+    outline: 2px solid rgba(18, 184, 181, 0.35);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   NETASSET — DEPARTMENT MODALS
+   SYNC WITH CUSTOMER MODAL TEMPLATE
+   ========================================================= */
+
+/* =========================================================
+   32. MODAL BASE
+   ========================================================= */
+
+.department-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3000;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+}
+
+.department-modal.is-open {
+    display: flex;
+}
+
+.department-modal[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.department-modal.is-open[aria-hidden="true"] {
+    visibility: visible;
+}
+
+/* =========================================================
+   33. MODAL OVERLAY
+   ========================================================= */
+
+.department-modal-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(7, 21, 38, 0.48);
+
+    backdrop-filter: blur(3px);
+}
+
+/* =========================================================
+   34. MODAL DIALOG
+   ========================================================= */
+
+.department-modal-dialog {
+    position: relative;
+
+    z-index: 1;
+
+    width: min(860px, 100%);
+
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid #d7e2eb;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 27, 58, 0.2);
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   35. MODAL HEADER
+   ========================================================= */
+
+.department-modal-header {
+    flex: 0 0 auto;
+
+    min-height: 116px;
+
+    padding: 24px 32px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-bottom: 1px solid #dfe7ef;
+
+    background: #ffffff;
+}
+
+.department-modal-header > div {
+    min-width: 0;
+}
+
+/* =========================================================
+   MODAL BREADCRUMB
+   ========================================================= */
+
+.department-modal .modal-breadcrumb {
+    margin: 0 0 7px;
+
+    color: #52749a;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 10px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   MODAL TITLE
+   ========================================================= */
+
+.department-modal-header h2 {
+    margin: 0;
+
+    color: #092f54;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 26px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   MODAL DESCRIPTION
+   ========================================================= */
+
+.department-modal-header p {
+    margin: 7px 0 0;
+
+    color: #7895b5;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    font-weight: 400;
+}
+
+/* =========================================================
+   36. CLOSE BUTTON
+   ========================================================= */
+
+.department-modal-close {
+    width: 40px;
+    height: 40px;
+
+    flex: 0 0 40px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #607b95;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 23px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.department-modal-close:hover {
+    border-color: #aebfd0;
+
+    background: #f7fafc;
+
+    color: #173c62;
+}
+
+/* =========================================================
+   37. FORM
+   ========================================================= */
+
+.department-modal-dialog form {
+    width: 100%;
+
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   38. FORM BODY
+   ========================================================= */
+
+.department-form-body {
+    width: 100%;
+
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 30px 32px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.department-form-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.department-form-body::-webkit-scrollbar-track {
+    background: #f7faff;
+}
+
+.department-form-body::-webkit-scrollbar-thumb {
+    background: #cbdceb;
+
+    border-radius: 999px;
+}
+
+.department-form-body::-webkit-scrollbar-thumb:hover {
+    background: #aebfd0;
+}
+
+/* =========================================================
+   39. FORM SECTION
+   ========================================================= */
+
+.department-modal .form-section {
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.department-modal .form-section-title {
+    margin: 0 0 22px;
+
+    color: #52749a;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 13px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   40. FORM GRID
+   ========================================================= */
+
+.department-form-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 26px;
+
+    row-gap: 22px;
+
+    align-items: start;
+}
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.department-modal .form-group {
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+.department-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   41. LABEL
+   ========================================================= */
+
+.department-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.department-modal .form-group label span {
+    margin-left: 2px;
+
+    color: #087f7b;
+}
+
+/* =========================================================
+   42. INPUT / SELECT / TEXTAREA
+   ========================================================= */
+
+.department-modal .form-group input,
+.department-modal .form-group select,
+.department-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* =========================================================
+   INPUT / SELECT
+   ========================================================= */
+
+.department-modal .form-group input,
+.department-modal .form-group select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.department-modal .form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.department-modal .form-group input::placeholder,
+.department-modal .form-group textarea::placeholder {
+    color: #91a8c1;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.department-modal .form-group input:focus,
+.department-modal .form-group select:focus,
+.department-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.department-modal .form-group select {
+    padding-right: 40px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   43. MODAL FOOTER
+   ========================================================= */
+
+.department-modal-footer {
+    flex: 0 0 auto;
+
+    min-height: 76px;
+
+    padding: 14px 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    border-top: 1px solid #dfe7ef;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   44. BUTTONS
+   ========================================================= */
+
+.department-modal .primary-btn,
+.department-modal .secondary-btn {
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* =========================================================
+   PRIMARY
+   ========================================================= */
+
+.department-modal .primary-btn {
+    border: 1px solid #12b8b5;
+
+    background: #12b8b5;
+
+    color: #ffffff;
+}
+
+.department-modal .primary-btn:hover {
+    border-color: #087f7b;
+
+    background: #087f7b;
+
+    box-shadow: 0 4px 10px rgba(18, 184, 181, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   SECONDARY
+   ========================================================= */
+
+.department-modal .secondary-btn {
+    border: 1px solid #cddceb;
+
+    background: #ffffff;
+
+    color: #4e6c88;
+}
+
+.department-modal .secondary-btn:hover {
+    border-color: #b8c9d8;
+
+    background: #f7fafc;
+
+    color: #315a80;
+}
+
+/* =========================================================
+   45. VIEW MODAL
+   ========================================================= */
+
+.department-view-dialog {
+    width: min(760px, 100%);
+}
+
+/* =========================================================
+   VIEW BODY
+   ========================================================= */
+
+.department-view-body {
+    width: 100%;
+
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 30px 32px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.department-view-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.department-view-body::-webkit-scrollbar-track {
+    background: #f7faff;
+}
+
+.department-view-body::-webkit-scrollbar-thumb {
+    background: #cbdceb;
+
+    border-radius: 999px;
+}
+
+/* =========================================================
+   46. VIEW IDENTITY
+   ========================================================= */
+
+.department-view-identity {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 0 0 22px;
+
+    border-bottom: 1px solid #dfe7ef;
+}
+
+.department-view-avatar {
+    width: 52px;
+    height: 52px;
+
+    flex: 0 0 52px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cde4e4;
+
+    border-radius: 10px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.department-view-identity-copy {
+    min-width: 0;
+}
+
+.department-view-identity-copy h3 {
+    margin: 0 0 6px;
+
+    color: #173c62;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 22px;
+
+    line-height: 1.25;
+
+    font-weight: 700;
+}
+
+.department-view-identity-copy span {
+    color: #7895b5;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   47. VIEW DETAIL GRID
+   ========================================================= */
+
+.department-detail-grid {
+    width: 100%;
+
+    margin-top: 26px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 28px;
+
+    row-gap: 24px;
+}
+
+.department-detail-item {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.department-detail-full {
+    grid-column: 1 / -1;
+}
+
+.department-detail-item > span {
+    color: #7895b5;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 10px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+
+    text-transform: uppercase;
+}
+
+.department-detail-item > strong {
+    color: #294e6d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    font-weight: 500;
+
+    word-break: break-word;
+}
+
+/* =========================================================
+   VIEW STATUS
+   ========================================================= */
+
+#viewDepartmentStatus {
+    color: #21845f;
+    font-weight: 600;
+}
+
+/* =========================================================
+   48. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .departments-page {
+        padding: 24px 20px 40px;
+    }
+
+    .department-toolbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .department-search {
+        width: 100%;
+    }
+
+    .department-filter {
+        width: 100%;
+    }
+
+    .department-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .department-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-full {
+        grid-column: auto;
+    }
+
+    .department-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .department-detail-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .department-modal {
+        padding: 10px;
+    }
+
+    .department-modal-dialog {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    .department-modal-header {
+        min-height: 100px;
+
+        padding: 20px;
+    }
+
+    .department-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .department-modal-header p {
+        font-size: 12px;
+    }
+
+    .department-form-body,
+    .department-view-body {
+        padding: 24px 20px;
+    }
+
+    .department-modal-footer {
+        padding: 14px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .department-modal-header {
+        gap: 12px;
+    }
+
+    .department-modal-close {
+        width: 38px;
+        height: 38px;
+
+        flex-basis: 38px;
+
+        font-size: 21px;
+    }
+
+    .department-modal-header h2 {
+        font-size: 21px;
+    }
+
+    .department-modal-header p {
+        font-size: 11px;
+    }
+
+    .department-modal .form-group label {
+        font-size: 13px;
+    }
+
+    .department-modal .form-group input,
+    .department-modal .form-group select {
+        height: 46px;
+
+        font-size: 13px;
+    }
+
+    .department-modal .form-group textarea {
+        min-height: 110px;
+
+        font-size: 13px;
+    }
+
+    .department-modal-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .department-modal-footer .primary-btn,
+    .department-modal-footer .secondary-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   MODAL VISIBILITY SAFETY
+   ========================================================= */
+
+.department-modal:not(.is-open) {
+    display: none !important;
+
+    visibility: hidden !important;
+
+    opacity: 0 !important;
+
+    pointer-events: none !important;
+}
+
+.department-modal.is-open {
+    display: flex !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+}
+
+/* =========================================================
+   22. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .departments-page {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .departments-page {
+        padding: 24px 20px 40px;
+    }
+
+    .department-toolbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .department-filter {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .department-filter select {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .department-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-full {
+        grid-column: auto;
+    }
+
+    .department-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .department-detail-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .departments-page {
+        padding: 20px 14px 32px;
+    }
+
+    .department-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .department-stat-card {
+        min-height: 72px;
+        padding: 16px 18px;
+        border-right: none;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .department-stat-card:last-child {
+        border-bottom: none;
+    }
+
+    .department-stat-card.active-stat::after {
+        top: 0;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 3px;
+    }
+
+    .department-stat-card .stat-value {
+        font-size: 24px;
+    }
+
+    .department-filter {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .department-modal {
+        padding: 10px;
+    }
+
+    .department-modal-dialog {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        border-radius: 9px;
+    }
+
+    .department-modal-header,
+    .department-form-body,
+    .department-view-body,
+    .department-modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .department-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .department-modal-footer .primary-btn,
+    .department-modal-footer .secondary-btn {
+        width: 100%;
+    }
+
+    .department-view-identity {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .department-table {
+        min-width: 1050px;
+    }
+
+    .department-table thead th,
+    .department-table tbody td {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .department-avatar {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .department-identity {
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   MODAL VISIBILITY SAFETY
+   ========================================================= */
+
+.department-modal:not(.is-open) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.department-modal.is-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* =========================================================
+   END — DEPARTMENTS CSS
+   ========================================================= */
+
+/* =========================================================
+   ACTION BUTTONS
+   MATCHES NETASSET TABLE TEMPLATE
+   ========================================================= */
+
+.departments-page .table-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ACTION FORM
+   ========================================================= */
+
+.departments-page .table-actions form {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   DEPARTMENT ACTION BUTTONS
+   MATCHES NETASSET TABLE BUTTON TEMPLATE
+   ========================================================= */
+
+/* ACTION WRAPPER */
+
+.departments-page .department-table-actions {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 10px !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex-wrap: nowrap !important;
+
+    white-space: nowrap !important;
+
+    box-sizing: border-box !important;
+}
+
+/* DELETE FORM */
+
+.departments-page .department-table-actions form,
+.departments-page .department-delete-form {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex: 0 0 auto !important;
+}
+
+/* =========================================================
+   BUTTON BASE
+   ========================================================= */
+
+.departments-page .department-table-actions .department-action-btn {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 78px !important;
+
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    text-align: center !important;
+
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* =========================================================
+   VIEW
+   ========================================================= */
+
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ) {
+    border: 1px solid #c7d4e2 !important;
+
+    background: #f6f8fb !important;
+
+    color: #315a80 !important;
+}
+
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ):hover {
+    border-color: #9eb3c8 !important;
+
+    background: #edf3f8 !important;
+
+    color: #173f65 !important;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   EDIT
+   ========================================================= */
+
+.departments-page .department-table-actions .department-action-edit {
+    border: 1px solid #8ddbd5 !important;
+
+    background: #e9faf8 !important;
+
+    color: #087f7b !important;
+}
+
+.departments-page .department-table-actions .department-action-edit:hover {
+    border-color: #12b8b5 !important;
+
+    background: #d9f7f4 !important;
+
+    color: #056d69 !important;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+
+.departments-page .department-table-actions .department-action-delete {
+    border: 1px solid #e5bcbc !important;
+
+    background: #fff5f5 !important;
+
+    color: #b33b3b !important;
+}
+
+.departments-page .department-table-actions .department-action-delete:hover {
+    border-color: #d88f8f !important;
+
+    background: #ffeaea !important;
+
+    color: #9f2f2f !important;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   ACTIVE
+   ========================================================= */
+
+.departments-page .department-table-actions .department-action-btn:active {
+    transform: translateY(0) !important;
+
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.departments-page .department-table-actions .department-action-btn:focus {
+    outline: none !important;
+}
+
+.departments-page
+    .department-table-actions
+    .department-action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.45) !important;
+
+    outline-offset: 2px !important;
+}
+
+/* =========================================================
+   DELETE DEPARTMENT MODAL
+   NETASSET MASTER TEMPLATE
+   ========================================================= */
+
+/* =========================================================
+   DELETE DIALOG
+   ========================================================= */
+
+.department-delete-dialog {
+    width: min(610px, 100%);
+}
+
+/* =========================================================
+   DELETE BODY
+   ========================================================= */
+
+.department-delete-body {
+    width: 100%;
+
+    padding: 28px 32px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE IDENTITY
+   ========================================================= */
+
+.department-delete-identity {
+    width: 100%;
+
+    min-height: 88px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #d5e0eb;
+
+    border-radius: 10px;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE AVATAR
+   ========================================================= */
+
+.department-delete-avatar {
+    width: 52px;
+    height: 52px;
+
+    flex: 0 0 52px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #bfe4e2;
+
+    border-radius: 10px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   DELETE IDENTITY COPY
+   ========================================================= */
+
+.department-delete-identity-copy {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.department-delete-identity-copy strong {
+    overflow: hidden;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.35;
+
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.department-delete-identity-copy span {
+    color: #7895b5;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   DELETE WARNING
+   ========================================================= */
+
+.department-delete-warning {
+    margin-top: 20px;
+
+    padding: 16px 18px;
+
+    border: 1px solid #efcaca;
+
+    border-radius: 10px;
+
+    background: #fff7f7;
+
+    box-sizing: border-box;
+}
+
+.department-delete-warning strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #a93636;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+}
+
+.department-delete-warning p {
+    margin: 0;
+
+    color: #8c5555;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+/* =========================================================
+   DELETE FORM
+   ========================================================= */
+
+.department-modal-footer .department-delete-form {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   DELETE CONFIRM BUTTON
+   ========================================================= */
+
+.department-modal .department-delete-confirm-btn {
+    width: 150px;
+    min-width: 150px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #dc5353;
+
+    border-radius: 9px;
+
+    background: #dc5353;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.department-modal .department-delete-confirm-btn:hover {
+    border-color: #c83f3f;
+
+    background: #c83f3f;
+
+    box-shadow: 0 4px 10px rgba(200, 63, 63, 0.16);
+
+    transform: translateY(-1px);
+}
+
+.department-modal .department-delete-confirm-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   DELETE MODAL BUTTON BALANCE
+   ========================================================= */
+
+.department-delete-dialog .department-modal-footer > .secondary-btn {
+    width: 150px;
+    min-width: 150px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 18px;
+}
+
+/* =========================================================
+   DELETE MODAL RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 680px) {
+    .department-delete-body {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .department-delete-identity {
+        padding: 14px;
+    }
+
+    .department-delete-avatar {
+        width: 46px;
+        height: 46px;
+
+        flex-basis: 46px;
+    }
+
+    .department-delete-identity-copy strong {
+        font-size: 14px;
+    }
+
+    .department-delete-warning strong {
+        font-size: 13px;
+    }
+
+    .department-delete-warning p {
+        font-size: 12px;
+    }
+
+    .department-delete-dialog .department-modal-footer > .secondary-btn,
+    .department-modal .department-delete-confirm-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* =========================================================
+   DELETE DEPARTMENT MODAL
+   FINAL — MATCH DELETE USER
+========================================================= */
+
+.department-delete-dialog {
+    width: min(620px, 100%);
+}
+
+/* =========================================================
+   DELETE BODY
+========================================================= */
+
+.department-delete-body {
+    width: 100%;
+    flex: 1 1 auto;
+
+    padding: 22px 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE IDENTITY
+========================================================= */
+
+.department-delete-identity {
+    width: 100%;
+    min-height: 76px;
+
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    border: 1px solid #d7e2eb;
+    border-radius: 9px;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE AVATAR
+========================================================= */
+
+.department-delete-avatar {
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cde4e4;
+    border-radius: 9px;
+
+    background: #e9faf8;
+    color: #087f7b;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   DELETE IDENTITY COPY
+========================================================= */
+
+.department-delete-identity-copy {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.department-delete-identity-copy strong {
+    display: block;
+
+    overflow: hidden;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.department-delete-identity-copy span {
+    display: block;
+
+    color: #7895b5;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   DELETE WARNING
+========================================================= */
+
+.department-delete-warning {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    border: 1px solid #f0caca;
+    border-radius: 9px;
+
+    background: #fff7f7;
+
+    box-sizing: border-box;
+}
+
+.department-delete-warning strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #a52f2f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.department-delete-warning p {
+    margin: 0;
+
+    color: #8d5c5c;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   DELETE MODAL FOOTER
+========================================================= */
+
+.department-delete-dialog .department-modal-footer {
+    min-height: 76px;
+
+    padding: 13px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    border-top: 1px solid #dfe7ef;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.department-delete-dialog .department-delete-cancel {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d3dfe9;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #4e6c88;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+.department-delete-dialog .department-delete-cancel:hover {
+    border-color: #bdccd9;
+    background: #f6f9fc;
+    color: #315a80;
+}
+
+/* =========================================================
+   DELETE CONFIRM BUTTON
+========================================================= */
+
+.department-delete-dialog .department-delete-confirm {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d95353;
+    border-radius: 8px;
+
+    background: #d95353;
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+.department-delete-dialog .department-delete-confirm:hover {
+    border-color: #c74343;
+    background: #c74343;
+}
+
+/* =========================================================
+   DELETE MODAL RESPONSIVE
+========================================================= */
+
+@media (max-width: 680px) {
+    .department-delete-dialog {
+        width: calc(100vw - 20px);
+    }
+
+    .department-delete-body {
+        padding: 16px;
+    }
+
+    .department-delete-dialog .department-modal-footer {
+        padding: 12px 16px;
+    }
+
+    .department-delete-dialog .department-delete-cancel,
+    .department-delete-dialog .department-delete-confirm {
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+}
+
+/* =========================================================
+   DELETE MODAL RESPONSIVE
+========================================================= */
+
+@media (max-width: 680px) {
+    .department-delete-dialog {
+        width: calc(100vw - 20px);
+    }
+
+    .department-delete-body {
+        padding: 16px;
+    }
+
+    .department-delete-cancel,
+    .department-delete-confirm {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* =========================================================
+   DELETE DEPARTMENT — FINAL OVERRIDE
+   MATCH DELETE USER MODAL
+========================================================= */
+
+.department-delete-dialog {
+    width: 610px !important;
+    max-width: calc(100vw - 40px) !important;
+
+    max-height: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* =========================================================
+   DELETE BODY
+========================================================= */
+
+.department-delete-dialog .department-delete-body {
+    width: 100% !important;
+
+    padding: 22px 24px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 16px !important;
+
+    flex: 0 0 auto !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   IDENTITY CARD
+========================================================= */
+
+.department-delete-dialog .department-delete-identity {
+    width: 100% !important;
+    min-height: 74px !important;
+
+    padding: 12px 14px !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 12px !important;
+
+    border: 1px solid #d7e2eb !important;
+    border-radius: 9px !important;
+
+    background: #fbfdff !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+.department-delete-dialog .department-delete-avatar {
+    width: 46px !important;
+    height: 46px !important;
+
+    flex: 0 0 46px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #bfe4e2 !important;
+    border-radius: 9px !important;
+
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+
+    font-size: 14px !important;
+}
+
+/* =========================================================
+   IDENTITY TEXT
+========================================================= */
+
+.department-delete-dialog .department-delete-identity-copy {
+    min-width: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 4px !important;
+}
+
+.department-delete-dialog .department-delete-identity-copy strong {
+    display: block !important;
+
+    margin: 0 !important;
+
+    overflow: hidden !important;
+
+    color: #173c62 !important;
+
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.department-delete-dialog .department-delete-identity-copy span {
+    display: block !important;
+
+    margin: 0 !important;
+
+    color: #7895b5 !important;
+
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+}
+
+/* =========================================================
+   WARNING
+========================================================= */
+
+.department-delete-dialog .department-delete-warning {
+    width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 14px 16px !important;
+
+    border: 1px solid #efcaca !important;
+    border-radius: 9px !important;
+
+    background: #fff7f7 !important;
+
+    box-sizing: border-box !important;
+}
+
+.department-delete-dialog .department-delete-warning strong {
+    display: block !important;
+
+    margin: 0 0 5px !important;
+
+    color: #a93636 !important;
+
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+.department-delete-dialog .department-delete-warning p {
+    margin: 0 !important;
+
+    color: #8c5555 !important;
+
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.department-delete-dialog .department-modal-footer {
+    width: 100% !important;
+
+    min-height: 74px !important;
+    height: 74px !important;
+
+    padding: 14px 24px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    border-top: 1px solid #dfe7ef !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.department-delete-dialog .department-delete-cancel {
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    padding: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #cddceb !important;
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+    color: #4e6c88 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+
+    box-sizing: border-box !important;
+
+    cursor: pointer !important;
+}
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.department-delete-dialog .department-delete-confirm,
+.department-delete-dialog .department-delete-confirm-btn {
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    padding: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #dc5353 !important;
+    border-radius: 8px !important;
+
+    background: #dc5353 !important;
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    word-break: keep-all !important;
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    cursor: pointer !important;
+}
+
+.department-delete-dialog .department-delete-confirm:hover,
+.department-delete-dialog .department-delete-confirm-btn:hover {
+    border-color: #c74343 !important;
+    background: #c74343 !important;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+    .department-delete-dialog {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    .department-delete-dialog .department-delete-body {
+        padding: 18px !important;
+    }
+
+    .department-delete-dialog .department-modal-footer {
+        height: auto !important;
+        min-height: 72px !important;
+
+        padding: 12px 18px !important;
+    }
+
+    .department-delete-dialog .department-delete-cancel,
+    .department-delete-dialog .department-delete-confirm,
+    .department-delete-dialog .department-delete-confirm-btn {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+}
+
+/* =========================================================
+   DELETE DEPARTMENT FOOTER — RIGHT ALIGN
+========================================================= */
+
+.department-delete-dialog .department-modal-footer {
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    padding: 14px 24px !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   IF DELETE BUTTONS ARE INSIDE A FORM
+========================================================= */
+
+.department-delete-dialog .department-modal-footer form {
+    width: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    flex: 0 0 auto !important;
+}
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.department-delete-dialog .department-delete-cancel {
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    margin: 0 !important;
+
+    flex: 0 0 100px !important;
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+.department-delete-dialog .department-delete-confirm,
+.department-delete-dialog .department-delete-confirm-btn {
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    margin: 0 !important;
+
+    flex: 0 0 150px !important;
+
+    white-space: nowrap !important;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+    .department-delete-dialog .department-modal-footer {
+        justify-content: flex-end !important;
+    }
+
+    .department-delete-dialog .department-modal-footer form {
+        justify-content: flex-end !important;
+    }
+}

@@ -1,0 +1,3414 @@
+/* ============================================================
+   IP ADDRESSES PAGE
+============================================================ */
+
+.ip-addresses-page {
+    width: 100%;
+    min-width: 0;
+    padding: 32px 30px 40px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.ip-addresses-page .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.ip-addresses-page .breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 0;
+    margin-bottom: 8px;
+
+    color: #496b8f;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ip-addresses-page .breadcrumb span {
+    margin: 0 7px;
+}
+
+.ip-addresses-page .breadcrumb span:first-child {
+    margin-left: 0;
+}
+
+.ip-addresses-page .breadcrumb span:last-child {
+    margin-right: 0;
+}
+
+.ip-addresses-page .page-title {
+    margin: 0;
+
+    color: #071b35;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.ip-addresses-page .page-description {
+    margin: 9px 0 0;
+
+    color: #66809f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+============================================================ */
+
+.ip-addresses-page .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 17px;
+
+    border: 1px solid #12b8ad;
+    border-radius: 8px;
+
+    background: #12b8ad;
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.ip-addresses-page .primary-btn:hover {
+    background: #078f88;
+    border-color: #078f88;
+}
+
+.ip-addresses-page .primary-btn:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   SUCCESS MESSAGE
+============================================================ */
+
+.ip-addresses-page .success-message {
+    margin-bottom: 22px;
+    padding: 13px 16px;
+
+    border: 1px solid #b8e5df;
+    border-radius: 8px;
+
+    background: #effcf9;
+    color: #087f7b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   STAT CARDS
+============================================================ */
+
+.ip-addresses-page .ip-address-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    overflow: hidden;
+
+    margin-bottom: 28px;
+
+    border: 1px solid #d3dfec;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+.ip-addresses-page .ip-address-stat-card {
+    position: relative;
+
+    min-height: 148px;
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    border-right: 1px solid #d3dfec;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.ip-addresses-page .ip-address-stat-card:last-child {
+    border-right: none;
+}
+
+.ip-addresses-page .ip-address-stat-card:hover {
+    background: #fbfdff;
+}
+
+.ip-addresses-page .ip-address-stat-card.active-card::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: #12b8b5;
+}
+
+.ip-addresses-page .stat-label {
+    margin-bottom: 14px;
+
+    color: #5b789b;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ip-addresses-page .stat-value {
+    color: #092f54;
+
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* ============================================================
+   TOOLBAR CARD
+============================================================ */
+
+.ip-addresses-page .ip-address-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px 250px;
+
+    gap: 16px;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+.ip-addresses-page .search-wrapper {
+    min-width: 0;
+}
+
+/* ============================================================
+   SEARCH + FILTER
+============================================================ */
+
+.ip-addresses-page .search-input,
+.ip-addresses-page .filter-select {
+    width: 100%;
+    height: 52px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.ip-addresses-page .search-input {
+    padding: 0 17px;
+}
+
+.ip-addresses-page .filter-select {
+    padding: 0 15px;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .search-input::placeholder {
+    color: #91a8c1;
+}
+
+.ip-addresses-page .search-input:focus,
+.ip-addresses-page .filter-select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   TABLE CARD
+============================================================ */
+
+.ip-addresses-page .ip-address-table-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.025);
+}
+
+.ip-addresses-page .table-header {
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+}
+
+.ip-addresses-page .table-header h2 {
+    margin: 0;
+
+    color: #173c60;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ip-addresses-page .table-header p {
+    margin: 5px 0 0;
+
+    color: #7891ad;
+
+    font-size: 13px;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.ip-addresses-page .table-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ip-addresses-page .ip-address-table {
+    width: 100%;
+    min-width: 0;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+}
+
+.ip-addresses-page .ip-address-table th,
+.ip-addresses-page .ip-address-table td {
+    box-sizing: border-box;
+}
+
+.ip-addresses-page .ip-address-table th {
+    height: 52px;
+    padding: 0 18px;
+
+    border-bottom: 1px solid #d3dfec;
+
+    background: #f7fafd;
+
+    color: #567496;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+.ip-addresses-page .ip-address-table td {
+    height: 78px;
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    color: #183c61;
+
+    font-size: 14px;
+
+    vertical-align: middle;
+}
+
+.ip-addresses-page .ip-address-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ip-addresses-page .ip-address-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   TABLE COLUMN ALIGNMENT
+============================================================ */
+
+/* ============================================================
+   TABLE COLUMN WIDTHS
+============================================================ */
+
+/* ============================================================
+   TABLE COLUMN WIDTHS
+============================================================ */
+
+.ip-addresses-page .ip-address-table th:nth-child(1),
+.ip-addresses-page .ip-address-table td:nth-child(1) {
+    width: 8%;
+    text-align: center;
+}
+
+.ip-addresses-page .ip-address-table th:nth-child(2),
+.ip-addresses-page .ip-address-table td:nth-child(2) {
+    width: 15%;
+    text-align: center;
+}
+
+.ip-addresses-page .ip-address-table th:nth-child(3),
+.ip-addresses-page .ip-address-table td:nth-child(3) {
+    width: 13%;
+    text-align: center;
+}
+
+.ip-addresses-page .ip-address-table th:nth-child(4),
+.ip-addresses-page .ip-address-table td:nth-child(4) {
+    width: 13%;
+    text-align: center;
+}
+
+.ip-addresses-page .ip-address-table th:nth-child(5),
+.ip-addresses-page .ip-address-table td:nth-child(5) {
+    width: 10%;
+    text-align: center;
+}
+
+.ip-addresses-page .ip-address-table th:nth-child(6),
+.ip-addresses-page .ip-address-table td:nth-child(6) {
+    width: 13%;
+    text-align: center;
+}
+
+/* ============================================================
+   TECHNICAL TEXT
+============================================================ */
+
+.ip-addresses-page .technical-text {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   STATUS BADGES
+============================================================ */
+
+.ip-addresses-page .status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 82px;
+    height: 30px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.ip-addresses-page .status-available {
+    border: 1px solid #a9e5df;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.ip-addresses-page .status-assigned {
+    border: 1px solid #cbdcf0;
+
+    background: #edf5fc;
+
+    color: #35658d;
+}
+
+.ip-addresses-page .status-reserved {
+    border: 1px solid #e4d7a8;
+
+    background: #fff9e8;
+
+    color: #8b6d16;
+}
+
+.ip-addresses-page .status-disabled {
+    border: 1px solid #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* ============================================================
+   ACTIONS
+============================================================ */
+
+.ip-addresses-page .ip-address-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 7px;
+
+    flex-wrap: nowrap;
+}
+.ip-addresses-page .ip-address-actions form {
+    margin: 0;
+}
+
+.ip-addresses-page .action-btn {
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 0 12px;
+}
+
+.ip-addresses-page .action-view:hover,
+.ip-addresses-page .action-edit:hover {
+    border-color: #12b8b5;
+
+    color: #087f7b;
+
+    background: #f5fffe;
+}
+
+.ip-addresses-page .action-delete {
+    border-color: #e2caca;
+
+    color: #a54a4a;
+}
+
+.ip-addresses-page .action-delete:hover {
+    border-color: #d89b9b;
+
+    background: #fff7f7;
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.ip-addresses-page .empty-state {
+    height: 150px;
+
+    padding: 0 20px !important;
+
+    color: #7891ad !important;
+
+    font-size: 14px !important;
+
+    text-align: center;
+
+    vertical-align: middle !important;
+}
+
+/* ============================================================
+   TABLE FOOTER
+============================================================ */
+
+.ip-addresses-page .table-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 58px;
+
+    padding: 0 22px;
+
+    border-top: 1px solid #dce5ee;
+
+    color: #718aa6;
+
+    font-size: 13px;
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.ip-address-modal,
+.ip-address-error-modal {
+    width: min(820px, calc(100vw - 40px));
+    max-width: 820px;
+    max-height: calc(100vh - 40px);
+    padding: 0;
+    border: 1px solid #d3dfec;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(13, 43, 72, 0.25);
+}
+
+.ip-addresses-page .ip-address-modal::backdrop,
+.ip-addresses-page .ip-address-error-modal::backdrop,
+body > .ip-address-modal::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+}
+
+.ip-addresses-page .ip-address-modal-content,
+body > .ip-address-modal .ip-address-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    max-height: calc(100vh - 40px);
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   MODAL HEADER
+============================================================ */
+
+.ip-addresses-page .ip-address-modal-header,
+body > .ip-address-modal .ip-address-modal-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+.ip-addresses-page .ip-address-modal-header h2,
+body > .ip-address-modal .ip-address-modal-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.ip-addresses-page .ip-address-modal-header p,
+body > .ip-address-modal .ip-address-modal-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-size: 14px;
+}
+
+/* ============================================================
+   MODAL CLOSE
+============================================================ */
+
+.ip-addresses-page .modal-close-btn,
+body > .ip-address-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-size: 30px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .modal-close-btn:hover,
+body > .ip-address-modal .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    color: #087f7b;
+
+    background: #f5fffe;
+}
+
+/* ============================================================
+   MODAL FORM
+============================================================ */
+
+.ip-addresses-page .ip-address-form,
+body > .ip-address-modal .ip-address-form {
+    overflow-y: auto;
+
+    flex: 1 1 auto;
+}
+
+.ip-address-modal .form-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid #d9e3ed;
+}
+
+.ip-address-modal .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.ip-addresses-page .form-section:last-of-type,
+body > .ip-address-modal .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.ip-address-modal .form-section-title {
+    margin-bottom: 24px;
+    color: #5b789b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.ip-address-modal .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 20px;
+}
+
+.ip-address-modal .form-group {
+    min-width: 0;
+}
+
+.ip-address-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+.ip-addresses-page .form-group label,
+body > .ip-address-modal .form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #315a80;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FORM INPUTS
+============================================================ */
+
+.ip-address-modal .form-group input,
+.ip-address-modal .form-group select,
+.ip-address-modal .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.ip-address-modal .form-group input,
+.ip-address-modal .form-group select {
+    height: 52px;
+    padding: 0 15px;
+}
+
+.ip-address-modal .form-group textarea {
+    min-height: 120px;
+    padding: 14px 15px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.ip-addresses-page .form-group input:focus,
+.ip-addresses-page .form-group select:focus,
+.ip-addresses-page .form-group textarea:focus,
+body > .ip-address-modal .form-group input:focus,
+body > .ip-address-modal .form-group select:focus,
+body > .ip-address-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   MODAL FOOTER
+============================================================ */
+
+.ip-addresses-page .ip-address-modal-footer,
+body > .ip-address-modal .ip-address-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+.ip-addresses-page .ip-address-form .ip-address-modal-footer,
+body > .ip-address-modal .ip-address-form .ip-address-modal-footer {
+    position: sticky;
+
+    bottom: 0;
+
+    z-index: 5;
+}
+
+/* ============================================================
+   SECONDARY BUTTON
+============================================================ */
+
+.ip-addresses-page .secondary-btn,
+body > .ip-address-modal .secondary-btn {
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173d62;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .secondary-btn:hover,
+body > .ip-address-modal .secondary-btn:hover {
+    border-color: #12b8b5;
+
+    color: #087f7b;
+
+    background: #f5fffe;
+}
+
+/* ============================================================
+   VIEW MODAL VALUES
+============================================================ */
+
+body > .ip-address-modal .modal-value {
+    color: #173c60;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+body > .ip-address-modal .modal-text {
+    color: #173c60;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   ERROR MODAL
+============================================================ */
+
+.ip-addresses-page .ip-address-error-modal {
+    width: min(520px, calc(100vw - 40px));
+
+    max-width: 520px;
+
+    padding: 0;
+
+    border: 1px solid #e0caca;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 20px 60px rgba(13, 43, 72, 0.25);
+}
+
+.ip-addresses-page .ip-address-error-content {
+    overflow: hidden;
+}
+
+.ip-addresses-page .ip-address-error-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #eadada;
+}
+
+.ip-addresses-page .ip-address-error-header h2 {
+    margin: 0;
+
+    color: #8d3e3e;
+
+    font-size: 18px;
+}
+
+.ip-addresses-page .ip-address-error-list {
+    padding: 20px 22px;
+
+    color: #704848;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+body > .ip-address-modal .ip-address-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+body > .ip-address-modal .ip-address-form::-webkit-scrollbar-track {
+    background: #f5f8fb;
+}
+
+body > .ip-address-modal .ip-address-form::-webkit-scrollbar-thumb {
+    background: #b8c8d8;
+
+    border-radius: 999px;
+}
+
+body > .ip-address-modal .ip-address-form::-webkit-scrollbar-thumb:hover {
+    background: #91a8bd;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1200px) {
+    .ip-addresses-page {
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+
+    .ip-addresses-page .ip-address-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ip-addresses-page .ip-address-stat-card:nth-child(3) {
+        border-right: none;
+    }
+
+    .ip-addresses-page .ip-address-stat-card:nth-child(-n + 3) {
+        border-bottom: 1px solid #d3dfec;
+    }
+
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: minmax(0, 1fr) 220px 220px;
+    }
+}
+
+@media (max-width: 900px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-addresses-page .page-header {
+        flex-direction: column;
+    }
+
+    .ip-addresses-page .page-header .primary-btn {
+        width: 100%;
+    }
+
+    .ip-addresses-page .form-grid,
+    body > .ip-address-modal .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-addresses-page .form-group-full,
+    body > .ip-address-modal .form-group-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .ip-addresses-page {
+        padding: 24px 20px 45px;
+    }
+
+    .ip-addresses-page .page-title {
+        font-size: 36px;
+    }
+
+    .ip-addresses-page .ip-address-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-addresses-page .ip-address-stat-card {
+        border-right: none;
+
+        border-bottom: 1px solid #d3dfec;
+    }
+
+    .ip-addresses-page .ip-address-stat-card:last-child {
+        border-bottom: none;
+    }
+
+    .ip-addresses-page .ip-address-modal-header,
+    body > .ip-address-modal .ip-address-modal-header,
+    .ip-addresses-page .form-section,
+    body > .ip-address-modal .form-section,
+    .ip-addresses-page .ip-address-modal-footer,
+    body > .ip-address-modal .ip-address-modal-footer {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .ip-addresses-page .ip-address-modal,
+    body > .ip-address-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+    }
+}
+
+@media (max-width: 560px) {
+    .ip-addresses-page .table-footer {
+        padding: 0 15px;
+    }
+
+    .ip-addresses-page .ip-address-modal-footer,
+    body > .ip-address-modal .ip-address-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .ip-addresses-page .ip-address-modal-footer button,
+    body > .ip-address-modal .ip-address-modal-footer button {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   IP ADDRESS — EQUIPMENT TEMPLATE OVERRIDE
+============================================================ */
+
+.ip-addresses-page {
+    width: 100%;
+    min-width: 0;
+    padding: 32px 30px 40px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+============================================================ */
+
+.ip-addresses-page .ip-address-table-card {
+    width: 100%;
+    overflow: hidden;
+
+    border: 1px solid #d3dfec;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   TOOLBAR
+============================================================ */
+
+.ip-addresses-page .ip-address-toolbar {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        180px
+        180px;
+
+    gap: 12px;
+
+    padding: 16px 22px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH + FILTER
+============================================================ */
+
+.ip-addresses-page .search-input,
+.ip-addresses-page .filter-select {
+    width: 100%;
+    height: 44px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+
+    outline: none;
+}
+
+.ip-addresses-page .search-input {
+    padding: 0 14px;
+}
+
+.ip-addresses-page .filter-select {
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+.ip-addresses-page .search-input::placeholder {
+    color: #91a8c1;
+}
+
+.ip-addresses-page .search-input:focus,
+.ip-addresses-page .filter-select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   RESULT BAR
+   Same role as Equipment result bar.
+============================================================ */
+
+.ip-addresses-page .ip-address-result-bar {
+    display: none;
+}
+
+/* ============================================================
+   STATISTICS
+============================================================ */
+
+.ip-addresses-page .ip-address-stats {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    width: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    border: 0;
+    border-radius: 0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.ip-addresses-page .ip-address-stat-card {
+    position: relative;
+
+    min-height: 84px;
+
+    padding: 18px 24px;
+
+    box-sizing: border-box;
+
+    border-right: 1px solid #d5e0eb;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.ip-addresses-page .ip-address-stat-card:last-child {
+    border-right: 0;
+}
+
+.ip-addresses-page .ip-address-stat-card:hover {
+    background: #fbfdff;
+}
+
+.ip-addresses-page .ip-address-stat-card.active-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: #12b8b5;
+}
+
+.ip-addresses-page .ip-address-stat-card .stat-label {
+    margin-bottom: 8px;
+
+    color: #5d7592;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+.ip-addresses-page .ip-address-stat-card .stat-value {
+    color: #092f54;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 26px;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+============================================================ */
+
+.ip-addresses-page .table-wrapper {
+    width: 100%;
+
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.ip-addresses-page .ip-address-table {
+    width: 100%;
+
+    min-width: 0;
+    max-width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+}
+
+/* ============================================================
+   TABLE HEADER
+============================================================ */
+
+.ip-addresses-page .ip-address-table thead th {
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    background: #f6f8fb;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    color: #5d7592;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   TABLE BODY
+============================================================ */
+
+.ip-addresses-page .ip-address-table tbody td {
+    height: 78px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #e0e7ef;
+
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    vertical-align: middle;
+}
+
+.ip-addresses-page .ip-address-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ip-addresses-page .ip-address-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+/* ============================================================
+   COLUMN WIDTHS
+   6 columns — deliberately balanced.
+============================================================ */
+
+/* IP ADDRESS */
+
+.ip-addresses-page .ip-address-table th:nth-child(1),
+.ip-addresses-page .ip-address-table td:nth-child(1) {
+    width: 12%;
+}
+
+/* IP POOL */
+
+.ip-addresses-page .ip-address-table th:nth-child(2),
+.ip-addresses-page .ip-address-table td:nth-child(2) {
+    width: 20%;
+}
+
+/* STATUS */
+
+.ip-addresses-page .ip-address-table th:nth-child(3),
+.ip-addresses-page .ip-address-table td:nth-child(3) {
+    width: 8%;
+}
+
+/* HOSTNAME */
+
+.ip-addresses-page .ip-address-table th:nth-child(4),
+.ip-addresses-page .ip-address-table td:nth-child(4) {
+    width: 15%;
+}
+
+/* ASSIGNED ASSET */
+
+.ip-addresses-page .ip-address-table th:nth-child(5),
+.ip-addresses-page .ip-address-table td:nth-child(5) {
+    width: 8%;
+}
+
+/* ACTIONS */
+
+.ip-addresses-page .ip-address-table th:nth-child(6),
+.ip-addresses-page .ip-address-table td:nth-child(6) {
+    width: 18%;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+============================================================ */
+
+.ip-addresses-page .technical-text {
+    color: #173a5d;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.ip-addresses-page .ip-pool-value,
+.ip-addresses-page .hostname-value,
+.ip-addresses-page .assigned-asset-value {
+    display: block;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   ACTIONS
+============================================================ */
+
+.ip-addresses-page .ip-address-actions {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    flex-wrap: nowrap;
+}
+
+.ip-addresses-page .ip-address-actions form {
+    margin: 0;
+}
+
+.ip-addresses-page .action-btn {
+    min-height: 40px;
+
+    padding: 0 10px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.ip-addresses-page .table-footer {
+    min-height: 42px;
+
+    padding: 0 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d5e0eb;
+
+    color: #66809f;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+}
+
+/* ============================================================
+   IP ADDRESS MODAL — EQUIPMENT STYLE
+   Final override for Add / View / Edit
+============================================================ */
+
+.ip-addresses-page .ip-address-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(900px, calc(100vw - 64px));
+    max-width: 900px;
+
+    height: min(720px, calc(100vh - 64px));
+    max-height: calc(100vh - 64px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 0;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+.ip-addresses-page .ip-address-modal::backdrop {
+    background: rgba(7, 24, 41, 0.58);
+}
+
+/* ============================================================
+   MODAL CONTENT
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .ip-address-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   MODAL HEADER
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .ip-address-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.ip-addresses-page .ip-address-modal .ip-address-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0b2d4f;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 27px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.ip-addresses-page .ip-address-modal .ip-address-modal-header p {
+    margin: 0;
+
+    color: #6c86a3;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .ip-address-modal .modal-close-btn:hover {
+    background: #f5f8fb;
+
+    border-color: #12b8b3;
+
+    color: #078b84;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .ip-address-form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   FORM SECTIONS
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-section {
+    padding: 27px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+}
+
+.ip-addresses-page .ip-address-modal .form-section:last-of-type {
+    border-bottom: 0;
+}
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-section-title {
+    margin: 0 0 21px;
+
+    color: #58779a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 24px;
+}
+
+/* ============================================================
+   FORM GROUP
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-group {
+    min-width: 0;
+}
+
+.ip-addresses-page .ip-address-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   LABEL
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #31597d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+/* ============================================================
+   INPUT / SELECT / TEXTAREA
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-group input,
+.ip-addresses-page .ip-address-modal .form-group select,
+.ip-addresses-page .ip-address-modal .form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* INPUT + SELECT */
+
+.ip-addresses-page .ip-address-modal .form-group input,
+.ip-addresses-page .ip-address-modal .form-group select {
+    height: 48px;
+
+    padding: 0 14px;
+}
+
+/* TEXTAREA */
+
+.ip-addresses-page .ip-address-modal .form-group textarea {
+    min-height: 105px;
+
+    padding: 12px 14px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   FOCUS
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .form-group input:focus,
+.ip-addresses-page .ip-address-modal .form-group select:focus,
+.ip-addresses-page .ip-address-modal .form-group textarea:focus {
+    border-color: #12b8b3;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.1);
+}
+
+.ip-addresses-page .ip-address-modal .form-group input::placeholder,
+.ip-addresses-page .ip-address-modal .form-group textarea::placeholder {
+    color: #8aa0b8;
+}
+
+/* ============================================================
+   VIEW MODAL
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .view-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.ip-addresses-page .ip-address-modal .view-item {
+    min-width: 0;
+}
+
+.ip-addresses-page .ip-address-modal .view-item label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #31597d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.ip-addresses-page .ip-address-modal .modal-value {
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+.ip-addresses-page .ip-address-modal .modal-text {
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   MODAL FOOTER
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .ip-address-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-height: 72px;
+
+    padding: 16px 32px;
+
+    border-top: 1px solid #d4e0ec;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   SECONDARY BUTTON
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .ip-address-modal .secondary-btn:hover {
+    background: #f5f8fb;
+
+    border-color: #12b8b3;
+
+    color: #078b84;
+}
+
+/* ============================================================
+   PRIMARY BUTTON
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #12b8ad;
+
+    border-radius: 8px;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-addresses-page .ip-address-modal .primary-btn:hover {
+    background: #078f88;
+
+    border-color: #078f88;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+.ip-addresses-page .ip-address-modal .ip-address-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ip-addresses-page .ip-address-modal .ip-address-form::-webkit-scrollbar-track {
+    background: #f1f4f8;
+}
+
+.ip-addresses-page .ip-address-modal .ip-address-form::-webkit-scrollbar-thumb {
+    background: #c4d0dc;
+
+    border-radius: 8px;
+}
+
+.ip-addresses-page
+    .ip-address-modal
+    .ip-address-form::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+    .ip-addresses-page .ip-address-modal {
+        width: calc(100vw - 32px);
+
+        height: calc(100vh - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    .ip-addresses-page .ip-address-modal .ip-address-modal-header {
+        padding: 22px 24px;
+    }
+
+    .ip-addresses-page .ip-address-modal .form-section {
+        padding: 24px;
+    }
+
+    .ip-addresses-page .ip-address-modal .ip-address-modal-footer {
+        padding: 15px 24px;
+    }
+
+    .ip-addresses-page .ip-address-modal .form-grid,
+    .ip-addresses-page .ip-address-modal .view-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .ip-addresses-page .ip-address-modal {
+        width: calc(100vw - 20px);
+
+        height: calc(100vh - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    .ip-addresses-page .ip-address-modal .ip-address-modal-header {
+        padding: 20px;
+    }
+
+    .ip-addresses-page .ip-address-modal .form-section {
+        padding: 21px 20px;
+    }
+
+    .ip-addresses-page .ip-address-modal .ip-address-modal-footer {
+        padding: 14px 20px;
+    }
+}
+
+/* ============================================================
+   IP ADDRESS MODALS — GLOBAL FINAL OVERRIDE
+   IMPORTANT:
+   Add/View/Edit dialogs are not guaranteed to be inside
+   .ip-addresses-page, so modal styling must target dialog
+   directly.
+============================================================ */
+
+dialog.ip-address-modal {
+    position: fixed;
+
+    width: min(900px, calc(100vw - 64px));
+    max-width: 900px;
+
+    height: min(720px, calc(100vh - 64px));
+    max-height: calc(100vh - 64px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+dialog.ip-address-modal::backdrop {
+    background: rgba(7, 24, 41, 0.58);
+}
+
+/* ============================================================
+   MODAL CONTENT
+============================================================ */
+
+dialog.ip-address-modal .ip-address-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+dialog.ip-address-modal .ip-address-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex: 0 0 auto;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+}
+
+dialog.ip-address-modal .ip-address-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+dialog.ip-address-modal .ip-address-modal-header p {
+    margin: 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+dialog.ip-address-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+dialog.ip-address-modal .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    color: #087f7b;
+
+    background: #f5fffe;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+
+dialog.ip-address-modal .ip-address-form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+}
+
+/* ============================================================
+   FORM SECTION
+============================================================ */
+
+dialog.ip-address-modal .form-section {
+    padding: 26px 32px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-address-modal .form-section:last-of-type {
+    border-bottom: none;
+}
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+dialog.ip-address-modal .form-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+dialog.ip-address-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+}
+
+/* ============================================================
+   FORM GROUP
+============================================================ */
+
+dialog.ip-address-modal .form-group {
+    min-width: 0;
+
+    width: 100%;
+}
+
+dialog.ip-address-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   LABEL
+============================================================ */
+
+dialog.ip-address-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   INPUT / SELECT
+============================================================ */
+
+dialog.ip-address-modal .form-group input,
+dialog.ip-address-modal .form-group select {
+    display: block;
+
+    width: 100%;
+
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+}
+
+/* ============================================================
+   TEXTAREA
+============================================================ */
+
+dialog.ip-address-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    min-height: 105px;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+/* ============================================================
+   FOCUS
+============================================================ */
+
+dialog.ip-address-modal .form-group input:focus,
+dialog.ip-address-modal .form-group select:focus,
+dialog.ip-address-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+dialog.ip-address-modal .form-group input::placeholder,
+dialog.ip-address-modal .form-group textarea::placeholder {
+    color: #8aa0b8;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+dialog.ip-address-modal .ip-address-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    min-height: 72px;
+
+    padding: 14px 32px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+dialog.ip-address-modal .secondary-btn,
+dialog.ip-address-modal .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+dialog.ip-address-modal .secondary-btn {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: #173d62;
+}
+
+dialog.ip-address-modal .secondary-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+dialog.ip-address-modal .primary-btn {
+    border: 1px solid #12b8ad;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+}
+
+dialog.ip-address-modal .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+}
+
+/* ============================================================
+   VIEW VALUES
+============================================================ */
+
+dialog.ip-address-modal .modal-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+dialog.ip-address-modal .modal-text {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.ip-address-modal {
+        width: calc(100vw - 32px);
+
+        height: calc(100vh - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    dialog.ip-address-modal .ip-address-modal-header {
+        padding: 22px 24px;
+    }
+
+    dialog.ip-address-modal .form-section {
+        padding: 24px;
+    }
+
+    dialog.ip-address-modal .ip-address-modal-footer {
+        padding: 14px 24px;
+    }
+
+    dialog.ip-address-modal .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+dialog.ip-address-modal .form-section:has(.modal-text) {
+    padding-top: 26px;
+    padding-bottom: 24px;
+    min-height: 0;
+    height: auto;
+}
+
+dialog.ip-address-modal .form-section:has(.modal-text) .form-section-title {
+    margin-bottom: 10px;
+}
+
+dialog.ip-address-modal .form-section:has(.modal-text) .modal-text {
+    margin-top: 0;
+    min-height: 0;
+    height: auto;
+}
+
+/* ============================================================
+   VIEW MODAL — DESCRIPTION / NOTES ALIGNMENT
+============================================================ */
+
+body > .ip-address-modal .form-section > .modal-text {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FINAL VMS TEMPLATE OVERRIDE
+   IP ADDRESSES LIST PAGE ONLY
+   VMS = MASTER TEMPLATE
+   Modal styles above are intentionally untouched.
+   ============================================================ */
+
+.ip-addresses-page {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* MAIN LIST CARD */
+.ip-addresses-page .ip-address-table-card {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+/* TOOLBAR */
+.ip-addresses-page .ip-address-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px 250px;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* SEARCH + FILTER */
+.ip-addresses-page .search-input,
+.ip-addresses-page .filter-select {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+.ip-addresses-page .search-input {
+    padding: 0 16px;
+}
+
+.ip-addresses-page .filter-select {
+    padding: 0 14px;
+}
+
+/* STATS — EXACT VMS DIMENSIONS */
+.ip-addresses-page .ip-address-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.ip-addresses-page .ip-address-stat-card {
+    position: relative;
+    min-height: 110px;
+    padding: 24px 26px;
+    box-sizing: border-box;
+    border-right: 1px solid #d5e0eb;
+    cursor: pointer;
+}
+
+.ip-addresses-page .ip-address-stat-card:last-child {
+    border-right: none;
+}
+
+.ip-addresses-page .ip-address-stat-card .stat-label {
+    margin: 0 0 12px;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ip-addresses-page .ip-address-stat-card .stat-value {
+    margin: 0;
+    color: #092f54;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* TABLE */
+.ip-addresses-page .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ip-addresses-page .ip-address-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.ip-addresses-page .ip-address-table thead th {
+    height: 56px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    background: #f7fafd;
+    border-bottom: 1px solid #d5e0eb;
+    color: #567496;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.ip-addresses-page .ip-address-table tbody td {
+    height: 92px;
+    padding: 16px 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #dce5ee;
+    color: #183c61;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.ip-addresses-page .ip-address-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUS — VMS SIZE */
+.ip-addresses-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* ACTIONS — VMS SIZE + SOFT UI */
+.ip-addresses-page .ip-address-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.ip-addresses-page .ip-address-actions form {
+    margin: 0;
+}
+
+.ip-addresses-page .action-btn {
+    width: 76px;
+    min-width: 76px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ip-addresses-page .action-view {
+    border-color: #cbdbea;
+    background: #ffffff;
+    color: #173d62;
+}
+
+.ip-addresses-page .action-view:hover {
+    border-color: #8ddbd5;
+    background: #f5fffe;
+    color: #087f7b;
+}
+
+.ip-addresses-page .action-edit {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.ip-addresses-page .action-edit:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+}
+
+.ip-addresses-page .action-delete {
+    border-color: #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+.ip-addresses-page .action-delete:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+}
+
+/* FOOTER — VMS SIZE */
+.ip-addresses-page .table-footer {
+    min-height: 62px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-top: 1px solid #dce5ee;
+    color: #718aa6;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+/* DESKTOP COLUMN BALANCE */
+@media (min-width: 1201px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: minmax(0, 1fr) 250px 250px;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: minmax(0, 1fr) 220px 220px;
+    }
+
+    .ip-addresses-page .ip-address-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ip-addresses-page .ip-address-stat-card:nth-child(3) {
+        border-right: none;
+    }
+
+    .ip-addresses-page .ip-address-stat-card:nth-child(-n + 3) {
+        border-bottom: 1px solid #d5e0eb;
+    }
+}
+
+@media (max-width: 900px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .ip-addresses-page {
+        padding: 24px 20px 45px;
+    }
+
+    .ip-addresses-page .ip-address-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-addresses-page .ip-address-stat-card {
+        border-right: none;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .ip-addresses-page .ip-address-stat-card:last-child {
+        border-bottom: none;
+    }
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   MASTER TEMPLATE — LICENSES
+========================================================= */
+
+.action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+.action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 70px !important;
+    width: 70px !important;
+    height: 44px !important;
+
+    padding: 0 15px !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #c7d4e2 !important;
+    border-radius: 9px !important;
+
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-decoration: none !important;
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* =========================================================
+   VIEW
+========================================================= */
+
+.action-btn:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   EDIT
+========================================================= */
+
+.action-edit {
+    border-color: #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+.action-delete {
+    border-color: #e5bcbc !important;
+    background: #fff5f5 !important;
+    color: #b33b3b !important;
+}
+
+.action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffeaea !important;
+    color: #9f2f2f !important;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+
+    transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   IP ADDRESS VIEW MODAL — FORCE SCROLL
+========================================================= */
+
+.ip-address-modal {
+    max-height: 90vh !important;
+    overflow: hidden !important;
+}
+
+.ip-address-modal-content {
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+========================================================= */
+
+.ip-address-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ip-address-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ip-address-modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.ip-address-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ============================================================
+   FINAL FIX — VIEW IP ADDRESS MODAL
+   FIXES:
+   1. Notes tidak tertutup
+   2. Scrollbar tidak memanjang mengikuti seluruh content
+   3. Header tetap terlihat
+   4. Footer Close tetap terlihat
+   5. Hanya area modal yang melakukan scrolling
+============================================================ */
+
+/* ------------------------------------------------------------
+   VIEW MODAL CONTAINER
+------------------------------------------------------------ */
+
+body > dialog.ip-address-modal {
+    width: min(900px, calc(100vw - 64px)) !important;
+
+    height: min(720px, calc(100vh - 64px)) !important;
+
+    max-width: 900px !important;
+    max-height: calc(100vh - 64px) !important;
+
+    margin: auto !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d3dfec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+}
+
+/* ------------------------------------------------------------
+   MODAL CONTENT
+------------------------------------------------------------ */
+
+body > dialog.ip-address-modal > .ip-address-modal-content {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 0 !important;
+
+    box-sizing: border-box;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b8c8d8 #f5f8fb;
+}
+
+/* ------------------------------------------------------------
+   HEADER
+------------------------------------------------------------ */
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content
+    > .ip-address-modal-header {
+    position: sticky !important;
+
+    top: 0 !important;
+
+    z-index: 20 !important;
+
+    flex: 0 0 auto !important;
+
+    background: #ffffff !important;
+}
+
+/* ------------------------------------------------------------
+   CORE / DESCRIPTION / NOTES
+------------------------------------------------------------ */
+
+body > dialog.ip-address-modal > .ip-address-modal-content > .form-section {
+    flex: 0 0 auto !important;
+
+    min-height: 0 !important;
+
+    height: auto !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+}
+
+/* ------------------------------------------------------------
+   NOTES — FORCE VISIBLE
+------------------------------------------------------------ */
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content
+    > .form-section:last-of-type {
+    display: block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    min-height: 90px !important;
+
+    padding-bottom: 28px !important;
+}
+
+/* Notes text */
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content
+    > .form-section:last-of-type
+    > .modal-text {
+    display: block !important;
+
+    visibility: visible !important;
+
+    width: 100% !important;
+
+    min-height: 25px !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+
+    color: #173c60 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+/* ------------------------------------------------------------
+   FOOTER
+------------------------------------------------------------ */
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content
+    > .ip-address-modal-footer {
+    position: sticky !important;
+
+    bottom: 0 !important;
+
+    z-index: 20 !important;
+
+    flex: 0 0 auto !important;
+
+    min-height: 72px !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+
+    border-top: 1px solid #d9e3ed !important;
+}
+
+/* ------------------------------------------------------------
+   SCROLLBAR
+   ONLY THE MODAL CONTENT SCROLLS
+------------------------------------------------------------ */
+
+body > dialog.ip-address-modal > .ip-address-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content::-webkit-scrollbar-track {
+    background: #f5f8fb;
+}
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content::-webkit-scrollbar-thumb {
+    background: #b8c8d8;
+
+    border-radius: 999px;
+}
+
+body
+    > dialog.ip-address-modal
+    > .ip-address-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #91a8bd;
+}
+
+/* ------------------------------------------------------------
+   PREVENT THE DIALOG ITSELF FROM SCROLLING
+------------------------------------------------------------ */
+
+body > dialog.ip-address-modal {
+    overscroll-behavior: contain;
+}
+
+body > dialog.ip-address-modal > .ip-address-modal-content {
+    overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------
+   MOBILE
+------------------------------------------------------------ */
+
+@media (max-width: 800px) {
+    body > dialog.ip-address-modal {
+        width: calc(100vw - 32px) !important;
+
+        height: calc(100vh - 32px) !important;
+
+        max-height: calc(100vh - 32px) !important;
+    }
+}
+
+@media (max-width: 520px) {
+    body > dialog.ip-address-modal {
+        width: calc(100vw - 20px) !important;
+
+        height: calc(100vh - 20px) !important;
+
+        max-height: calc(100vh - 20px) !important;
+
+        border-radius: 11px;
+    }
+}
+
+/* =========================================================
+   DELETE IP ADDRESS MODAL
+========================================================= */
+
+.ip-address-delete-modal {
+    width: min(620px, calc(100vw - 32px));
+    max-width: 620px;
+
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+
+    overflow: hidden;
+}
+
+/* BACKDROP */
+
+.ip-address-delete-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+
+    backdrop-filter: blur(4px);
+}
+
+/* CONTENT */
+
+.ip-address-delete-content {
+    width: 100%;
+}
+
+/* HEADER */
+
+.ip-address-delete-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 28px 32px 24px;
+
+    border-bottom: 1px solid #dbe3ec;
+}
+
+.ip-address-delete-header h2 {
+    margin: 0;
+
+    color: #163d63;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ip-address-delete-header p {
+    margin: 8px 0 0;
+
+    color: #6682a0;
+
+    font-size: 14px;
+}
+
+/* CLOSE BUTTON */
+
+.ip-address-delete-header .modal-close-btn {
+    flex: 0 0 auto;
+
+    width: 48px;
+    height: 48px;
+
+    margin-left: 20px;
+
+    border: 1px solid #cfdcea;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #163d63;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.ip-address-delete-header .modal-close-btn:hover {
+    background: #f5f8fb;
+}
+
+/* BODY */
+
+.ip-address-delete-body {
+    padding: 28px 32px;
+}
+
+.ip-address-delete-body p {
+    margin: 0;
+
+    color: #1d344d;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.ip-address-delete-body strong {
+    color: #142b43;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+.ip-address-delete-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    padding: 20px 32px 28px;
+
+    border-top: 1px solid #dbe3ec;
+}
+
+/* CANCEL */
+
+.ip-address-delete-footer .secondary-btn {
+    min-width: 100px;
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #294b6d;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ip-address-delete-footer .secondary-btn:hover {
+    background: #f5f8fb;
+}
+
+/* DELETE */
+
+.ip-address-delete-footer .delete-confirm-btn {
+    min-width: 170px;
+    height: 46px;
+
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ef4444;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.ip-address-delete-footer .delete-confirm-btn:hover {
+    background: #dc2626;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .ip-address-delete-modal {
+        width: calc(100vw - 24px);
+        border-radius: 14px;
+    }
+
+    .ip-address-delete-header {
+        padding: 24px;
+    }
+
+    .ip-address-delete-header h2 {
+        font-size: 24px;
+    }
+
+    .ip-address-delete-body {
+        padding: 24px;
+    }
+
+    .ip-address-delete-footer {
+        padding: 18px 24px 24px;
+
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .ip-address-delete-footer button {
+        width: 100%;
+    }
+}

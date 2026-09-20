@@ -1,0 +1,2920 @@
+/* =========================================================
+   NETASSET — LIFECYCLE / STATUS
+   lifecycle.css
+   CLEAN FINAL VERSION
+========================================================= */
+
+/* =========================================================
+   PAGE ROOT
+========================================================= */
+
+.lifecycle-page {
+    min-height: 100vh;
+
+    background: #f4f7fb;
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+}
+
+.lifecycle-page .main,
+.lifecycle-main {
+    min-width: 0;
+
+    padding: 0 !important;
+
+    background: #f4f7fb;
+}
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.lifecycle-content {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background: #f4f7fb;
+
+    padding: 0;
+}
+
+/* =========================================================
+   PAGE HEADER
+   IMPORTANT:
+   This header should be OUTSIDE .lifecycle-panel
+========================================================= */
+
+.lifecycle-page-header {
+    width: 100%;
+    min-height: 128px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 30px;
+    background: #ffffff;
+    border-bottom: 1px solid #d5e0ed;
+}
+
+/* =========================================================
+   HEADER HEADING
+========================================================= */
+
+.lifecycle-heading {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lifecycle-heading .breadcrumb {
+    margin: 0 0 6px;
+
+    color: #6682a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+.lifecycle-heading .page-title {
+    margin: 0;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.5px;
+}
+
+/*
+   Optional description.
+   Hidden because the reference template
+   uses breadcrumb + title in the page header.
+*/
+
+.lifecycle-heading .page-description {
+    display: none;
+}
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.lifecycle-header-actions {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-left: auto;
+}
+
+/* =========================================================
+   REFRESH BUTTON
+========================================================= */
+
+.lifecycle-refresh-btn {
+    width: 52px;
+    height: 52px;
+
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #d5e0ed;
+    border-radius: 11px;
+
+    background: #f7f9fc;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.lifecycle-refresh-btn:hover {
+    background: #ffffff;
+
+    border-color: #14b8a6;
+
+    color: #0f9f96;
+}
+
+.lifecycle-refresh-btn:active {
+    transform: rotate(90deg);
+}
+
+/* =========================================================
+   ADD STATUS BUTTON
+========================================================= */
+
+.lifecycle-add-btn {
+    min-width: 144px;
+    height: 52px;
+
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 20px;
+
+    border: 1px solid #14b8a6;
+    border-radius: 11px;
+
+    background: #14b8a6;
+
+    color: #062033;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.lifecycle-add-btn:hover {
+    background: #10aa9d;
+
+    border-color: #10aa9d;
+
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.18);
+}
+
+.lifecycle-add-btn:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.lifecycle-panel {
+    width: calc(100% - 60px);
+    margin: 40px 30px 45px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.lifecycle-toolbar {
+    width: 100%;
+    min-height: 88px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #d6e0eb;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.lifecycle-search {
+    position: relative;
+
+    width: 100%;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+.lifecycle-search-icon {
+    position: absolute;
+
+    left: 16px;
+
+    z-index: 2;
+
+    color: #52759e;
+
+    font-size: 15px;
+
+    pointer-events: none;
+}
+
+.lifecycle-search input {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 16px 0 44px;
+
+    border: 1px solid #d2dfed;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.lifecycle-search input::placeholder {
+    color: #7891af;
+}
+
+.lifecycle-search input:hover {
+    border-color: #bdcede;
+}
+
+.lifecycle-search input:focus {
+    border-color: #14b8a6;
+
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.lifecycle-filters {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+.lifecycle-filter-group {
+    width: 178px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+}
+
+.lifecycle-filter-group label {
+    display: none;
+}
+
+.lifecycle-filter-group select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 38px 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d2dfed;
+    border-radius: 9px;
+
+    outline: none;
+
+    background-color: #ffffff;
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.lifecycle-filter-group select:hover {
+    border-color: #bdcede;
+}
+
+.lifecycle-filter-group select:focus {
+    border-color: #14b8a6;
+
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.lifecycle-stats {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #d5e0ed;
+}
+
+.lifecycle-stat {
+    min-height: 110px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0ed;
+}
+
+.lifecycle-stat:last-child {
+    border-right: none;
+}
+
+.lifecycle-stat-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #5d7b9f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+}
+
+.lifecycle-stat-value {
+    display: block;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.5px;
+}
+
+.lifecycle-stat-description {
+    margin-top: 8px;
+
+    color: #6682a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   TABLE HEADING
+========================================================= */
+
+.lifecycle-table-heading {
+    min-height: 94px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 0 22px;
+
+    background: #ffffff;
+}
+
+.lifecycle-table-heading h2 {
+    margin: 0;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.lifecycle-table-heading p {
+    margin: 6px 0 0;
+
+    color: #6682a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+.lifecycle-result-count {
+    color: #607d9e;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.lifecycle-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.lifecycle-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+
+    font-family: "Inter", sans-serif;
+}
+
+/* =========================================================
+   COLUMN WIDTHS
+========================================================= */
+
+.lifecycle-table .status-column {
+    width: 18%;
+}
+
+.lifecycle-table .group-column {
+    width: 15%;
+}
+
+.lifecycle-table .color-column {
+    width: 13%;
+}
+
+.lifecycle-table .sort-column {
+    width: 13%;
+}
+
+.lifecycle-table .active-column {
+    width: 12%;
+}
+
+.lifecycle-table .updated-column {
+    width: 13%;
+}
+
+.lifecycle-table .actions-column {
+    width: 20%;
+}
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.lifecycle-table thead {
+    background: #f8fafc;
+}
+
+.lifecycle-table th {
+    height: 56px;
+
+    box-sizing: border-box;
+
+    padding: 0 22px;
+
+    border-bottom: 1px solid #d6e0eb;
+
+    color: #537398;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.06em;
+
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+.lifecycle-table tbody tr {
+    background: #ffffff;
+
+    transition: background 0.15s ease;
+}
+
+.lifecycle-table td {
+    box-sizing: border-box;
+
+    padding: 16px 22px;
+
+    border-bottom: 1px solid #dfe7ef;
+
+    vertical-align: middle;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.45;
+}
+
+/* =========================================================
+   TABLE ALIGNMENT — VMS MASTER
+========================================================= */
+
+.lifecycle-table th,
+.lifecycle-table td {
+    text-align: center;
+}
+
+.lifecycle-table th:first-child,
+.lifecycle-table td:first-child {
+    text-align: left;
+}
+
+/* =========================================================
+   STATUS NAME
+========================================================= */
+
+.lifecycle-status-name {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #071b3a;
+
+    font-weight: 600;
+}
+
+.lifecycle-status-name .status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--status-color, #64748b);
+}
+
+/* =========================================================
+   COLOR CELL
+========================================================= */
+
+.lifecycle-color-cell {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.lifecycle-color-swatch {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    border-radius: 6px;
+
+    border: 1px solid rgba(7, 27, 58, 0.08);
+}
+
+.lifecycle-color-code {
+    color: #6682a4;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+}
+
+/* =========================================================
+   ACTIVE BADGE
+========================================================= */
+
+.lifecycle-status-badge {
+    min-height: 34px;
+
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 0 14px;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.lifecycle-status-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+.lifecycle-status-badge.active {
+    background: #eaf8f2;
+
+    color: #238765;
+}
+
+.lifecycle-status-badge.inactive {
+    background: #f1f3f5;
+
+    color: #718096;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.lifecycle-action-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.lifecycle-action-btn {
+    min-width: 76px;
+    height: 44px;
+
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: #f0f1f3;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.lifecycle-action-btn:hover {
+    background: #e7e9ec;
+}
+
+.lifecycle-action-btn:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.lifecycle-empty-state {
+    min-height: 300px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 52px 24px;
+
+    text-align: center;
+
+    background: #ffffff;
+}
+
+.lifecycle-empty-icon {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 15px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d6e2ee;
+    border-radius: 12px;
+
+    background: #f5f8fb;
+
+    color: #6884a5;
+
+    font-size: 22px;
+}
+
+.lifecycle-empty-state h3 {
+    margin: 0 0 7px;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.lifecycle-empty-state p {
+    margin: 0;
+
+    color: #6c87a7;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+/* =========================================================
+   TABLE FOOTER
+========================================================= */
+
+.lifecycle-table-footer {
+    min-height: 62px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 0 22px;
+
+    border-top: 1px solid #d6e0eb;
+
+    background: #ffffff;
+
+    color: #607d9e;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+.lifecycle-table-footer strong {
+    color: #071b3a;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.lifecycle-modal {
+    width: min(760px, calc(100vw - 48px));
+
+    max-height: calc(100vh - 80px);
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0ed;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 27, 58, 0.2);
+
+    box-sizing: border-box;
+}
+
+/*
+   Native <dialog> centering.
+   This is the important part for the
+   modal that was appearing on the left.
+*/
+
+.lifecycle-modal[open] {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    margin: 0;
+
+    transform: translate(-50%, -50%);
+}
+
+.lifecycle-modal::backdrop {
+    background: rgba(7, 27, 58, 0.52);
+}
+
+/* =========================================================
+   MODAL INNER
+========================================================= */
+
+.lifecycle-modal-inner {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.lifecycle-modal-header {
+    min-height: 82px;
+
+    padding: 18px 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-bottom: 1px solid #d5e0ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-modal-eyebrow {
+    margin-bottom: 6px;
+
+    color: #079f9d;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.9px;
+
+    text-transform: uppercase;
+}
+
+.lifecycle-modal-header h2 {
+    margin: 0;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.lifecycle-modal-header p {
+    margin: 6px 0 0;
+
+    color: #6682a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   MODAL CLOSE
+========================================================= */
+
+.lifecycle-modal-close {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #d5e0ed;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+.lifecycle-modal-close:hover {
+    border-color: #14b8a6;
+
+    background: #f4fffe;
+
+    color: #009f9b;
+}
+
+/* =========================================================
+   MODAL FORM
+========================================================= */
+
+.lifecycle-modal form {
+    width: 100%;
+
+    margin: 0;
+    padding: 22px 24px 0;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.lifecycle-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 20px;
+    row-gap: 14px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.lifecycle-form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM LABEL
+========================================================= */
+
+.lifecycle-form-group label {
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1.3;
+}
+
+.lifecycle-form-group label span {
+    color: #0fb7b0;
+}
+
+/* =========================================================
+   FORM INPUTS
+========================================================= */
+
+.lifecycle-form-group input,
+.lifecycle-form-group select {
+    display: block;
+
+    width: 100%;
+
+    height: 46px;
+    min-height: 46px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    padding: 0 13px;
+
+    border: 1px solid #d2dfed;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #071b3a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+.lifecycle-form-group input:hover,
+.lifecycle-form-group select:hover {
+    border-color: #bdcede;
+}
+
+.lifecycle-form-group input:focus,
+.lifecycle-form-group select:focus {
+    border-color: #0fb7b0;
+
+    box-shadow: 0 0 0 3px rgba(15, 183, 176, 0.1);
+}
+
+.lifecycle-form-group input::placeholder {
+    color: #8aa0ba;
+}
+
+/* =========================================================
+   COLOR INPUT
+========================================================= */
+
+.lifecycle-form-group input[type="color"] {
+    width: 100%;
+
+    height: 46px;
+    min-height: 46px;
+
+    padding: 4px;
+
+    border: 1px solid #d2dfed;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TECHNICAL FIELD
+========================================================= */
+
+.technical-field {
+    background: #f7f9fb !important;
+
+    font-family: "IBM Plex Mono", monospace !important;
+}
+
+/* =========================================================
+   TOGGLE
+========================================================= */
+
+.lifecycle-toggle {
+    min-height: 46px;
+
+    width: fit-content;
+
+    display: inline-flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-toggle input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.lifecycle-toggle span {
+    position: relative;
+
+    width: 40px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    display: block;
+
+    border-radius: 999px;
+
+    background: #ccd5df;
+
+    transition: background 0.18s ease;
+}
+
+.lifecycle-toggle span::after {
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.18s ease;
+}
+
+.lifecycle-toggle input:checked + span {
+    background: #0fb7b0;
+}
+
+.lifecycle-toggle input:checked + span::after {
+    transform: translateX(18px);
+}
+
+.lifecycle-toggle-text {
+    color: #071b3a;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+/* =========================================================
+   MODAL FOOTER — FULL WIDTH
+========================================================= */
+
+.lifecycle-modal-footer {
+    width: calc(100% + 48px);
+
+    min-height: 64px;
+
+    margin-top: 20px;
+    margin-left: -24px;
+
+    padding: 12px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    border-top: 1px solid #d5e0ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-modal-footer .lifecycle-modal-secondary,
+.lifecycle-modal-footer .lifecycle-modal-primary {
+    flex: 0 0 auto;
+
+    margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE — 640px
+========================================================= */
+
+@media (max-width: 640px) {
+    .lifecycle-page-header {
+        padding: 20px 18px;
+    }
+
+    .lifecycle-heading .breadcrumb {
+        font-size: 13px;
+    }
+
+    .lifecycle-heading .page-title {
+        font-size: 25px;
+    }
+
+    .lifecycle-header-actions {
+        width: 100%;
+    }
+
+    .lifecycle-refresh-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lifecycle-add-btn {
+        flex: 1;
+
+        min-width: 0;
+
+        height: 48px;
+    }
+
+    .lifecycle-panel {
+        width: calc(100% - 28px);
+
+        margin: 18px 14px 30px;
+
+        border-radius: 10px;
+    }
+
+    .lifecycle-toolbar {
+        padding: 16px;
+    }
+
+    .lifecycle-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .lifecycle-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .lifecycle-stat {
+        min-height: 100px;
+
+        padding: 18px;
+
+        border-right: none !important;
+        border-bottom: 1px solid #d5e0ed !important;
+    }
+
+    .lifecycle-stat:last-child {
+        border-bottom: none !important;
+    }
+
+    .lifecycle-stat-value {
+        font-size: 26px;
+    }
+
+    .lifecycle-table-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 18px;
+    }
+
+    .lifecycle-table-footer {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 14px 16px;
+    }
+
+    .lifecycle-modal {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        border-radius: 10px;
+    }
+
+    .lifecycle-modal-header {
+        padding: 18px;
+    }
+
+    .lifecycle-modal form {
+        padding: 18px;
+    }
+
+    .lifecycle-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lifecycle-form-group.full {
+        grid-column: auto;
+    }
+
+    .lifecycle-modal-footer {
+        padding: 14px 18px;
+    }
+}
+
+/* =========================================================
+   FINAL HEADER OVERRIDE
+   Match Lifecycle / Status prototype
+========================================================= */
+
+/*
+   Header lifecycle harus terlihat seperti
+   page header utama, bukan card content.
+*/
+
+.lifecycle-page-header {
+    min-height: 128px !important;
+
+    padding: 24px 40px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #d5e0ed !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ---------------------------------------------------------
+   Heading
+--------------------------------------------------------- */
+
+.lifecycle-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Breadcrumb */
+
+.lifecycle-heading .breadcrumb {
+    display: block !important;
+
+    margin: 0 0 5px !important;
+    padding: 0 !important;
+
+    color: #6682a4 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+
+    line-height: 1.4 !important;
+}
+
+/* Main title */
+
+.lifecycle-heading .page-title {
+    display: block !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #071b3a !important;
+
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+
+    line-height: 1.15 !important;
+
+    letter-spacing: -0.5px !important;
+}
+
+/* ---------------------------------------------------------
+   HIDE DESCRIPTION
+   Prototype does not show this line
+--------------------------------------------------------- */
+
+.lifecycle-heading .page-description {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------
+   Header buttons
+--------------------------------------------------------- */
+
+.lifecycle-header-actions {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    margin-left: auto !important;
+
+    flex-shrink: 0 !important;
+}
+
+/* Refresh */
+
+.lifecycle-refresh-btn {
+    width: 52px !important;
+    height: 52px !important;
+
+    padding: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #d5e0ed !important;
+    border-radius: 11px !important;
+
+    background: #f7f9fc !important;
+
+    color: #071b3a !important;
+
+    font-size: 22px !important;
+}
+
+/* Add Status */
+
+.lifecycle-add-btn {
+    min-width: 144px !important;
+    height: 52px !important;
+
+    padding: 0 20px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #14b8a6 !important;
+    border-radius: 11px !important;
+
+    background: #14b8a6 !important;
+
+    color: #062033 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   IMPORTANT:
+   If old HTML puts header INSIDE the panel,
+   remove its card-like appearance.
+========================================================= */
+
+.lifecycle-panel > .lifecycle-page-header {
+    width: 100% !important;
+
+    margin: 0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   DESKTOP — MATCH SCREENSHOT
+========================================================= */
+
+@media (min-width: 1201px) {
+    .lifecycle-page-header {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+
+    .lifecycle-heading .page-title {
+        font-size: 30px !important;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .lifecycle-page-header {
+        min-height: auto !important;
+
+        padding: 24px 26px !important;
+
+        align-items: flex-start !important;
+
+        flex-direction: column !important;
+    }
+
+    .lifecycle-header-actions {
+        width: 100% !important;
+
+        margin-left: 0 !important;
+
+        justify-content: flex-start !important;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+    .lifecycle-page-header {
+        padding: 20px 18px !important;
+    }
+
+    .lifecycle-heading .breadcrumb {
+        font-size: 12px !important;
+    }
+
+    .lifecycle-heading .page-title {
+        font-size: 25px !important;
+    }
+}
+
+.lifecycle-stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 110px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: inherit;
+    background: #ffffff;
+    border-right: 1px solid #d5e0eb;
+    padding: 24px 26px;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.18s ease;
+}
+
+.lifecycle-stat-card:last-child {
+    border-right: none;
+}
+
+.lifecycle-stat-card:hover {
+    background: #fbfdff;
+}
+
+.lifecycle-stat-card.is-selected::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #14b8a6;
+}
+
+/* =========================================================
+   STAT CARD CONTENT
+   ========================================================= */
+
+.lifecycle-stat-card .stat-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.lifecycle-stat-card .stat-value {
+    display: block;
+
+    color: #071b3a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.5px;
+}
+
+.lifecycle-stat-card .stat-description {
+    margin-top: 6px;
+
+    color: #6682a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   TABLE ACTIONS
+   ========================================================= */
+
+.lifecycle-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.lifecycle-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.lifecycle-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 76px;
+    height: 44px;
+
+    padding: 0 14px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.lifecycle-action-btn:hover {
+    background: #f8fafc;
+    border-color: #b9c9da;
+}
+
+.lifecycle-action-btn:active {
+    transform: translateY(1px);
+}
+
+.lifecycle-delete-btn {
+    background: #fff7f7;
+    border-color: #e8baba;
+    color: #b33a3a;
+}
+
+.lifecycle-delete-btn:hover {
+    background: #fff1f1;
+    border-color: #d99a9a;
+}
+
+/* =========================================================
+   FINAL HOVER — MATCH VMS MASTER
+   ========================================================= */
+
+.lifecycle-table tbody tr:hover td {
+    background: #fbfdff;
+}
+
+/* =========================================================
+   FINAL VMS MASTER SYNC — LIFECYCLE
+   Geometry follows supplied vms.css.
+   Lifecycle-specific content/modal styling is preserved.
+   ========================================================= */
+
+/* PAGE */
+.lifecycle-content {
+    width: 100%;
+    min-width: 0;
+    padding: 36px 30px 45px !important;
+    box-sizing: border-box;
+}
+
+/* MAIN CARD */
+.lifecycle-panel {
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* TOOLBAR */
+.lifecycle-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    min-height: 88px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #d9e3ed;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* SEARCH */
+.lifecycle-search {
+    width: 100%;
+    height: 48px;
+}
+
+.lifecycle-search input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 44px;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173c62;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.lifecycle-search input::placeholder {
+    color: #91a8c1;
+}
+
+/* FILTERS */
+.lifecycle-filters {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+.lifecycle-filter-group {
+    width: 178px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+}
+
+.lifecycle-filter-group label {
+    display: none;
+}
+
+.lifecycle-filter-group select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 38px 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d2dfed;
+    border-radius: 9px;
+
+    outline: none;
+
+    background-color: #ffffff;
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* STATS */
+.lifecycle-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.lifecycle-stat {
+    min-width: 0;
+    min-height: 110px;
+    padding: 24px 26px;
+    border-right: 1px solid #d5e0eb;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.lifecycle-stat:last-child {
+    border-right: none;
+}
+
+.lifecycle-stat:hover {
+    background: #fbfdff;
+}
+
+.lifecycle-stat-label {
+    margin-bottom: 12px;
+    color: #5b789b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.3;
+}
+
+.lifecycle-stat-value {
+    color: #092f54;
+    font-family: "Inter", sans-serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* LIFECYCLE DESCRIPTION — retain content, use VMS spacing scale */
+.lifecycle-stat-description {
+    margin-top: 6px;
+    color: #7891ad;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* TABLE HEADING */
+.lifecycle-table-heading {
+    min-height: 94px;
+    padding: 0 22px;
+    box-sizing: border-box;
+}
+
+/* TABLE */
+.lifecycle-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.lifecycle-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+/* HEADER */
+.lifecycle-table thead {
+    background: #f8fafc;
+}
+
+.lifecycle-table th {
+    height: 56px;
+    padding: 0 24px;
+    border-bottom: 1px solid #d6e0eb;
+    background: #f8fafc;
+    color: #537398;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* BODY ROW / CELLS */
+.lifecycle-table tbody tr {
+    background: #ffffff;
+    transition: background 0.15s ease;
+}
+
+.lifecycle-table tbody tr:hover td {
+    background: #fbfdff;
+}
+
+.lifecycle-table td {
+    height: 92px;
+    padding: 16px 24px;
+    border-bottom: 1px solid #dfe7ef;
+    background: #ffffff;
+    color: #12375d;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.lifecycle-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.lifecycle-table th:first-child,
+.lifecycle-table td:first-child {
+    text-align: left;
+    padding-left: 28px;
+}
+
+.lifecycle-table th:last-child,
+.lifecycle-table td:last-child {
+    padding-right: 28px;
+}
+
+/* BALANCED 7-COLUMN LAYOUT */
+.lifecycle-table .status-column {
+    width: 20%;
+}
+.lifecycle-table .group-column {
+    width: 14%;
+}
+.lifecycle-table .color-column {
+    width: 12%;
+}
+.lifecycle-table .sort-column {
+    width: 12%;
+}
+.lifecycle-table .active-column {
+    width: 12%;
+}
+.lifecycle-table .updated-column {
+    width: 12%;
+}
+.lifecycle-table .actions-column {
+    width: 18%;
+}
+
+/* STATUS BADGE */
+.lifecycle-status-badge {
+    min-width: 88px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* ACTIONS */
+.lifecycle-action-buttons,
+.lifecycle-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.lifecycle-action-buttons form,
+.lifecycle-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.lifecycle-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    min-width: 76px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.lifecycle-action-btn:hover {
+    border-color: #cbdbea;
+    background: #f7fafc;
+    color: #173d62;
+    box-shadow: 0 3px 9px rgba(23, 61, 98, 0.08);
+    transform: translateY(-1px);
+}
+
+.lifecycle-delete-btn {
+    border-color: #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+.lifecycle-delete-btn:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+    box-shadow: 0 3px 9px rgba(179, 58, 58, 0.1);
+}
+
+/* FOOTER */
+.lifecycle-table-footer {
+    min-height: 62px;
+    padding: 0 22px;
+    border-top: 0;
+    background: #ffffff;
+    color: #7895b5;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* DESKTOP: do not let older desktop overrides shrink the master geometry */
+@media (min-width: 1201px) {
+    .lifecycle-content {
+        padding: 36px 30px 45px !important;
+    }
+
+    .lifecycle-panel {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* =========================================================
+   LIFECYCLE ACTION BUTTONS — TEMPLATE SYNC
+   ========================================================= */
+
+.lifecycle-page .lifecycle-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+}
+
+.lifecycle-page .lifecycle-actions form {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.lifecycle-page .lifecycle-action-btn {
+    width: 84px !important;
+    height: 50px !important;
+    min-width: 84px !important;
+    min-height: 50px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border-radius: 10px !important;
+    border: 1px solid #cbd8e8 !important;
+
+    background: #f8fafc !important;
+    color: #12385f !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+.lifecycle-page .lifecycle-action-btn:hover {
+    background: #f1f5f9 !important;
+    border-color: #b9cbe0 !important;
+    color: #12385f !important;
+}
+
+/* EDIT */
+
+.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn) {
+    background: #eafafa !important;
+    border-color: #72d9d5 !important;
+    color: #087f7a !important;
+}
+
+.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover {
+    background: #dff6f5 !important;
+    border-color: #4fcac5 !important;
+    color: #08736f !important;
+}
+
+/* DELETE */
+
+.lifecycle-page .lifecycle-actions .lifecycle-delete-btn {
+    background: #fff4f4 !important;
+    border-color: #f3aaaa !important;
+    color: #c62828 !important;
+}
+
+.lifecycle-page .lifecycle-actions .lifecycle-delete-btn:hover {
+    background: #ffe9e9 !important;
+    border-color: #ef8f8f !important;
+    color: #b71c1c !important;
+}
+
+.lifecycle-modal-footer {
+    width: calc(100% + 48px) !important;
+
+    min-height: 64px;
+
+    margin-top: 20px !important;
+    margin-left: -24px !important;
+    margin-right: 0 !important;
+
+    padding: 12px 24px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 9px;
+
+    border-top: 1px solid #d5e0ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-modal-footer .lifecycle-modal-secondary,
+.lifecycle-modal-footer .lifecycle-modal-primary {
+    flex: 0 0 auto !important;
+
+    margin: 0 !important;
+}
+
+/* =========================================================
+   DISABLE CHROME AUTOFILL YELLOW BACKGROUND
+========================================================= */
+
+.lifecycle-modal input:-webkit-autofill,
+.lifecycle-modal input:-webkit-autofill:hover,
+.lifecycle-modal input:-webkit-autofill:focus,
+.lifecycle-modal input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+
+    -webkit-text-fill-color: #071b3a !important;
+
+    caret-color: #071b3a !important;
+
+    transition:
+        background-color 9999s ease-in-out 0s,
+        color 9999s ease-in-out 0s;
+}
+
+.lifecycle-form-group input:focus,
+.lifecycle-form-group select:focus,
+.lifecycle-form-group textarea:focus {
+    border-color: #12b8b5;
+
+    background: #ffffff;
+
+    outline: none;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   MODAL FOOTER BUTTONS
+========================================================= */
+
+.lifecycle-modal-secondary,
+.lifecycle-modal-primary {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 auto !important;
+
+    width: auto !important;
+    min-width: 96px !important;
+
+    height: 40px !important;
+    min-height: 40px !important;
+
+    margin: 0 !important;
+    padding: 0 16px !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 8px !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* =========================================================
+   MODAL FOOTER BUTTON COLORS
+========================================================= */
+
+.lifecycle-modal-secondary {
+    border: 1px solid #cbdbea !important;
+
+    background: #ffffff !important;
+
+    color: #52749a !important;
+}
+
+.lifecycle-modal-secondary:hover {
+    border-color: #9eb3c8 !important;
+
+    background: #edf3f8 !important;
+
+    color: #315a80 !important;
+}
+
+/* SAVE CHANGES */
+
+.lifecycle-modal-primary {
+    border: 1px solid #12b8b5 !important;
+
+    background: #12b8b5 !important;
+
+    color: #ffffff !important;
+}
+
+.lifecycle-modal-primary:hover {
+    border-color: #0fa19e !important;
+
+    background: #0fa9a6 !important;
+
+    color: #ffffff !important;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+}
+
+/* ==========================================================================
+   DELETE STATUS MODAL
+   ========================================================================== */
+
+.lifecycle-delete-modal {
+    width: min(700px, calc(100vw - 40px));
+    max-width: 700px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.lifecycle-delete-modal::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   MODAL INNER
+   ========================================================================== */
+
+.lifecycle-delete-modal-inner {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-header {
+    width: 100%;
+    min-height: 142px;
+    padding: 26px 32px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #dbe5ef;
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   EYEBROW
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-eyebrow {
+    margin-bottom: 7px;
+
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+
+    color: #0ea5a8;
+}
+
+/* ==========================================================================
+   TITLE
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-header h2 {
+    margin: 0;
+
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: #102a4c;
+}
+
+/* ==========================================================================
+   SUBTITLE
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-header p {
+    margin: 5px 0 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #7891b1;
+}
+
+/* ==========================================================================
+   CLOSE BUTTON
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-close {
+    width: 50px;
+    height: 50px;
+
+    flex: 0 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left: 24px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #12355b;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-delete-modal .lifecycle-modal-close:hover {
+    background: #f5f8fb;
+}
+
+/* ==========================================================================
+   BODY
+   ========================================================================== */
+
+.lifecycle-delete-body {
+    width: 100%;
+
+    padding: 30px 32px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   OBJECT CARD
+   ========================================================================== */
+
+.lifecycle-delete-object-card {
+    width: 100%;
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d5e2ee;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   OBJECT ICON
+   ========================================================================== */
+
+.lifecycle-delete-object-icon {
+    width: 56px;
+    height: 56px;
+
+    flex: 0 0 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 16px;
+
+    border: 1px solid #a9e3e3;
+    border-radius: 10px;
+
+    background: #f0fbfb;
+
+    color: #079fa4;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   OBJECT INFO
+   ========================================================================== */
+
+.lifecycle-delete-object-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.lifecycle-delete-object-info strong {
+    display: block;
+
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 700;
+
+    color: #12355b;
+}
+
+.lifecycle-delete-object-info span {
+    display: block;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+
+    color: #7891b1;
+}
+
+/* ==========================================================================
+   WARNING BOX
+   ========================================================================== */
+
+.lifecycle-delete-warning {
+    width: 100%;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #f2b8b8;
+    border-radius: 10px;
+
+    background: #fff7f7;
+}
+
+.lifecycle-delete-warning strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    color: #c63b3b;
+}
+
+.lifecycle-delete-warning p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    color: #9d6262;
+}
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+.lifecycle-delete-modal #deleteStatusForm {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-footer {
+    width: 100%;
+    min-height: 90px;
+
+    padding: 18px 32px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    border-top: 1px solid #dbe5ef;
+
+    background: #f9fbfd;
+}
+
+/* ==========================================================================
+   CANCEL
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-secondary {
+    min-width: 142px;
+    height: 50px;
+
+    padding: 0 22px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #52708f;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-delete-modal .lifecycle-modal-secondary:hover {
+    background: #f4f7fa;
+}
+
+/* ==========================================================================
+   DELETE BUTTON
+   ========================================================================== */
+
+.lifecycle-delete-confirm-btn {
+    min-width: 176px;
+    height: 50px;
+
+    padding: 0 24px;
+
+    border: 1px solid #e65353;
+    border-radius: 9px;
+
+    background: #e65353;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.lifecycle-delete-confirm-btn:hover {
+    background: #d94444;
+    border-color: #d94444;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 700px) {
+    .lifecycle-delete-modal {
+        width: calc(100vw - 24px);
+    }
+
+    .lifecycle-delete-modal .lifecycle-modal-header {
+        padding: 22px;
+    }
+
+    .lifecycle-delete-body {
+        padding: 22px;
+    }
+
+    .lifecycle-delete-modal .lifecycle-modal-footer {
+        padding: 16px 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .lifecycle-delete-modal .lifecycle-modal-header {
+        min-height: auto;
+    }
+
+    .lifecycle-delete-modal .lifecycle-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .lifecycle-delete-modal .lifecycle-modal-secondary,
+    .lifecycle-delete-confirm-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   DELETE STATUS MODAL — FINAL SPACING REFINEMENT
+   ========================================================================== */
+
+/* BODY DELETE MODAL */
+.lifecycle-delete-modal .lifecycle-delete-body {
+    padding: 18px 32px 20px;
+    gap: 16px;
+}
+
+/* STATUS CARD */
+.lifecycle-delete-modal .lifecycle-delete-object-card {
+    min-height: 88px;
+    padding: 16px 20px;
+}
+
+/* STATUS ICON */
+.lifecycle-delete-modal .lifecycle-delete-object-icon {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+    margin-right: 15px;
+}
+
+/* WARNING */
+.lifecycle-delete-modal .lifecycle-delete-warning {
+    padding: 16px 18px;
+}
+
+/* WARNING TITLE */
+.lifecycle-delete-modal .lifecycle-delete-warning strong {
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+/* WARNING DESCRIPTION */
+.lifecycle-delete-modal .lifecycle-delete-warning p {
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+.lifecycle-delete-modal .lifecycle-modal-footer {
+    min-height: 72px;
+    padding: 10px 32px;
+}
+
+/* FOOTER BUTTONS */
+.lifecycle-delete-modal .lifecycle-modal-secondary,
+.lifecycle-delete-modal .lifecycle-delete-confirm-btn {
+    height: 46px;
+}
+
+/* DELETE BUTTON */
+.lifecycle-delete-modal .lifecycle-delete-confirm-btn {
+    min-width: 176px;
+}
+
+/* ==========================================================================
+   DELETE STATUS MODAL — FINAL FOOTER FIX
+   Remove inherited generic modal-footer spacing
+   ========================================================================== */
+
+.lifecycle-delete-modal .lifecycle-modal-footer {
+    width: 100% !important;
+
+    min-height: 72px !important;
+
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    padding: 10px 32px !important;
+
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    border-top: 1px solid #dbe5ef !important;
+
+    background: #f9fbfd !important;
+}

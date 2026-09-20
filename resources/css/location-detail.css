@@ -1,0 +1,2085 @@
+/* =========================================================
+   NETASSET — LOCATIONS PAGE
+   VMS MASTER TEMPLATE — FINAL VISUAL SYNC
+   ========================================================= */
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.locations-page {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 36px 30px 45px;
+
+    font-family: "Inter", sans-serif;
+    color: #173f66;
+}
+
+.locations-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.locations-alert {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 18px;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.locations-alert ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+}
+
+.locations-alert-success {
+    border: 1px solid #9fdfdb;
+
+    background: #effcfb;
+
+    color: #078083;
+}
+
+.locations-alert-error {
+    border: 1px solid #efc4c4;
+
+    background: #fff4f4;
+
+    color: #c13a3a;
+}
+
+/* =========================================================
+   MAIN LOCATION CARD
+   TOOLBAR → STATISTICS → TABLE
+   ========================================================= */
+
+.locations-list-card {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   FILTER / TOOLBAR
+   ========================================================= */
+
+.locations-filter-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px
+        250px;
+
+    gap: 16px;
+
+    padding: 20px 22px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.locations-search-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.locations-search-input {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 16px 0 42px;
+
+    border: 1px solid #c7d9ea;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #173f66;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.locations-search-input::placeholder {
+    color: #91a9c1;
+}
+
+.locations-search-input:focus {
+    border-color: #16b7bd;
+
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.1);
+}
+
+/* =========================================================
+   SEARCH ICON
+   ========================================================= */
+
+.locations-search-icon {
+    position: absolute;
+
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #6f8eac;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+/* =========================================================
+   FILTER SELECT
+   ========================================================= */
+
+.locations-filter-select {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 16px;
+
+    border: 1px solid #c7d9ea;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #173f66;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.locations-filter-select:focus {
+    border-color: #16b7bd;
+
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.1);
+}
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.locations-statistics {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    width: 100%;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   STAT CARD
+   ========================================================= */
+
+.locations-stat-item {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    box-sizing: border-box;
+
+    border-right: 1px solid #d3dfeb;
+
+    background: #ffffff;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.locations-stat-item:last-child {
+    border-right: none;
+}
+
+/* =========================================================
+   CLICKABLE STAT
+   ========================================================= */
+
+.locations-stat-item[data-stat-filter] {
+    cursor: pointer;
+}
+
+.locations-stat-item[data-stat-filter]:hover {
+    background: #f9fbfd;
+}
+
+/* =========================================================
+   ACTIVE STAT
+   ========================================================= */
+
+.locations-stat-item.is-active::after,
+.locations-stat-item.selected::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 4px;
+
+    background: #16b7bd;
+}
+
+/* =========================================================
+   STAT LABEL
+   ========================================================= */
+
+.locations-stat-label {
+    margin: 0;
+
+    color: #52749a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: 0.45px;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   STAT VALUE
+   ========================================================= */
+
+.locations-stat-value {
+    margin-top: 15px;
+
+    color: #084e83;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 31px;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+   ========================================================= */
+
+.locations-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.locations-table {
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    background: #ffffff;
+
+    font-family: "Inter", sans-serif;
+}
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.locations-table thead th {
+    height: 56px;
+
+    padding: 0 22px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d3dfeb;
+    border-bottom: 1px solid #d3dfeb;
+
+    background: #f7faff;
+
+    color: #52749a;
+
+    font-size: 11px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 0.45px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   COLUMN WIDTHS
+
+   Location          20%
+   Type               9%
+   Parent Location   12%
+   Coordinates       11%
+   Address           25%
+   Status              9%
+   Actions            14%
+   ========================================================= */
+
+.locations-table th:nth-child(1),
+.locations-table td:nth-child(1) {
+    width: 18%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(2),
+.locations-table td:nth-child(2) {
+    width: 9%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(3),
+.locations-table td:nth-child(3) {
+    width: 10%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(4),
+.locations-table td:nth-child(4) {
+    width: 15%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(5),
+.locations-table td:nth-child(5) {
+    width: 18%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(6),
+.locations-table td:nth-child(6) {
+    width: 9%;
+    text-align: center;
+}
+
+.locations-table th:nth-child(8),
+.locations-table td:nth-child(8) {
+    width: 14%;
+    text-align: center;
+}
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.locations-table tbody tr {
+    background: #ffffff;
+
+    transition: background 0.15s ease;
+}
+
+.locations-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+.locations-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================================
+   TABLE CELLS
+   ========================================================= */
+
+.locations-table tbody td {
+    height: 92px;
+
+    padding: 16px 22px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #dbe6f0;
+
+    color: #173f66;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    vertical-align: middle;
+}
+
+/* =========================================================
+   LOCATION IDENTITY
+   ========================================================= */
+
+.location-identity {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+/* =========================================================
+   LOCATION AVATAR
+   ========================================================= */
+
+.location-avatar {
+    flex: 0 0 48px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #eaf8f8;
+
+    color: #078083;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   LOCATION IDENTITY CONTENT
+   ========================================================= */
+
+.location-identity-content {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+.location-identity-content strong {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #0c3e68;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.3;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    text-overflow: ellipsis;
+}
+
+.location-code {
+    margin-top: 5px;
+
+    color: #7893ae;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TYPE BADGE
+   ========================================================= */
+
+.location-type-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdceb;
+
+    border-radius: 999px;
+
+    background: #f7faff;
+
+    color: #52749a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    line-height: 1;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   PARENT LOCATION
+   ========================================================= */
+
+.location-parent-link {
+    color: #52749a;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color 0.18s ease;
+}
+
+.location-parent-link:hover {
+    color: #078083;
+
+    text-decoration: underline;
+}
+
+.location-muted {
+    color: #7893ae;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   COORDINATES
+   ========================================================= */
+
+.location-coordinates {
+    color: #234e74;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ADDRESS
+   ========================================================= */
+
+.location-address {
+    color: #234e74;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.45;
+
+    text-align: left;
+
+    word-break: normal;
+}
+
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+.location-status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 34px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cadceb;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   STATUS DOT
+   ========================================================= */
+
+.location-status-dot {
+    width: 6px;
+    height: 6px;
+
+    flex: 0 0 6px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+/* =========================================================
+   ACTIVE
+   ========================================================= */
+
+.location-status-active {
+    background: #effcfb;
+
+    border-color: #9fdfdb;
+
+    color: #078083;
+}
+
+/* =========================================================
+   INACTIVE
+   ========================================================= */
+
+.location-status-inactive {
+    background: #f7f8fa;
+
+    border-color: #d4dce4;
+
+    color: #68798b;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.location-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+
+    white-space: nowrap;
+
+    width: 100%;
+}
+
+/* =========================================================
+   TABLE FOOTER
+   ========================================================= */
+
+.locations-table-footer {
+    min-height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    padding: 0 22px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d3dfeb;
+
+    background: #ffffff;
+
+    color: #7893ae;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.locations-empty-state {
+    height: 190px !important;
+
+    padding: 0 20px !important;
+
+    text-align: center !important;
+
+    vertical-align: middle !important;
+
+    color: #7893ae !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+}
+
+.locations-empty-state strong {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #315d86;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 16px;
+}
+
+.locations-empty-state p {
+    margin: 7px 0 16px;
+
+    color: #7893ae;
+
+    font-size: 13px;
+}
+
+.locations-empty-icon {
+    color: #91a9c1;
+
+    font-size: 22px;
+
+    line-height: 1;
+}
+
+.locations-no-search-results {
+    display: none;
+}
+
+/* =========================================================
+   TOPBAR PRIMARY BUTTON
+   Matches Certificates topbar button
+   ========================================================= */
+
+.topbar-action-primary {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #13b8bc;
+
+    border-radius: 9px;
+
+    background: #16b7bd;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.topbar-action-primary:hover {
+    background: #0fa6aa;
+
+    border-color: #0fa6aa;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.locations-modal {
+    width: min(980px, calc(100vw - 48px));
+
+    max-width: 980px;
+
+    max-height: calc(100vh - 48px);
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    color: #173f66;
+
+    overflow: hidden;
+
+    box-shadow: 0 24px 60px rgba(8, 30, 55, 0.22);
+}
+
+.locations-modal::backdrop {
+    background: rgba(9, 30, 52, 0.48);
+
+    backdrop-filter: blur(4px);
+}
+
+/* =========================================================
+   MODAL CONTAINER
+   ========================================================= */
+
+.locations-modal-container {
+    width: 100%;
+
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.locations-modal-header {
+    flex: 0 0 auto;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 28px 32px 24px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #d8e3ef;
+}
+
+.locations-modal-header > div:first-child {
+    min-width: 0;
+}
+
+/* =========================================================
+   MODAL EYEBROW
+   ========================================================= */
+
+.locations-modal-eyebrow {
+    margin-bottom: 7px;
+
+    color: #58769a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   MODAL TITLE
+   ========================================================= */
+
+.locations-modal-header h2 {
+    margin: 0;
+
+    color: #12395f;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.locations-modal-header p {
+    margin: 7px 0 0;
+
+    color: #6d89a8;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL CLOSE
+   ========================================================= */
+
+.locations-modal-close {
+    flex: 0 0 auto;
+
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #4f7195;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.locations-modal-close:hover {
+    background: #f4f8fc;
+
+    border-color: #9fb8d2;
+
+    color: #12395f;
+}
+
+/* =========================================================
+   MODAL FORM
+   ========================================================= */
+
+.locations-modal form {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   FORM SECTIONS
+   ========================================================= */
+
+.locations-form-section {
+    padding: 26px 32px;
+
+    border-bottom: 1px solid #d8e3ef;
+}
+
+.locations-form-section:last-of-type {
+    border-bottom: none;
+}
+
+/* =========================================================
+   FORM SECTION HEADER
+   ========================================================= */
+
+.locations-form-section-header {
+    margin-bottom: 18px;
+}
+
+.locations-form-section-header h3 {
+    margin: 0;
+
+    color: #315f8d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+}
+
+.locations-form-section-header p {
+    margin: 6px 0 0;
+
+    color: #7893ae;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.locations-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 24px;
+}
+
+/* =========================================================
+   FULL WIDTH FORM GROUP
+   ========================================================= */
+
+.locations-form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.locations-form-group {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+}
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.locations-form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #52749a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 500;
+}
+
+.locations-form-group label .required {
+    color: #d63b3b;
+}
+
+/* =========================================================
+   FORM INPUT / SELECT / TEXTAREA
+   ========================================================= */
+
+.locations-form-group input,
+.locations-form-group select,
+.locations-form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #c8dbea;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #173f67;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.locations-form-group input,
+.locations-form-group select {
+    height: 48px;
+
+    padding: 0 14px;
+}
+
+.locations-form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 14px;
+
+    resize: vertical;
+}
+
+.locations-form-group input::placeholder,
+.locations-form-group textarea::placeholder {
+    color: #91a9c1;
+}
+
+.locations-form-group input:focus,
+.locations-form-group select:focus,
+.locations-form-group textarea:focus {
+    border-color: #15b8bd;
+
+    box-shadow: 0 0 0 3px rgba(21, 184, 189, 0.1);
+}
+
+/* =========================================================
+   FORM HELP TEXT
+   ========================================================= */
+
+.locations-form-group small {
+    margin-top: 6px;
+
+    color: #7893ae;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   FORM FOOTER
+   ========================================================= */
+
+.locations-form-footer {
+    flex: 0 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-height: 76px;
+
+    padding: 14px 32px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-top: 1px solid #d8e3ef;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+/* =========================================================
+   MODAL SECONDARY BUTTON
+   ========================================================= */
+
+.locations-button-secondary {
+    min-width: 104px;
+
+    height: 42px;
+
+    border: 1px solid #c8dbea;
+
+    background: #ffffff;
+
+    color: #173f67;
+}
+
+.locations-button-secondary:hover {
+    background: #f5f9fc;
+
+    border-color: #9fb8d2;
+}
+
+/* =========================================================
+   MODAL PRIMARY BUTTON
+   ========================================================= */
+
+.locations-form-footer .locations-button-primary {
+    min-width: 104px;
+
+    height: 42px;
+
+    border: 1px solid #12b5b9;
+
+    background: #12b5b9;
+
+    color: #ffffff;
+}
+
+.locations-form-footer .locations-button-primary:hover {
+    background: #0fa4a8;
+
+    border-color: #0fa4a8;
+}
+
+/* =========================================================
+   VIEW DETAIL CONTENT
+   ========================================================= */
+
+.location-detail-content {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   DETAIL SECTION
+   ========================================================= */
+
+.location-detail-section {
+    padding: 26px 32px;
+
+    border-bottom: 1px solid #d8e3ef;
+}
+
+/* =========================================================
+   DETAIL SECTION HEADER
+   ========================================================= */
+
+.location-detail-section-header {
+    margin-bottom: 20px;
+}
+
+.location-detail-section-header h3 {
+    margin: 0;
+
+    color: #12395f;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 20px;
+
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+.location-detail-section-header p {
+    margin: 6px 0 0;
+
+    color: #7893ae;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   DETAIL GRID
+   ========================================================= */
+
+.location-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 32px;
+}
+
+/* =========================================================
+   DETAIL FIELD
+   ========================================================= */
+
+.location-detail-field {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.location-detail-field-full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   DETAIL LABEL
+   ========================================================= */
+
+.location-detail-field-label {
+    margin-bottom: 6px;
+
+    color: #6281a1;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 500;
+}
+
+/* =========================================================
+   DETAIL VALUE
+   ========================================================= */
+
+.location-detail-field-value {
+    color: #173f67;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+/* =========================================================
+   DETAIL MONO
+   ========================================================= */
+
+.location-detail-mono {
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   DETAIL DESCRIPTION
+   ========================================================= */
+
+.location-detail-description {
+    min-height: 90px;
+
+    padding: 14px 16px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d5e2ee;
+
+    border-radius: 10px;
+
+    background: #f9fbfd;
+
+    color: #244c73;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+/* =========================================================
+   DELETE MODAL
+   ========================================================= */
+
+.locations-delete-container {
+    max-width: 560px;
+}
+
+.locations-delete-content {
+    padding: 32px;
+
+    text-align: center;
+}
+
+.locations-delete-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    border: 1px solid #efc4c4;
+
+    border-radius: 50%;
+
+    background: #fff4f4;
+
+    color: #c13a3a;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+.locations-delete-content p {
+    margin: 0;
+
+    color: #173f67;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+.locations-delete-content strong {
+    color: #0c3e68;
+}
+
+.locations-delete-content small {
+    display: block;
+
+    margin-top: 9px;
+
+    color: #7893ae;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   DELETE MODAL BUTTON
+   ========================================================= */
+
+.locations-delete-modal .locations-button-delete {
+    width: auto;
+    min-width: 130px;
+
+    height: 42px;
+
+    border: 1px solid #efc4c4;
+
+    background: #ffffff;
+
+    color: #c13a3a;
+}
+
+.locations-delete-modal .locations-button-delete:hover {
+    background: #fff5f5;
+
+    border-color: #d99c9c;
+}
+
+/* =========================================================
+   RESPONSIVE — 1200px
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .locations-page {
+        padding: 32px 24px 40px;
+    }
+
+    .locations-filter-container {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px
+            220px;
+    }
+
+    .locations-table {
+        min-width: 1080px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .locations-filter-container {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px;
+    }
+
+    .locations-search-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .locations-statistics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .locations-stat-item {
+        border-bottom: 1px solid #d3dfeb;
+    }
+
+    .locations-stat-item:nth-child(3) {
+        border-right: none;
+    }
+
+    .locations-form-grid,
+    .location-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .locations-form-group-full,
+    .location-detail-field-full {
+        grid-column: auto;
+    }
+
+    .locations-modal {
+        width: calc(100vw - 30px);
+
+        max-height: calc(100vh - 30px);
+    }
+
+    .locations-modal-container {
+        max-height: calc(100vh - 30px);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 680px
+   ========================================================= */
+
+@media (max-width: 680px) {
+    .locations-page {
+        padding: 24px 16px 32px;
+    }
+
+    .locations-filter-container {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+    .locations-search-wrapper {
+        grid-column: auto;
+    }
+
+    .locations-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .locations-stat-item {
+        min-height: 82px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d3dfeb;
+    }
+
+    .locations-stat-item:last-child {
+        border-bottom: none;
+    }
+
+    .locations-stat-value {
+        margin-top: 10px;
+
+        font-size: 26px;
+    }
+
+    .locations-table {
+        min-width: 1080px;
+    }
+
+    .locations-table-footer {
+        padding: 0 18px;
+    }
+
+    .locations-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 10px;
+    }
+
+    .locations-modal-container {
+        max-height: calc(100vh - 20px);
+    }
+
+    .locations-modal-header {
+        padding: 22px 20px 18px;
+    }
+
+    .locations-modal-header h2 {
+        font-size: 24px;
+    }
+
+    .locations-form-section,
+    .location-detail-section {
+        padding: 22px 20px;
+    }
+
+    .locations-form-footer {
+        min-height: auto;
+
+        padding: 12px 20px;
+
+        flex-wrap: wrap;
+    }
+
+    .locations-form-footer .locations-button {
+        flex: 1 1 140px;
+    }
+
+    .locations-delete-content {
+        padding: 24px 20px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY / FOCUS
+   ========================================================= */
+
+.locations-button:focus-visible,
+.locations-filter-select:focus-visible,
+.locations-search-input:focus-visible,
+.locations-modal-close:focus-visible,
+.topbar-action-primary:focus-visible,
+.location-parent-link:focus-visible {
+    outline: 2px solid #16b7bd;
+
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .locations-page *,
+    .locations-page *::before,
+    .locations-page *::after,
+    .locations-modal *,
+    .locations-modal *::before,
+    .locations-modal *::after {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   LOCATION MODAL — SCROLL OVERRIDE
+   Tidak mengubah CSS global
+========================================================= */
+
+#editLocationDialog,
+#createLocationDialog {
+    max-height: calc(100vh - 50px);
+    overflow: hidden;
+}
+
+/* Area isi form menjadi scrollable */
+#editLocationDialog .modal-body,
+#createLocationDialog .modal-body {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar */
+#editLocationDialog .modal-body::-webkit-scrollbar,
+#createLocationDialog .modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+#editLocationDialog .modal-body::-webkit-scrollbar-track,
+#createLocationDialog .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#editLocationDialog .modal-body::-webkit-scrollbar-thumb,
+#createLocationDialog .modal-body::-webkit-scrollbar-thumb {
+    background: #b8c7d9;
+    border-radius: 10px;
+}
+
+#editLocationDialog .modal-body::-webkit-scrollbar-thumb:hover,
+#createLocationDialog .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #8fa5bd;
+}
+
+/* Firefox */
+#editLocationDialog .modal-body,
+#createLocationDialog .modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: #b8c7d9 transparent;
+}
+
+/* ================================================================
+   LOCATION MODAL — SCROLL OVERRIDE
+   ================================================================ */
+
+/* Dialog tetap berada di dalam viewport */
+.locations-modal {
+    max-height: calc(100vh - 40px);
+}
+
+/* Container modal menjadi scroll container */
+.locations-modal .locations-modal-container {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Firefox */
+    scrollbar-width: auto;
+}
+
+/* Chrome / Edge / Safari */
+.locations-modal .locations-modal-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.locations-modal .locations-modal-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 0 16px 16px 0;
+}
+
+.locations-modal .locations-modal-container::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 999px;
+    border: 2px solid #f1f5f9;
+}
+
+.locations-modal .locations-modal-container::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ================================================================
+   EDIT / ADD FORM — MAKE LONG CONTENT SCROLLABLE
+   ================================================================ */
+
+#editLocationModal .locations-modal-container,
+#addLocationModal .locations-modal-container {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ================================================================
+   KEEP FORM WIDTH STABLE
+   ================================================================ */
+
+#editLocationModal form,
+#addLocationModal form {
+    min-width: 0;
+}
+
+/* ================================================================
+   MOBILE
+   ================================================================ */
+
+@media (max-width: 768px) {
+    .locations-modal {
+        width: calc(100vw - 24px);
+        max-width: none;
+        max-height: calc(100vh - 24px);
+    }
+
+    .locations-modal .locations-modal-container {
+        max-height: calc(100vh - 24px);
+    }
+}
+
+/* =========================================================
+   MODAL FORM SCROLL FIX
+   ========================================================= */
+
+.locations-modal form {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b7c8d8 transparent;
+}
+
+/* Chrome / Edge / Safari */
+.locations-modal form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.locations-modal form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.locations-modal form::-webkit-scrollbar-thumb {
+    background: #b7c8d8;
+    border-radius: 999px;
+}
+
+.locations-modal form::-webkit-scrollbar-thumb:hover {
+    background: #8fa8bd;
+}
+
+/* Footer tetap terlihat di bagian bawah ketika form di-scroll */
+.locations-modal .locations-form-footer {
+    position: sticky;
+    bottom: 0;
+
+    flex-shrink: 0;
+
+    background: #ffffff;
+    z-index: 10;
+}
+
+.location-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+}
+
+/* =========================================================
+   BASE BUTTON
+   ========================================================= */
+
+.locations-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 76px !important;
+    min-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-decoration: none !important;
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* =========================================================
+   VIEW
+   ========================================================= */
+
+.locations-button-view {
+    border: 1px solid #cbdbea !important;
+    background: #ffffff !important;
+    color: #173d62 !important;
+}
+
+.locations-button-view:hover {
+    background: #f5f8fb !important;
+    border-color: #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+/* =========================================================
+   EDIT
+   ========================================================= */
+
+.locations-button-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.locations-button-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+}
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+
+.locations-button-delete {
+    border: 1px solid #e5bcbc !important;
+    background: #fff5f5 !important;
+    color: #b33b3b !important;
+}
+
+.locations-button-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffeaea !important;
+    color: #9f2f2f !important;
+}
+
+/* =========================================================
+   LOCATION BUTTONS — FINAL OVERRIDE
+   ========================================================= */
+
+.location-actions .locations-button-view {
+    background-color: #f5f8fb !important;
+    border: 1px solid #cbdbea !important;
+    color: #173d62 !important;
+}
+
+.location-actions .locations-button-view:hover {
+    background-color: #eaf2f8 !important;
+    border-color: #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+.location-actions .locations-button-edit {
+    background-color: #e9faf8 !important;
+    border: 1px solid #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+.location-actions .locations-button-edit:hover {
+    background-color: #d9f7f4 !important;
+    border-color: #12b8b5 !important;
+    color: #056d69 !important;
+}
+
+.location-actions .locations-button-delete {
+    background-color: #fff5f5 !important;
+    border: 1px solid #e5bcbc !important;
+    color: #b33b3b !important;
+}
+
+.location-actions .locations-button-delete:hover {
+    background-color: #ffeaea !important;
+    border-color: #d88f8f !important;
+    color: #9f2f2f !important;
+}

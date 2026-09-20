@@ -1,0 +1,2404 @@
+/* =========================================================
+   NETASSET — CUSTOMERS PAGE
+   FINAL CSS
+   Synced with customers/index.blade.php
+   Visual reference: VMS template
+   ========================================================= */
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.customers-page {
+    width: 100%;
+    min-width: 0;
+
+    padding: 36px 30px 45px;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SUCCESS / ERROR
+   ========================================================= */
+
+.customers-page .success-message {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #a9e5df;
+    border-radius: 9px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+}
+
+.customers-page .form-error-summary {
+    margin-bottom: 20px;
+
+    padding: 15px 18px;
+
+    border: 1px solid #e2caca;
+    border-radius: 9px;
+
+    background: #fff7f7;
+
+    color: #9b3f3f;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.customers-page .form-error-summary strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+}
+
+.customers-page .form-error-summary ul {
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.customers-page .customer-content {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN CUSTOMER CARD
+   ========================================================= */
+
+.customers-page .customer-panel {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.customers-page .customer-filter-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px
+        250px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.customers-page .customer-search {
+    width: 100%;
+    min-width: 0;
+}
+
+.customers-page .customer-search input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.customers-page .customer-search input::placeholder {
+    color: #91a8c1;
+}
+
+.customers-page .customer-search input:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   FILTER
+   ========================================================= */
+
+.customers-page .customer-filter {
+    width: 100%;
+    min-width: 0;
+}
+
+.customers-page .customer-filter select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.customers-page .customer-filter select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* =========================================================
+   CUSTOMER STATISTICS
+   ========================================================= */
+
+.customers-page .customer-stats {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   STAT CARD
+   ========================================================= */
+
+.customers-page .customer-stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: background-color 0.18s ease;
+}
+
+.customers-page .customer-stat-card:last-child {
+    border-right: none;
+}
+
+.customers-page .customer-stat-card:hover {
+    background: #fbfdff;
+}
+
+/* =========================================================
+   STAT ACTIVE INDICATOR
+   ========================================================= */
+
+.customers-page .customer-stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+
+    transition: background-color 0.18s ease;
+}
+
+.customers-page .customer-stat-card.active-stat::after {
+    background: #12b8b5;
+}
+
+/* =========================================================
+   STAT LABEL
+   ========================================================= */
+
+.customers-page .customer-stat-card .stat-label {
+    margin: 0 0 12px;
+
+    color: #5b789b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   STAT VALUE
+   ========================================================= */
+
+.customers-page .customer-stat-card .stat-value {
+    margin: 0;
+
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+   ========================================================= */
+
+.customers-page .customer-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CUSTOMER TABLE
+   ========================================================= */
+
+.customers-page .customer-table {
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.customers-page .customer-table thead tr {
+    height: 52px;
+}
+
+.customers-page .customer-table thead th {
+    height: 52px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7fafd;
+
+    color: #567496;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.customers-page .customer-table tbody td {
+    height: 84px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #183c61;
+
+    font-size: 14px;
+
+    vertical-align: middle;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.customers-page .customer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.customers-page .customer-table tbody tr:hover td {
+    background: #fbfdff;
+}
+
+/* =========================================================
+   COLUMN WIDTHS
+   ========================================================= */
+
+/* CUSTOMER */
+
+/* CUSTOMER */
+
+.customers-page .customer-table th:nth-child(1) {
+    width: 23%;
+    text-align: center;
+}
+
+.customers-page .customer-table td:nth-child(1) {
+    width: 23%;
+    text-align: left;
+}
+/* TYPE */
+
+.customers-page .customer-table th:nth-child(2),
+.customers-page .customer-table td:nth-child(2) {
+    width: 13%;
+
+    text-align: center;
+}
+
+/* CONTACT */
+
+.customers-page .customer-table th:nth-child(3),
+.customers-page .customer-table td:nth-child(3) {
+    width: 24%;
+
+    text-align: center;
+}
+
+/* STATUS */
+
+.customers-page .customer-table th:nth-child(4),
+.customers-page .customer-table td:nth-child(4) {
+    width: 14%;
+
+    text-align: center;
+}
+
+/* ACTIONS */
+
+.customers-page .customer-table th:nth-child(5),
+.customers-page .customer-table td:nth-child(5) {
+    width: 20%;
+
+    text-align: center;
+}
+
+/* =========================================================
+   CUSTOMER IDENTITY
+   ========================================================= */
+
+.customers-page .customer-identity {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+/* =========================================================
+   CUSTOMER AVATAR
+   ========================================================= */
+
+.customers-page .customer-avatar {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 42px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #a8dfe0;
+    border-radius: 9px;
+
+    background: #effafa;
+
+    color: #07979a;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   CUSTOMER IDENTITY COPY
+   ========================================================= */
+
+.customers-page .customer-identity-copy {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+.customers-page .customer-primary {
+    max-width: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #0c3e68;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.customers-page .customer-secondary {
+    max-width: 100%;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    color: #7893ae;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TECHNICAL VALUES
+   ========================================================= */
+
+.customers-page .technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   CUSTOMER TYPE BADGES
+   ========================================================= */
+
+.customers-page .customer-type-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 78px;
+    min-height: 30px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* CORPORATE */
+
+.customers-page .customer-type-corporate {
+    border: 1px solid #cbd7f3;
+
+    background: #f4f7ff;
+
+    color: #4a5fa4;
+}
+
+/* SME */
+
+.customers-page .customer-type-sme {
+    border: 1px solid #efd0e2;
+
+    background: #fff5fb;
+
+    color: #a34c79;
+}
+
+/* RETAIL */
+
+.customers-page .customer-type-retail {
+    border: 1px solid #b8e5e1;
+
+    background: #effcfb;
+
+    color: #27817f;
+}
+
+/* GOVERNMENT */
+
+.customers-page .customer-type-government {
+    border: 1px solid #ddd5f3;
+
+    background: #f7f5ff;
+
+    color: #69559d;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.customers-page .customer-contact {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.customers-page .customer-contact-name {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #173f66;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.customers-page .customer-contact-detail {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: #7893ae;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.customers-page .customer-contact-phone {
+    margin-top: 1px;
+
+    color: #52749a;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.customers-page .customer-status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 88px;
+    min-height: 30px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cadceb;
+    border-radius: 999px;
+
+    background: #f8fbfe;
+
+    color: #52749a;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* STATUS DOT */
+
+.customers-page .customer-status-dot {
+    display: inline-block;
+
+    flex: 0 0 7px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+/* ACTIVE */
+
+.customers-page .customer-status-badge.status-active {
+    border-color: #a9e5df;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+/* INACTIVE */
+
+.customers-page .customer-status-badge.status-inactive {
+    border-color: #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* =========================================================
+   ACTION ACTIVE
+   ========================================================= */
+/* =========================================================
+   TABLE ACTIONS
+   ========================================================= */
+
+.customers-page .table-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+/* =========================================================
+   ACTION BUTTON BASE
+   ========================================================= */
+
+.customers-page .table-actions .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 70px;
+    height: 38px;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* =========================================================
+   VIEW
+   ========================================================= */
+
+.customers-page .table-actions .action-btn.view-btn {
+    border-color: #b8d3ed;
+
+    background: #eaf3fc;
+
+    color: #2f6597;
+}
+
+.customers-page .table-actions .action-btn.view-btn:hover {
+    border-color: #8fb8dc;
+
+    background: #dcecf9;
+
+    color: #24577f;
+
+    box-shadow: 0 2px 6px rgba(47, 101, 151, 0.12);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   EDIT
+   ========================================================= */
+
+.customers-page .table-actions .action-btn.edit-btn {
+    border-color: #ead3a2;
+
+    background: #fff7e6;
+
+    color: #9a6b16;
+}
+
+.customers-page .table-actions .action-btn.edit-btn:hover {
+    border-color: #dfbd72;
+
+    background: #fff0cc;
+
+    color: #80570e;
+
+    box-shadow: 0 2px 6px rgba(154, 107, 22, 0.12);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   DELETE
+   ========================================================= */
+
+.customers-page .table-actions .action-btn.delete-btn {
+    border-color: #e7bcbc;
+
+    background: #fff0f0;
+
+    color: #a74747;
+}
+
+.customers-page .table-actions .action-btn.delete-btn:hover {
+    border-color: #d99595;
+
+    background: #ffe3e3;
+
+    color: #8e3535;
+
+    box-shadow: 0 2px 6px rgba(167, 71, 71, 0.12);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   ACTION ACTIVE
+   ========================================================= */
+
+.customers-page .table-actions .action-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+/* =========================================================
+   TABLE FOOTER
+   ========================================================= */
+
+.customers-page .customer-table-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    min-height: 58px;
+
+    padding: 0 22px;
+
+    border-top: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #718aa6;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.customers-page .customer-result-summary {
+    color: #718aa6;
+
+    font-size: 13px;
+}
+
+.customers-page .customer-result-summary span {
+    color: #52749a;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   CUSTOMER MODAL
+   ADD / EDIT / VIEW
+   ========================================================= */
+
+dialog.customer-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(900px, calc(100vw - 48px));
+
+    max-width: 900px;
+
+    height: min(860px, calc(100vh - 48px));
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+/* =========================================================
+   BACKDROP
+   ========================================================= */
+
+dialog.customer-modal::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(2px);
+}
+
+/* =========================================================
+   MODAL CONTAINER
+   ========================================================= */
+
+.customer-modal .customer-modal-container {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.customer-modal #customerForm {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.customer-modal .customer-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.customer-modal .customer-modal-header > div:first-child {
+    min-width: 0;
+}
+
+/* =========================================================
+   MODAL BREADCRUMB
+   ========================================================= */
+
+.customer-modal .modal-breadcrumb {
+    margin: 0 0 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   MODAL TITLE
+   ========================================================= */
+
+.customer-modal .customer-modal-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.01em;
+}
+
+/* =========================================================
+   MODAL DESCRIPTION
+   ========================================================= */
+
+.customer-modal .customer-modal-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL CLOSE BUTTON
+   ========================================================= */
+
+.customer-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.customer-modal .modal-close-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* =========================================================
+   FORM BODY
+   ========================================================= */
+
+.customer-modal .customer-form-body {
+    width: 100%;
+
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.customer-modal .customer-form-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.customer-modal .customer-form-body::-webkit-scrollbar-track {
+    background: #f7faff;
+}
+
+.customer-modal .customer-form-body::-webkit-scrollbar-thumb {
+    background: #cbdceb;
+
+    border-radius: 999px;
+}
+
+.customer-modal .customer-form-body::-webkit-scrollbar-thumb:hover {
+    background: #aebfd0;
+}
+
+/* =========================================================
+   FORM SECTION
+   ========================================================= */
+
+.customer-modal .form-section {
+    width: 100%;
+
+    padding: 26px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.customer-modal .form-section:last-child {
+    border-bottom: none;
+}
+
+/* =========================================================
+   FORM SECTION TITLE
+   ========================================================= */
+
+.customer-modal .form-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.customer-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.customer-modal .form-group {
+    min-width: 0;
+}
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.customer-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.customer-modal .form-group label span {
+    color: #087f7b;
+
+    margin-left: 2px;
+}
+
+/* =========================================================
+   FORM INPUT / SELECT / TEXTAREA
+   ========================================================= */
+
+.customer-modal .form-group input,
+.customer-modal .form-group select,
+.customer-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* INPUT / SELECT */
+
+.customer-modal .form-group input,
+.customer-modal .form-group select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+/* TEXTAREA */
+
+.customer-modal .form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* PLACEHOLDER */
+
+.customer-modal .form-group input::placeholder,
+.customer-modal .form-group textarea::placeholder {
+    color: #91a8c1;
+
+    opacity: 1;
+}
+
+/* FOCUS */
+
+.customer-modal .form-group input:focus,
+.customer-modal .form-group select:focus,
+.customer-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* SELECT */
+
+.customer-modal .form-group select {
+    padding-right: 40px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   CUSTOMER DETAIL BODY
+   VIEW MODAL
+   ========================================================= */
+
+.customer-modal .customer-detail-body {
+    width: 100%;
+
+    min-height: 0;
+
+    flex: 1 1 auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbdceb #f7faff;
+}
+
+.customer-modal .customer-detail-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.customer-modal .customer-detail-body::-webkit-scrollbar-track {
+    background: #f7faff;
+}
+
+.customer-modal .customer-detail-body::-webkit-scrollbar-thumb {
+    background: #cbdceb;
+
+    border-radius: 999px;
+}
+
+.customer-modal .customer-detail-body::-webkit-scrollbar-thumb:hover {
+    background: #aebfd0;
+}
+
+/* =========================================================
+   DETAIL SECTION
+   ========================================================= */
+
+.customer-modal .customer-detail-section {
+    width: 100%;
+
+    padding: 26px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.customer-modal .customer-detail-section:last-child {
+    border-bottom: none;
+}
+
+/* =========================================================
+   DETAIL SECTION TITLE
+   ========================================================= */
+
+.customer-modal .customer-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* =========================================================
+   DETAIL GRID
+   ========================================================= */
+
+.customer-modal .customer-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DETAIL ITEM
+   ========================================================= */
+
+.customer-modal .detail-item {
+    min-width: 0;
+}
+
+/* =========================================================
+   DETAIL ITEM WIDE
+   ========================================================= */
+
+.customer-modal .detail-item-wide {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   DETAIL LABEL
+   ========================================================= */
+
+.customer-modal .detail-label {
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   DETAIL VALUE
+   ========================================================= */
+
+.customer-modal .detail-value {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 10px 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d6e2ef;
+
+    border-radius: 9px;
+
+    background: #fbfdff;
+
+    color: #173f66;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+.customer-modal .detail-value.technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.customer-modal .customer-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   MODAL FOOTER BUTTONS
+   ========================================================= */
+
+.customer-modal .secondary-btn,
+.customer-modal .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* =========================================================
+   SECONDARY
+   ========================================================= */
+
+.customer-modal .secondary-btn {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: #52749a;
+}
+
+.customer-modal .secondary-btn:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #315a80;
+}
+
+/* =========================================================
+   PRIMARY
+   ========================================================= */
+
+.customer-modal .primary-btn {
+    border: 1px solid #12a9a5;
+
+    background: #12b8b5;
+
+    color: #ffffff;
+}
+
+.customer-modal .primary-btn:hover {
+    border-color: #0fa19e;
+
+    background: #0fa9a6;
+
+    color: #ffffff;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+}
+
+/* =========================================================
+   FOCUS VISIBLE
+   ========================================================= */
+
+.customers-page button:focus-visible,
+.customers-page input:focus-visible,
+.customers-page select:focus-visible,
+.customers-page textarea:focus-visible,
+.customer-modal button:focus-visible,
+.customer-modal input:focus-visible,
+.customer-modal select:focus-visible,
+.customer-modal textarea:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.5);
+
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE — 1200px
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .customers-page {
+        padding: 32px 24px 40px;
+    }
+
+    .customers-page .customer-filter-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px
+            220px;
+    }
+
+    .customers-page .customer-table {
+        min-width: 1050px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .customers-page .customer-filter-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(180px, 220px);
+    }
+
+    .customers-page .customer-search {
+        grid-column: 1 / -1;
+    }
+
+    .customers-page .customer-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .customers-page .customer-stat-card:nth-child(3) {
+        border-right: none;
+    }
+
+    .customer-modal .form-grid,
+    .customer-modal .customer-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-modal .detail-item-wide {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 680px
+   ========================================================= */
+
+@media (max-width: 680px) {
+    .customers-page {
+        padding: 24px 16px 32px;
+    }
+
+    .customers-page .customer-filter-row {
+        grid-template-columns: 1fr;
+
+        padding: 16px;
+    }
+
+    .customers-page .customer-search {
+        grid-column: auto;
+    }
+
+    .customers-page .customer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .customers-page .customer-stat-card {
+        min-height: 82px;
+
+        padding: 18px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .customers-page .customer-stat-card:last-child {
+        border-bottom: none;
+    }
+
+    .customers-page .customer-stat-card .stat-value {
+        font-size: 26px;
+    }
+
+    .customers-page .customer-table {
+        min-width: 1050px;
+    }
+
+    .customers-page .customer-table-footer {
+        padding: 0 18px;
+    }
+
+    dialog.customer-modal {
+        width: calc(100vw - 20px);
+
+        height: calc(100vh - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 12px;
+    }
+
+    .customer-modal .customer-modal-header {
+        padding: 20px;
+    }
+
+    .customer-modal .form-section,
+    .customer-modal .customer-detail-section {
+        padding: 20px;
+    }
+
+    .customer-modal .customer-modal-footer {
+        padding: 16px 20px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .customer-modal .customer-modal-footer {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .customer-modal .secondary-btn,
+    .customer-modal .primary-btn {
+        width: 100%;
+    }
+
+    .customer-modal .customer-modal-header {
+        gap: 12px;
+    }
+
+    .customer-modal .customer-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .customer-modal .modal-close-btn {
+        flex: 0 0 40px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 24px;
+    }
+
+    .customers-page .table-actions {
+        gap: 6px;
+    }
+
+    .customers-page .table-actions .action-btn {
+        flex-basis: 66px;
+
+        width: 66px;
+        min-width: 66px;
+
+        padding: 0 8px;
+
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   TABLE ACTION BUTTONS
+   VMS TEMPLATE — EXACT STYLE
+   ========================================================= */
+
+.customers-page .table-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 9px !important;
+
+    white-space: nowrap !important;
+}
+
+/* =========================================================
+   BASE BUTTON
+   ========================================================= */
+
+.customers-page .table-actions .action-btn {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 75px !important;
+    min-width: 75px !important;
+    height: 45px !important;
+
+    padding: 0 14px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* =========================================================
+   VIEW — TEMPLATE
+   ========================================================= */
+
+.customers-page .table-actions .view-btn {
+    border: 1px solid #cbdbea !important;
+
+    background: #f7f9fc !important;
+
+    color: #173f66 !important;
+}
+
+.customers-page .table-actions .view-btn:hover {
+    border-color: #b8cadd !important;
+
+    background: #eef3f8 !important;
+
+    color: #173f66 !important;
+}
+
+/* =========================================================
+   EDIT — TEMPLATE
+   ========================================================= */
+
+.customers-page .table-actions .edit-btn {
+    border: 1px solid #7ddbd7 !important;
+
+    background: #eafaf9 !important;
+
+    color: #087f7b !important;
+}
+
+.customers-page .table-actions .edit-btn:hover {
+    border-color: #5ccbc6 !important;
+
+    background: #ddf6f4 !important;
+
+    color: #087f7b !important;
+}
+
+/* =========================================================
+   DELETE — TEMPLATE
+   ========================================================= */
+
+.customers-page .table-actions .delete-btn {
+    border: 1px solid #ffaaaa !important;
+
+    background: #fff0f0 !important;
+
+    color: #c62828 !important;
+}
+
+.customers-page .table-actions .delete-btn:hover {
+    border-color: #ff9090 !important;
+
+    background: #ffe5e5 !important;
+
+    color: #b71c1c !important;
+}
+
+/* =========================================================
+   ACTIVE
+   ========================================================= */
+
+.customers-page .table-actions .action-btn:active {
+    transform: translateY(1px) !important;
+
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.customers-page .table-actions .action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
+
+    outline-offset: 2px !important;
+}
+
+/* =========================================================
+   DELETE CUSTOMER MODAL
+   ========================================================= */
+
+dialog.customer-delete-modal {
+    width: min(680px, calc(100vw - 48px));
+
+    max-width: 680px;
+
+    height: 350px;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE MODAL CONTAINER
+   ========================================================= */
+
+.customer-delete-modal .customer-delete-container {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE MODAL HEADER
+   ========================================================= */
+
+.customer-delete-modal .customer-modal-header {
+    padding: 24px 30px;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE MODAL TITLE
+   ========================================================= */
+
+.customer-delete-modal .customer-modal-header h2 {
+    font-size: 27px;
+}
+
+/* =========================================================
+   DELETE MODAL BODY
+   ========================================================= */
+
+.customer-delete-modal .customer-delete-body {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+
+    padding: 26px 30px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   DELETE WARNING ICON
+   ========================================================= */
+
+.customer-delete-modal .customer-delete-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #efc2c2;
+    border-radius: 9px;
+
+    background: #fff4f4;
+
+    color: #c62828;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE MESSAGE
+   ========================================================= */
+
+.customer-delete-modal .customer-delete-message {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+.customer-delete-modal .customer-delete-message p {
+    margin: 0 0 6px;
+
+    color: #173f66;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+.customer-delete-modal .customer-delete-message p strong {
+    color: #0c3358;
+
+    font-weight: 700;
+}
+
+.customer-delete-modal .customer-delete-message span {
+    display: block;
+
+    margin: 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   DELETE MODAL FOOTER
+   ========================================================= */
+
+.customer-delete-modal .customer-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 16px 30px;
+
+    border-top: none;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   DELETE — CANCEL BUTTON
+   ========================================================= */
+
+.customer-delete-modal .secondary-btn {
+    min-width: 86px;
+
+    height: 42px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #52749a;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.customer-delete-modal .secondary-btn:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #315a80;
+}
+
+/* =========================================================
+   DELETE — CONFIRM BUTTON
+   ========================================================= */
+
+.customer-delete-modal .delete-confirm-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 126px;
+
+    height: 42px;
+
+    padding: 0 18px;
+
+    border: 1px solid #e7a5a5;
+
+    border-radius: 8px;
+
+    background: #fff0f0;
+
+    color: #c62828;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.customer-delete-modal .delete-confirm-btn:hover {
+    border-color: #df8888;
+
+    background: #ffe3e3;
+
+    color: #b71c1c;
+
+    box-shadow: 0 3px 9px rgba(198, 40, 40, 0.12);
+
+    transform: translateY(-1px);
+}
+
+.customer-delete-modal .delete-confirm-btn:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   DELETE MODAL — RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 680px) {
+    dialog.customer-delete-modal {
+        width: calc(100vw - 20px);
+
+        max-width: none;
+    }
+
+    .customer-delete-modal .customer-modal-header {
+        padding: 20px;
+    }
+
+    .customer-delete-modal .customer-delete-body {
+        padding: 22px 20px;
+    }
+
+    .customer-delete-modal .customer-modal-footer {
+        padding: 14px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .customer-delete-modal .customer-delete-body {
+        align-items: flex-start;
+
+        gap: 14px;
+    }
+
+    .customer-delete-modal .customer-delete-icon {
+        flex: 0 0 42px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .customer-delete-modal .customer-delete-message p {
+        font-size: 14px;
+    }
+
+    .customer-delete-modal .customer-delete-message span {
+        font-size: 12px;
+    }
+
+    .customer-delete-modal .customer-modal-footer {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .customer-delete-modal .secondary-btn,
+    .customer-delete-modal .delete-confirm-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   DELETE CUSTOMER — REMOVE EXTRA BOTTOM SPACE
+   ========================================================= */
+
+dialog.customer-delete-modal {
+    width: min(680px, calc(100vw - 48px));
+    max-width: 680px;
+
+    height: 315px !important;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* IMPORTANT:
+   Override the generic customer-modal-container
+   height: 100%;
+*/
+dialog.customer-delete-modal .customer-modal-container {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 0 auto !important;
+}
+
+/* Delete container */
+dialog.customer-delete-modal .customer-delete-container {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 0 auto !important;
+}
+
+/* Header */
+dialog.customer-delete-modal .customer-modal-header {
+    flex: 0 0 auto !important;
+}
+
+/* Body */
+dialog.customer-delete-modal .customer-delete-body {
+    flex: 0 0 auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* Footer */
+dialog.customer-delete-modal .customer-modal-footer {
+    flex: 0 0 auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+}

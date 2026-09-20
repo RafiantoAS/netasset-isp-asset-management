@@ -1,0 +1,1335 @@
+/* ============================================================
+   NETASSET — RACKS PAGE
+   ============================================================ */
+
+.racks-page {
+    width: 100%;
+    padding: 34px 38px 44px;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+
+.rack-main-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d7e2ed;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 42, 68, 0.04);
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.rack-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px 200px;
+    gap: 16px;
+
+    padding: 24px 26px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #d7e2ed;
+}
+
+.rack-search-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.rack-search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #58718b;
+    font-size: 18px;
+
+    pointer-events: none;
+}
+
+.rack-search-input,
+.rack-filter-select {
+    width: 100%;
+    height: 50px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d2deea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173a5f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.rack-search-input {
+    padding: 0 16px 0 46px;
+}
+
+.rack-filter-select {
+    padding: 0 40px 0 16px;
+    cursor: pointer;
+    appearance: auto;
+}
+
+.rack-search-input::placeholder {
+    color: #8ba0b5;
+}
+
+.rack-search-input:focus,
+.rack-filter-select:focus {
+    border-color: #19b7b3;
+    box-shadow: 0 0 0 3px rgba(25, 183, 179, 0.1);
+}
+
+/* ============================================================
+   STATISTICS
+   ============================================================ */
+
+.rack-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    border-bottom: 1px solid #d7e2ed;
+}
+
+.rack-stat {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    width: 100%;
+    min-height: 122px;
+
+    padding: 28px 30px;
+
+    box-sizing: border-box;
+
+    border: 0;
+    border-right: 1px solid #d9e3ef;
+
+    background: #ffffff;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font: inherit;
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.rack-stat:last-child {
+    border-right: none;
+}
+
+.rack-stat:hover {
+    background: #f8fbfd;
+}
+
+.rack-stat.active {
+    background: #ffffff;
+    box-shadow: inset 0 -3px 0 #16b7b8;
+}
+
+.rack-stat .stat-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #557392;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.rack-stat .stat-value {
+    display: block;
+
+    color: #102a43;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+.rack-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.rack-table {
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   TABLE HEADER
+   ============================================================ */
+
+.rack-table thead {
+    background: #f5f8fb;
+}
+
+.rack-table th {
+    height: 58px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #d7e2ed;
+
+    color: #56718d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    text-align: center;
+
+    vertical-align: middle;
+}
+
+/* ============================================================
+   TABLE BODY
+   ============================================================ */
+
+.rack-table td {
+    height: 72px;
+
+    padding: 10px 20px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #e3eaf1;
+
+    color: #173a5f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    line-height: 1.3;
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rack-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rack-table tbody tr:hover {
+    background: #f9fbfd;
+}
+
+/* ============================================================
+   TABLE COLUMN WIDTHS
+   ============================================================ */
+
+.rack-table th:nth-child(1),
+.rack-table td:nth-child(1) {
+    width: 21%;
+}
+
+.rack-table th:nth-child(2),
+.rack-table td:nth-child(2) {
+    width: 22%;
+}
+
+.rack-table th:nth-child(3),
+.rack-table td:nth-child(3) {
+    width: 13%;
+}
+
+.rack-table th:nth-child(4),
+.rack-table td:nth-child(4) {
+    width: 8%;
+}
+
+.rack-table th:nth-child(5),
+.rack-table td:nth-child(5) {
+    width: 13%;
+}
+
+.rack-table th:nth-child(6),
+.rack-table td:nth-child(6) {
+    width: 23%;
+}
+
+/* ============================================================
+   FINAL TABLE ALIGNMENT
+   ============================================================ */
+
+.rack-table th,
+.rack-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rack-table .rack-actions-heading {
+    text-align: center;
+}
+
+.rack-table td:last-child {
+    text-align: center;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   Match NETASSET Template
+   ============================================================ */
+
+.rack-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+
+    white-space: nowrap;
+}
+
+/* Base button */
+
+.rack-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 76px;
+    height: 40px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.1s ease;
+}
+
+/* ============================================================
+   VIEW
+   ============================================================ */
+
+.rack-action-view {
+    background: #eef4ff;
+    border: 1px solid #cbdcf2;
+
+    color: #315b7f;
+}
+
+.rack-action-view:hover {
+    background: #e3edfc;
+    border-color: #b7cce6;
+
+    color: #214d72;
+}
+
+/* ============================================================
+   EDIT
+   ============================================================ */
+
+.rack-action-edit {
+    background: #e9f9f8;
+    border: 1px solid #8edbd8;
+
+    color: #079c99;
+}
+
+.rack-action-edit:hover {
+    background: #dff5f4;
+    border-color: #62cbc7;
+
+    color: #087e7b;
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.rack-action-delete {
+    background: #fff1f1;
+    border: 1px solid #efb5b5;
+
+    color: #c44343;
+}
+
+.rack-action-delete:hover {
+    background: #ffe5e5;
+    border-color: #e58e8e;
+
+    color: #ad3030;
+}
+
+/* ============================================================
+   ACTIVE
+   ============================================================ */
+
+.rack-action:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   RACK IDENTITY
+   ============================================================ */
+
+.rack-identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.rack-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    border-radius: 8px;
+
+    background: #e8f8f7;
+
+    color: #139d9a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.rack-identity-text {
+    min-width: 0;
+    text-align: center;
+}
+
+.rack-identity-text strong {
+    display: block;
+
+    overflow: hidden;
+
+    color: #102f4d;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rack-identity-text span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8196aa;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+
+    line-height: 1.2;
+}
+
+/* ============================================================
+   LOCATION
+   ============================================================ */
+
+.rack-location {
+    min-width: 0;
+    text-align: center;
+}
+
+.rack-location strong {
+    display: block;
+
+    overflow: hidden;
+
+    color: #173a5f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rack-location span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8196aa;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+
+    line-height: 1.2;
+}
+
+/* ============================================================
+   RACK TYPE
+   ============================================================ */
+
+.rack-type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 58px;
+    height: 34px;
+
+    padding: 0 11px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cfe2ec;
+    border-radius: 7px;
+
+    background: #f3f8fb;
+
+    color: #315979;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+/* ============================================================
+   ROW
+   ============================================================ */
+
+.rack-row-value {
+    color: #173a5f;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ============================================================
+   CREATED DATE
+   ============================================================ */
+
+.rack-date {
+    display: block;
+
+    color: #7189a1;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   ============================================================ */
+
+.rack-table-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    min-height: 64px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d7e2ed;
+
+    background: #ffffff;
+
+    color: #69829b;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.rack-empty-cell {
+    height: 245px !important;
+
+    text-align: center;
+}
+
+.rack-empty {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.rack-empty strong {
+    color: #173a5f;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+}
+
+.rack-empty span {
+    color: #7890a8;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+/* ============================================================
+   RACK MODAL
+   ============================================================ */
+
+dialog.rack-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(790px, calc(100vw - 48px));
+    max-width: 790px;
+
+    max-height: calc(100vh - 48px);
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d5e1ec;
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow: 0 28px 80px rgba(8, 31, 52, 0.25);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+dialog.rack-modal::backdrop {
+    background: rgba(9, 28, 48, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+dialog.rack-modal:focus {
+    outline: none;
+}
+
+/* ============================================================
+   MODAL CONTAINER
+   ============================================================ */
+
+.rack-modal-container {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    max-height: calc(100vh - 48px);
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.rack-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 30px 32px 27px;
+
+    border-bottom: 1px solid #d9e4ee;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    flex: 0 0 auto;
+}
+
+.rack-modal-eyebrow {
+    margin-bottom: 8px;
+
+    color: #557594;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+}
+
+.rack-modal-header h2 {
+    margin: 0;
+
+    color: #112e4b;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+.rack-modal-header p {
+    margin: 9px 0 0;
+
+    color: #7890a7;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   MODAL CLOSE BUTTON
+   ============================================================ */
+
+.rack-modal-close {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    border: 1px solid #cfdde9;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #42627f;
+
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.rack-modal-close:hover {
+    background: #f5f9fc;
+
+    border-color: #b8ccdc;
+
+    color: #173a5f;
+}
+
+/* ============================================================
+   MODAL FORM
+   ============================================================ */
+
+.rack-modal form {
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 0;
+
+    width: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   FORM BODY
+   ============================================================ */
+
+.rack-form-body {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+    padding: 28px 32px 30px;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    flex: 1 1 auto;
+}
+
+.rack-form-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.rack-form-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.rack-form-body::-webkit-scrollbar-thumb {
+    background: #c1d0de;
+    border-radius: 10px;
+}
+
+.rack-form-body::-webkit-scrollbar-thumb:hover {
+    background: #9fb3c6;
+}
+
+/* ============================================================
+   FORM FIELD
+   ============================================================ */
+
+.rack-form-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+.rack-form-field label {
+    display: block;
+
+    color: #365a79;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.3;
+}
+
+.rack-form-field label span {
+    margin-left: 2px;
+
+    color: #df5b5b;
+}
+
+.rack-form-field input,
+.rack-form-field select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cfdde9;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173a5f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.rack-form-field input::placeholder {
+    color: #91a5b9;
+}
+
+.rack-form-field select {
+    padding-right: 40px;
+
+    cursor: pointer;
+}
+
+.rack-form-field input:focus,
+.rack-form-field select:focus {
+    border-color: #18b7b3;
+
+    box-shadow: 0 0 0 3px rgba(24, 183, 179, 0.1);
+}
+
+/* ============================================================
+   INVALID FIELD
+   ============================================================ */
+
+/* ============================================================
+   INVALID FIELD
+   ============================================================ */
+
+.rack-form-field.is-invalid input,
+.rack-form-field.is-invalid select {
+    border-color: #e3a1a1;
+}
+
+.rack-form-field.is-invalid input:focus,
+.rack-form-field.is-invalid select:focus {
+    border-color: #df8f8f;
+    box-shadow: 0 0 0 3px rgba(223, 143, 143, 0.1);
+}
+
+/* ============================================================
+   MODAL FOOTER
+   ============================================================ */
+
+.rack-modal-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 18px 32px;
+
+    border-top: 1px solid #d9e4ee;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   MODAL BUTTONS
+   ============================================================ */
+
+.secondary-btn,
+.primary-btn {
+    min-width: 92px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+.secondary-btn {
+    border: 1px solid #d0deea;
+
+    background: #ffffff;
+
+    color: #4e6d89;
+}
+
+.secondary-btn:hover {
+    background: #f5f9fc;
+    border-color: #b9cddd;
+}
+
+.primary-btn {
+    border: 1px solid #15aaa7;
+
+    background: #16b7b3;
+
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background: #11a5a2;
+    border-color: #109b98;
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   VIEW RACK
+   ============================================================ */
+
+.rack-view-body {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0;
+
+    padding: 28px 36px;
+}
+
+.rack-view-item {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #e0e8f0;
+}
+
+.rack-view-item:nth-child(odd) {
+    padding-right: 28px;
+}
+
+.rack-view-item:nth-child(even) {
+    padding-left: 28px;
+}
+
+.rack-view-item span {
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.rack-view-item strong {
+    color: #173f65;
+
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.rack-delete-body {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 30px 36px;
+}
+
+.rack-delete-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    border-radius: 50%;
+
+    background: #fff2f2;
+
+    border: 1px solid #efcaca;
+
+    color: #b33b3b;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rack-delete-body strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #173f65;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+}
+
+.rack-delete-body p {
+    margin: 0;
+
+    color: #718aa6;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.rack-delete-confirm-btn {
+    padding: 11px 18px;
+
+    border: 1px solid #d88f8f;
+    border-radius: 8px;
+
+    background: #b33b3b;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.rack-delete-confirm-btn:hover {
+    background: #9f2f2f;
+    border-color: #9f2f2f;
+}
+
+/* ============================================================
+   RESPONSIVE — 1100px
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .racks-page {
+        padding: 28px 24px 38px;
+    }
+
+    .rack-toolbar {
+        grid-template-columns:
+            minmax(0, 1fr)
+            180px
+            180px;
+    }
+
+    .rack-table {
+        min-width: 950px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 800px
+   ============================================================ */
+
+@media (max-width: 800px) {
+    .racks-page {
+        padding: 24px 18px 32px;
+    }
+
+    .rack-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rack-search-wrap {
+        grid-column: 1 / -1;
+    }
+
+    .rack-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rack-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .rack-stat:nth-child(-n + 2) {
+        border-bottom: 1px solid #d7e2ed;
+    }
+
+    dialog.rack-modal {
+        width: calc(100vw - 32px);
+        max-height: calc(100vh - 32px);
+    }
+
+    .rack-modal-container {
+        max-height: calc(100vh - 32px);
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 760px
+   ============================================================ */
+
+@media (max-width: 760px) {
+    .rack-view-body {
+        grid-template-columns: 1fr;
+    }
+
+    .rack-view-item:nth-child(odd),
+    .rack-view-item:nth-child(even) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 600px
+   ============================================================ */
+
+@media (max-width: 600px) {
+    .racks-page {
+        padding: 18px 12px 26px;
+    }
+
+    .rack-toolbar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 18px;
+    }
+
+    .rack-search-wrap {
+        grid-column: auto;
+    }
+
+    .rack-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .rack-stat {
+        min-height: 92px;
+
+        border-right: none;
+        border-bottom: 1px solid #d7e2ed;
+    }
+
+    .rack-stat:last-child {
+        border-bottom: none;
+    }
+
+    dialog.rack-modal {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+
+        border-radius: 12px;
+    }
+
+    .rack-modal-container {
+        max-height: calc(100vh - 20px);
+    }
+
+    .rack-modal-header {
+        padding: 22px 20px;
+    }
+
+    .rack-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .rack-modal-close {
+        width: 42px;
+        height: 42px;
+
+        flex-basis: 42px;
+    }
+
+    .rack-form-body {
+        padding: 24px 20px;
+    }
+
+    .rack-modal-footer {
+        padding: 16px 20px;
+    }
+}

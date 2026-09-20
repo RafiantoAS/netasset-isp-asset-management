@@ -1,0 +1,2374 @@
+/* ============================================================
+   NETASSET — LICENSES
+   Virtual Resources / Licenses
+   ============================================================ */
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.licenses-page {
+    width: 100%;
+    min-width: 0;
+
+    padding: 36px 30px 45px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+
+.licenses-page .license-main-card {
+    width: 100%;
+    min-width: 0;
+
+    /*
+     * IMPORTANT:
+     * Do not give this card a fixed height.
+     * The page must grow naturally with the table.
+     */
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    overflow: visible;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.licenses-page .license-toolbar {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        230px
+        230px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+
+.licenses-page .search-input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 16px;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.licenses-page .search-input::placeholder {
+    color: #91a8c1;
+}
+
+.licenses-page .search-input:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+
+.licenses-page .filter-select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.licenses-page .filter-select:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   SUCCESS MESSAGE
+   ============================================================ */
+
+.licenses-page .success-message {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #a9e5df;
+    border-radius: 9px;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   ERROR SUMMARY
+   ============================================================ */
+
+.licenses-page .form-error-summary {
+    margin-bottom: 20px;
+
+    padding: 15px 18px;
+
+    border: 1px solid #e2caca;
+    border-radius: 9px;
+
+    background: #fff7f7;
+
+    color: #9b3f3f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+.licenses-page .form-error-summary strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+}
+
+.licenses-page .form-error-summary ul {
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+/* ============================================================
+   STATISTICS
+   ============================================================ */
+
+.licenses-page .license-stats {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   STAT CARD
+   ============================================================ */
+
+.licenses-page .license-stats .stat-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 24px 26px;
+
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition: background-color 0.18s ease;
+}
+
+.licenses-page .license-stats .stat-card:last-child {
+    border-right: none;
+}
+
+.licenses-page .license-stats .stat-card:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   ACTIVE STAT INDICATOR
+   ============================================================ */
+
+.licenses-page .license-stats .stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    background: transparent;
+
+    transition: background-color 0.18s ease;
+}
+
+.licenses-page .license-stats .stat-card.active::after {
+    background: #12b8b5;
+}
+
+/* ============================================================
+   STAT LABEL
+   ============================================================ */
+
+.licenses-page .stat-label {
+    margin-bottom: 12px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+
+    line-height: 1.3;
+}
+
+/* ============================================================
+   STAT VALUE
+   ============================================================ */
+
+.licenses-page .stat-value {
+    color: #092f54;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+.licenses-page .license-table-wrapper {
+    width: 100%;
+
+    /*
+     * Horizontal scrolling is allowed when needed.
+     * Vertical scrolling belongs to the PAGE, not this wrapper.
+     */
+    overflow-x: auto;
+    overflow-y: visible;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.licenses-page .license-table {
+    width: 100%;
+
+    /*
+     * Enough room for:
+     * License + Type + Vendor + Product + Lifecycle
+     * + Status + Seats + Expiry + Actions
+     */
+    min-width: 1250px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+
+    background: #ffffff;
+}
+
+/* ============================================================
+   TABLE HEADER
+   ============================================================ */
+
+.licenses-page .license-table thead th {
+    height: 58px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7fafd;
+
+    color: #537398;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   TABLE BODY
+   ============================================================ */
+
+.licenses-page .license-table tbody tr {
+    background: #ffffff;
+
+    transition: background-color 0.15s ease;
+}
+
+.licenses-page .license-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* ============================================================
+   TABLE CELLS
+   ============================================================ */
+
+.licenses-page .license-table tbody td {
+    height: 92px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #173c61;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    box-sizing: border-box;
+}
+
+.licenses-page .license-table tbody tr:hover td {
+    background: #fbfdff;
+}
+
+.licenses-page .license-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================
+   COLUMN WIDTHS
+   Total = 100%
+   ============================================================ */
+
+/* LICENSE */
+
+.licenses-page .license-table th:nth-child(1),
+.licenses-page .license-table td:nth-child(1) {
+    width: 8%;
+}
+
+/* TYPE */
+
+.licenses-page .license-table th:nth-child(2),
+.licenses-page .license-table td:nth-child(2) {
+    width: 6%;
+    text-align: center;
+}
+
+/* VENDOR */
+
+.licenses-page .license-table th:nth-child(3),
+.licenses-page .license-table td:nth-child(3) {
+    width: 6%;
+}
+
+/* PRODUCT */
+
+.licenses-page .license-table th:nth-child(4),
+.licenses-page .license-table td:nth-child(4) {
+    width: 10%;
+}
+
+/* LIFECYCLE */
+
+.licenses-page .license-table th:nth-child(5),
+.licenses-page .license-table td:nth-child(5) {
+    width: 8%;
+}
+
+/* STATUS */
+
+.licenses-page .license-table th:nth-child(6),
+.licenses-page .license-table td:nth-child(6) {
+    width: 9%;
+}
+
+/* SEATS */
+
+.licenses-page .license-table th:nth-child(7),
+.licenses-page .license-table td:nth-child(7) {
+    width: 4%;
+}
+
+/* EXPIRY */
+
+.licenses-page .license-table th:nth-child(8),
+.licenses-page .license-table td:nth-child(8) {
+    width: 9%;
+}
+
+/* ACTIONS */
+
+.licenses-page .license-table th:nth-child(9),
+.licenses-page .license-table td:nth-child(9) {
+    width: 15%;
+
+    min-width: 245px;
+}
+
+/* ============================================================
+   LICENSE NAME CELL
+   ============================================================ */
+
+.licenses-page .license-table tbody td:first-child {
+    text-align: left;
+}
+
+/* ============================================================
+   PRIMARY LICENSE CODE
+   ============================================================ */
+
+.licenses-page .primary-text {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #0c3358;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    /*
+     * IMPORTANT:
+     * License code requested to be bold.
+     */
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   SECONDARY LICENSE NAME
+   ============================================================ */
+
+.licenses-page .secondary-text {
+    display: block;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   TECHNICAL VALUES
+   ============================================================ */
+
+.licenses-page .technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+
+.licenses-page .status-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 86px;
+    height: 34px;
+
+    padding: 0 13px;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.45px;
+
+    text-transform: uppercase;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   LIFECYCLE BADGES
+   ============================================================ */
+
+.licenses-page .lifecycle-provisioned {
+    border: 1px solid #d7e1eb;
+
+    background: #f6f9fc;
+
+    color: #607995;
+}
+
+.licenses-page .lifecycle-active {
+    border: 1px solid #a9e5df;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.licenses-page .lifecycle-maintenance {
+    border: 1px solid #e5d99f;
+
+    background: #fffdf2;
+
+    color: #7a6a35;
+}
+
+.licenses-page .lifecycle-retired {
+    border: 1px solid #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+/* ============================================================
+   OPERATIONAL STATUS BADGES
+   ============================================================ */
+
+.licenses-page .status-active {
+    border: 1px solid #a9e5df;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.licenses-page .status-inactive {
+    border: 1px solid #d3dce6;
+
+    background: #f3f6f9;
+
+    color: #647b93;
+}
+
+.licenses-page .status-expiring_soon {
+    border: 1px solid #e5d99f;
+
+    background: #fffdf2;
+
+    color: #7a6a35;
+}
+
+.licenses-page .status-expired {
+    border: 1px solid #f0d0c7;
+
+    background: #fff6f2;
+
+    color: #b65337;
+}
+
+/* ============================================================
+   ACTION CELL
+   ============================================================ */
+
+.licenses-page .license-table tbody td:last-child {
+    text-align: center;
+
+    padding-left: 12px;
+    padding-right: 20px;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ACTION BUTTON GROUP
+   ============================================================ */
+
+.licenses-page .action-buttons {
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   DELETE FORM
+   IMPORTANT:
+   Keep form from forcing Delete onto another row.
+   ============================================================ */
+
+.licenses-page .action-buttons form {
+    display: flex;
+
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   ACTION BUTTON
+   ============================================================ */
+
+.licenses-page .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 68px;
+    height: 46px;
+
+    padding: 0 13px;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #12375d;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* ============================================================
+   VIEW / EDIT HOVER
+   ============================================================ */
+
+.licenses-page .action-btn:hover {
+    background: #f7fbff;
+
+    border-color: #b8cde2;
+
+    color: #12375d;
+}
+
+.licenses-page .action-btn:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   EDIT
+   ============================================================ */
+
+.licenses-page .action-edit:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.licenses-page .action-delete {
+    border-color: #e7caca;
+
+    color: #b33b3b;
+}
+
+.licenses-page .action-delete:hover {
+    background: #fff8f8;
+
+    border-color: #dcaeae;
+
+    color: #9b3f3f;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.licenses-page .empty-state {
+    height: 150px;
+
+    padding: 0 24px;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    text-align: center !important;
+
+    vertical-align: middle;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   IMPORTANT:
+   Footer must remain AFTER the table and visible.
+   ============================================================ */
+
+.licenses-page .license-table-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    min-height: 62px;
+
+    padding: 0 22px;
+
+    border-top: 1px solid #dce5ee;
+
+    background: #ffffff;
+
+    color: #7895b5;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL
+   ADD / VIEW / EDIT
+   ============================================================ */
+
+dialog.license-modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(900px, calc(100vw - 40px));
+
+    max-width: 900px;
+
+    max-height: calc(100vh - 40px);
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d3dfec;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+}
+
+/* ============================================================
+   MODAL BACKDROP
+   ============================================================ */
+
+dialog.license-modal::backdrop {
+    background: rgba(9, 31, 52, 0.55);
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.license-modal .license-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.license-modal .license-modal-header > div:first-child {
+    min-width: 0;
+}
+
+/* ============================================================
+   MODAL BREADCRUMB
+   ============================================================ */
+
+.license-modal .breadcrumb {
+    margin: 0 0 8px;
+
+    color: #52769c;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   MODAL TITLE
+   ============================================================ */
+
+.license-modal .license-modal-header h2 {
+    margin: 0;
+
+    color: #0c3358;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   MODAL DESCRIPTION
+   ============================================================ */
+
+.license-modal .license-modal-header p {
+    margin: 7px 0 0;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   MODAL CLOSE
+   ============================================================ */
+
+.license-modal .modal-close {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.license-modal .modal-close:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   MODAL FORM
+   ============================================================ */
+
+.license-modal form {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FORM SECTION
+   ============================================================ */
+
+.license-modal .form-section {
+    width: 100%;
+
+    padding: 26px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.license-modal .form-section:last-of-type {
+    border-bottom: none;
+}
+
+/* ============================================================
+   FORM SECTION TITLE
+   ============================================================ */
+
+.license-modal .form-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+
+.license-modal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 20px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   FULL WIDTH FORM GROUP
+   ============================================================ */
+
+.license-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   FORM GROUP
+   ============================================================ */
+
+.license-modal .form-group {
+    min-width: 0;
+}
+
+/* ============================================================
+   FORM LABEL
+   ============================================================ */
+
+.license-modal .form-group label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #315a80;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   INPUT / SELECT / TEXTAREA
+   ============================================================ */
+
+.license-modal .form-group input,
+.license-modal .form-group select,
+.license-modal .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173c62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+/* ============================================================
+   INPUT / SELECT
+   ============================================================ */
+
+.license-modal .form-group input,
+.license-modal .form-group select {
+    height: 48px;
+
+    padding: 0 15px;
+}
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+.license-modal .form-group textarea {
+    min-height: 120px;
+
+    padding: 13px 15px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   PLACEHOLDER
+   ============================================================ */
+
+.license-modal .form-group input::placeholder,
+.license-modal .form-group textarea::placeholder {
+    color: #91a8c1;
+
+    opacity: 1;
+}
+
+/* ============================================================
+   INPUT FOCUS
+   ============================================================ */
+
+.license-modal .form-group input:focus,
+.license-modal .form-group select:focus,
+.license-modal .form-group textarea:focus {
+    border-color: #12b8b5;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+}
+
+/* ============================================================
+   SELECT
+   ============================================================ */
+
+.license-modal .form-group select {
+    padding-right: 40px;
+
+    cursor: pointer;
+}
+
+/* ============================================================
+   DETAIL SECTION
+   ============================================================ */
+
+.license-modal .detail-section {
+    width: 100%;
+
+    padding: 26px 30px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+.license-modal .detail-section:last-of-type {
+    border-bottom: none;
+}
+
+/* ============================================================
+   DETAIL TITLE
+   ============================================================ */
+
+.license-modal .detail-section-title {
+    margin: 0 0 22px;
+
+    color: #5b789b;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   DETAIL GRID
+   ============================================================ */
+
+.license-modal .detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 22px;
+
+    width: 100%;
+}
+
+/* ============================================================
+   DETAIL ITEM
+   ============================================================ */
+
+.license-modal .detail-item {
+    min-width: 0;
+}
+
+/* ============================================================
+   DETAIL LABEL
+   ============================================================ */
+
+.license-modal .detail-label {
+    margin: 0 0 7px;
+
+    color: #7891ad;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+/* ============================================================
+   DETAIL VALUE
+   ============================================================ */
+
+.license-modal .detail-value {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   DETAIL TECHNICAL VALUE
+   ============================================================ */
+
+.license-modal .detail-value.technical-value {
+    color: #193f64;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 13px;
+}
+
+/* ============================================================
+   DETAIL TEXT
+   ============================================================ */
+
+.license-modal .detail-text {
+    color: #173c60;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+/* ============================================================
+   MODAL FOOTER
+   ============================================================ */
+
+.license-modal .form-footer,
+.license-modal .detail-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MODAL FOOTER BUTTON
+   ============================================================ */
+
+.license-modal .form-footer .action-btn,
+.license-modal .detail-footer .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    min-height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.license-modal .form-footer .action-btn:hover,
+.license-modal .detail-footer .action-btn:hover {
+    border-color: #12b8b5;
+
+    background: #f5fffe;
+
+    color: #087f7b;
+}
+
+/* ============================================================
+   PRIMARY MODAL BUTTON
+   ============================================================ */
+
+.license-modal .form-footer .primary-btn,
+.license-modal .detail-footer .primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #12b8ad;
+    border-radius: 9px;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.license-modal .form-footer .primary-btn:hover,
+.license-modal .detail-footer .primary-btn:hover {
+    border-color: #078f88;
+
+    background: #078f88;
+
+    box-shadow: 0 3px 8px rgba(7, 27, 53, 0.12);
+}
+
+/* ============================================================
+   MODAL SCROLLBAR
+   ============================================================ */
+
+.license-modal::-webkit-scrollbar {
+    width: 9px;
+}
+
+.license-modal::-webkit-scrollbar-track {
+    background: #f3f7fa;
+}
+
+.license-modal::-webkit-scrollbar-thumb {
+    background: #b7c9da;
+
+    border-radius: 999px;
+
+    border: 2px solid #f3f7fa;
+}
+
+.license-modal::-webkit-scrollbar-thumb:hover {
+    background: #8fa7bc;
+}
+
+.license-modal {
+    scrollbar-color: #b7c9da #f3f7fa;
+}
+
+/* ============================================================
+   RESPONSIVE — 1100px
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .licenses-page .license-toolbar {
+        grid-template-columns:
+            minmax(0, 1fr)
+            210px
+            210px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 900px
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .licenses-page {
+        padding: 30px 24px 40px;
+    }
+
+    .licenses-page .license-toolbar {
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+
+    .licenses-page .license-toolbar .search-input {
+        grid-column: 1 / -1;
+    }
+
+    dialog.license-modal {
+        width: calc(100vw - 32px);
+
+        max-height: calc(100vh - 32px);
+    }
+
+    .license-modal .license-modal-header {
+        padding: 22px 24px;
+    }
+
+    .license-modal .form-section,
+    .license-modal .detail-section {
+        padding: 24px;
+    }
+
+    .license-modal .form-footer,
+    .license-modal .detail-footer {
+        padding: 16px 24px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 700px
+   ============================================================ */
+
+@media (max-width: 700px) {
+    .licenses-page {
+        padding: 24px 16px 35px;
+    }
+
+    .licenses-page .license-toolbar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+    .licenses-page .license-toolbar .search-input {
+        grid-column: auto;
+    }
+
+    .licenses-page .license-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .licenses-page .license-stats .stat-card {
+        border-right: 1px solid #d5e0eb;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .licenses-page .license-stats .stat-card:nth-child(2n) {
+        border-right: none;
+    }
+
+    .licenses-page .license-stats .stat-card:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+
+    dialog.license-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 10px;
+    }
+
+    .license-modal .license-modal-header {
+        gap: 16px;
+
+        padding: 20px;
+    }
+
+    .license-modal .license-modal-header h2 {
+        font-size: 23px;
+    }
+
+    .license-modal .license-modal-header p {
+        font-size: 13px;
+    }
+
+    .license-modal .modal-close {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 25px;
+    }
+
+    .license-modal .form-section,
+    .license-modal .detail-section {
+        padding: 22px 20px;
+    }
+
+    .license-modal .form-grid,
+    .license-modal .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .license-modal .form-group-full {
+        grid-column: auto;
+    }
+
+    .license-modal .form-footer,
+    .license-modal .detail-footer {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+        padding: 16px 20px;
+    }
+
+    .license-modal .form-footer .action-btn,
+    .license-modal .form-footer .primary-btn,
+    .license-modal .detail-footer .action-btn,
+    .license-modal .detail-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   LICENSES — ACTION BUTTON OVERRIDE
+   View / Edit / Delete
+   ============================================================ */
+
+.licenses-page .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   BASE BUTTON
+   ============================================================ */
+
+.licenses-page .action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 70px;
+    height: 44px;
+
+    padding: 0 15px;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* ============================================================
+   VIEW — BLUE / SLATE
+   ============================================================ */
+
+.licenses-page .action-btn:not(.action-edit):not(.action-delete) {
+    border: 1px solid #c7d4e2;
+
+    background: #f6f8fb;
+
+    color: #315a80;
+}
+
+.licenses-page .action-btn:not(.action-edit):not(.action-delete):hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #173f65;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   EDIT — TEAL / GREEN
+   ============================================================ */
+
+.licenses-page .action-edit {
+    border-color: #8ddbd5;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.licenses-page .action-edit:hover {
+    border-color: #12b8b5;
+
+    background: #d9f7f4;
+
+    color: #056d69;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE — RED
+   ============================================================ */
+
+.licenses-page .action-delete {
+    border-color: #e5bcbc;
+
+    background: #fff5f5;
+
+    color: #b33b3b;
+}
+
+.licenses-page .action-delete:hover {
+    border-color: #d88f8f;
+
+    background: #ffeaea;
+
+    color: #9f2f2f;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   ACTIVE / CLICK
+   ============================================================ */
+
+.licenses-page .action-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ============================================================
+   ACTION COLUMN
+   Keep View / Edit / Delete horizontally aligned
+   ============================================================ */
+
+.licenses-page .action-buttons form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.licenses-page .action-buttons a,
+.licenses-page .action-buttons button {
+    flex: 0 0 auto;
+}
+
+/* ============================================================
+   TABLE ACTION CELL
+   ============================================================ */
+
+.licenses-page .license-table td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* =========================
+   LICENSE — EDIT BUTTON
+   ========================= */
+
+.licenses-page .action-edit {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.licenses-page .action-edit:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE LICENSE MODAL
+   NETASSET — FINAL
+   ============================================================ */
+
+dialog#deleteLicenseModal {
+    position: fixed !important;
+
+    width: min(720px, calc(100vw - 40px)) !important;
+    max-width: 720px !important;
+
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 80px) !important;
+
+    margin: auto !important;
+    padding: 0 !important;
+
+    border: 1px solid #d3dfec !important;
+    border-radius: 14px !important;
+
+    background: #ffffff !important;
+
+    box-shadow:
+        0 24px 60px rgba(13, 43, 72, 0.22),
+        0 8px 24px rgba(13, 43, 72, 0.1) !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    z-index: 10000 !important;
+}
+
+/* ============================================================
+   BACKDROP
+   ============================================================ */
+
+dialog#deleteLicenseModal::backdrop {
+    background: rgba(9, 31, 52, 0.55) !important;
+
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+
+.delete-license-card {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    width: 100% !important;
+
+    min-height: 0 !important;
+
+    background: #ffffff !important;
+
+    overflow: hidden !important;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.delete-license-header {
+    display: flex !important;
+
+    align-items: flex-start !important;
+
+    justify-content: space-between !important;
+
+    gap: 20px;
+
+    padding: 26px 32px 24px !important;
+
+    border-bottom: 1px solid #d9e3ed !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+}
+
+.delete-license-breadcrumb {
+    margin-bottom: 8px !important;
+
+    color: #52769c !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px !important;
+
+    font-weight: 500;
+
+    line-height: 1.4 !important;
+}
+
+.delete-license-header h2 {
+    margin: 0 !important;
+
+    color: #0c3358 !important;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 27px !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.2 !important;
+}
+
+.delete-license-header p {
+    margin: 8px 0 0 !important;
+
+    color: #7891ad !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   CLOSE
+   ============================================================ */
+
+.delete-license-close {
+    flex: 0 0 46px !important;
+
+    width: 46px !important;
+    height: 46px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #cbdbea !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    color: #173d62 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 28px !important;
+    font-weight: 300 !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.delete-license-close:hover {
+    border-color: #12b8b5 !important;
+
+    background: #f5fffe !important;
+
+    color: #087f7b !important;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+.delete-license-body {
+    padding: 28px 32px 24px !important;
+
+    background: #ffffff !important;
+
+    overflow-y: auto !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   CONFIRMATION BOX
+   ============================================================ */
+
+.delete-license-body .delete-confirmation-box {
+    padding: 24px 26px !important;
+
+    border: 1px solid #efc2c2 !important;
+
+    border-radius: 10px !important;
+
+    background: #fff7f7 !important;
+
+    box-sizing: border-box !important;
+}
+
+.delete-confirmation-title {
+    margin-bottom: 15px !important;
+
+    color: #b33b3b !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 0.8px !important;
+}
+
+.delete-confirmation-text {
+    margin: 0 0 12px !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   LICENSE CODE
+   ============================================================ */
+
+.delete-license-code {
+    display: block !important;
+
+    width: 100% !important;
+
+    margin-bottom: 8px !important;
+
+    padding: 13px 16px !important;
+
+    border: 1px solid #efbebe !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    color: #b33b3b !important;
+
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+
+    box-sizing: border-box !important;
+
+    overflow-wrap: anywhere !important;
+}
+
+/* ============================================================
+   LICENSE NAME
+   ============================================================ */
+
+.delete-license-name {
+    display: block !important;
+
+    width: 100% !important;
+
+    margin-bottom: 16px !important;
+
+    color: #173c60 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    overflow-wrap: anywhere !important;
+}
+
+.delete-confirmation-warning {
+    margin: 0 !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    line-height: 1.6 !important;
+}
+
+/* ============================================================
+   WARNING
+   ============================================================ */
+
+.delete-license-warning {
+    margin-top: 14px !important;
+
+    padding: 13px 16px !important;
+
+    border: 1px solid #d4e0eb !important;
+
+    border-radius: 8px !important;
+
+    background: #f7fafd !important;
+
+    color: #597697 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px !important;
+
+    line-height: 1.5 !important;
+
+    box-sizing: border-box !important;
+}
+
+.delete-license-warning strong {
+    color: #315a80 !important;
+
+    font-weight: 700 !important;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.delete-license-footer {
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    padding: 18px 30px !important;
+
+    border-top: 1px solid #d9e3ed !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   DELETE FORM
+   ============================================================ */
+
+.delete-license-confirm-form {
+    display: contents !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+/* ============================================================
+   CANCEL
+   ============================================================ */
+
+.delete-license-cancel {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 95px !important;
+
+    height: 44px !important;
+
+    padding: 0 18px !important;
+
+    border: 1px solid #cbdbea !important;
+
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+
+    color: #173d62 !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 600 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.delete-license-cancel:hover {
+    border-color: #9fb4ca !important;
+
+    background: #f7f9fc !important;
+}
+
+/* ============================================================
+   CONFIRM DELETE
+   ============================================================ */
+
+.delete-license-confirm-btn {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 125px !important;
+
+    height: 44px !important;
+
+    padding: 0 20px !important;
+
+    border: 1px solid #b33b3b !important;
+
+    border-radius: 9px !important;
+
+    background: #b33b3b !important;
+
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer;
+
+    box-sizing: border-box !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.delete-license-confirm-btn:hover {
+    border-color: #982f2f !important;
+
+    background: #982f2f !important;
+
+    box-shadow: 0 4px 10px rgba(179, 59, 59, 0.18) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+    dialog#deleteLicenseModal {
+        width: calc(100vw - 32px) !important;
+
+        max-width: none !important;
+
+        max-height: calc(100vh - 32px) !important;
+    }
+
+    .delete-license-header {
+        padding: 22px 24px 20px !important;
+    }
+
+    .delete-license-body {
+        padding: 22px 24px 18px !important;
+    }
+
+    .delete-license-footer {
+        padding: 16px 24px !important;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog#deleteLicenseModal {
+        width: calc(100vw - 20px) !important;
+
+        max-height: calc(100vh - 20px) !important;
+
+        border-radius: 10px !important;
+    }
+
+    .delete-license-header {
+        padding: 20px !important;
+    }
+
+    .delete-license-header h2 {
+        font-size: 23px !important;
+    }
+
+    .delete-license-body {
+        padding: 20px !important;
+    }
+
+    .delete-license-footer {
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        padding: 14px 20px !important;
+    }
+
+    .delete-license-cancel,
+    .delete-license-confirm-btn {
+        width: 100% !important;
+    }
+}

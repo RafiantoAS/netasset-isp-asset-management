@@ -1,0 +1,2062 @@
+/* =========================================================
+   NETASSET — OLT PAGE
+   FINAL CLEAN VERSION
+   Visual reference:
+   - Equipment page
+   - VMS master
+   ========================================================= */
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.olts-page {
+    width: 100%;
+    padding: 36px 30px 45px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.olts-page .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.olts-page .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #607d9d;
+    font-size: 14px;
+}
+
+.olts-page .breadcrumb span {
+    color: #9aabc0;
+}
+
+.olts-page h1 {
+    margin: 0;
+    color: #0d2745;
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.olts-page .page-description {
+    margin: 8px 0 0;
+    color: #7187a2;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   HEADER ACTION
+   + Add OLT
+   ========================================================= */
+
+.olts-page .topbar-action-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 158px;
+    height: 48px;
+    padding: 0 20px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #12b8b4;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.olts-page .topbar-action-primary:hover {
+    background: #0fa5a2;
+    box-shadow: 0 4px 12px rgba(18, 184, 180, 0.18);
+}
+
+.olts-page .topbar-action-primary:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   GENERIC BUTTONS
+   ========================================================= */
+
+.olts-page .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 120px;
+    height: 44px;
+    padding: 0 20px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #11b8b4;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.olts-page .primary-btn:hover {
+    background: #0fa5a2;
+}
+
+.olts-page .primary-btn:active {
+    transform: translateY(1px);
+}
+
+.olts-page .secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 92px;
+    height: 44px;
+    padding: 0 18px;
+
+    border: 1px solid #cfdae7;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #24415f;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.olts-page .secondary-btn:hover {
+    border-color: #b9c8d8;
+    background: #f7f9fc;
+}
+
+/* =========================================================
+   MAIN CARD — SEARCH / FILTER
+   ========================================================= */
+
+.olts-page > .table-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+
+    width: 100%;
+    padding: 20px 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+
+    background: #ffffff;
+}
+
+.olts-page .table-toolbar .search-box {
+    width: 100%;
+    min-width: 0;
+}
+
+.olts-page .table-toolbar .search-box input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+
+    padding: 0 16px 0 42px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cfdae7;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173452;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.olts-page .table-toolbar .search-box input::placeholder {
+    color: #8da3bb;
+}
+
+.olts-page .table-toolbar .search-box input:focus {
+    border-color: #11b8b4;
+    box-shadow: 0 0 0 3px rgba(17, 184, 180, 0.08);
+}
+
+.olts-page .table-toolbar .filter-group {
+    min-width: 0;
+}
+
+.olts-page .table-toolbar .filter-group select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cfdae7;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173452;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.olts-page .table-toolbar .filter-group select:focus {
+    border-color: #11b8b4;
+    box-shadow: 0 0 0 3px rgba(17, 184, 180, 0.08);
+}
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.olts-page > .olts-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d5e0eb;
+    border-top: 0;
+    border-radius: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+.olts-page .olts-stat {
+    position: relative;
+
+    min-width: 0;
+    height: 110px;
+    padding: 24px 26px;
+
+    box-sizing: border-box;
+
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+
+    background: #ffffff;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.15s ease;
+}
+
+.olts-page .olts-stat:last-child {
+    border-right: 0;
+}
+
+.olts-page .olts-stat:hover {
+    background: #fafcfe;
+}
+
+.olts-page .olts-stat.active {
+    border-bottom: 3px solid #12b8b4;
+}
+
+.olts-page .olts-stat .stat-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #607a99;
+
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.olts-page .olts-stat .stat-value {
+    display: block;
+
+    color: #0b2340;
+
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.olts-page > .table-card {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border: 1px solid #d5e0eb;
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+
+    background: #ffffff;
+}
+
+.olts-page .table-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.olts-page .table-wrapper table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.olts-page .table-wrapper th {
+    height: 56px;
+    padding: 0 22px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #d5e0eb;
+
+    background: #f7f9fc;
+    color: #607895;
+
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 700;
+
+    letter-spacing: 0.9px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.olts-page .table-wrapper td {
+    height: 92px;
+    padding: 16px 22px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #e0e7ef;
+
+    color: #193753;
+
+    font-size: 14px;
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.olts-page .table-wrapper tbody tr:last-child td {
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.olts-page .table-wrapper tbody tr:hover {
+    background: #fafcfe;
+}
+
+/* =========================================================
+   OLT COLUMN WIDTHS
+   ========================================================= */
+
+.olts-page .table-wrapper th:nth-child(1),
+.olts-page .table-wrapper td:nth-child(1) {
+    width: 8%;
+}
+
+.olts-page .table-wrapper th:nth-child(2),
+.olts-page .table-wrapper td:nth-child(2) {
+    width: 8%;
+}
+
+.olts-page .table-wrapper th:nth-child(3),
+.olts-page .table-wrapper td:nth-child(3) {
+    width: 8%;
+}
+
+.olts-page .table-wrapper th:nth-child(4),
+.olts-page .table-wrapper td:nth-child(4) {
+    width: 8%;
+}
+
+.olts-page .table-wrapper th:nth-child(5),
+.olts-page .table-wrapper td:nth-child(5) {
+    width: 7%;
+}
+
+.olts-page .table-wrapper th:nth-child(6),
+.olts-page .table-wrapper td:nth-child(6) {
+    width: 5%;
+}
+
+.olts-page .table-wrapper th:nth-child(7),
+.olts-page .table-wrapper td:nth-child(7) {
+    width: 6%;
+}
+
+.olts-page .table-wrapper th:nth-child(8),
+.olts-page .table-wrapper td:nth-child(8) {
+    width: 6%;
+}
+
+.olts-page .table-wrapper th:nth-child(9),
+.olts-page .table-wrapper td:nth-child(9) {
+    width: 6%;
+}
+
+.olts-page .table-wrapper th:nth-child(10),
+.olts-page .table-wrapper td:nth-child(10) {
+    width: 17%;
+}
+
+/* =========================================================
+   ASSET CELL
+   ========================================================= */
+
+.olts-page .asset-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.olts-page .asset-cell strong {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #102d4c;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.olts-page .asset-cell span {
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #7187a2;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   MONOSPACE
+   ========================================================= */
+
+.olts-page .mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: #24415f;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.olts-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    height: 34px;
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.olts-page .status-badge::before,
+.olts-page .status-badge::after {
+    content: none !important;
+    display: none !important;
+}
+
+.olts-page .status-active {
+    border: 1px solid #9fe4df;
+    background: #e8f9f7;
+    color: #078c87;
+}
+
+.olts-page .status-maintenance {
+    border: 1px solid #ead29b;
+    background: #fff7df;
+    color: #a16d00;
+}
+
+.olts-page .status-retired {
+    border: 1px solid #e1b8bf;
+    background: #fff0f2;
+    color: #a53d4a;
+}
+
+/* =========================================================
+   OPERATIONAL STATUS
+   ========================================================= */
+
+.olts-page .operational-up {
+    color: #07948d;
+    font-weight: 600;
+}
+
+.olts-page .operational-down {
+    color: #b33e49;
+    font-weight: 600;
+}
+
+.olts-page .operational-maintenance {
+    color: #a16d00;
+    font-weight: 600;
+}
+
+/* =========================================================
+   ACTION COLUMN
+   ========================================================= */
+
+.olts-page .table-wrapper td:last-child {
+    overflow: visible;
+    white-space: nowrap;
+}
+
+.olts-page .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   Visual target:
+   View   = blue/neutral
+   Edit   = teal
+   Delete = red
+   ========================================================= */
+
+.olts-page .olt-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 76px;
+
+    width: 76px;
+    min-width: 76px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* VIEW */
+
+.olts-page .olt-action:not(.danger) {
+    border: 1px solid #cbdbea;
+    color: #173d62;
+    background: #ffffff;
+}
+
+/*
+   If the HTML uses a specific edit class,
+   this rule gives Edit the teal treatment.
+*/
+
+.olts-page .olt-action.edit {
+    border-color: #9edfdc;
+    background: #f7ffff;
+    color: #087f7b;
+}
+
+.olts-page .olt-action:not(.danger):hover {
+    border-color: #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+/* DELETE */
+
+.olts-page .olt-action.danger {
+    border: 1px solid #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+.olts-page .olt-action.danger:hover {
+    border-color: #d99a9a;
+    background: #ffeded;
+    color: #a52f2f;
+}
+
+.olts-page .olt-action:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.olts-page .empty-row td {
+    height: 260px;
+}
+
+.olts-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #7187a2;
+}
+
+.olts-page .empty-state strong {
+    color: #173452;
+    font-size: 16px;
+}
+
+.olts-page .empty-state span {
+    font-size: 13px;
+}
+
+/* =========================================================
+   TABLE FOOTER
+   ========================================================= */
+
+.olts-page .table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-height: 62px;
+    height: 62px;
+
+    padding: 0 22px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d5e0eb;
+
+    color: #7187a2;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   MODAL
+   Note:
+   dialog may sit outside .olts-page,
+   so modal selectors intentionally remain global.
+   ========================================================= */
+
+.asset-modal {
+    width: min(1000px, calc(100vw - 40px));
+    max-width: 1000px;
+
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 0;
+
+    border: 0;
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    box-shadow: 0 25px 70px rgba(10, 35, 60, 0.25);
+}
+
+.asset-modal::backdrop {
+    background: rgba(9, 25, 43, 0.58);
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 28px 34px;
+
+    border-bottom: 1px solid #dce5ee;
+
+    background: #ffffff;
+}
+
+.modal-header h2 {
+    margin: 0;
+
+    color: #102d4c;
+
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.modal-header p {
+    margin: 8px 0 0;
+
+    color: #7187a2;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL CLOSE
+   ========================================================= */
+
+.modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid #d4dfeb;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #183754;
+
+    font-family: inherit;
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.modal-close:hover {
+    border-color: #11b8b4;
+    background: #f7ffff;
+    color: #0b9e9a;
+}
+
+/* =========================================================
+   MODAL BODY
+   ========================================================= */
+
+#oltForm,
+#editOltForm {
+    max-height: calc(90vh - 110px);
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+/* =========================================================
+   FORM SECTION
+   ========================================================= */
+
+.form-section {
+    padding: 28px 34px;
+
+    border-bottom: 1px solid #e1e8ef;
+}
+
+.form-section:last-of-type {
+    border-bottom: 0;
+}
+
+.form-section-title {
+    margin: 0 0 22px;
+
+    color: #537292;
+
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 20px 24px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 8px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.form-field label {
+    color: #3e5d7d;
+
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+/* =========================================================
+   FORM INPUTS
+   ========================================================= */
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cfdae7;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #173452;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.form-field input,
+.form-field select {
+    height: 48px;
+    padding: 0 14px;
+}
+
+.form-field textarea {
+    min-height: 100px;
+
+    padding: 13px 14px;
+
+    resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #9aafc6;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #11b8b4;
+    box-shadow: 0 0 0 3px rgba(17, 184, 180, 0.1);
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding: 18px 34px;
+
+    border-top: 1px solid #dce5ee;
+
+    background: #ffffff;
+}
+
+/* CANCEL */
+
+.modal-actions .secondary-btn {
+    min-width: 92px;
+    height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cfdae7;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #24415f;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.modal-actions .secondary-btn:hover {
+    border-color: #b9c8d8;
+    background: #f7f9fc;
+}
+
+/* CREATE / UPDATE */
+
+.modal-actions .primary-btn {
+    min-width: 120px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #11b8b4;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.modal-actions .primary-btn:hover {
+    background: #0fa5a2;
+}
+
+.modal-actions .primary-btn:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   MODAL SCROLLBAR
+   ========================================================= */
+
+#oltForm::-webkit-scrollbar,
+#editOltForm::-webkit-scrollbar,
+#viewOltContent::-webkit-scrollbar {
+    width: 10px;
+}
+
+#oltForm::-webkit-scrollbar-track,
+#editOltForm::-webkit-scrollbar-track,
+#viewOltContent::-webkit-scrollbar-track {
+    background: #f5f8fb;
+}
+
+#oltForm::-webkit-scrollbar-thumb,
+#editOltForm::-webkit-scrollbar-thumb,
+#viewOltContent::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c7d3df;
+}
+
+#oltForm::-webkit-scrollbar-thumb:hover,
+#editOltForm::-webkit-scrollbar-thumb:hover,
+#viewOltContent::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* =========================================================
+   VIEW OLT MODAL
+   ========================================================= */
+
+#viewOltContent {
+    max-height: calc(90vh - 180px);
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+.view-section {
+    padding: 28px 34px;
+
+    border-bottom: 1px solid #e1e8ef;
+}
+
+.view-section:last-child {
+    border-bottom: 0;
+}
+
+.view-section-title {
+    margin: 0 0 20px;
+
+    color: #537292;
+
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   VIEW GRID
+   ========================================================= */
+
+.view-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 18px 24px;
+}
+
+.view-field {
+    min-width: 0;
+}
+
+.view-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.view-field-label {
+    margin-bottom: 6px;
+
+    color: #7187a2;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+.view-field-value {
+    min-height: 20px;
+
+    color: #173452;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+.view-field-value.mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+}
+
+.view-field-value .status-badge {
+    margin-top: 1px;
+}
+
+/* =========================================================
+   VIEW LOADING / EMPTY
+   ========================================================= */
+
+.view-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 240px;
+
+    color: #7187a2;
+
+    font-size: 14px;
+}
+
+.view-empty {
+    color: #7187a2;
+}
+
+/* =========================================================
+   RESPONSIVE — 1100
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .olts-page .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .olts-page .table-wrapper table {
+        min-width: 1180px;
+        table-layout: fixed;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 900
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .olts-page > .table-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .olts-page > .olts-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .olts-page .form-grid,
+    .olts-page .view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .olts-page .form-field.full-width,
+    .olts-page .view-field.full-width {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 700
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .olts-page {
+        padding: 28px 20px 36px;
+    }
+
+    .olts-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .olts-page .topbar-action-primary {
+        width: 100%;
+    }
+
+    .olts-page h1 {
+        font-size: 32px;
+    }
+
+    .asset-modal {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+
+        max-height: 94vh;
+
+        border-radius: 12px;
+    }
+
+    .modal-header,
+    .form-section,
+    .modal-actions,
+    .view-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — 600
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .olts-page {
+        padding: 24px 16px 32px;
+    }
+
+    .olts-page h1 {
+        font-size: 30px;
+    }
+
+    .olts-page > .olts-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .olts-page .olts-stat {
+        height: 100px;
+
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .olts-page .olts-stat:last-child {
+        border-bottom: 0;
+    }
+
+    .modal-header {
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .modal-header h2 {
+        font-size: 22px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .modal-actions .primary-btn,
+    .modal-actions .secondary-btn {
+        width: 100%;
+    }
+
+    .view-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   OLT BUTTON FINAL FIX
+   Match Equipment / VMS master
+========================================================= */
+
+/* =========================================================
+   TOPBAR — + ADD OLT
+   NOTE:
+   This button is outside .olts-page because it lives in
+   the layout topbar_actions section.
+========================================================= */
+
+#openAddOltModal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 158px;
+    min-width: 158px;
+    height: 48px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #12b8b4;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+#openAddOltModal:hover {
+    background: #0fa5a2;
+    box-shadow: 0 4px 12px rgba(18, 184, 180, 0.18);
+}
+
+#openAddOltModal:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   TABLE ACTION BUTTON CONTAINER
+========================================================= */
+
+.olts-page > .table-card .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ALL OLT ACTION BUTTONS
+========================================================= */
+
+.olts-page > .table-card .olt-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 76px;
+
+    width: 76px;
+    min-width: 76px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* =========================================================
+   VIEW
+========================================================= */
+
+.olts-page > .table-card .olt-action[data-action="view"] {
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+    color: #173d62;
+}
+
+.olts-page > .table-card .olt-action[data-action="view"]:hover {
+    border-color: #b4c9dc;
+
+    background: #f7faff;
+    color: #173d62;
+}
+
+/* =========================================================
+   EDIT
+========================================================= */
+
+.olts-page > .table-card .olt-action[data-action="edit"] {
+    border: 1px solid #9edfdc;
+
+    background: #ffffff;
+    color: #087f7b;
+}
+
+.olts-page > .table-card .olt-action[data-action="edit"]:hover {
+    border-color: #75cbc7;
+
+    background: #effcfb;
+    color: #06716e;
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+.olts-page > .table-card .olt-action[data-action="delete"] {
+    border: 1px solid #e8baba;
+
+    background: #ffffff;
+    color: #b33a3a;
+}
+
+.olts-page > .table-card .olt-action[data-action="delete"]:hover {
+    border-color: #d99a9a;
+
+    background: #fff1f1;
+    color: #a52f2f;
+}
+
+/* =========================================================
+   ACTION ACTIVE
+========================================================= */
+
+.olts-page > .table-card .olt-action:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   ACTION COLUMN
+========================================================= */
+
+.olts-page > .table-card .table-wrapper th:last-child,
+.olts-page > .table-card .table-wrapper td:last-child {
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+/* =========================================================
+   OLT ACTION BUTTONS — MATCH EQUIPMENT
+   ========================================================= */
+
+/* VIEW */
+.olts-page > .table-card .olt-action[data-action="view"] {
+    border: 1px solid #cbdbea;
+    background: #ffffff;
+    color: #173d62;
+}
+
+/* EDIT
+   Light turquoise background like Equipment
+*/
+.olts-page > .table-card .olt-action[data-action="edit"] {
+    border: 1px solid #9edfdc;
+    background: #f6fbfb;
+    color: #087f7b;
+}
+
+/* DELETE
+   Light red background like Equipment
+*/
+.olts-page > .table-card .olt-action[data-action="delete"] {
+    border: 1px solid #e8baba;
+    background: #fff7f7;
+    color: #b33a3a;
+}
+
+/* Hover */
+.olts-page > .table-card .olt-action[data-action="view"]:hover {
+    background: #f7faff;
+}
+
+.olts-page > .table-card .olt-action[data-action="edit"]:hover {
+    background: #eaf9f8;
+    border-color: #75cbc7;
+}
+
+.olts-page > .table-card .olt-action[data-action="delete"]:hover {
+    background: #ffeded;
+    border-color: #d99a9a;
+}
+
+/* ============================================================
+   OLT ACTION BUTTONS
+   FINAL MASTER MATCH — EQUIPMENT / VMS
+   ============================================================ */
+
+.olts-page > .table-card .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+    white-space: nowrap;
+
+    width: 100%;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+.olts-page > .table-card .olt-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 76px;
+
+    width: 76px;
+    min-width: 76px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* ============================================================
+   VIEW
+   ============================================================ */
+
+.olts-page > .table-card .olt-action[data-action="view"] {
+    border: 1px solid #c7d4e2;
+
+    background: #f6f8fb;
+
+    color: #315a80;
+}
+
+.olts-page > .table-card .olt-action[data-action="view"]:hover {
+    border-color: #9eb3c8;
+
+    background: #edf3f8;
+
+    color: #173f65;
+
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   EDIT
+   ============================================================ */
+
+.olts-page > .table-card .olt-action[data-action="edit"] {
+    border: 1px solid #8ddbd5;
+
+    background: #e9faf8;
+
+    color: #087f7b;
+}
+
+.olts-page > .table-card .olt-action[data-action="edit"]:hover {
+    border-color: #12b8b5;
+
+    background: #d9f7f4;
+
+    color: #056d69;
+
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.olts-page > .table-card .olt-action[data-action="delete"] {
+    border: 1px solid #e5bcbc;
+
+    background: #fff5f5;
+
+    color: #b33b3b;
+}
+
+.olts-page > .table-card .olt-action[data-action="delete"]:hover {
+    border-color: #d88f8f;
+
+    background: #ffeaea;
+
+    color: #9f2f2f;
+
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   ACTIVE / CLICK
+   ============================================================ */
+
+.olts-page > .table-card .olt-action:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* ============================================================
+   ACTION COLUMN
+   ============================================================ */
+
+.olts-page > .table-card .table-wrapper th:last-child,
+.olts-page > .table-card .table-wrapper td:last-child {
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+/* ============================================================
+   RIGHT EDGE SPACING
+   ============================================================ */
+
+.olts-page > .table-card .olt-action:last-child {
+    margin-right: 2px;
+}
+
+/* =========================================================
+   OLT — FINAL VISIBLE DIVIDER
+   ========================================================= */
+
+.olts-page > .table-toolbar {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid #d5e0eb !important;
+}
+
+.olts-page > .olts-summary {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid #d5e0eb !important;
+}
+
+/* Force visible horizontal divider */
+.olts-page > .olts-summary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #d5e0eb;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   DELETE OLT MODAL
+   ========================================================================== */
+
+.delete-modal {
+    width: min(720px, calc(100vw - 40px));
+    max-width: 720px;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #173d63;
+    box-shadow: 0 24px 70px rgba(15, 39, 64, 0.24);
+    overflow: hidden;
+}
+
+.delete-modal::backdrop {
+    background: rgba(19, 39, 61, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.delete-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 34px 38px 30px;
+
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.delete-modal-eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: #527293;
+}
+
+.delete-modal-header h2 {
+    margin: 0;
+
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+
+    color: #173d63;
+}
+
+.delete-modal-header p {
+    margin: 12px 0 0;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    color: #7189a1;
+}
+
+/* ==========================================================================
+   CLOSE BUTTON
+   ========================================================================== */
+
+.delete-modal-close {
+    flex: 0 0 auto;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    color: #527293;
+
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.delete-modal-close:hover {
+    background: #f4f8fb;
+    border-color: #9eb4c9;
+    color: #173d63;
+}
+
+/* ==========================================================================
+   BODY
+   ========================================================================== */
+
+.delete-modal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+
+    padding: 38px;
+}
+
+.delete-warning-icon {
+    flex: 0 0 auto;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f3caca;
+    border-radius: 50%;
+
+    background: #fff8f8;
+
+    color: #d84c4c;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.delete-modal-message {
+    padding-top: 2px;
+}
+
+.delete-modal-message h3 {
+    margin: 0 0 10px;
+
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+
+    color: #173d63;
+}
+
+.delete-modal-message p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #7189a1;
+}
+
+/* ==========================================================================
+   ACTIONS
+   ========================================================================== */
+
+.delete-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+
+    padding: 22px 38px;
+
+    border-top: 1px solid #dbe4ed;
+}
+
+.delete-cancel-btn,
+.delete-confirm-btn {
+    min-width: 118px;
+    height: 50px;
+
+    padding: 0 22px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.delete-cancel-btn {
+    border: 1px solid #cbd9e7;
+
+    background: #ffffff;
+
+    color: #315675;
+}
+
+.delete-cancel-btn:hover {
+    background: #f5f8fb;
+    border-color: #aebfd0;
+}
+
+.delete-confirm-btn {
+    border: 1px solid #d84c4c;
+
+    background: #d84c4c;
+
+    color: #ffffff;
+}
+
+.delete-confirm-btn:hover {
+    background: #c83f3f;
+    border-color: #c83f3f;
+}
+
+.delete-confirm-btn:active,
+.delete-cancel-btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    .delete-modal {
+        width: calc(100vw - 24px);
+        border-radius: 14px;
+    }
+
+    .delete-modal-header {
+        padding: 26px 24px 24px;
+    }
+
+    .delete-modal-header h2 {
+        font-size: 25px;
+    }
+
+    .delete-modal-close {
+        width: 46px;
+        height: 46px;
+    }
+
+    .delete-modal-body {
+        padding: 28px 24px;
+        gap: 16px;
+    }
+
+    .delete-modal-actions {
+        padding: 18px 24px;
+    }
+}
+
+/* =========================================================
+   VIEW OLT — CENTER CLOSE BUTTON
+   ========================================================= */
+
+#viewOltModal .modal-actions {
+    justify-content: center;
+}
+
+#viewOltModal .modal-actions .secondary-btn {
+    min-width: 100px;
+}
+
+#viewOltModal > .modal-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 32px !important;
+    margin: 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+}
+
+#viewOltModal > .modal-actions > .secondary-btn {
+    margin-left: auto !important;
+}

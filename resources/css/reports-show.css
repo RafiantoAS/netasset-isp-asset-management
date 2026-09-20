@@ -1,0 +1,327 @@
+/* =========================================================
+   REPORT DETAIL
+   ========================================================= */
+
+.report-page {
+    width: 100%;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.report-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+
+.report-eyebrow {
+    margin-bottom: 8px;
+    color: var(--accent, #14b8a6);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.report-title {
+    margin: 0;
+    color: #09213d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.report-description {
+    margin: 10px 0 0;
+    color: #607796;
+    font-size: 14px;
+}
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.report-btn {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #d5e1ee;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #18324f;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.report-btn-primary {
+    border-color: #14b8a6;
+    background: #14b8a6;
+    color: #ffffff;
+}
+
+.report-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.report-meta {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #d8e3ef;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.report-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.report-meta-label {
+    color: #7690ad;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.report-meta-value {
+    color: #16324f;
+    font-size: 13px;
+}
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #d5e1ee;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.report-stat {
+    min-height: 105px;
+    padding: 20px 24px;
+    border-right: 1px solid #d5e1ee;
+}
+
+.report-stat:last-child {
+    border-right: none;
+}
+
+.report-stat-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #6c86a4;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.report-stat-value {
+    display: block;
+    color: #09213d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   REPORT PANEL
+   ========================================================= */
+
+.report-panel {
+    overflow: hidden;
+    border: 1px solid #d5e1ee;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.report-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #d5e1ee;
+}
+
+.report-panel-header h2 {
+    margin: 0;
+    color: #09213d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+}
+
+.report-panel-header p {
+    margin: 5px 0 0;
+    color: #7088a5;
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.report-table th {
+    padding: 14px 18px;
+    border-bottom: 1px solid #d5e1ee;
+    background: #f5f8fb;
+    color: #607b9a;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.report-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #e5ebf2;
+    color: #18324f;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-code {
+    color: #385775;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.report-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #eef3f7;
+    color: #526b87;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.report-status-active {
+    background: #e7f7f3;
+    color: #087f70;
+}
+
+.report-status-maintenance {
+    background: #fff4df;
+    color: #a66a00;
+}
+
+.report-status-retired {
+    background: #f0f1f3;
+    color: #687383;
+}
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+.report-empty {
+    padding: 50px !important;
+    color: #7b8fa8 !important;
+    text-align: center;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .report-header {
+        flex-direction: column;
+    }
+
+    .report-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .report-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .report-stat:nth-child(-n + 2) {
+        border-bottom: 1px solid #d5e1ee;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-title {
+        font-size: 30px;
+    }
+
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-stat {
+        border-right: none;
+        border-bottom: 1px solid #d5e1ee;
+    }
+
+    .report-stat:last-child {
+        border-bottom: none;
+    }
+
+    .report-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+}
