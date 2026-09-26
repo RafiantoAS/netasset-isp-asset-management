@@ -549,6 +549,86 @@
 
     </nav>
 
+    {{-- =================================================
+     AUTHENTICATED USER
+================================================== --}}
+@auth
+
+    <details class="sidebar-user-menu">
+
+        <summary class="sidebar-user-trigger">
+
+            <div class="sidebar-user-avatar">
+                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <span class="sidebar-user-name">
+                    {{ auth()->user()->name }}
+                </span>
+
+                <span class="sidebar-user-role">
+                    {{ auth()->user()->role }}
+                </span>
+
+            </div>
+
+            <span class="sidebar-user-chevron">
+                ▾
+            </span>
+
+        </summary>
+
+
+        <div class="sidebar-user-dropdown">
+
+            <div class="sidebar-user-header">
+
+                <div class="sidebar-user-header-name">
+                    {{ auth()->user()->name }}
+                </div>
+
+                <div class="sidebar-user-header-email">
+                    {{ auth()->user()->email }}
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-user-divider"></div>
+
+
+            <form
+                method="POST"
+                action="{{ route('logout') }}"
+            >
+
+                @csrf
+
+                <button
+                    type="submit"
+                    class="sidebar-logout-button"
+                >
+
+                    <span class="sidebar-logout-icon">
+                        ↪
+                    </span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </details>
+
+@endauth
+
 </aside>
 
 
@@ -591,6 +671,7 @@
     @hasSection('topbar_actions')
         @yield('topbar_actions')
     @endif
+
 
 </div>
 
