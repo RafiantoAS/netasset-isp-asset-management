@@ -2608,3 +2608,211 @@ dialog::backdrop {
         font-size: 22px;
     }
 }
+
+/* ============================================================
+   NETASSET — SIDEBAR SCROLL FIX
+============================================================ */
+
+.sidebar {
+    overflow: hidden;
+}
+
+.sidebar-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #263650 transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #263650;
+    border-radius: 999px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #38506f;
+}
+
+/* =========================================================
+   NETASSET — SIDEBAR SCROLLBAR
+========================================================= */
+
+.sidebar {
+    overflow: hidden;
+}
+
+.sidebar-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: auto;
+    scrollbar-color: #344b6b #0b1728;
+}
+
+/* Chrome / Edge */
+.sidebar-nav::-webkit-scrollbar {
+    width: 10px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: #0b1728;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #344b6b;
+    border-radius: 999px;
+    border: 2px solid #0b1728;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #4b6588;
+}
+
+/* =====================================================
+   GLOBAL SETTINGS — THEME
+===================================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0b1220;
+    --surface: #111c2d;
+    --surface-soft: #172438;
+    --text: #e5edf7;
+    --text-soft: #bdcbe0;
+    --text-muted: #91a4bd;
+    --border: #2b3a50;
+    --border-strong: #40536d;
+
+    --accent-soft: #123b40;
+}
+
+/* Apply theme to the overall application */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .main,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .table-container {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: var(--surface-soft);
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] table th,
+html[data-theme="dark"] table td {
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] table th {
+    background-color: var(--surface-soft);
+    color: var(--text-soft);
+}
+
+/* =====================================================
+   GLOBAL SETTINGS — SIDEBAR WIDTH
+===================================================== */
+
+:root {
+    --sidebar-width-expanded: 260px;
+    --sidebar-width-compact: 220px;
+}
+
+html[data-sidebar="expanded"] {
+    --sidebar-width: var(--sidebar-width-expanded);
+}
+
+html[data-sidebar="compact"] {
+    --sidebar-width: var(--sidebar-width-compact);
+}
+
+/* =====================================================
+   GLOBAL SETTINGS — COMPACT TABLES
+===================================================== */
+
+/* =====================================================
+   GLOBAL SETTINGS — COMPACT TABLES
+===================================================== */
+
+/* =====================================================
+   GLOBAL SETTINGS — COMPACT TABLES
+===================================================== */
+
+/* =====================================================
+   GLOBAL SETTINGS — COMPACT TABLES
+===================================================== */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .rack-table th,
+html[data-tables="compact"] .rack-table td,
+html[data-tables="compact"] .routers-page .routers-table th,
+html[data-tables="compact"] .routers-page .routers-table td {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — RESTORE NORMAL PAGE HEIGHTS */
+html[data-tables="comfortable"] .rack-table th {
+    height: 58px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+html[data-tables="comfortable"] .rack-table td {
+    height: 72px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+html[data-tables="comfortable"] .routers-page .routers-table th {
+    height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+html[data-tables="comfortable"] .routers-page .routers-table td {
+    height: 92px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* =========================================================
+   NETASSET — GLOBAL MODAL VISIBILITY FIX
+   Semua dialog tersembunyi sebelum dibuka oleh JavaScript.
+   ========================================================= */
+
+dialog:not([open]) {
+    display: none !important;
+}
+
+dialog[open] {
+    display: flex;
+}

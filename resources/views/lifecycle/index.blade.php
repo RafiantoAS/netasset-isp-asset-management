@@ -4,18 +4,18 @@
 
 @section('body_class', 'lifecycle-page')
 
-@section('shell_class', 'netasset-shell')
+@section('shell_class', 'reports-shell')
 
 @push('styles')
     @vite('resources/css/lifecycle.css')
 @endpush
 
 @section('breadcrumb')
-    <span>Lifecycle / Status</span>
+    <span>Lifecycle </span>
 @endsection
 
 @section('topbar_title')
-    Lifecycle / Status
+    Lifecycle 
 @endsection
 
 @section('topbar_subtitle')
@@ -41,11 +41,6 @@
         + Add Status
     </button>
 @endsection
-
-@push('styles')
-    @vite('resources/css/lifecycle.css')
-@endpush
-
 
 @section('content')
 
@@ -176,8 +171,11 @@
             <div class="lifecycle-stats">
 
     {{-- TOTAL --}}
-    <a href="{{ route('lifecycle.index') }}"
-       class="lifecycle-stat-card {{ !request('group') && !request('active') ? 'is-selected' : '' }}">
+    
+<a href="{{ route('lifecycle.index') }}"
+   data-filter="all"
+   class="lifecycle-stat-card {{ !request('group') && !request('active') ? 'is-selected' : '' }}">
+
 
         <div class="stat-label">
             TOTAL STATUS
@@ -195,8 +193,11 @@
 
 
     {{-- LIFECYCLE --}}
-    <a href="{{ route('lifecycle.index', ['group' => 'lifecycle']) }}"
-       class="lifecycle-stat-card {{ request('group') === 'lifecycle' ? 'is-selected' : '' }}">
+   
+<a href="{{ route('lifecycle.index', ['group' => 'lifecycle']) }}"
+   data-filter="lifecycle"
+   class="lifecycle-stat-card {{ request('group') === 'lifecycle' ? 'is-selected' : '' }}">
+
 
         <div class="stat-label">
             LIFECYCLE
@@ -214,8 +215,11 @@
 
 
     {{-- OPERATIONAL --}}
-    <a href="{{ route('lifecycle.index', ['group' => 'operational']) }}"
-       class="lifecycle-stat-card {{ request('group') === 'operational' ? 'is-selected' : '' }}">
+    
+<a href="{{ route('lifecycle.index', ['group' => 'operational']) }}"
+   data-filter="operational"
+   class="lifecycle-stat-card {{ request('group') === 'operational' ? 'is-selected' : '' }}">
+
 
         <div class="stat-label">
             OPERATIONAL
@@ -233,8 +237,11 @@
 
 
     {{-- ACTIVE --}}
-    <a href="{{ route('lifecycle.index', ['active' => 'active']) }}"
-       class="lifecycle-stat-card {{ request('active') === 'active' ? 'is-selected' : '' }}">
+
+<a href="{{ route('lifecycle.index', ['active' => 'active']) }}"
+   data-filter="active"
+   class="lifecycle-stat-card {{ request('active') === 'active' ? 'is-selected' : '' }}">
+
 
         <div class="stat-label">
             ACTIVE
@@ -329,9 +336,11 @@
 
                     <tbody id="statusTableBody">
 
-    @forelse ($statuses as $status)
-
-        <tr>
+  @forelse ($statuses as $status)
+    <tr
+        data-status-group="{{ strtolower($status->group) }}"
+        data-status-active="{{ $status->is_active ? 'active' : 'inactive' }}"
+    >
 
             {{-- STATUS --}}
             <td class="status-column">
@@ -388,24 +397,22 @@
 
 
             {{-- ACTIVE --}}
-            <td class="active-column">
+           
+{{-- ACTIVE --}}
+<td class="active-column">
+    @if ($status->is_active)
+        <span class="lifecycle-status-badge lifecycle-status-active">
+            <span class="lifecycle-status-dot"></span>
+            Active
+        </span>
+    @else
+        <span class="lifecycle-status-badge lifecycle-status-inactive">
+            <span class="lifecycle-status-dot"></span>
+            Inactive
+        </span>
+    @endif
+</td>
 
-                @if ($status->is_active)
-
-                    <span class="lifecycle-active-badge">
-                        <span>•</span>
-                        Active
-                    </span>
-
-                @else
-
-                    <span class="lifecycle-inactive-badge">
-                        Inactive
-                    </span>
-
-                @endif
-
-            </td>
 
 
             {{-- UPDATED --}}
@@ -518,511 +525,198 @@
          ADD STATUS MODAL
     ========================================================== --}}
 
-    <dialog
-        id="addStatusModal"
-        class="lifecycle-modal"
-    >
-
-        <div class="lifecycle-modal-inner">
-
-            <header class="lifecycle-modal-header">
-
-                <div>
-
-                    <div class="lifecycle-modal-eyebrow">
-                        REFERENCE / LOOKUP DATA
-                    </div>
-
-                    <h2>
-                        Add Status
-                    </h2>
-
-                    <p>
-                        Create a lifecycle or operational status.
-                    </p>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    class="lifecycle-modal-close"
-                    id="closeAddStatus"
-                    aria-label="Close"
-                >
-                    ×
-                </button>
-
-            </header>
-
-
-            <form
-    id="addStatusForm"
-    method="POST"
-    action="{{ route('lifecycle.store') }}"
+{{-- ADD STATUS — SHARED FORM TEMPLATE --}}
+<x-modals.form
+    id="addStatusModal"
+    eyebrow="REFERENCE / LOOKUP DATA"
+    title="Add Status"
+    description="Create a lifecycle or operational status."
+    formId="addStatusForm"
+    submitText="Save Status"
 >
     @csrf
 
-                <div class="lifecycle-form-grid">
+    <div class="form-section">
+        <div class="form-section-title">STATUS INFORMATION</div>
 
-                    <div class="lifecycle-form-group full">
+        <div class="form-grid">
+            <div class="form-group form-group--full">
+                <label for="addStatusName">
+                    Status Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="addStatusName"
+                    name="name"
+                    required
+                >
+            </div>
 
-                        <label for="addStatusName">
-                            Status Name
-                            <span>*</span>
-                        </label>
+            <div class="form-group">
+                <label for="addStatusGroup">
+                    Status Group <span class="required">*</span>
+                </label>
+                <select id="addStatusGroup" name="group" required>
+                    <option value="">Select group</option>
+                    <option value="lifecycle">Lifecycle</option>
+                    <option value="operational">Operational</option>
+                </select>
+            </div>
 
-                        <input
-    type="text"
-    id="addStatusName"
-    name="name"
-    required
->
+            <div class="form-group">
+                <label for="addStatusSortOrder">Sort Order</label>
+                <input
+                    type="number"
+                    id="addStatusSortOrder"
+                    name="sort_order"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
 
-                    </div>
+            <div class="form-group">
+                <label for="addStatusColor">Color</label>
+                <input
+                    type="color"
+                    id="addStatusColor"
+                    name="color"
+                    value="#14B8A6"
+                    required
+                >
+            </div>
 
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="addStatusGroup">
-                            Status Group
-                            <span>*</span>
-                        </label>
-
-                       <select
-    id="addStatusGroup"
-    name="group"
-    required
->
-
-                            <option value="">
-                                Select group
-                            </option>
-
-                            <option value="lifecycle">
-                                Lifecycle
-                            </option>
-
-                            <option value="operational">
-                                Operational
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="addStatusSortOrder">
-                            Sort Order
-                        </label>
-
-                        <input
-    type="number"
-    id="addStatusSortOrder"
-    name="sort_order"
-    min="1"
-    value="1"
-    required
->
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="addStatusColor">
-                            Color
-                        </label>
-
-                        <input
-    type="color"
-    id="addStatusColor"
-    name="color"
-    value="#14B8A6"
-    required
->
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label>
-                            Status
-                        </label>
-
-                        <label class="lifecycle-toggle">
-
-                          <input
-    type="checkbox"
-    id="addStatusActive"
-    name="is_active"
-    value="1"
-    checked
->
-
-                            <span></span>
-
-                            Active
-
-                        </label>
-
-                    </div>
-
-                </div>
-
-
-                <footer class="lifecycle-modal-footer">
-
-                    <button
-                        type="button"
-                        class="lifecycle-modal-secondary"
-                        id="cancelAddStatus"
+            <div class="form-group">
+                <label>Status</label>
+                <label class="lifecycle-toggle">
+                    <input
+                        type="checkbox"
+                        id="addStatusActive"
+                        name="is_active"
+                        value="1"
+                        checked
                     >
-                        Cancel
-                    </button>
-
-
-                    <button
-                        type="submit"
-                        class="lifecycle-modal-primary"
-                    >
-                        Save Status
-                    </button>
-
-                </footer>
-
-            </form>
-
+                    <span></span>
+                    Active
+                </label>
+            </div>
         </div>
+    </div>
+</x-modals.form>
 
-    </dialog>
 
 
     {{-- =========================================================
          EDIT STATUS MODAL
     ========================================================== --}}
 
-    <dialog
-        id="editStatusModal"
-        class="lifecycle-modal"
-    >
-
-        <div class="lifecycle-modal-inner">
-
-            <header class="lifecycle-modal-header">
-
-                <div>
-
-                    <div class="lifecycle-modal-eyebrow">
-                        REFERENCE / LOOKUP DATA
-                    </div>
-
-                    <h2>
-                        Edit Status
-                    </h2>
-
-                    <p>
-                        Update the selected status configuration.
-                    </p>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    class="lifecycle-modal-close"
-                    id="closeEditStatus"
-                    aria-label="Close"
-                >
-                    ×
-                </button>
-
-            </header>
-
-
-          <form
-    id="editStatusForm"
-    method="POST"
+{{-- EDIT STATUS — SHARED FORM TEMPLATE --}}
+<x-modals.form
+    id="editStatusModal"
+    eyebrow="REFERENCE / LOOKUP DATA"
+    title="Edit Status"
+    description="Update the selected status configuration."
+    formId="editStatusForm"
+    submitText="Save Changes"
 >
     @csrf
     @method('PUT')
 
+    <input type="hidden" id="editStatusId" name="id">
+
+    <div class="form-section">
+        <div class="form-section-title">STATUS INFORMATION</div>
+
+        <div class="form-grid">
+            <div class="form-group form-group--full">
+                <label for="editStatusCode">Status ID</label>
                 <input
-                    type="hidden"
-                    id="editStatusId"
+                    type="text"
+                    id="editStatusCode"
+                    class="technical-field"
+                    readonly
                 >
+            </div>
 
+            <div class="form-group form-group--full">
+                <label for="editStatusName">
+                    Status Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="editStatusName"
+                    name="name"
+                    required
+                >
+            </div>
 
-                <div class="lifecycle-form-grid">
+            <div class="form-group">
+                <label for="editStatusGroup">Status Group</label>
+                <select id="editStatusGroup" name="group" required>
+                    <option value="lifecycle">Lifecycle</option>
+                    <option value="operational">Operational</option>
+                </select>
+            </div>
 
-                    <div class="lifecycle-form-group full">
+            <div class="form-group">
+                <label for="editStatusSortOrder">Sort Order</label>
+                <input
+                    type="number"
+                    id="editStatusSortOrder"
+                    name="sort_order"
+                    min="1"
+                    required
+                >
+            </div>
 
-                        <label for="editStatusCode">
-                            Status ID
-                        </label>
+            <div class="form-group">
+                <label for="editStatusColor">Color</label>
+                <input
+                    type="color"
+                    id="editStatusColor"
+                    name="color"
+                    required
+                >
+            </div>
 
-                        <input
-                            type="text"
-                            id="editStatusCode"
-                            readonly
-                            class="technical-field"
-                        >
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group full">
-
-                        <label for="editStatusName">
-                            Status Name
-                            <span>*</span>
-                        </label>
-
-                        <input
-    type="text"
-    id="editStatusName"
-    name="name"
-    required
->
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="editStatusGroup">
-                            Status Group
-                        </label>
-
-                        <select
-    id="editStatusGroup"
-    name="group"
-    required
->
-
-                            <option value="lifecycle">
-                                Lifecycle
-                            </option>
-
-                            <option value="operational">
-                                Operational
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="editStatusSortOrder">
-                            Sort Order
-                        </label>
-
-                        <input
-    type="number"
-    id="editStatusSortOrder"
-    name="sort_order"
-    min="1"
-    required
->
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label for="editStatusColor">
-                            Color
-                        </label>
-
-                        <input
-    type="color"
-    id="editStatusColor"
-    name="color"
-    required
->
-
-                    </div>
-
-
-                    <div class="lifecycle-form-group">
-
-                        <label>
-                            Status
-                        </label>
-
-                        <label class="lifecycle-toggle">
-
-                            <input
-    type="checkbox"
-    id="editStatusActive"
-    name="is_active"
-    value="1"
->
-
-                            <span></span>
-
-                            Active
-
-                        </label>
-
-                    </div>
-
-                </div>
-
-
-                <footer class="lifecycle-modal-footer">
-
-                    <button
-                        type="button"
-                        class="lifecycle-modal-secondary"
-                        id="cancelEditStatus"
+            <div class="form-group">
+                <label>Status</label>
+                <label class="lifecycle-toggle">
+                    <input
+                        type="checkbox"
+                        id="editStatusActive"
+                        name="is_active"
+                        value="1"
                     >
-                        Cancel
-                    </button>
-
-
-                    <button
-                        type="submit"
-                        class="lifecycle-modal-primary"
-                    >
-                        Save Changes
-                    </button>
-
-                </footer>
-
-            </form>
-
+                    <span></span>
+                    Active
+                </label>
+            </div>
         </div>
+    </div>
+</x-modals.form>
 
-    </dialog>
+    
 
 
 {{-- =========================================================
      DELETE STATUS MODAL
 ========================================================== --}}
 
-<dialog
+{{-- DELETE STATUS — SHARED DELETE TEMPLATE --}}
+<x-modals.delete
     id="deleteStatusModal"
-    class="lifecycle-modal lifecycle-delete-modal"
->
-
-    <div class="lifecycle-modal-inner lifecycle-delete-modal-inner">
-
-        {{-- HEADER --}}
-        <header class="lifecycle-modal-header">
-
-            <div>
-
-                <div class="lifecycle-modal-eyebrow">
-                    REFERENCE / LOOKUP DATA
-                </div>
-
-                <h2>
-                    Delete Status
-                </h2>
-
-                <p>
-                    Permanently remove this NETASSET status.
-                </p>
-
-            </div>
+    title="Delete Status"
+    description="Permanently remove this NETASSET status."
+    target="Selected status"
+    targetLabel="Status"
+    confirmText="Delete Status"
+    formId="deleteStatusForm"
+    formAction="{{ url('/lifecycle') }}"
+    formMethod="DELETE"
+/>
 
 
-            <button
-                type="button"
-                class="lifecycle-modal-close"
-                id="closeDeleteStatus"
-                aria-label="Close"
-            >
-                ×
-            </button>
-
-        </header>
-
-
-        {{-- BODY --}}
-        <div class="lifecycle-delete-body">
-
-            {{-- STATUS INFORMATION CARD --}}
-            <div class="lifecycle-delete-object-card">
-
-                <div class="lifecycle-delete-object-icon">
-                    S
-                </div>
-
-                <div class="lifecycle-delete-object-info">
-
-                    <strong id="deleteStatusName">
-                        Processing
-                    </strong>
-
-                    <span>
-                        STATUS
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            {{-- WARNING --}}
-            <div class="lifecycle-delete-warning">
-
-                <strong>
-                    Are you sure you want to delete this status?
-                </strong>
-
-                <p>
-                    This action cannot be undone. The status and its
-                    associated configuration will be permanently removed.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        {{-- DELETE FORM --}}
-        <form
-            id="deleteStatusForm"
-            method="POST"
-        >
-
-            @csrf
-            @method('DELETE')
-
-
-            {{-- FOOTER --}}
-            <footer class="lifecycle-modal-footer">
-
-                <button
-                    type="button"
-                    class="lifecycle-modal-secondary"
-                    id="cancelDeleteStatus"
-                >
-                    Cancel
-                </button>
-
-
-                <button
-                    type="submit"
-                    class="lifecycle-delete-confirm-btn"
-                >
-                    Delete Status
-                </button>
-
-            </footer>
-
-        </form>
-
-    </div>
-
-</dialog>
 
 @endsection
 

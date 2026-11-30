@@ -5,7 +5,7 @@
 .switches-page {
     width: 100%;
     min-width: 0;
-    padding: 34px 24px 48px;
+    padding: 34px 40px 48px;
     box-sizing: border-box;
 }
 
@@ -182,28 +182,28 @@
 /* =========================================================
    TOOLBAR
    ========================================================= */
+/* =========================================================
+   TOOLBAR — MATCH SERVERS
+========================================================= */
 
 .switch-toolbar {
     display: grid;
     grid-template-columns: minmax(300px, 1fr) 165px 165px;
     gap: 12px;
 
-    padding: 14px 20px;
+    padding: 14px 16px;
+    box-sizing: border-box;
 
     background: #fff;
     border: 1px solid #d5e0eb;
-    border-bottom: 0;
-}
-
-.switch-search-wrapper {
-    min-width: 0;
+    border-bottom: 1px solid #d5e0eb;
+    border-radius: 10px 10px 0 0;
 }
 
 .switch-search-input,
 .switch-filter {
     width: 100%;
-    height: 44px;
-
+    height: 48px;
     box-sizing: border-box;
 
     border: 1px solid #cbd9e7;
@@ -213,32 +213,85 @@
     color: #173454;
 
     font-family: "Inter", sans-serif;
-    font-size: 13px;
-
-    outline: none;
-
-    transition:
-        border-color 120ms ease,
-        box-shadow 120ms ease;
+    font-size: 14px;
 }
 
 .switch-search-input {
-    padding: 0 14px 0 40px;
+    padding: 0 16px 0 42px;
+}
+
+.switch-filter {
+    padding: 0 14px;
+}
+
+.switch-search-input,
+.switch-filter {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.switch-search-input {
+    padding: 0 16px 0 42px;
+}
+
+.switch-filter {
+    padding: 0 14px;
+}
+
+.switch-search-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+
+.switch-search-input,
+.switch-filter {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ccd9e7;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #0f172a;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+}
+
+.switch-search-input {
+    padding: 0 16px 0 44px;
 }
 
 .switch-search-input::placeholder {
-    color: #8ba0b7;
+    color: #94a3b8;
 }
 
 .switch-search-input:focus,
 .switch-filter:focus {
-    border-color: #12b8ad;
-
-    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+    border-color: #12b8b0;
+    box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.1);
 }
 
 .switch-filter {
-    padding: 0 12px;
+    flex: 0 0 190px;
+    width: 190px;
+    padding: 0 14px;
     cursor: pointer;
 }
 
@@ -358,27 +411,7 @@
     gap: 11px;
 }
 
-.switch-primary-cell::before {
-    content: "SW";
-
-    width: 40px;
-    height: 40px;
-
-    flex: 0 0 40px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 9px;
-
-    background: #e3f7f5;
-    color: #12a9a1;
-
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 9px;
-    font-weight: 700;
-}
+/* SW icon only belongs to the Switch identity column */
 
 .switch-primary-cell strong {
     display: block;
@@ -1701,7 +1734,7 @@ dialog#switchDetailModal::backdrop {
 .switches-page {
     width: 100%;
     min-width: 0;
-    padding: 36px 30px 45px;
+    padding: 34px 40px 48px;
     box-sizing: border-box;
 }
 
@@ -1987,11 +2020,30 @@ dialog#switchDetailModal::backdrop {
 /* ---------------------------------------------------------
    SWITCH IDENTITY — VMS-SIZED VISUAL
    --------------------------------------------------------- */
-.switch-primary-cell::before {
+.switch-table tbody td:first-child .switch-primary-cell::before {
+    content: "SW";
+
     width: 40px;
     height: 40px;
     flex: 0 0 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     border-radius: 9px;
+    background: #e3f7f5;
+    color: #12a9a1;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Vendor / Model must not display the SW icon */
+.switch-table tbody td:nth-child(3) .switch-primary-cell::before {
+    content: none;
+    display: none;
 }
 
 /* ---------------------------------------------------------
@@ -2204,22 +2256,11 @@ dialog#switchDetailModal::backdrop {
     font-size: 0;
 }
 
-.switch-table .switch-action-button::after {
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-}
-
 /* View */
 .switch-table .switch-action-button[data-action="view"] {
     background: #f7fbff;
     border-color: #cbdceb;
     color: #173b61;
-}
-
-.switch-table .switch-action-button[data-action="view"]::after {
-    content: "View";
 }
 
 .switch-table .switch-action-button[data-action="view"]:hover {
@@ -2236,10 +2277,6 @@ dialog#switchDetailModal::backdrop {
     color: #087f79;
 }
 
-.switch-table .switch-action-button[data-action="edit"]::after {
-    content: "Edit";
-}
-
 .switch-table .switch-action-button[data-action="edit"]:hover {
     background: #e4f9f7;
     border-color: #5fcfc8;
@@ -2248,21 +2285,21 @@ dialog#switchDetailModal::backdrop {
 }
 
 /* Delete */
-.switch-table .switch-action-button[data-action="delete"] {
-    background: #fff8f8;
-    border-color: #efbcbc;
-    color: #b62f2f;
+
+/* DELETE — SOFT RED BACKGROUND */
+.switches-page .switch-table .switch-action-button[data-action="delete"] {
+    border: 1px solid #e9aaaa;
+    background: #ffeaea;
+    color: #b33b3b;
 }
 
-.switch-table .switch-action-button[data-action="delete"]::after {
-    content: "Delete";
-}
-
-.switch-table .switch-action-button[data-action="delete"]:hover {
-    background: #fff0f0;
-    border-color: #e39a9a;
-    color: #9f2020;
-    box-shadow: 0 2px 6px rgba(190, 55, 55, 0.08);
+/* DELETE HOVER */
+.switches-page .switch-table .switch-action-button[data-action="delete"]:hover {
+    border-color: #d88f8f;
+    background: #ffdede;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
 }
 
 /* ---------- BUTTON PRESS ---------- */
@@ -2836,55 +2873,4222 @@ body.modal-open {
    SWITCH DELETE BUTTON
    ========================================= */
 
-.switch-action-button.switch-action-delete {
-    background-color: #fff1f1 !important;
-    color: #c93636 !important;
-    border: 1px solid #f0a5a5 !important;
-
-    border-radius: 10px !important;
-
-    min-width: 78px;
-    height: 54px;
-
-    padding: 0 18px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
-}
-
-/* Hover */
-.switch-action-button.switch-action-delete:hover {
-    background-color: #ffe4e4 !important;
-    color: #b82d2d !important;
-    border-color: #e88989 !important;
-}
-
-/* Saat ditekan */
-.switch-action-button.switch-action-delete:active {
-    background-color: #ffdada !important;
-    color: #a92626 !important;
-}
-
-/* Jangan ada shadow */
-.switch-action-button.switch-action-delete {
-    box-shadow: none !important;
-}
 /* =========================================
    ADDITIONAL INFORMATION SPACING
    ========================================= */
 
 .switch-form-section .switch-form-field + .switch-form-field {
     margin-top: 22px;
+}
+
+/* ============================================================
+   SWITCHES — COMPATIBILITY OVERRIDES
+   Keep the existing switches.css page styling.
+   These rules only repair the NEW master modal markup.
+============================================================ */
+
+/* ------------------------------------------------------------
+   CREATE / EDIT SWITCH MODAL
+------------------------------------------------------------ */
+
+#addSwitchModal .netasset-form-modal__body {
+    padding: 26px 28px 28px;
+}
+
+#addSwitchModal .netasset-form-modal__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+#addSwitchModal .switch-form-section {
+    width: 100%;
+    padding: 0 0 22px;
+    margin: 0 0 22px;
+    border-bottom: 1px solid #e1e8ef;
+}
+
+#addSwitchModal .switch-form-section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+#addSwitchModal .switch-form-section-title {
+    margin: 0 0 15px;
+    color: #294966;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#addSwitchModal .switch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 18px;
+    margin: 0;
+}
+
+#addSwitchModal .netasset-form-modal__field {
+    min-width: 0;
+    margin: 0;
+}
+
+#addSwitchModal .netasset-form-modal__label {
+    display: block;
+    margin: 0 0 7px;
+}
+
+#addSwitchModal .netasset-form-modal__input,
+#addSwitchModal .netasset-form-modal__select,
+#addSwitchModal .netasset-form-modal__textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#addSwitchModal .netasset-form-modal__textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+#addSwitchModal .netasset-form-modal__field--full {
+    grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------
+   VIEW SWITCH MODAL
+------------------------------------------------------------ */
+
+#switchDetailModal .netasset-view-modal__body {
+    padding: 0 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: auto;
+}
+
+#switchDetailModal .switch-view-section {
+    padding: 23px 0;
+    border-bottom: 1px solid #e1e8ef;
+}
+
+#switchDetailModal .switch-view-section:first-child {
+    padding-top: 22px;
+}
+
+#switchDetailModal .switch-view-section:last-child {
+    padding-bottom: 24px;
+    border-bottom: 0;
+}
+
+#switchDetailModal .switch-view-section h3 {
+    margin: 0 0 17px;
+    color: #294966;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#switchDetailModal .switch-view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 36px;
+    margin: 0;
+}
+
+#switchDetailModal .switch-view-grid > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#switchDetailModal .switch-view-grid span {
+    color: #71869e;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+#switchDetailModal .switch-view-grid strong {
+    min-width: 0;
+    color: #102f4f;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   MASTER MODAL FOOTERS
+------------------------------------------------------------ */
+
+#addSwitchModal .netasset-form-modal__footer,
+#switchDetailModal .netasset-view-modal__footer {
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    #addSwitchModal .netasset-form-modal__body {
+        padding: 20px 18px 22px;
+    }
+
+    #addSwitchModal .switch-form-grid,
+    #switchDetailModal .switch-view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #switchDetailModal .netasset-view-modal__body {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    #addSwitchModal .netasset-form-modal__body {
+        padding: 18px 16px 20px;
+    }
+
+    #switchDetailModal .netasset-view-modal__body {
+        padding: 0 16px;
+    }
+
+    #addSwitchModal .switch-form-grid {
+        gap: 13px;
+    }
+}
+
+/* ============================================================
+   SWITCH VIEW MODAL — MATCH ROUTER VIEW MASTER
+   ============================================================ */
+
+/*
+ * IMPORTANT:
+ * The master View Modal controls:
+ * - modal width
+ * - modal height
+ * - header
+ * - footer
+ * - body scrolling
+ *
+ * Switches.css only controls the content inside the modal.
+ */
+
+/* ------------------------------------------------------------
+   VIEW CONTENT
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-section {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border-top: 1px solid var(--modal-divider);
+}
+
+.netasset-view-modal .switch-view-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.netasset-view-modal .switch-view-section:last-child {
+    padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   SECTION TITLE
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-section h3 {
+    margin: 0 0 16px;
+
+    font-family: var(--modal-font-heading);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+/* ------------------------------------------------------------
+   DETAIL GRID
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px 28px;
+}
+
+/* ------------------------------------------------------------
+   DETAIL ITEM
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-grid > div {
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   LABEL
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-grid span {
+    display: block;
+
+    margin: 0 0 5px;
+
+    font-family: var(--modal-font-body);
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 500;
+
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+
+    color: var(--modal-muted);
+}
+
+/* ------------------------------------------------------------
+   VALUE
+------------------------------------------------------------ */
+
+.netasset-view-modal .switch-view-grid strong {
+    display: block;
+
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+
+    color: var(--modal-text);
+
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    .netasset-view-modal .switch-view-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   NETASSET SWITCH — VIEW MODAL FINAL
+   MATCH ROUTER VIEW MODAL MASTER
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. SWITCH VIEW MODAL SHELL
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal {
+    width: min(700px, calc(100vw - 40px));
+    max-width: 700px;
+
+    height: min(760px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid var(--modal-border);
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.22),
+        0 4px 16px rgba(7, 27, 53, 0.08);
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   2. CONTENT
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__content {
+    display: grid;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        72px;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   3. HEADER — SAME AS ROUTER
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   TITLE
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__title {
+    margin: 0 0 6px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: var(--modal-text);
+}
+
+/* ------------------------------------------------------------
+   DESCRIPTION
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__description {
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--modal-muted);
+}
+
+/* ------------------------------------------------------------
+   4. BODY
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__body {
+    grid-row: 2;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 24px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   5. IMPORTANT:
+      MASTER DETAIL GRID
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   6. SWITCH SECTION
+      EACH SECTION MUST TAKE FULL WIDTH
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-section {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 12px 0;
+
+    border-top: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+}
+
+/* First section */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-section:first-child {
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+/* Last section */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-section:last-child {
+    padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   7. SECTION TITLE
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-section h3 {
+    margin: 0 0 16px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+/* ------------------------------------------------------------
+   8. SWITCH DATA GRID
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 28px;
+    row-gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+}
+
+/* ------------------------------------------------------------
+   9. DETAIL ITEM
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-grid > div {
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   10. LABEL
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-grid span {
+    display: block;
+
+    margin: 0 0 5px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 500;
+
+    letter-spacing: 0.05em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-muted);
+}
+
+/* ------------------------------------------------------------
+   11. VALUE
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .switch-view-grid strong {
+    display: block;
+
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+
+    color: var(--modal-text);
+
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   12. FOOTER — SAME AS ROUTER
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__footer {
+    grid-row: 3;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    height: 72px;
+    min-height: 72px;
+
+    margin: 0;
+
+    padding: 14px 24px;
+
+    gap: 10px;
+
+    border-top: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    position: relative;
+    z-index: 5;
+}
+
+/* ------------------------------------------------------------
+   13. CLOSE BUTTON
+   ------------------------------------------------------------ */
+
+dialog#switchDetailModal.netasset-view-modal .netasset-modal__secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+
+    min-width: 112px;
+
+    height: 42px;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #173d62;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   14. MOBILE
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    dialog#switchDetailModal.netasset-view-modal {
+        width: calc(100vw - 24px);
+        max-width: none;
+
+        height: calc(100vh - 24px);
+        max-height: calc(100vh - 24px);
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__header {
+        padding: 18px;
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__title {
+        font-size: 21px;
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__body {
+        padding: 20px 18px 22px;
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .switch-view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__content {
+        grid-template-rows:
+            auto
+            minmax(0, 1fr)
+            64px;
+    }
+
+    dialog#switchDetailModal.netasset-view-modal .netasset-view-modal__footer {
+        height: 64px;
+        min-height: 64px;
+
+        padding: 12px 18px;
+    }
+}
+
+/* ============================================================
+   SWITCH VIEW MODAL — FORCE PERFECT CENTER
+   ============================================================ */
+
+dialog#switchDetailModal.netasset-view-modal {
+    position: fixed !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    margin: 0 !important;
+
+    transform: translate(-50%, -50%) !important;
+}
+
+/* Keep centered on smaller screens */
+
+@media (max-width: 760px) {
+    dialog#switchDetailModal.netasset-view-modal {
+        top: 50% !important;
+        left: 50% !important;
+
+        right: auto !important;
+        bottom: auto !important;
+
+        margin: 0 !important;
+
+        transform: translate(-50%, -50%) !important;
+    }
+}
+
+/* ============================================================
+   SWITCH VIEW MODAL — DARK MODE OVERRIDE
+   Scoped to the active dark theme only.
+   ============================================================ */
+html[data-theme="dark"] dialog#switchDetailModal.netasset-view-modal {
+    color-scheme: dark !important;
+    background: #142438 !important;
+    color: #e7eef8 !important;
+    border-color: #304862 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__content,
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__body {
+    background: #142438 !important;
+    color: #e7eef8 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__header,
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #16273d !important;
+    border-color: #304862 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__eyebrow {
+    color: #7fa8cf !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__title {
+    color: #f1f6fc !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__description {
+    color: #a9bfd7 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-section {
+    background: transparent !important;
+    border-color: #304862 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-section
+    h3 {
+    color: #91b1d1 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-grid
+    span {
+    color: #91a9c3 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-grid
+    strong {
+    color: #e7eef8 !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__close {
+    background: #1b3048 !important;
+    color: #e7eef8 !important;
+    border-color: #38536f !important;
+}
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__close:hover {
+    background: #243d58 !important;
+    border-color: #12b8ad !important;
+}
+html[data-theme="dark"] dialog#switchDetailModal.netasset-view-modal::backdrop {
+    background: rgba(3, 10, 20, 0.76) !important;
+    backdrop-filter: blur(5px);
+}
+
+/* ============================================================
+   SWITCH DETAIL MODAL — HIDE WHEN CLOSED
+   Prevent the modal from appearing on initial page load.
+   ============================================================ */
+
+dialog#switchDetailModal.netasset-view-modal:not([open]) {
+    display: none !important;
+}
+
+dialog#switchDetailModal.netasset-view-modal[open] {
+    display: grid;
+}
+
+/* ============================================================
+   NETASSET SWITCHES — COMPLETE DARK MODE
+   Supports the existing NETASSET theme-toggle selectors.
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page {
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+/* Main toolbar and inventory surfaces */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-toolbar,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-chip,
+:is(html[data-theme="dark"], body[data-theme="dark"])
+    .switches-page
+    .switch-table-card {
+    background: #16263b;
+    border-color: #30465f;
+    color: #e5edf7;
+}
+
+/* Explicit inventory surface rules */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table-card {
+    background: #16263b;
+    border-color: #30465f;
+}
+
+/* Search and dropdown filters */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-search-input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-filter {
+    background-color: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-search-input::placeholder {
+    color: #91a9c3;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-search-icon
+    svg {
+    stroke: #91a9c3;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-search-input:focus,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-filter:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.16);
+}
+
+/* Summary statistics */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-chip {
+    border-right-color: #30465f;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-chip:hover {
+    background: #1b3048;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-chip.active {
+    box-shadow: inset 0 -2px 0 #12b8ad;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-label {
+    color: #91afd0;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-summary-chip
+    strong {
+    color: #f0f6ff;
+}
+
+/* Inventory title and count */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table-header {
+    background: #16263b;
+    border-bottom-color: #30465f;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table-header
+    strong {
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table-header
+    span {
+    color: #91afd0;
+}
+
+/* Table header */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    thead {
+    background: #1b2d43;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    th {
+    background: #1b2d43;
+    border-bottom-color: #38516e;
+    color: #a9c3df;
+}
+
+/* Table rows and cell text */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    tbody
+    tr {
+    background: #16263b;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    td {
+    border-bottom-color: #2a405a;
+    color: #d5e2f0;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    tbody
+    tr:hover {
+    background: #1b3048;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-primary-cell
+    strong {
+    color: #edf4fc;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-primary-cell
+    span {
+    color: #91a9c3;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-mono {
+    color: #a9c7e5;
+}
+
+/* Switch icon tile */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-primary-cell::before {
+    background: #173b49;
+    color: #54d8ce;
+}
+
+/* Role badge */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-badge-role {
+    background: #1b3048;
+    border-color: #385674;
+    color: #b8d5f2;
+}
+
+/* Lifecycle badges retain their status colors */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-active {
+    background: #153d35;
+    color: #70e0b8;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-maintenance {
+    background: #49371d;
+    color: #ffd17b;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-retired,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-unknown {
+    background: #29394d;
+    color: #b4c3d5;
+}
+
+/* View / Edit / Delete action buttons */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #d5e5f5;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button:hover {
+    background: #243d58;
+    border-color: #12b8ad;
+    color: #65e1d7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-delete {
+    background: #352633;
+    border-color: #704151;
+    color: #ffb5c2;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-delete:hover {
+    background: #4a2b39;
+    border-color: #b45c70;
+    color: #ffc7d0;
+}
+
+/* Empty state */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-empty-state {
+    background: #16263b;
+    color: #91afd0;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-empty-state
+    strong {
+    color: #edf4fc;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-empty-state
+    span {
+    color: #91a9c3;
+}
+
+/* ============================================================
+   ADD / EDIT SWITCH MODAL — DARK MODE
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal {
+    background: #142438;
+    border-color: #304862;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__content {
+    background: #142438;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__footer {
+    background: #16273d;
+    border-color: #304862;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__title {
+    color: #f1f6fc;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__description {
+    color: #a9bfd7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .switch-form-section {
+    border-bottom-color: #304862;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .switch-form-section-title,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__label {
+    color: #a9c3df;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__select,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__textarea {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__input::placeholder,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__textarea::placeholder {
+    color: #829bb8;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal
+    .netasset-form-modal__select
+    option {
+    background: #1b2d43;
+    color: #e5edf7;
+}
+
+/* Modal backdrops */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #addSwitchModal::backdrop,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    #switchDetailModal::backdrop {
+    background: rgba(3, 10, 20, 0.76);
+    backdrop-filter: blur(5px);
+}
+
+/* Responsive table and modal surfaces */
+@media (max-width: 850px) {
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            [data-bs-theme="dark"],
+            .dark-mode,
+            .dark-theme
+        )
+        .switches-page
+        .switch-summary-chip {
+        border-bottom-color: #30465f;
+    }
+}
+
+/* ============================================================
+   SWITCHES — ACTION BUTTONS & LIFECYCLE
+   Match NETASSET Servers dark-mode template
+   ============================================================ */
+
+/* Lifecycle badges */
+.switches-page .switch-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 96px;
+    min-height: 38px;
+    padding: 0 15px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: capitalize;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.switches-page .switch-status-active {
+    background: #e5f7ef;
+    border-color: #c8efdf;
+    color: #07885f;
+}
+
+.switches-page .switch-status-maintenance {
+    background: #fff3d9;
+    border-color: #f1d59a;
+    color: #b56a00;
+}
+
+.switches-page .switch-status-retired {
+    background: #eef1f4;
+    border-color: #d8e0e8;
+    color: #607184;
+}
+
+.switches-page .switch-status-unknown {
+    background: #f1f4f7;
+    border-color: #d8e0e8;
+    color: #6b7d90;
+}
+
+/* Action button layout */
+
+.switches-page .switch-table td:last-child .switch-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.switches-page .switch-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    min-width: 82px;
+    height: 46px;
+    padding: 0 12px;
+
+    border: 1px solid #d3dfeb;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform 150ms ease;
+}
+
+.switches-page .switch-action-button:hover {
+    transform: translateY(-1px);
+}
+
+/* View */
+.switches-page .switch-action-button[data-action="view"] {
+    background: #f7faff;
+    border-color: #cbdcf0;
+    color: #173454;
+}
+
+.switches-page .switch-action-button[data-action="view"]:hover {
+    background: #eaf2fc;
+    border-color: #9ebcde;
+}
+
+/* Edit */
+.switches-page .switch-action-button[data-action="edit"] {
+    background: #f0fcfa;
+    border-color: #83ded6;
+    color: #078f88;
+}
+
+.switches-page .switch-action-button[data-action="edit"]:hover {
+    background: #dff8f4;
+    border-color: #35c8bc;
+}
+
+/* Delete — class used in switches.blade.php */
+.switches-page .switch-action-button.switch-action-delete {
+    background: #fff2f2;
+    border-color: #f1aaaa;
+    color: #d92d35;
+}
+
+.switches-page .switch-action-button.switch-action-delete:hover {
+    background: #ffe3e5;
+    border-color: #e77b85;
+    color: #b91c2c;
+}
+
+/* ============================================================
+   DARK MODE — MATCH SERVERS TEMPLATE
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-active {
+    background: #103b36;
+    border-color: #087f78;
+    color: #36e4c5;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-maintenance {
+    background: #45351b;
+    border-color: #8b641f;
+    color: #ffd166;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-retired,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-status-unknown {
+    background: #29394d;
+    border-color: #40536b;
+    color: #b4c3d5;
+}
+
+/* Dark View button */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button[data-action="view"] {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button[data-action="view"]:hover {
+    background: #243d58;
+    border-color: #52749a;
+    color: #ffffff;
+}
+
+/* Dark Edit button */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button[data-action="edit"] {
+    background: #103b3b;
+    border-color: #087f78;
+    color: #36e4d5;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button[data-action="edit"]:hover {
+    background: #164d4b;
+    border-color: #12b8ad;
+    color: #78fff0;
+}
+
+/* Dark Delete button */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button.switch-action-delete {
+    background: #352633;
+    border-color: #704151;
+    color: #ffb5c2;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-action-button.switch-action-delete:hover {
+    background: #4a2b39;
+    border-color: #b45c70;
+    color: #ffc7d0;
+}
+
+/* Responsive sizing */
+@media (max-width: 1100px) {
+    .switches-page .switch-actions {
+        gap: 6px;
+    }
+
+    .switches-page .switch-action-button {
+        width: 72px;
+        min-width: 72px;
+    }
+}
+
+@media (max-width: 600px) {
+    .switches-page .switch-action-button {
+        width: 66px;
+        min-width: 66px;
+        height: 40px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .switches-page .switch-status-badge {
+        min-width: 88px;
+        min-height: 34px;
+        padding: 0 10px;
+    }
+}
+
+/* Prevent duplicate action button labels */
+.switches-page .switch-table .switch-action-button {
+    font-size: 12px;
+}
+
+.switches-page .switch-table .switch-action-button::before,
+.switches-page .switch-table .switch-action-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* =========================================================
+   SWITCHES — DARK DELETE BUTTON
+   Only active in dark mode; Light Mode keeps the red-outline template.
+========================================================= */
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-button[data-action="delete"],
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-delete {
+    background: #3a2029 !important;
+    border: 1px solid #854052 !important;
+    color: #ffb4c0 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-button[data-action="delete"]:hover,
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-delete:hover {
+    background: #4a2631 !important;
+    border-color: #a94e65 !important;
+    color: #ffd5dc !important;
+}
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-button[data-action="delete"]:active,
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-delete:active {
+    background: #552b38 !important;
+    border-color: #a94e65 !important;
+    transform: translateY(1px);
+}
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-button[data-action="delete"]:focus-visible,
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-actions
+    .switch-action-delete:focus-visible {
+    outline: 2px solid #ffb4c0 !important;
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   LIGHT MODE FINAL OVERRIDES
+   Match Racks template; these rules intentionally come last.
+   ============================================================ */
+html[data-theme="light"] .switches-page {
+    color: #173454;
+    color-scheme: light;
+}
+
+/* View modal: white surfaces and navy text in Light Mode */
+html[data-theme="light"] dialog#switchDetailModal.netasset-view-modal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #173454 !important;
+    border: 1px solid #d5e0eb !important;
+    box-shadow: 0 24px 70px rgba(7, 27, 53, 0.22) !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__content,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__body,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-section {
+    background: #ffffff !important;
+    color: #173454 !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__header,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #ffffff !important;
+    border-color: #d8e2ec !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__eyebrow,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-grid
+    span {
+    color: #607b98 !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__title,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-section
+    h3,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .switch-view-grid
+    strong {
+    color: #173454 !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__description {
+    color: #66809d !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-modal__secondary-btn,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__close {
+    background: #ffffff !important;
+    color: #173454 !important;
+    border-color: #cbdbea !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal
+    .netasset-view-modal__close:hover {
+    background: #f5f8fb !important;
+    border-color: #b8cde2 !important;
+}
+html[data-theme="light"]
+    dialog#switchDetailModal.netasset-view-modal::backdrop {
+    background: rgba(7, 27, 53, 0.45) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* Add/Edit form modal: keep every surface light */
+html[data-theme="light"] #addSwitchModal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    border-color: #d5e0eb !important;
+    color: #173454 !important;
+}
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__content,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__body,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__header,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__footer {
+    background: #ffffff !important;
+    color: #173454 !important;
+    border-color: #d8e2ec !important;
+}
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__title,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__label {
+    color: #173454 !important;
+}
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__description {
+    color: #66809d !important;
+}
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__input,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__select,
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__textarea {
+    background: #ffffff !important;
+    border-color: #cbd9e7 !important;
+    color: #173454 !important;
+    color-scheme: light !important;
+}
+html[data-theme="light"] #addSwitchModal .netasset-form-modal__select option {
+    background: #ffffff !important;
+    color: #173454 !important;
+}
+html[data-theme="light"] #addSwitchModal::backdrop {
+    background: rgba(7, 27, 53, 0.45) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* =========================================================
+   SWITCH DELETE MODAL — MATCH SHARED MODAL TEMPLATE (LIGHT)
+   The shared x-modals.delete component uses netasset-delete-modal__*.
+   Scope every rule to this page's modal so other modules are untouched.
+   ========================================================= */
+html[data-theme="light"] dialog#deleteSwitchModal.netasset-delete-modal {
+    color-scheme: light !important;
+    width: min(760px, calc(100vw - 40px)) !important;
+    max-width: 760px !important;
+    max-height: calc(100vh - 40px) !important;
+    padding: 0 !important;
+    margin: auto !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    color: #173454 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    box-shadow: 0 24px 70px rgba(7, 27, 53, 0.22) !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__content {
+    background: #ffffff !important;
+    color: #173454 !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__header,
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    border-color: #d9e3ed !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__title {
+    color: #173454 !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__description,
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__warning-text {
+    color: #5e7187 !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+    border: 1px solid #e5bcbc !important;
+    border-radius: 10px !important;
+}
+
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__warning-title {
+    color: #a63232 !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__target {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #9f2f2f !important;
+    border: 1px solid #e5bcbc !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__warning-description {
+    color: #6e7884 !important;
+}
+
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__confirm-note {
+    background: #f8fafc !important;
+    color: #647b93 !important;
+    border: 1px solid #d9e3ed !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-modal__close,
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__close,
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__cancel {
+    background: #ffffff !important;
+    color: #173454 !important;
+    border: 1px solid #cbdbea !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-modal__close:hover,
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__close:hover,
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__cancel:hover {
+    background: #f5f8fb !important;
+    border-color: #b7cadd !important;
+    color: #173454 !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal .netasset-delete-modal__confirm {
+    background: #dc353b !important;
+    background-color: #dc353b !important;
+    color: #ffffff !important;
+    border: 1px solid #dc353b !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    #deleteSwitchModal
+    .netasset-delete-modal__confirm:hover {
+    background: #bd252d !important;
+    border-color: #bd252d !important;
+}
+
+html[data-theme="light"] #deleteSwitchModal::backdrop {
+    background: rgba(7, 27, 53, 0.45) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* SWITCH DELETE MODAL — LIGHT MODE BODY FIX */
+html[data-theme="light"]
+    dialog#deleteSwitchModal.netasset-delete-modal
+    .netasset-delete-modal__body,
+html[data-theme="light"]
+    dialog#deleteSwitchModal.netasset-delete-modal
+    section {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #173454 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    dialog#deleteSwitchModal.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+}
+
+html[data-theme="light"]
+    dialog#deleteSwitchModal.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #ffffff !important;
+    color: #9f2f2f !important;
+}
+
+html[data-theme="light"]
+    dialog#deleteSwitchModal.netasset-delete-modal
+    .netasset-delete-modal__confirm-note {
+    background: #f8fafc !important;
+    color: #647b93 !important;
+}
+
+/* =========================================================
+   VIEW MODALS — TYPOGRAPHY CONSISTENCY WITH RACKS
+   Light Mode only
+   ========================================================= */
+
+html[data-theme="light"] #switchDetailModal .switch-view-section,
+html[data-theme="light"] #routerDetailModal .router-detail-section {
+    font-family: "Inter", sans-serif !important;
+}
+
+html[data-theme="light"] #switchDetailModal .switch-view-section h3,
+html[data-theme="light"] #routerDetailModal .router-detail-section-title {
+    margin: 0 0 16px !important;
+    color: #173a5f !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.035em !important;
+    text-transform: uppercase;
+}
+
+html[data-theme="light"] #switchDetailModal .switch-view-grid,
+html[data-theme="light"] #routerDetailModal .router-detail-grid {
+    column-gap: 36px !important;
+    row-gap: 17px !important;
+}
+
+html[data-theme="light"] #switchDetailModal .switch-view-grid span,
+html[data-theme="light"] #routerDetailModal .router-detail-grid span {
+    margin: 0 !important;
+    color: #71869e !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.035em !important;
+    text-transform: uppercase;
+}
+
+html[data-theme="light"] #switchDetailModal .switch-view-grid strong,
+html[data-theme="light"] #routerDetailModal .router-detail-grid strong {
+    color: #173454 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    letter-spacing: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Keep section dividers consistent */
+html[data-theme="light"] #switchDetailModal .switch-view-section,
+html[data-theme="light"] #routerDetailModal .router-detail-section {
+    border-bottom-color: #d9e3ed !important;
+}
+
+/* =========================================================
+   NETASSET — SWITCH EDIT MODAL
+   FIX: SAVE CHANGES BUTTON PRIMARY GREEN
+   ========================================================= */
+
+/* Save Changes — modal Switch */
+#addSwitchModal .netasset-form-modal__footer button[type="submit"],
+#addSwitchModal .netasset-form-modal__footer .netasset-btn-primary,
+#addSwitchModal .netasset-form-modal__footer .switch-button-primary,
+#editSwitchModal .netasset-form-modal__footer button[type="submit"],
+#editSwitchModal .netasset-form-modal__footer .netasset-btn-primary,
+#editSwitchModal .netasset-form-modal__footer .switch-button-primary,
+#addSwitchModal .switch-modal-footer .switch-button-primary,
+#editSwitchModal .switch-modal-footer .switch-button-primary {
+    background-color: #12b8ad !important;
+    border-color: #12b8ad !important;
+    color: #ffffff !important;
+}
+
+/* Hover */
+#addSwitchModal .netasset-form-modal__footer button[type="submit"]:hover,
+#editSwitchModal .netasset-form-modal__footer button[type="submit"]:hover,
+#addSwitchModal .switch-modal-footer .switch-button-primary:hover,
+#editSwitchModal .switch-modal-footer .switch-button-primary:hover {
+    background-color: #078f88 !important;
+    border-color: #078f88 !important;
+    color: #ffffff !important;
+}
+
+/* Active */
+#addSwitchModal .netasset-form-modal__footer button[type="submit"]:active,
+#editSwitchModal .netasset-form-modal__footer button[type="submit"]:active {
+    background-color: #067a75 !important;
+    border-color: #067a75 !important;
+    color: #ffffff !important;
+}
+
+/* Fix text color — Save Changes Switch Modal */
+#addSwitchModal .netasset-form-modal__footer button[type="submit"],
+#editSwitchModal .netasset-form-modal__footer button[type="submit"],
+#addSwitchModal .switch-modal-footer .switch-button-primary,
+#editSwitchModal .switch-modal-footer .switch-button-primary {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   NETASSET SWITCHES — PREVENT CLOSED MODAL FLASH
+   Keep shared component dialogs hidden until explicitly opened.
+   ============================================================ */
+
+dialog#addSwitchModal:not([open]),
+dialog#switchDetailModal:not([open]),
+dialog#deleteSwitchModal:not([open]),
+dialog#editSwitchModal:not([open]),
+dialog#viewSwitchModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Do not override each modal's existing open-state display/layout. */
+dialog#addSwitchModal[open],
+dialog#switchDetailModal[open],
+dialog#deleteSwitchModal[open],
+dialog#editSwitchModal[open],
+dialog#viewSwitchModal[open] {
+    visibility: visible;
+}
+
+/* =====================================================
+   GLOBAL SETTINGS — SWITCH TABLE DENSITY
+===================================================== */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .switch-table th,
+html[data-tables="compact"] .switch-table td {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — ORIGINAL SWITCH SIZING */
+html[data-tables="comfortable"] .switch-table th {
+    height: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+html[data-tables="comfortable"] .switch-table td {
+    height: 78px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* =========================================================
+   SWITCHES — FINAL ACTION BUTTON ALIGNMENT
+   Standardize View, Edit, Delete buttons.
+   Keep existing Blade and JavaScript unchanged.
+========================================================= */
+
+.switches-page .switch-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.switches-page .switch-table td:last-child .switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.switches-page .switch-table .switch-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 76px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 8px;
+    margin: 0;
+
+    box-sizing: border-box;
+    border-radius: 9px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px !important;
+    font-weight: 700;
+    line-height: 1;
+
+    text-align: center;
+    text-indent: 0;
+    white-space: nowrap;
+
+    box-shadow: none;
+    transform: none;
+}
+
+/* View */
+.switches-page .switch-table .switch-action-button[data-action="view"] {
+    background: #f7fbff;
+    border: 1px solid #cbdceb;
+    color: #173b61;
+}
+
+/* Edit */
+.switches-page .switch-table .switch-action-button[data-action="edit"] {
+    background: #effcfb;
+    border: 1px solid #8edfd9;
+    color: #087f79;
+}
+
+/* DELETE — SOFT RED BACKGROUND */
+.switches-page .switch-table .switch-action-button[data-action="delete"] {
+    border: 1px solid #e9aaaa;
+    background: #ffeaea;
+    color: #b33b3b;
+}
+
+/* DELETE HOVER */
+.switches-page .switch-table .switch-action-button[data-action="delete"]:hover {
+    border-color: #d88f8f;
+    background: #ffdede;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
+}
+
+.switches-page .switch-table .switch-action-button[data-action="edit"]:hover {
+    background: #e4f9f7;
+    border-color: #5fcfc8;
+}
+
+.switches-page .switch-table .switch-action-button[data-action="delete"]:hover {
+    background: #fff0f0;
+    border-color: #e39a9a;
+}
+
+/* Dark Mode */
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-action-button[data-action="view"] {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-action-button[data-action="edit"] {
+    background: #103b3b;
+    border-color: #087f78;
+    color: #36e4d5;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-table
+    .switch-action-button[data-action="delete"] {
+    background: #3a2029;
+    border-color: #854052;
+    color: #ffb4c0;
+}
+
+/* =========================================================
+   NETASSET — SWITCHES TABLE STANDARD
+   Reference: Servers page
+   Scope: Switch list page only
+   Preserve: CRUD, modals, dark mode and table density
+========================================================= */
+
+/* =========================================================
+   1. PAGE LAYOUT
+========================================================= */
+
+.switches-page {
+    width: 100%;
+    min-width: 0;
+    padding: 34px 40px 48px;
+    box-sizing: border-box;
+}
+/* =========================================================
+   2. TOOLBAR
+========================================================= */
+
+.switches-page .switch-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px 210px;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px 18px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+}
+
+.switches-page .switch-search-wrapper {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+}
+
+.switches-page .switch-search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.switches-page .switch-search-input,
+.switches-page .switch-filter {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.switches-page .switch-search-input {
+    padding: 0 14px 0 42px;
+}
+
+.switches-page .switch-filter {
+    padding: 0 14px;
+}
+
+.switches-page .switch-search-input:focus,
+.switches-page .switch-filter:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+}
+
+/* =========================================================
+   3. SUMMARY CARDS
+========================================================= */
+
+.switches-page .switch-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-bottom: 0;
+
+    overflow: hidden;
+}
+
+.switches-page .switch-summary-chip {
+    min-width: 0;
+    min-height: 104px;
+
+    padding: 22px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 0;
+    border-right: 1px solid #d5e0eb;
+}
+
+.switches-page .switch-summary-chip:last-child {
+    border-right: 0;
+}
+
+.switches-page .switch-summary-chip.active {
+    box-shadow: inset 0 -2px 0 #12b8ad;
+}
+
+.switches-page .switch-summary-label {
+    margin-bottom: 8px;
+
+    color: #5c7694;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+
+    text-transform: uppercase;
+}
+
+.switches-page .switch-summary-chip strong {
+    color: #071b35;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* =========================================================
+   4. TABLE CARD
+========================================================= */
+
+.switches-page .switch-table-card {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-radius: 0 0 10px 10px;
+
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+.switches-page .switch-table-header {
+    min-height: 56px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #d5e0eb;
+}
+
+/* =========================================================
+   5. TABLE STRUCTURE
+========================================================= */
+
+/* =========================================================
+   5. TABLE STRUCTURE — MATCH SERVERS PAGE
+========================================================= */
+
+.switches-page .switch-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
+
+.switches-page .switch-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.switches-page .switch-table thead {
+    background: #f7f9fc;
+}
+
+.switches-page .switch-table th {
+    height: 64px;
+    padding: 0 10px;
+
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb;
+
+    color: #587493;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.switches-page .switch-table td {
+    height: 116px;
+    padding: 18px 10px;
+
+    box-sizing: border-box;
+    border-bottom: 1px solid #e0e7ef;
+
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.switches-page .switch-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.switches-page .switch-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+/* =========================================================
+   6. COLUMN WIDTH — FIT THE AVAILABLE CARD WIDTH
+========================================================= */
+
+/* Switch */
+.switches-page .switch-table th:nth-child(1),
+.switches-page .switch-table td:nth-child(1) {
+    width: 12%;
+    text-align: left;
+    padding-left: 18px;
+}
+
+/* Asset Code */
+.switches-page .switch-table th:nth-child(2),
+.switches-page .switch-table td:nth-child(2) {
+    width: 11%;
+}
+
+/* Vendor / Model */
+.switches-page .switch-table th:nth-child(3),
+.switches-page .switch-table td:nth-child(3) {
+    width: 14%;
+    text-align: left;
+}
+
+/* Role */
+.switches-page .switch-table th:nth-child(4),
+.switches-page .switch-table td:nth-child(4) {
+    width: 7%;
+}
+
+/* Management IP */
+.switches-page .switch-table th:nth-child(5),
+.switches-page .switch-table td:nth-child(5) {
+    width: 12%;
+}
+
+/* Location */
+.switches-page .switch-table th:nth-child(6),
+.switches-page .switch-table td:nth-child(6) {
+    width: 14%;
+}
+
+/* Lifecycle */
+.switches-page .switch-table th:nth-child(7),
+.switches-page .switch-table td:nth-child(7) {
+    width: 9%;
+}
+
+/* Actions */
+.switches-page .switch-table th:nth-child(8),
+.switches-page .switch-table td:nth-child(8) {
+    width: 21%;
+}
+
+/* =========================================================
+   7. SWITCH IDENTITY
+========================================================= */
+
+.switches-page .switch-primary-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Do not show SW icon in Vendor / Model */
+.switches-page .switch-table td:nth-child(3) .switch-primary-cell::before {
+    content: none;
+    display: none;
+}
+
+.switches-page .switch-primary-cell > div {
+    min-width: 0;
+}
+
+.switches-page .switch-primary-cell strong {
+    display: block;
+
+    color: #071b35;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.switches-page .switch-primary-cell span {
+    display: block;
+    margin-top: 4px;
+
+    color: #7189a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   8. TECHNICAL VALUES
+========================================================= */
+
+.switches-page .switch-mono {
+    display: inline-block;
+    max-width: 100%;
+
+    color: #294766;
+
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   9. ROLE BADGE
+========================================================= */
+
+.switches-page .switch-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 28px;
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd9e7;
+    border-radius: 999px;
+
+    background: #f7fafc;
+    color: #315477;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   10. LIFECYCLE BADGE
+========================================================= */
+
+.switches-page .switch-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    min-height: 34px;
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.switches-page .switch-status-active {
+    background: #e5f7ef;
+    color: #07885f;
+}
+
+.switches-page .switch-status-maintenance {
+    background: #fff3d9;
+    color: #b56a00;
+}
+
+.switches-page .switch-status-retired {
+    background: #eef1f4;
+    color: #607184;
+}
+
+.switches-page .switch-status-unknown {
+    background: #f1f4f7;
+    color: #6b7d90;
+}
+
+/* =========================================================
+   11. ACTION BUTTONS
+========================================================= */
+
+/* =========================================================
+   11. ACTION BUTTONS — SERVERS STYLE
+========================================================= */
+
+.switches-page .switch-table td:last-child {
+    padding-left: 8px;
+    padding-right: 8px;
+    text-align: center;
+}
+
+.switches-page .switch-table td:last-child .switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.switches-page .switch-table .switch-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 76px;
+
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+
+    height: 50px;
+    min-height: 50px;
+
+    padding: 0 8px;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173b61;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1;
+
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* View */
+.switches-page .switch-action-button[data-action="view"] {
+    background: #f7fbff;
+    border-color: #cbdceb;
+    color: #173b61;
+}
+
+/* Edit */
+.switches-page .switch-action-button[data-action="edit"] {
+    background: #effcfb;
+    border-color: #8edfd9;
+    color: #087f79;
+}
+
+/* Delete */
+
+/* DELETE — SOFT RED BACKGROUND */
+.switches-page .switch-table .switch-action-button[data-action="delete"] {
+    border: 1px solid #e9aaaa;
+    background: #ffeaea;
+    color: #b33b3b;
+}
+
+/* DELETE HOVER */
+.switches-page .switch-table .switch-action-button[data-action="delete"]:hover {
+    border-color: #d88f8f;
+    background: #ffdede;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
+}
+
+.switches-page .switch-action-button[data-action="edit"]:hover {
+    background: #e4f9f7;
+}
+
+.switches-page .switch-action-button[data-action="delete"]:hover {
+    background: #fff0f0;
+}
+
+/* =========================================================
+   12. TABLE FOOTER
+========================================================= */
+
+.switches-page .switch-footer,
+.switches-page .switch-table-footer {
+    min-height: 62px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+.switches-page .switch-result-count {
+    color: #7189a4;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+/* =========================================================
+   13. DARK MODE
+========================================================= */
+
+html[data-theme="dark"] .switches-page .switch-summary,
+html[data-theme="dark"] .switches-page .switch-summary-chip,
+html[data-theme="dark"] .switches-page .switch-table-card,
+html[data-theme="dark"] .switches-page .switch-table-footer,
+html[data-theme="dark"] .switches-page .switch-footer {
+    background: #111f30;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-toolbar {
+    background: #111f30;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-search-input,
+html[data-theme="dark"] .switches-page .switch-filter {
+    background: #17283d;
+    border-color: #38516e;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .switches-page .switch-table thead {
+    background: #17283d;
+}
+
+html[data-theme="dark"] .switches-page .switch-table th {
+    color: #9bb1ca;
+    border-bottom-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-table td {
+    color: #dce7f3;
+    border-bottom-color: #263a50;
+}
+
+html[data-theme="dark"] .switches-page .switch-primary-cell strong,
+html[data-theme="dark"] .switches-page .switch-summary-chip strong {
+    color: #edf4fb;
+}
+
+html[data-theme="dark"] .switches-page .switch-primary-cell span,
+html[data-theme="dark"] .switches-page .switch-result-count {
+    color: #9bb1ca;
+}
+
+html[data-theme="dark"] .switches-page .switch-mono {
+    color: #b8cce2;
+}
+
+html[data-theme="dark"] .switches-page .switch-badge {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #c9d9e9;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="view"] {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="edit"] {
+    background: #103b3b;
+    border-color: #087f78;
+    color: #36e4d5;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="delete"] {
+    background: #3a2029;
+    border-color: #854052;
+    color: #ffb4c0;
+}
+
+/* =========================================================
+   14. TABLE DENSITY
+========================================================= */
+
+html[data-tables="compact"] .switches-page .switch-table th,
+html[data-tables="compact"] .switches-page .switch-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="comfortable"] .switches-page .switch-table th {
+    height: 52px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+html[data-tables="comfortable"] .switches-page .switch-table td {
+    height: 92px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* =========================================================
+   15. RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+    .switches-page {
+        padding: 28px 24px 40px;
+    }
+
+    .switches-page .switch-toolbar {
+        grid-template-columns: minmax(0, 1fr) 180px 180px;
+    }
+}
+
+@media (max-width: 850px) {
+    .switches-page .switch-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .switches-page .switch-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .switches-page .switch-summary-chip:nth-child(2) {
+        border-right: 0;
+    }
+
+    .switches-page .switch-summary-chip:nth-child(-n + 2) {
+        border-bottom: 1px solid #d5e0eb;
+    }
+}
+
+@media (max-width: 700px) {
+    .switches-page {
+        padding: 24px 16px 32px;
+    }
+
+    .switches-page .switch-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .switches-page .switch-summary-chip {
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .switches-page .switch-summary-chip:last-child {
+        border-bottom: 0;
+    }
+}
+
+/* =========================================================
+   SWITCHES — MAIN LIST CARD
+   Match Servers page outer card
+========================================================= */
+
+.switches-page .switch-list-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 12px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.025);
+}
+
+/* Toolbar becomes the first section of the main card */
+.switches-page .switch-list-card .switch-toolbar {
+    border: 0;
+    border-bottom: 1px solid #d5e0eb;
+    border-radius: 0;
+
+    padding: 18px 25px;
+}
+
+/* Summary belongs to the same card */
+.switches-page .switch-list-card .switch-summary {
+    border: 0;
+    border-bottom: 1px solid #d5e0eb;
+    border-radius: 0;
+
+    overflow: hidden;
+}
+
+.switches-page .switch-list-card .switch-summary-chip {
+    min-height: 128px;
+    padding: 22px 30px;
+}
+
+/* Table card no longer needs its own outer border */
+.switches-page .switch-list-card .switch-table-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* Consistent table header and row dimensions */
+.switches-page .switch-table th {
+    height: 64px;
+    padding: 0 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+
+    text-align: center;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #d5e0eb;
+}
+
+.switches-page .switch-table td {
+    height: 116px;
+    padding: 18px 12px;
+
+    font-size: 13px;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #e0e7ef;
+}
+
+/* Center the Switch heading and its identity content */
+.switches-page .switch-table th:first-child,
+.switches-page .switch-table td:first-child {
+    text-align: center;
+}
+
+.switches-page .switch-table td:first-child .switch-primary-cell {
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+/* Consistent footer */
+.switches-page .switch-table-footer {
+    min-height: 62px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    border-top: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+/* Dark mode */
+html[data-theme="dark"] .switches-page .switch-list-card {
+    background: #111f30;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-list-card .switch-toolbar,
+html[data-theme="dark"] .switches-page .switch-list-card .switch-summary,
+html[data-theme="dark"] .switches-page .switch-table-footer {
+    border-color: #2b4058;
+    background: #111f30;
+}
+
+html[data-theme="dark"] .switches-page .switch-list-card .switch-table-card {
+    background: #111f30;
+}
+
+/* =========================================================
+   SUMMARY — MATCH SERVERS
+========================================================= */
+
+.switch-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    background: #ffffff;
+
+    border: 0;
+    border-bottom: 1px solid #d8e2ee;
+    border-radius: 0;
+
+    overflow: hidden;
+}
+
+.switch-summary-chip {
+    position: relative;
+    min-width: 0;
+    min-height: 104px;
+
+    padding: 22px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: #ffffff;
+    border: 0;
+    border-right: 1px solid #d8e2ee;
+
+    color: #0f172a;
+    text-align: left;
+    cursor: pointer;
+}
+
+.switch-summary-chip:last-child {
+    border-right: 0;
+}
+
+.switch-summary-chip:hover {
+    background: #f8fafc;
+}
+
+.switch-summary-chip.active {
+    box-shadow: inset 0 -3px 0 #12b8b0;
+}
+
+.switch-summary-label {
+    margin-bottom: 8px;
+
+    color: #64748b;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.switch-summary-chip strong {
+    color: #0f172a;
+    font-family: "Inter", sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* =========================================================
+   SWITCHES — FINAL TABLE STANDARD
+   Reference: Routers / Servers
+   ========================================================= */
+
+/* TABLE WRAPPER */
+.switches-page .switch-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
+
+/* TABLE */
+.switches-page .switch-table {
+    width: 100%;
+    min-width: 1200px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-family: "Inter", sans-serif;
+}
+
+/* HEADER */
+.switches-page .switch-table thead th {
+    height: 52px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    background: #f7f9fc;
+    border-bottom: 1px solid #d8e2ee;
+
+    color: #647b95;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.07em;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* BODY */
+.switches-page .switch-table tbody td {
+    height: 96px;
+    padding: 16px 12px;
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #173454;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.switches-page .switch-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.switches-page .switch-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+/* COLUMN WIDTHS — 8 COLUMNS */
+
+/* COLUMN WIDTHS — BALANCED 8 COLUMNS */
+.switches-page .switch-table th:nth-child(1),
+.switches-page .switch-table td:nth-child(1) {
+    width: 18%;
+}
+
+.switches-page .switch-table th:nth-child(2),
+.switches-page .switch-table td:nth-child(2) {
+    width: 11%;
+}
+
+.switches-page .switch-table th:nth-child(3),
+.switches-page .switch-table td:nth-child(3) {
+    width: 13%;
+}
+
+.switches-page .switch-table th:nth-child(4),
+.switches-page .switch-table td:nth-child(4) {
+    width: 8%;
+}
+
+.switches-page .switch-table th:nth-child(5),
+.switches-page .switch-table td:nth-child(5) {
+    width: 12%;
+}
+
+.switches-page .switch-table th:nth-child(6),
+.switches-page .switch-table td:nth-child(6) {
+    width: 10%;
+}
+
+.switches-page .switch-table th:nth-child(7),
+.switches-page .switch-table td:nth-child(7) {
+    width: 8%;
+}
+
+.switches-page .switch-table th:nth-child(8),
+.switches-page .switch-table td:nth-child(8) {
+    width: 23%;
+}
+
+/* SWITCH IDENTITY */
+
+/* ============================================================
+   SWITCH IDENTITY — STACKED TEXT LAYOUT
+   Icon left, hostname and asset name stacked vertically
+   ============================================================ */
+
+.switches-page .switch-table td:first-child .switch-primary-cell {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    justify-content: stretch;
+
+    column-gap: 10px;
+    row-gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+
+    text-align: left;
+}
+
+/* SW ICON — SPAN BOTH TEXT ROWS */
+.switches-page .switch-table td:first-child .switch-primary-cell::before {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    width: 40px;
+    height: 40px;
+    flex: none;
+
+    align-self: center;
+}
+
+/* HOSTNAME — FIRST ROW */
+.switches-page .switch-table td:first-child .switch-primary-cell > strong {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    color: #173454;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+
+    text-align: left;
+}
+
+/* ASSET NAME — SECOND ROW */
+.switches-page .switch-table td:first-child .switch-primary-cell > span {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    color: #7187a1;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+
+    text-align: left;
+}
+
+/* Vendor / Model — KEEP EXISTING LAYOUT */
+.switches-page .switch-table td:nth-child(3) .switch-primary-cell::before {
+    display: none;
+    content: none;
+}
+
+/* MONOSPACE VALUES */
+.switches-page .switch-mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* BADGES */
+.switches-page .switch-badge,
+.switches-page .switch-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 4px 10px;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   SWITCHES ACTION BUTTONS — MATCH SERVERS
+   ============================================================ */
+
+.switches-page .switch-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.switches-page .switch-table td:last-child .switch-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0;
+}
+
+/* BASE BUTTON — SAME AS SERVERS */
+.switches-page .switch-table .switch-action-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.switches-page .switch-table .switch-action-button[data-action="view"] {
+    border: 1px solid #c7d4e2;
+    background: #f6f8fb;
+    color: #315a80;
+}
+
+.switches-page .switch-table .switch-action-button[data-action="view"]:hover {
+    border-color: #9eb3c8;
+    background: #edf3f8;
+    color: #173f65;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.switches-page .switch-table .switch-action-button[data-action="edit"] {
+    border: 1px solid #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.switches-page .switch-table .switch-action-button[data-action="edit"]:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+
+/* DELETE — SOFT RED BACKGROUND */
+.switches-page .switch-table .switch-action-button[data-action="delete"] {
+    border: 1px solid #e9aaaa;
+    background: #ffeaea;
+    color: #b33b3b;
+}
+
+/* DELETE HOVER */
+.switches-page .switch-table .switch-action-button[data-action="delete"]:hover {
+    border-color: #d88f8f;
+    background: #ffdede;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.switches-page .switch-table .switch-action-button:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* FOOTER */
+.switches-page .switch-table-footer {
+    min-height: 52px;
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    border-top: 1px solid #d8e2ee;
+    background: #ffffff;
+}
+
+.switches-page .switch-result-count {
+    color: #7187a1;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .switches-page .switch-table thead th {
+    background: #17283b;
+    color: #a4b5c8;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-table tbody td {
+    color: #e5edf5;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"] .switches-page .switch-primary-cell strong {
+    color: #e5edf5;
+}
+
+html[data-theme="dark"] .switches-page .switch-primary-cell span,
+html[data-theme="dark"] .switches-page .switch-result-count {
+    color: #a4b5c8;
+}
+
+html[data-theme="dark"] .switches-page .switch-table-footer {
+    background: #111f30;
+    border-color: #2b4058;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="view"] {
+    background: #1b2d43;
+    border-color: #38516e;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="edit"] {
+    background: #103b3b;
+    border-color: #087f78;
+    color: #36e4d5;
+}
+
+html[data-theme="dark"]
+    .switches-page
+    .switch-action-button[data-action="delete"] {
+    background: #3a2029;
+    border-color: #854052;
+    color: #ffb4c0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .switches-page .switch-table {
+        min-width: 1200px;
+    }
+}
+
+/* ============================================================
+   FORCE DELETE BUTTON COLOR — LIGHT MODE
+   ============================================================ */
+
+.switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button[data-action="delete"],
+.switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button.switch-action-delete {
+    background-color: #ffeaea !important;
+    background-image: none !important;
+    border: 1px solid #e9aaaa !important;
+    color: #b33b3b !important;
+}
+
+.switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button[data-action="delete"]:hover,
+.switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button.switch-action-delete:hover {
+    background-color: #ffdede !important;
+    border-color: #d88f8f !important;
+    color: #9f2f2f !important;
+}
+
+/* DARK MODE — PRESERVE DARK DELETE STYLE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button[data-action="delete"],
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button.switch-action-delete {
+    background-color: #352633 !important;
+    border-color: #704151 !important;
+    color: #ffb5c2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .switches-page
+    .switch-table
+    td:last-child
+    .switch-actions
+    .switch-action-button[data-action="delete"]:hover {
+    background-color: #4a2b39 !important;
+    border-color: #b45c70 !important;
+    color: #ffc7d0 !important;
+}
+
+/* ============================================================
+   SWITCH IDENTITY — TEXT ONLY
+   No SW icon / No avatar
+   ============================================================ */
+/* ============================================================
+   SWITCH IDENTITY — CENTERED TEXT ONLY
+   No SW icon / No avatar
+   ============================================================ */
+
+.switches-page .switch-table td:first-child .switch-primary-cell {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    text-align: center;
+}
+
+/* HOSTNAME */
+.switches-page .switch-table td:first-child .switch-primary-cell > strong {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    color: #173454;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ASSET NAME */
+.switches-page .switch-table td:first-child .switch-primary-cell > span {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    color: #7187a1;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }

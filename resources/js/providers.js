@@ -1,112 +1,109 @@
 document.addEventListener("DOMContentLoaded", () => {
+    "use strict";
+
+    // =====================================================
+    // MODAL ELEMENTS — SHARED NETASSET COMPONENTS
+    // =====================================================
+
     const addButton = document.getElementById("addProviderButton");
 
     const providerModal = document.getElementById("providerModal");
     const providerDetailsModal = document.getElementById(
         "providerDetailsModal",
     );
+    const providerDeleteModal = document.getElementById("providerDeleteModal");
 
     const providerForm = document.getElementById("providerForm");
+    const providerDeleteForm = document.getElementById("providerDeleteForm");
 
-    const closeProviderModal = document.getElementById("closeProviderModal");
+    const providerMethod = document.getElementById("providerMethod");
+    const providerFormMode = document.getElementById("providerFormMode");
+    const editingProviderId = document.getElementById("editingProviderId");
 
-    const cancelProviderForm = document.getElementById("cancelProviderForm");
-
-    const closeProviderDetails = document.getElementById(
-        "closeProviderDetails",
+    // The shared form component does not use the old custom IDs.
+    const formModalTitle = providerModal?.querySelector(
+        ".netasset-form-modal__title",
     );
 
-    const closeProviderDetailsButton = document.getElementById(
-        "closeProviderDetailsButton",
+    const formModalDescription = providerModal?.querySelector(
+        ".netasset-form-modal__description",
+    );
+
+    const formSubmitButton = providerModal?.querySelector(
+        ".netasset-form-modal__primary-btn",
+    );
+
+    // The shared view component owns the title and description.
+    const viewModalTitle = providerDetailsModal?.querySelector(
+        ".netasset-view-modal__title",
+    );
+
+    // =====================================================
+    // PROVIDER FORM FIELDS
+    // =====================================================
+
+    const providerName = document.getElementById("providerName");
+    const providerType = document.getElementById("providerType");
+    const providerASN = document.getElementById("providerASN");
+    const providerContact = document.getElementById("providerContact");
+    const providerEmail = document.getElementById("providerEmail");
+    const providerPhone = document.getElementById("providerPhone");
+    const providerAddress = document.getElementById("providerAddress");
+    const providerStatus = document.getElementById("providerStatus");
+
+    // =====================================================
+    // PROVIDER DETAIL FIELDS
+    // =====================================================
+
+    const detailsProviderType = document.getElementById("detailsProviderType");
+    const detailsProviderASN = document.getElementById("detailsProviderASN");
+    const detailsProviderContact = document.getElementById(
+        "detailsProviderContact",
+    );
+    const detailsProviderEmail = document.getElementById(
+        "detailsProviderEmail",
+    );
+    const detailsProviderPhone = document.getElementById(
+        "detailsProviderPhone",
+    );
+    const detailsProviderAddress = document.getElementById(
+        "detailsProviderAddress",
+    );
+    const detailsProviderStatus = document.getElementById(
+        "detailsProviderStatus",
     );
 
     const editProviderFromDetails = document.getElementById(
         "editProviderFromDetails",
     );
 
-    const modalTitle = document.getElementById("providerModalTitle");
+    // =====================================================
+    // DELETE MODAL ELEMENTS
+    // =====================================================
 
-    const modalDescription = document.getElementById(
-        "providerModalDescription",
+    const deleteTarget = providerDeleteModal?.querySelector(
+        "[data-delete-target]",
     );
 
-    const providerMethod = document.getElementById("providerMethod");
+    // =====================================================
+    // DATA
+    // =====================================================
 
-    const editingProviderId = document.getElementById("editingProviderId");
-
-    const providerName = document.getElementById("providerName");
-
-    const providerType = document.getElementById("providerType");
-
-    const providerASN = document.getElementById("providerASN");
-
-    const providerContact = document.getElementById("providerContact");
-
-    const providerEmail = document.getElementById("providerEmail");
-
-    const providerPhone = document.getElementById("providerPhone");
-
-    const providerAddress = document.getElementById("providerAddress");
-
-    const providerStatus = document.getElementById("providerStatus");
-
-    /* =====================================================
-   DELETE PROVIDER MODAL
-===================================================== */
-
-    const providerDeleteModal = document.getElementById("providerDeleteModal");
-
-    const closeProviderDelete = document.getElementById("closeProviderDelete");
-
-    const cancelProviderDelete = document.getElementById(
-        "cancelProviderDelete",
-    );
-
-    const providerDeleteForm = document.getElementById("providerDeleteForm");
-
-    const deleteProviderAvatar = document.getElementById(
-        "deleteProviderAvatar",
-    );
-
-    const deleteProviderName = document.getElementById("deleteProviderName");
-
-    const deleteProviderCode = document.getElementById("deleteProviderCode");
-
-    const detailsProviderName = document.getElementById("detailsProviderName");
-
-    const detailsProviderType = document.getElementById("detailsProviderType");
-
-    const detailsProviderASN = document.getElementById("detailsProviderASN");
-
-    const detailsProviderContact = document.getElementById(
-        "detailsProviderContact",
-    );
-
-    const detailsProviderEmail = document.getElementById(
-        "detailsProviderEmail",
-    );
-
-    const detailsProviderPhone = document.getElementById(
-        "detailsProviderPhone",
-    );
-
-    const detailsProviderAddress = document.getElementById(
-        "detailsProviderAddress",
-    );
-
-    const detailsProviderStatus = document.getElementById(
-        "detailsProviderStatus",
-    );
+    const providers = Array.isArray(window.providers) ? window.providers : [];
 
     let currentProviderId = null;
 
-    const providers = window.providers ?? [];
+    // =====================================================
+    // MODAL HELPERS
+    // =====================================================
 
     function openDialog(dialog) {
         if (!dialog) return;
 
         if (typeof dialog.showModal === "function") {
-            dialog.showModal();
+            if (!dialog.open) {
+                dialog.showModal();
+            }
         } else {
             dialog.setAttribute("open", "");
         }
@@ -116,333 +113,391 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!dialog) return;
 
         if (typeof dialog.close === "function") {
-            dialog.close();
+            if (dialog.open) {
+                dialog.close();
+            }
         } else {
             dialog.removeAttribute("open");
         }
     }
 
-    function resetForm() {
-        providerForm.reset();
+    // Shared modal components use data-modal-close="modalId".
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const modalId = button.getAttribute("data-modal-close");
+            const modal = document.getElementById(modalId);
 
-        providerMethod.value = "POST";
-        editingProviderId.value = "";
+            closeDialog(modal);
+        });
+    });
 
-        providerStatus.value = "active";
+    // Close a modal when its backdrop is clicked.
+    [providerModal, providerDetailsModal, providerDeleteModal].forEach(
+        (dialog) => {
+            dialog?.addEventListener("click", (event) => {
+                if (event.target === dialog) {
+                    closeDialog(dialog);
+                }
+            });
+        },
+    );
 
-        providerForm.action = "/providers";
-    }
-
-    function openAddModal() {
-        resetForm();
-
-        modalTitle.textContent = "Add Provider";
-
-        modalDescription.textContent = "Create a new provider record.";
-
-        openDialog(providerModal);
-    }
-
-    function openEditModal(provider) {
-        if (!provider) return;
-
-        resetForm();
-
-        modalTitle.textContent = "Edit Provider";
-
-        modalDescription.textContent = "Update provider information.";
-
-        providerMethod.value = "PUT";
-
-        editingProviderId.value = provider.id;
-
-        providerForm.action = `/providers/${provider.id}`;
-
-        providerName.value = provider.name ?? "";
-
-        providerType.value = provider.provider_type ?? "";
-
-        providerASN.value = provider.asn ?? "";
-
-        providerContact.value = provider.contact ?? "";
-
-        providerEmail.value = provider.email ?? "";
-
-        providerPhone.value = provider.phone ?? "";
-
-        providerAddress.value = provider.address ?? "";
-
-        providerStatus.value = provider.status ?? "active";
-
-        openDialog(providerModal);
-    }
-
-    function openDetailsModal(provider) {
-        if (!provider) return;
-
-        currentProviderId = provider.id;
-
-        detailsProviderName.textContent = provider.name ?? "—";
-
-        detailsProviderType.textContent = provider.provider_type ?? "—";
-
-        detailsProviderASN.textContent = provider.asn ?? "—";
-
-        detailsProviderContact.textContent = provider.contact ?? "—";
-
-        detailsProviderEmail.textContent = provider.email ?? "—";
-
-        detailsProviderPhone.textContent = provider.phone ?? "—";
-
-        detailsProviderAddress.textContent = provider.address ?? "—";
-
-        detailsProviderStatus.textContent = provider.status ?? "—";
-
-        openDialog(providerDetailsModal);
-    }
+    // =====================================================
+    // PROVIDER HELPERS
+    // =====================================================
 
     function getProviderById(id) {
         return providers.find((provider) => String(provider.id) === String(id));
     }
 
-    /* =====================================================
-   DELETE PROVIDER
-===================================================== */
+    function setText(element, value, fallback = "—") {
+        if (element) {
+            element.textContent =
+                value !== null && value !== undefined && value !== ""
+                    ? String(value)
+                    : fallback;
+        }
+    }
+
+    // =====================================================
+    // RESET FORM
+    // =====================================================
+
+    function resetProviderForm() {
+        if (!providerForm) return;
+
+        providerForm.reset();
+
+        if (providerMethod) {
+            providerMethod.value = "POST";
+        }
+
+        if (providerFormMode) {
+            providerFormMode.value = "add";
+        }
+
+        if (editingProviderId) {
+            editingProviderId.value = "";
+        }
+
+        if (providerStatus) {
+            providerStatus.value = "active";
+        }
+
+        providerForm.action = "/providers";
+
+        if (formSubmitButton) {
+            formSubmitButton.textContent = "Save Provider";
+        }
+    }
+
+    // =====================================================
+    // ADD PROVIDER
+    // =====================================================
+
+    function openAddModal() {
+        if (!providerModal || !providerForm) return;
+
+        resetProviderForm();
+
+        setText(formModalTitle, "Add Provider");
+        setText(formModalDescription, "Create a new provider record.");
+
+        openDialog(providerModal);
+    }
+
+    addButton?.addEventListener("click", openAddModal);
+
+    // =====================================================
+    // EDIT PROVIDER
+    // =====================================================
+
+    function openEditModal(provider) {
+        if (!provider || !providerModal || !providerForm) return;
+
+        resetProviderForm();
+
+        setText(formModalTitle, "Edit Provider");
+        setText(formModalDescription, "Update provider information.");
+
+        if (formSubmitButton) {
+            formSubmitButton.textContent = "Update Provider";
+        }
+
+        if (providerMethod) {
+            providerMethod.value = "PUT";
+        }
+
+        if (providerFormMode) {
+            providerFormMode.value = "edit";
+        }
+
+        if (editingProviderId) {
+            editingProviderId.value = provider.id;
+        }
+
+        providerForm.action = `/providers/${encodeURIComponent(provider.id)}`;
+
+        setText(providerName, provider.name, "");
+        if (providerName) providerName.value = provider.name ?? "";
+
+        if (providerType) {
+            providerType.value = provider.provider_type ?? "";
+        }
+
+        if (providerASN) {
+            providerASN.value = provider.asn ?? "";
+        }
+
+        if (providerContact) {
+            providerContact.value = provider.contact ?? "";
+        }
+
+        if (providerEmail) {
+            providerEmail.value = provider.email ?? "";
+        }
+
+        if (providerPhone) {
+            providerPhone.value = provider.phone ?? "";
+        }
+
+        if (providerAddress) {
+            providerAddress.value = provider.address ?? "";
+        }
+
+        if (providerStatus) {
+            providerStatus.value = provider.status ?? "active";
+        }
+
+        openDialog(providerModal);
+    }
+
+    document.querySelectorAll("[data-provider-edit]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const provider = getProviderById(button.dataset.providerId);
+
+            if (!provider) {
+                console.error("Provider not found:", button.dataset.providerId);
+                return;
+            }
+
+            openEditModal(provider);
+        });
+    });
+
+    // =====================================================
+    // VIEW PROVIDER
+    // =====================================================
+
+    function openDetailsModal(provider) {
+        if (!provider || !providerDetailsModal) return;
+
+        currentProviderId = provider.id;
+
+        // Isi nama provider pada judul modal.
+
+        if (viewModalTitle) {
+            viewModalTitle.textContent = provider.name || "Provider Details";
+        }
+
+        // Isi semua detail provider, termasuk Provider Name.
+        const values = {
+            detailsProviderName: provider.name,
+            detailsProviderType: provider.provider_type,
+            detailsProviderASN: provider.asn,
+            detailsProviderStatus: provider.status,
+            detailsProviderContact: provider.contact,
+            detailsProviderEmail: provider.email,
+            detailsProviderPhone: provider.phone,
+            detailsProviderAddress: provider.address,
+        };
+
+        Object.entries(values).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent =
+                    value !== null && value !== undefined && value !== ""
+                        ? value
+                        : "—";
+            }
+        });
+
+        openDialog(providerDetailsModal);
+    }
+
+    document.querySelectorAll("[data-provider-view]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const provider = getProviderById(button.dataset.providerId);
+
+            if (!provider) {
+                console.error("Provider not found:", button.dataset.providerId);
+                return;
+            }
+
+            openDetailsModal(provider);
+        });
+    });
+
+    // Edit directly from the View modal.
+    editProviderFromDetails?.addEventListener("click", () => {
+        const provider = getProviderById(currentProviderId);
+
+        if (!provider) return;
+
+        closeDialog(providerDetailsModal);
+        openEditModal(provider);
+    });
+
+    // =====================================================
+    // DELETE PROVIDER
+    // =====================================================
 
     function openDeleteModal(provider) {
-        if (!provider || !providerDeleteModal) {
+        if (!provider || !providerDeleteModal || !providerDeleteForm) {
             return;
         }
 
         const name = provider.name ?? "Provider";
         const code = provider.provider_code ?? "—";
 
-        /* PROVIDER AVATAR */
+        // Update the target text in the shared delete component.
+        setText(deleteTarget, `${name} (${code})`, name);
 
-        if (deleteProviderAvatar) {
-            deleteProviderAvatar.textContent =
-                name.trim().charAt(0).toUpperCase() || "P";
-        }
-
-        /* PROVIDER NAME */
-
-        if (deleteProviderName) {
-            deleteProviderName.textContent = name;
-        }
-
-        /* PROVIDER CODE */
-
-        if (deleteProviderCode) {
-            deleteProviderCode.textContent = code;
-        }
-
-        /* DELETE FORM ACTION */
-
-        if (providerDeleteForm) {
-            providerDeleteForm.action = `/providers/${encodeURIComponent(
-                provider.id,
-            )}`;
-        }
-
-        /* OPEN */
+        providerDeleteForm.action = `/providers/${encodeURIComponent(
+            provider.id,
+        )}`;
 
         openDialog(providerDeleteModal);
     }
 
-    /* =====================================================
-   DELETE BUTTON
-===================================================== */
-
     document.querySelectorAll("[data-provider-delete]").forEach((button) => {
         button.addEventListener("click", () => {
-            const id = button.dataset.providerId;
+            const provider = getProviderById(button.dataset.providerId);
 
-            const provider = getProviderById(id);
+            if (!provider) {
+                console.error("Provider not found:", button.dataset.providerId);
+                return;
+            }
 
             openDeleteModal(provider);
         });
     });
 
-    /* =====================================================
-   CLOSE DELETE MODAL
-===================================================== */
-
-    closeProviderDelete?.addEventListener("click", () => {
-        closeDialog(providerDeleteModal);
-    });
-
-    cancelProviderDelete?.addEventListener("click", () => {
-        closeDialog(providerDeleteModal);
-    });
-
-    /* =====================================================
-   DELETE MODAL BACKDROP
-===================================================== */
-
-    providerDeleteModal?.addEventListener("click", (event) => {
-        if (event.target === providerDeleteModal) {
-            closeDialog(providerDeleteModal);
-        }
-    });
-
-    /* =====================================================
-       ADD
-    ====================================================== */
-
-    addButton?.addEventListener("click", openAddModal);
-
-    /* =====================================================
-       CLOSE ADD / EDIT
-    ====================================================== */
-
-    closeProviderModal?.addEventListener("click", () =>
-        closeDialog(providerModal),
-    );
-
-    cancelProviderForm?.addEventListener("click", () =>
-        closeDialog(providerModal),
-    );
-
-    /* =====================================================
-       CLOSE DETAILS
-    ====================================================== */
-
-    closeProviderDetails?.addEventListener("click", () =>
-        closeDialog(providerDetailsModal),
-    );
-
-    closeProviderDetailsButton?.addEventListener("click", () =>
-        closeDialog(providerDetailsModal),
-    );
-
-    /* =====================================================
-       VIEW
-    ====================================================== */
-
-    document.querySelectorAll("[data-provider-view]").forEach((button) => {
-        button.addEventListener("click", () => {
-            const id = button.dataset.providerId;
-
-            const provider = getProviderById(id);
-
-            openDetailsModal(provider);
-        });
-    });
-
-    /* =====================================================
-       EDIT
-    ====================================================== */
-
-    document.querySelectorAll("[data-provider-edit]").forEach((button) => {
-        button.addEventListener("click", () => {
-            const id = button.dataset.providerId;
-
-            const provider = getProviderById(id);
-
-            openEditModal(provider);
-        });
-    });
-
-    /* =====================================================
-       EDIT FROM DETAILS
-    ====================================================== */
-
-    editProviderFromDetails?.addEventListener("click", () => {
-        const provider = getProviderById(currentProviderId);
-
-        closeDialog(providerDetailsModal);
-
-        openEditModal(provider);
-    });
-
-    /* =====================================================
-       SEARCH
-    ====================================================== */
+    // =====================================================
+    // SEARCH AND STATUS FILTER
+    // =====================================================
+    // =====================================================
+    // SEARCH, STATUS FILTER, AND SUMMARY CARDS
+    // Keep dropdown, active card, and table synchronized
+    // =====================================================
 
     const searchInput = document.getElementById("providerSearch");
-
     const statusFilter = document.getElementById("providerStatusFilter");
+    const tableBody = document.getElementById("providerTableBody");
 
-    const rows = document.querySelectorAll("#providerTableBody tr");
+    const visibleProvidersCount = document.getElementById(
+        "visibleProvidersCount",
+    );
 
-    function filterProviders() {
-        const search = searchInput?.value.trim().toLowerCase() ?? "";
+    const summaryChips = Array.from(
+        document.querySelectorAll(".provider-summary-chip[data-filter-type]"),
+    );
 
-        const status = statusFilter?.value ?? "all";
+    function syncProviderSummary() {
+        const selectedStatus = statusFilter?.value || "all";
 
-        rows.forEach((row) => {
-            const text = row.textContent.toLowerCase();
+        summaryChips.forEach((chip) => {
+            const isSelected =
+                (chip.dataset.filterType || "all") === selectedStatus;
 
-            const rowStatus = row.querySelector(".provider-status-badge");
-
-            const isActive = rowStatus?.classList.contains(
-                "provider-status-active",
-            );
-
-            const providerStatusValue = isActive ? "active" : "inactive";
-
-            const matchesSearch = text.includes(search);
-
-            const matchesStatus =
-                status === "all" || providerStatusValue === status;
-
-            row.style.display = matchesSearch && matchesStatus ? "" : "none";
+            chip.classList.toggle("active", isSelected);
+            chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
         });
     }
 
+    function filterProviders() {
+        if (!tableBody) return;
+
+        const search = (searchInput?.value || "").trim().toLowerCase();
+
+        const status = statusFilter?.value || "all";
+        const rows = tableBody.querySelectorAll(".provider-row");
+
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+            const searchableText = (
+                row.dataset.search ||
+                row.textContent ||
+                ""
+            ).toLowerCase();
+
+            const rowStatus = (row.dataset.status || "").toLowerCase();
+
+            const matchesSearch = searchableText.includes(search);
+
+            const matchesStatus = status === "all" || rowStatus === status;
+
+            const isVisible = matchesSearch && matchesStatus;
+
+            row.style.display = isVisible ? "" : "none";
+
+            if (isVisible) {
+                visibleCount++;
+            }
+        });
+
+        if (visibleProvidersCount) {
+            visibleProvidersCount.textContent = String(visibleCount);
+        }
+
+        // Always synchronize the underline with the dropdown.
+        syncProviderSummary();
+    }
+
+    // Search updates the table without resetting the status.
     searchInput?.addEventListener("input", filterProviders);
 
+    // Dropdown updates the active card and visible table rows.
     statusFilter?.addEventListener("change", filterProviders);
 
-    /* =====================================================
-       SUMMARY FILTER
-    ====================================================== */
-
-    document.querySelectorAll("[data-filter-type]").forEach((chip) => {
+    // Clicking a summary card updates the dropdown and table.
+    summaryChips.forEach((chip) => {
         chip.addEventListener("click", () => {
-            const filter = chip.dataset.filterType;
-
             if (statusFilter) {
-                statusFilter.value = filter;
+                statusFilter.value = chip.dataset.filterType || "all";
             }
-
-            document
-                .querySelectorAll(".provider-summary-chip")
-                .forEach((item) => item.classList.remove("active"));
-
-            chip.classList.add("active");
 
             filterProviders();
         });
     });
 
-    /* =====================================================
-       CLOSE WHEN CLICKING BACKDROP
-    ====================================================== */
+    // Initialize the page using the current dropdown value.
+    filterProviders();
 
-    providerModal?.addEventListener("click", (event) => {
-        if (event.target === providerModal) {
-            closeDialog(providerModal);
-        }
-    });
+    // =====================================================
+    // SUMMARY CHIPS
+    // =====================================================
 
-    providerDetailsModal?.addEventListener("click", (event) => {
-        if (event.target === providerDetailsModal) {
-            closeDialog(providerDetailsModal);
-        }
-    });
-
-    /* =====================================================
-   ESCAPE KEY
-===================================================== */
+    // =====================================================
+    // ESCAPE KEY
+    // Native <dialog> elements normally close on Escape.
+    // This fallback handles browsers without showModal().
+    // =====================================================
 
     document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") {
-            return;
-        }
+        if (event.key !== "Escape") return;
 
-        if (providerDeleteModal && providerDeleteModal.open) {
-            closeDialog(providerDeleteModal);
-        }
+        [providerModal, providerDetailsModal, providerDeleteModal].forEach(
+            (dialog) => {
+                if (dialog?.hasAttribute("open")) {
+                    closeDialog(dialog);
+                }
+            },
+        );
     });
+
+    // Apply initial table filtering/count.
+    filterProviders();
 });

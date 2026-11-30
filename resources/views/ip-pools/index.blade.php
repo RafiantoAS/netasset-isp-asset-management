@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'IP Addresses')
+@section('title', 'IP Pools')
 
 @push('styles')
     @vite('resources/css/ip-pools.css')
@@ -9,7 +9,7 @@
 @section('breadcrumb')
     <span>Network Resources</span>
     <span class="breadcrumb-separator">/</span>
-    <span>   IP Pools</span>
+    <span>IP Pools</span>
 @endsection
 
 @section('topbar_title')
@@ -35,16 +35,6 @@
 <div class="ip-pools-page">
 
     {{-- ============================================================
-         PAGE HEADER
-    ============================================================= --}}
-
-   
-
-    {{-- ============================================================
-         STAT CARDS
-    ============================================================= --}}
-
-        {{-- ============================================================
          TABLE CARD
     ============================================================= --}}
 
@@ -54,7 +44,6 @@
         <div class="table-toolbar">
 
             <div class="search-wrapper">
-
                 <input
                     type="text"
                     id="ipPoolSearch"
@@ -62,147 +51,113 @@
                     placeholder="Search IP pools..."
                     autocomplete="off"
                 >
-
             </div>
 
-
             <div class="filter-wrapper">
-
                 <select
                     id="ipPoolStatusFilter"
                     class="status-filter"
                 >
-                    <option value="all">
-                        All Status
-                    </option>
-
-                    <option value="active">
-                        Active
-                    </option>
-
-                    <option value="inactive">
-                        Inactive
-                    </option>
-
-                    <option value="exhausted">
-                        Exhausted
-                    </option>
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="exhausted">Exhausted</option>
                 </select>
-
             </div>
 
         </div>
 
 
-    {{-- STATISTICS --}}
-    <div class="ip-pool-stats">
+        {{-- ========================================================
+             STATISTICS
+        ========================================================= --}}
 
-        {{-- TOTAL --}}
-        <div
-            class="ip-pool-stat-card active-card"
-            data-status-filter="all"
-            role="button"
-            tabindex="0"
-        >
-            <div class="stat-label">
-                TOTAL POOLS
+        <div class="ip-pool-stats">
+
+            <div
+                class="ip-pool-stat-card active-card"
+                data-status-filter="all"
+                role="button"
+                tabindex="0"
+            >
+                <div class="stat-label">
+                    TOTAL POOLS
+                </div>
+
+                <div class="stat-value">
+                    {{ $totalIpPools }}
+                </div>
             </div>
 
-            <div class="stat-value">
-                {{ $totalIpPools }}
+
+            <div
+                class="ip-pool-stat-card"
+                data-status-filter="active"
+                role="button"
+                tabindex="0"
+            >
+                <div class="stat-label">
+                    ACTIVE POOLS
+                </div>
+
+                <div class="stat-value">
+                    {{ $activeIpPools }}
+                </div>
             </div>
+
+
+            <div
+                class="ip-pool-stat-card"
+                data-status-filter="inactive"
+                role="button"
+                tabindex="0"
+            >
+                <div class="stat-label">
+                    INACTIVE POOLS
+                </div>
+
+                <div class="stat-value">
+                    {{ $inactiveIpPools }}
+                </div>
+            </div>
+
+
+            <div
+                class="ip-pool-stat-card"
+                data-status-filter="exhausted"
+                role="button"
+                tabindex="0"
+            >
+                <div class="stat-label">
+                    EXHAUSTED
+                </div>
+
+                <div class="stat-value">
+                    {{ $exhaustedIpPools }}
+                </div>
+            </div>
+
         </div>
 
 
-        {{-- ACTIVE --}}
-        <div
-            class="ip-pool-stat-card"
-            data-status-filter="active"
-            role="button"
-            tabindex="0"
-        >
-            <div class="stat-label">
-                ACTIVE POOLS
-            </div>
+        {{-- ========================================================
+             TABLE
+        ========================================================= --}}
 
-            <div class="stat-value">
-                {{ $activeIpPools }}
-            </div>
-        </div>
-
-
-        {{-- INACTIVE --}}
-        <div
-            class="ip-pool-stat-card"
-            data-status-filter="inactive"
-            role="button"
-            tabindex="0"
-        >
-            <div class="stat-label">
-                INACTIVE POOLS
-            </div>
-
-            <div class="stat-value">
-                {{ $inactiveIpPools }}
-            </div>
-        </div>
-
-
-        {{-- EXHAUSTED --}}
-        <div
-            class="ip-pool-stat-card"
-            data-status-filter="exhausted"
-            role="button"
-            tabindex="0"
-        >
-            <div class="stat-label">
-                EXHAUSTED
-            </div>
-
-            <div class="stat-value">
-                {{ $exhaustedIpPools }}
-            </div>
-        </div>
-
-    </div>
-
-        {{-- TABLE --}}
         <div class="table-wrapper">
 
             <table class="data-table">
 
                 <thead>
-
                     <tr>
-
-                        <th>
-                            NAME
-                        </th>
-
-                        <th>
-                            CIDR
-                        </th>
-
-                        <th>
-                            GATEWAY
-                        </th>
-
-                        <th>
-                            VLAN
-                        </th>
-
-                        <th>
-                            STATUS
-                        </th>
-
-                        <th>
-                            ACTIONS
-                        </th>
-
+                        <th>NAME</th>
+                        <th>CIDR</th>
+                        <th>GATEWAY</th>
+                        <th>VLAN</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
                     </tr>
-
                 </thead>
-
 
                 <tbody>
 
@@ -222,61 +177,49 @@
 
                             {{-- NAME --}}
                             <td>
-
                                 <div class="primary-text">
                                     {{ $ipPool->name }}
                                 </div>
 
                                 @if ($ipPool->description)
-
                                     <div class="secondary-text">
                                         {{ $ipPool->description }}
                                     </div>
-
                                 @endif
-
                             </td>
 
 
                             {{-- CIDR --}}
                             <td>
-
                                 <span class="technical-text">
                                     {{ $ipPool->cidr }}
                                 </span>
-
                             </td>
 
 
                             {{-- GATEWAY --}}
                             <td>
-
                                 <span class="technical-text">
                                     {{ $ipPool->gateway ?: '-' }}
                                 </span>
-
                             </td>
 
 
                             {{-- VLAN --}}
                             <td>
-
                                 <span class="technical-text">
                                     {{ $ipPool->vlan_id ?: '-' }}
                                 </span>
-
                             </td>
 
 
                             {{-- STATUS --}}
                             <td>
-
                                 <span
                                     class="status-badge status-{{ strtolower($ipPool->status) }}"
                                 >
                                     {{ ucfirst($ipPool->status) }}
                                 </span>
-
                             </td>
 
 
@@ -285,6 +228,7 @@
 
                                 <div class="ip-pool-actions">
 
+                                    {{-- VIEW --}}
                                     <button
                                         type="button"
                                         class="action-btn action-view"
@@ -295,35 +239,37 @@
                                     </button>
 
 
+                                    {{-- EDIT --}}
                                     <button
-    type="button"
-    class="action-btn action-edit"
-    data-ip-pool-id="{{ $ipPool->id }}"
-    data-update-url="{{ route('ip-pools.update', $ipPool) }}"
-    title="Edit"
->
-    Edit
-</button>
+                                        type="button"
+                                        class="action-btn action-edit"
+                                        data-ip-pool-id="{{ $ipPool->id }}"
+                                        data-update-url="{{ route('ip-pools.update', $ipPool) }}"
+                                        title="Edit"
+                                    >
+                                        Edit
+                                    </button>
 
 
+                                    {{-- DELETE --}}
                                     <form
-    method="POST"
-    action="{{ route('ip-pools.destroy', $ipPool) }}"
-    class="delete-ip-pool-form"
-    data-ip-pool-name="{{ $ipPool->name }}"
->
-    @csrf
-    @method('DELETE')
+                                        method="POST"
+                                        action="{{ route('ip-pools.destroy', $ipPool) }}"
+                                        class="delete-ip-pool-form"
+                                        data-ip-pool-name="{{ $ipPool->name }}"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
 
-    <button
-        type="button"
-        class="action-btn action-delete"
-        title="Delete"
-        data-delete-ip-pool
-    >
-        Delete
-    </button>
-</form>
+                                        <button
+                                            type="button"
+                                            class="action-btn action-delete"
+                                            title="Delete"
+                                            data-delete-ip-pool
+                                        >
+                                            Delete
+                                        </button>
+                                    </form>
 
                                 </div>
 
@@ -334,14 +280,12 @@
                     @empty
 
                         <tr>
-
                             <td
                                 colspan="6"
                                 class="empty-state"
                             >
                                 No IP pools found.
                             </td>
-
                         </tr>
 
                     @endforelse
@@ -368,834 +312,705 @@
 
     </div>
 
+{{-- =========================================================
+     ADD IP POOL — MASTER FORM MODAL
+========================================================= --}}
 
-    {{-- ============================================================
-         ADD IP POOL MODAL
-    ============================================================= --}}
+<x-modals.form
+    id="addIpPoolModal"
+    eyebrow="IP POOL"
+    title="Add IP Pool"
+    description="Create a new IP address pool."
+    formId="addIpPoolForm"
+    submitText="Create IP Pool"
+>
+    @csrf
 
-    <dialog
-        id="addIpPoolModal"
-        class="ip-pool-modal"
-    >
+    {{-- =====================================================
+         CORE INFORMATION
+    ====================================================== --}}
 
-        <div class="ip-pool-modal-content">
+    <div class="ip-pool-form-section">
 
-            <div class="ip-pool-modal-header">
+        <div class="ip-pool-form-section-title">
+            CORE INFORMATION
+        </div>
 
-                <div>
+        <div class="ip-pool-form-grid">
 
-                    <h2>
-                        Add IP Pool
-                    </h2>
+            {{-- Pool Name --}}
+            <div class="netasset-form-modal__field">
 
-                    <p>
-                        Create a new IP address pool.
-                    </p>
-
-                </div>
-
-                <button
-                    type="button"
-                    id="closeAddIpPoolModal"
-                    class="modal-close-btn"
+                <label
+                    for="name"
+                    class="netasset-form-modal__label"
                 >
-                    ×
-                </button>
+                    Pool Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="netasset-form-modal__input"
+                    value="{{ old('name') }}"
+                    placeholder="api.netasset.local"
+                    required
+                >
 
             </div>
 
 
-            <form
-                method="POST"
-                action="{{ route('ip-pools.store') }}"
-                class="ip-pool-form"
-            >
-
-                @csrf
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        CORE INFORMATION
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-
-                            <label for="name">
-                                Pool Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                value="{{ old('name') }}"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="cidr">
-                                CIDR / Network
-                            </label>
-
-                            <input
-                                type="text"
-                                id="cidr"
-                                name="cidr"
-                                value="{{ old('cidr') }}"
-                                placeholder="10.0.0.0/24"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group form-group-full">
-
-                            <label for="description">
-                                Description
-                            </label>
-
-                            <textarea
-                                id="description"
-                                name="description"
-                                rows="3"
-                            >{{ old('description') }}</textarea>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="status">
-                                Status
-                            </label>
-
-                            <select
-                                id="status"
-                                name="status"
-                                required
-                            >
-
-                                <option
-                                    value="active"
-                                    @selected(old('status', 'active') === 'active')
-                                >
-                                    Active
-                                </option>
-
-                                <option
-                                    value="inactive"
-                                    @selected(old('status') === 'inactive')
-                                >
-                                    Inactive
-                                </option>
-
-                                <option
-                                    value="exhausted"
-                                    @selected(old('status') === 'exhausted')
-                                >
-                                    Exhausted
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        NETWORK INFORMATION
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-
-                            <label for="gateway">
-                                Gateway
-                            </label>
-
-                            <input
-                                type="text"
-                                id="gateway"
-                                name="gateway"
-                                value="{{ old('gateway') }}"
-                                placeholder="10.0.0.1"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="vlan_id">
-                                VLAN ID
-                            </label>
-
-                            <input
-                                type="number"
-                                id="vlan_id"
-                                name="vlan_id"
-                                value="{{ old('vlan_id') }}"
-                                min="1"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group form-group-full">
-
-                            <label for="dns_servers">
-                                DNS Servers
-                            </label>
-
-                            <textarea
-                                id="dns_servers"
-                                name="dns_servers"
-                                rows="2"
-                                placeholder="8.8.8.8&#10;1.1.1.1"
-                            >{{ old('dns_servers') }}</textarea>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        NOTES
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="notes">
-                            Notes
-                        </label>
-
-                        <textarea
-                            id="notes"
-                            name="notes"
-                            rows="3"
-                        >{{ old('notes') }}</textarea>
-
-                    </div>
-
-                </div>
-
-
-                <div class="ip-pool-modal-footer">
-
-                    <button
-                        type="button"
-                        id="cancelAddIpPool"
-                        class="secondary-btn"
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="primary-btn"
-                    >
-                        Create IP Pool
-                    </button>
-
-                </div>
-
-            </form>
+            {{-- CIDR --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="cidr"
+                    class="netasset-form-modal__label"
+                >
+                    CIDR / Network
+                </label>
+
+                <input
+                    type="text"
+                    id="cidr"
+                    name="cidr"
+                    class="netasset-form-modal__input"
+                    value="{{ old('cidr') }}"
+                    placeholder="10.0.0.0/24"
+                    required
+                >
+
+            </div>
+
+
+            {{-- Description --}}
+            <div class="netasset-form-modal__field ip-pool-field-full">
+
+                <label
+                    for="description"
+                    class="netasset-form-modal__label"
+                >
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                    placeholder="Describe this IP pool..."
+                >{{ old('description') }}</textarea>
+
+            </div>
+
+
+            {{-- Status --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="status"
+                    class="netasset-form-modal__label"
+                >
+                    Status
+                </label>
+
+                <select
+                    id="status"
+                    name="status"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                    <option value="exhausted">
+                        Exhausted
+                    </option>
+                </select>
+
+            </div>
 
         </div>
 
-    </dialog>
+    </div>
 
-    {{-- ============================================================
-     VIEW IP POOL MODAL
-============================================================= --}}
 
-<dialog
+    {{-- =====================================================
+         NETWORK INFORMATION
+    ====================================================== --}}
+
+    <div class="ip-pool-form-section">
+
+        <div class="ip-pool-form-section-title">
+            NETWORK INFORMATION
+        </div>
+
+        <div class="ip-pool-form-grid">
+
+            {{-- Gateway --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="gateway"
+                    class="netasset-form-modal__label"
+                >
+                    Gateway
+                </label>
+
+                <input
+                    type="text"
+                    id="gateway"
+                    name="gateway"
+                    class="netasset-form-modal__input"
+                    value="{{ old('gateway') }}"
+                    placeholder="10.0.0.1"
+                >
+
+            </div>
+
+
+            {{-- VLAN ID --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="vlan_id"
+                    class="netasset-form-modal__label"
+                >
+                    VLAN ID
+                </label>
+
+                <input
+                    type="number"
+                    id="vlan_id"
+                    name="vlan_id"
+                    class="netasset-form-modal__input"
+                    value="{{ old('vlan_id') }}"
+                    placeholder="100"
+                    min="1"
+                >
+
+            </div>
+
+
+            {{-- DNS Servers --}}
+            <div class="netasset-form-modal__field ip-pool-field-full">
+
+                <label
+                    for="dns_servers"
+                    class="netasset-form-modal__label"
+                >
+                    DNS Servers
+                </label>
+
+                <textarea
+                    id="dns_servers"
+                    name="dns_servers"
+                    class="netasset-form-modal__textarea"
+                    rows="2"
+                    placeholder="8.8.8.8&#10;1.1.1.1"
+                >{{ old('dns_servers') }}</textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- =====================================================
+         NOTES
+    ====================================================== --}}
+
+    <div class="ip-pool-form-section ip-pool-form-section--last">
+
+        <div class="ip-pool-form-section-title">
+            NOTES
+        </div>
+
+        <div class="ip-pool-form-grid">
+
+            <div class="netasset-form-modal__field ip-pool-field-full">
+
+                <label
+                    for="notes"
+                    class="netasset-form-modal__label"
+                >
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                    placeholder="Additional notes..."
+                >{{ old('notes') }}</textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</x-modals.form>
+
+
+
+{{-- =========================================================
+     VIEW IP POOL — MASTER VIEW MODAL
+========================================================= --}}
+
+<x-modals.view
     id="viewIpPoolModal"
-    class="ip-pool-modal"
+    eyebrow="IP POOL"
+    title="IP Pool"
+    description="IP address pool details."
 >
 
-    <div class="ip-pool-modal-content">
+    {{-- =====================================================
+         CORE INFORMATION
+    ====================================================== --}}
 
-        {{-- HEADER --}}
-        <div class="ip-pool-modal-header">
+    <section class="netasset-view-modal__section">
 
-            <div>
-                <h2 id="viewIpPoolName">
-                    IP Pool
-                </h2>
+        <h3 class="netasset-view-modal__section-title">
+            CORE INFORMATION
+        </h3>
 
-                <p id="viewIpPoolSubtitle">
-                    IP address pool details.
-                </p>
-            </div>
+        <div class="netasset-view-modal__section-grid">
 
-            <button
-                type="button"
-                id="closeViewIpPoolModal"
-                class="modal-close-btn"
-            >
-                ×
-            </button>
+            {{-- Pool Name --}}
+            <div class="netasset-view-modal__item">
 
-        </div>
+                <span class="netasset-view-modal__item-label">
+                    Pool Name
+                </span>
 
-
-        {{-- CONTENT --}}
-        <div class="ip-pool-view-content">
-
-            {{-- CORE INFORMATION --}}
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    CORE INFORMATION
-                </div>
-
-                <div class="view-grid">
-
-                    <div class="view-item">
-                        <span class="view-label">
-                            Pool Name
-                        </span>
-
-                        <strong
-                            id="viewPoolName"
-                            class="view-value"
-                        >
-                            -
-                        </strong>
-                    </div>
-
-
-                    <div class="view-item">
-                        <span class="view-label">
-                            CIDR / Network
-                        </span>
-
-                        <strong
-                            id="viewCidr"
-                            class="view-value technical-text"
-                        >
-                            -
-                        </strong>
-                    </div>
-
-
-                    <div class="view-item view-item-full">
-                        <span class="view-label">
-                            Description
-                        </span>
-
-                        <div
-                            id="viewDescription"
-                            class="view-value"
-                        >
-                            -
-                        </div>
-                    </div>
-
-
-                    <div class="view-item">
-                        <span class="view-label">
-                            Status
-                        </span>
-
-                        <span
-                            id="viewStatus"
-                            class="status-badge"
-                        >
-                            -
-                        </span>
-                    </div>
-
-                </div>
+                <strong
+                    id="viewPoolName"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
 
             </div>
 
 
-            {{-- NETWORK INFORMATION --}}
-            <div class="form-section">
+            {{-- CIDR --}}
+            <div class="netasset-view-modal__item">
 
-                <div class="form-section-title">
-                    NETWORK INFORMATION
-                </div>
+                <span class="netasset-view-modal__item-label">
+                    CIDR / Network
+                </span>
 
-                <div class="view-grid">
-
-                    <div class="view-item">
-                        <span class="view-label">
-                            Gateway
-                        </span>
-
-                        <strong
-                            id="viewGateway"
-                            class="view-value technical-text"
-                        >
-                            -
-                        </strong>
-                    </div>
-
-
-                    <div class="view-item">
-                        <span class="view-label">
-                            VLAN ID
-                        </span>
-
-                        <strong
-                            id="viewVlan"
-                            class="view-value technical-text"
-                        >
-                            -
-                        </strong>
-                    </div>
-
-
-                    <div class="view-item view-item-full">
-                        <span class="view-label">
-                            DNS Servers
-                        </span>
-
-                        <div
-                            id="viewDnsServers"
-                            class="view-value"
-                        >
-                            -
-                        </div>
-                    </div>
-
-                </div>
+                <strong
+                    id="viewCidr"
+                    class="netasset-view-modal__item-value technical-text"
+                >
+                    —
+                </strong>
 
             </div>
 
 
-            {{-- NOTES --}}
-            <div class="form-section">
+            {{-- Status --}}
+            <div class="netasset-view-modal__item">
 
-                <div class="form-section-title">
-                    NOTES
-                </div>
+                <span class="netasset-view-modal__item-label">
+                    Status
+                </span>
 
-                <div class="view-item view-item-full">
+                <span
+                    id="viewStatus"
+                    class="status-badge"
+                >
+                    —
+                </span>
 
-                    <span class="view-label">
-                        Notes
-                    </span>
+            </div>
 
-                    <div
-                        id="viewNotes"
-                        class="view-value"
-                    >
-                        -
-                    </div>
 
-                </div>
+            {{-- VLAN ID --}}
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    VLAN ID
+                </span>
+
+                <strong
+                    id="viewVlan"
+                    class="netasset-view-modal__item-value technical-text"
+                >
+                    —
+                </strong>
 
             </div>
 
         </div>
 
+    </section>
 
-        {{-- FOOTER --}}
-        <div class="ip-pool-modal-footer">
 
-            <button
-                type="button"
-                id="closeViewIpPool"
-                class="secondary-btn"
-            >
-                Close
-            </button>
+    {{-- =====================================================
+         NETWORK INFORMATION
+    ====================================================== --}}
 
-        </div>
+    <section class="netasset-view-modal__section">
 
-    </div>
+        <h3 class="netasset-view-modal__section-title">
+            NETWORK INFORMATION
+        </h3>
 
-</dialog>
+        <div class="netasset-view-modal__section-grid">
 
-{{-- ============================================================
-     EDIT IP POOL MODAL
-============================================================= --}}
+            {{-- Gateway --}}
+            <div class="netasset-view-modal__item">
 
-<dialog
-    id="editIpPoolModal"
-    class="ip-pool-modal"
->
+                <span class="netasset-view-modal__item-label">
+                    Gateway
+                </span>
 
-    <div class="ip-pool-modal-content">
+                <strong
+                    id="viewGateway"
+                    class="netasset-view-modal__item-value technical-text"
+                >
+                    —
+                </strong>
 
-        {{-- HEADER --}}
-        <div class="ip-pool-modal-header">
-
-            <div>
-                <h2>
-                    Edit IP Pool
-                </h2>
-
-                <p>
-                    Update IP address pool information.
-                </p>
             </div>
 
-            <button
-                type="button"
-                id="closeEditIpPoolModal"
-                class="modal-close-btn"
-            >
-                ×
-            </button>
+
+            {{-- DNS Servers --}}
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    DNS Servers
+                </span>
+
+                <strong
+                    id="viewDnsServers"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
+
+            </div>
 
         </div>
 
+    </section>
 
-        {{-- FORM --}}
-        <form
-            method="POST"
-            id="editIpPoolForm"
-            class="ip-pool-form"
+
+    {{-- =====================================================
+         DESCRIPTION
+    ====================================================== --}}
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            DESCRIPTION
+        </h3>
+
+        <p
+            id="viewDescription"
+            class="netasset-view-modal__item-value netasset-view-modal__text"
         >
+            —
+        </p>
 
-            @csrf
-            @method('PUT')
+    </section>
 
 
-            {{-- CORE INFORMATION --}}
-            <div class="form-section">
+    {{-- =====================================================
+         NOTES
+    ====================================================== --}}
 
-                <div class="form-section-title">
-                    CORE INFORMATION
-                </div>
+    <section class="netasset-view-modal__section">
 
+        <h3 class="netasset-view-modal__section-title">
+            NOTES
+        </h3>
 
-                <div class="form-grid">
+        <p
+            id="viewNotes"
+            class="netasset-view-modal__item-value netasset-view-modal__text"
+        >
+            —
+        </p>
 
-                    <div class="form-group">
+    </section>
 
-                        <label for="edit_name">
-                            Pool Name
-                        </label>
+</x-modals.view>
 
-                        <input
-                            type="text"
-                            id="edit_name"
-                            name="name"
-                            required
-                        >
 
-                    </div>
 
+{{-- =========================================================
+     EDIT IP POOL — MASTER FORM MODAL
+========================================================= --}}
 
-                    <div class="form-group">
-
-                        <label for="edit_cidr">
-                            CIDR / Network
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_cidr"
-                            name="cidr"
-                            placeholder="10.0.0.0/24"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group form-group-full">
-
-                        <label for="edit_description">
-                            Description
-                        </label>
-
-                        <textarea
-                            id="edit_description"
-                            name="description"
-                            rows="3"
-                        ></textarea>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_status">
-                            Status
-                        </label>
-
-                        <select
-                            id="edit_status"
-                            name="status"
-                            required
-                        >
-
-                            <option value="active">
-                                Active
-                            </option>
-
-                            <option value="inactive">
-                                Inactive
-                            </option>
-
-                            <option value="exhausted">
-                                Exhausted
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- NETWORK INFORMATION --}}
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NETWORK INFORMATION
-                </div>
-
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="edit_gateway">
-                            Gateway
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_gateway"
-                            name="gateway"
-                            placeholder="10.0.0.1"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_vlan_id">
-                            VLAN ID
-                        </label>
-
-                        <input
-                            type="number"
-                            id="edit_vlan_id"
-                            name="vlan_id"
-                            min="1"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group form-group-full">
-
-                        <label for="edit_dns_servers">
-                            DNS Servers
-                        </label>
-
-                        <textarea
-                            id="edit_dns_servers"
-                            name="dns_servers"
-                            rows="2"
-                            placeholder="8.8.8.8&#10;1.1.1.1"
-                        ></textarea>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- NOTES --}}
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NOTES
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="edit_notes">
-                        Notes
-                    </label>
-
-                    <textarea
-                        id="edit_notes"
-                        name="notes"
-                        rows="3"
-                    ></textarea>
-
-                </div>
-
-            </div>
-
-
-            {{-- FOOTER --}}
-            <div class="ip-pool-modal-footer">
-
-                <button
-                    type="button"
-                    id="cancelEditIpPool"
-                    class="secondary-btn"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="submit"
-                    class="primary-btn"
-                >
-                    Update IP Pool
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</dialog>
-
-{{-- ============================================================
-     DELETE IP POOL MODAL
-============================================================= --}}
-
-<dialog
-    id="deleteIpPoolModal"
-    class="ip-pool-delete-modal"
+<x-modals.form
+    id="editIpPoolModal"
+    eyebrow="IP POOL"
+    title="Edit IP Pool"
+    description="Update IP address pool information."
+    formId="editIpPoolForm"
+    submitText="Update IP Pool"
 >
+    @csrf
+    @method('PUT')
 
-    <div class="ip-pool-delete-modal-content">
 
-        {{-- HEADER --}}
-        <div class="ip-pool-delete-modal-header">
+    {{-- =====================================================
+         CORE INFORMATION
+    ====================================================== --}}
 
-            <div>
+    <div class="ip-pool-form-section">
 
-                <h2>
-                    Delete IP Pool
-                </h2>
-
-                <p>
-                    Confirm that you want to delete this IP pool.
-                </p>
-
-            </div>
-
-            <button
-                type="button"
-                id="closeDeleteIpPoolModal"
-                class="delete-modal-close-btn"
-            >
-                ×
-            </button>
-
+        <div class="ip-pool-form-section-title">
+            CORE INFORMATION
         </div>
 
+        <div class="ip-pool-form-grid">
 
-        {{-- BODY --}}
-        <div class="ip-pool-delete-modal-body">
+            {{-- Pool Name --}}
+            <div class="netasset-form-modal__field">
 
-            <div class="delete-warning-box">
-
-                <div class="delete-warning-title">
-                    Delete Confirmation
-                </div>
-
-                <div class="delete-warning-text">
-                    You are about to permanently delete:
-                </div>
-
-                <div
-                    id="deleteIpPoolName"
-                    class="delete-ip-pool-name"
+                <label
+                    for="edit_name"
+                    class="netasset-form-modal__label"
                 >
-                    -
-                </div>
+                    Pool Name
+                </label>
 
-                <div class="delete-warning-description">
-                    This action cannot be undone. Please make sure this
-                    IP pool is no longer required before continuing.
-                </div>
+                <input
+                    type="text"
+                    id="edit_name"
+                    name="name"
+                    class="netasset-form-modal__input"
+                    required
+                >
 
             </div>
 
 
-            {{-- DELETE FORM --}}
-            <form
-                method="POST"
-                id="confirmDeleteIpPoolForm"
-                class="delete-confirm-form"
-            >
+            {{-- CIDR --}}
+            <div class="netasset-form-modal__field">
 
-                @csrf
-                @method('DELETE')
+                <label
+                    for="edit_cidr"
+                    class="netasset-form-modal__label"
+                >
+                    CIDR / Network
+                </label>
 
-                <div class="delete-confirm-note">
+                <input
+                    type="text"
+                    id="edit_cidr"
+                    name="cidr"
+                    class="netasset-form-modal__input"
+                    placeholder="10.0.0.0/24"
+                    required
+                >
 
-                    <strong>Warning:</strong>
-
-                    Deleting this IP pool may affect related IP
-                    address resources and assignments.
-
-                </div>
-
-            </form>
-
-        </div>
+            </div>
 
 
-        {{-- FOOTER --}}
-        <div class="ip-pool-delete-modal-footer">
+            {{-- Description --}}
+            <div class="netasset-form-modal__field ip-pool-field-full">
 
-            <button
-                type="button"
-                id="cancelDeleteIpPool"
-                class="delete-secondary-btn"
-            >
-                Cancel
-            </button>
+                <label
+                    for="edit_description"
+                    class="netasset-form-modal__label"
+                >
+                    Description
+                </label>
 
-            <button
-                type="submit"
-                form="confirmDeleteIpPoolForm"
-                class="delete-confirm-btn"
-            >
-                Delete IP Pool
-            </button>
+                <textarea
+                    id="edit_description"
+                    name="description"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+
+            {{-- Status --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="edit_status"
+                    class="netasset-form-modal__label"
+                >
+                    Status
+                </label>
+
+                <select
+                    id="edit_status"
+                    name="status"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                    <option value="exhausted">
+                        Exhausted
+                    </option>
+                </select>
+
+            </div>
 
         </div>
 
     </div>
 
-</dialog>
+
+    {{-- =====================================================
+         NETWORK INFORMATION
+    ====================================================== --}}
+
+    <div class="ip-pool-form-section">
+
+        <div class="ip-pool-form-section-title">
+            NETWORK INFORMATION
+        </div>
+
+        <div class="ip-pool-form-grid">
+
+            {{-- Gateway --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="edit_gateway"
+                    class="netasset-form-modal__label"
+                >
+                    Gateway
+                </label>
+
+                <input
+                    type="text"
+                    id="edit_gateway"
+                    name="gateway"
+                    class="netasset-form-modal__input"
+                    placeholder="10.0.0.1"
+                >
+
+            </div>
+
+
+            {{-- VLAN ID --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="edit_vlan_id"
+                    class="netasset-form-modal__label"
+                >
+                    VLAN ID
+                </label>
+
+                <input
+                    type="number"
+                    id="edit_vlan_id"
+                    name="vlan_id"
+                    class="netasset-form-modal__input"
+                    placeholder="100"
+                    min="1"
+                >
+
+            </div>
+
+
+            {{-- DNS Servers --}}
+            <div class="netasset-form-modal__field ip-pool-field-full">
+
+                <label
+                    for="edit_dns_servers"
+                    class="netasset-form-modal__label"
+                >
+                    DNS Servers
+                </label>
+
+                <textarea
+                    id="edit_dns_servers"
+                    name="dns_servers"
+                    class="netasset-form-modal__textarea"
+                    rows="2"
+                    placeholder="8.8.8.8&#10;1.1.1.1"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- =====================================================
+         NOTES
+    ====================================================== --}}
+
+    <div class="ip-pool-form-section ip-pool-form-section--last">
+
+        <div class="ip-pool-form-section-title">
+            NOTES
+        </div>
+
+        <div class="ip-pool-form-grid">
+
+            <div class="netasset-form-modal__field ip-pool-field-full">
+
+                <label
+                    for="edit_notes"
+                    class="netasset-form-modal__label"
+                >
+                    Notes
+                </label>
+
+                <textarea
+                    id="edit_notes"
+                    name="notes"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                    placeholder="Additional notes..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</x-modals.form>
+
+
+
+{{-- =========================================================
+     DELETE IP POOL — MASTER DELETE MODAL
+========================================================= --}}
+
+<x-modals.delete
+    id="deleteIpPoolModal"
+    title="Delete IP Pool"
+    description="This action cannot be undone."
+    target="IP Pool"
+    targetLabel="IP Pool"
+    confirmText="Delete IP Pool"
+    formId="confirmDeleteIpPoolForm"
+    formMethod="DELETE"
+/>
+    
 
     {{-- ============================================================
          VALIDATION ERRORS
@@ -1226,15 +1041,12 @@
 
                 </div>
 
-
                 <div class="ip-pool-error-list">
 
                     @foreach ($errors->all() as $error)
-
                         <div>
                             {{ $error }}
                         </div>
-
                     @endforeach
 
                 </div>
@@ -1248,11 +1060,6 @@
 </div>
 
 @endsection
-
-
-@push('styles')
-    @vite('resources/css/ip-pools.css')
-@endpush
 
 
 @push('scripts')

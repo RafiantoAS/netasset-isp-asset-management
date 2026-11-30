@@ -1,52 +1,48 @@
+
 @extends('layouts.app')
 
+@section('title', 'Customer Resource Summary | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Customer Resource Summary</span>
+@endsection
+
+@section('topbar_title')
+    Customer Resource Summary
+@endsection
+
+@section('topbar_subtitle')
+    Review resources assigned to customers.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'customer-resource-summary']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'customer-resource-summary']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
+
 @section('content')
+
 <div class="report-page">
-
-    {{-- =========================================
-         REPORT HEADER
-    ========================================== --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                Reports / Customer Resource Summary
-            </div>
-
-            <h1 class="report-title">
-                Customer Resource Summary
-            </h1>
-
-            <p class="report-description">
-                Review resources assigned to customers.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a href="{{ route('reports.index') }}"
-               class="topbar-action-secondary">
-                ← Back to Reports
-            </a>
-
-            <a 
-    href="{{ route('reports.export.excel', ['report' => 'customer-resource-summary']) }}" 
-    class="topbar-action-primary"
-> 
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'customer-resource-summary']) }}" 
-    class="topbar-action-pdf"
-> 
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
 
     {{-- =========================================
          REPORT META
@@ -210,4 +206,5 @@
     </div>
 
 </div>
+
 @endsection

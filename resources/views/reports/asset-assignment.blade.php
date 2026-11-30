@@ -1,52 +1,48 @@
+
 @extends('layouts.app')
 
+@section('title', 'Asset Assignment | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Asset Assignment</span>
+@endsection
+
+@section('topbar_title')
+    Asset Assignment
+@endsection
+
+@section('topbar_subtitle')
+    Review current and historical asset assignments.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'asset-assignment']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'asset-assignment']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
+
 @section('content')
+
 <div class="report-page">
-
-    {{-- =========================================
-         REPORT HEADER
-    ========================================== --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                Reports / Asset Assignment
-            </div>
-
-            <h1 class="report-title">
-                Asset Assignment
-            </h1>
-
-            <p class="report-description">
-                Review current and historical asset assignments.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a href="{{ route('reports.index') }}"
-               class="topbar-action-secondary">
-                ← Back to Reports
-            </a>
-
-           <a 
-    href="{{ route('reports.export.excel', ['report' => 'asset-assignment']) }}" 
-    class="topbar-action-primary"
-> 
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'asset-assignment']) }}" 
-    class="topbar-action-pdf"
-> 
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
 
     {{-- =========================================
          REPORT META
@@ -215,4 +211,5 @@
     </div>
 
 </div>
+
 @endsection

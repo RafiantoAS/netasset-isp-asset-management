@@ -1616,3 +1616,261 @@
     min-height: 0 !important;
     padding: 22px 36px 20px !important;
 }
+
+/* =========================================================
+   NETASSET — NETWORK TOPOLOGY DARK MODE
+   Uses the shared application theme switch: html[data-theme="dark"]
+   Light mode and layout rules above remain unchanged.
+   ========================================================= */
+
+html[data-theme="dark"] .topology-page-header {
+    background: #0f1b2d;
+    border-bottom-color: #2b3a50;
+}
+
+html[data-theme="dark"] .topology-page-header .breadcrumb,
+html[data-theme="dark"] .topology-page-header .breadcrumb span {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-page-header .breadcrumb .sep {
+    color: #62758d;
+}
+
+html[data-theme="dark"] .topology-page-header .breadcrumb strong,
+html[data-theme="dark"] .topology-page-header .page-title {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .topology-page-description {
+    color: #a1b3c9;
+}
+
+html[data-theme="dark"] .topology-page-header .topology-reset-btn {
+    background: #172438;
+    border-color: #34465e;
+    color: #dce7f5;
+}
+
+html[data-theme="dark"] .topology-page-header .topology-reset-btn:hover {
+    background: #22334b;
+    border-color: #49617e;
+}
+
+html[data-theme="dark"] .topology-page-header .btn-primary {
+    background: #13b8ad;
+    border-color: #13b8ad;
+    color: #061522;
+}
+
+html[data-theme="dark"] .topology-page-header .btn-primary:hover {
+    background: #26c9bd;
+    border-color: #26c9bd;
+}
+
+html[data-theme="dark"] .topology-control-card,
+html[data-theme="dark"] .topology-map-card {
+    background: #111c2d;
+    border-color: #2b3a50;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="dark"] .topology-search input,
+html[data-theme="dark"] .topology-filter-group select {
+    background-color: #172438;
+    border-color: #34465e;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .topology-search input::placeholder {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-search-icon {
+    color: #8ba4c0;
+}
+
+html[data-theme="dark"] .topology-search input:hover,
+html[data-theme="dark"] .topology-filter-group select:hover {
+    border-color: #536b88;
+}
+
+html[data-theme="dark"] .topology-search input:focus,
+html[data-theme="dark"] .topology-filter-group select:focus {
+    border-color: #13b8ad;
+    box-shadow: 0 0 0 3px rgba(19, 184, 173, 0.15);
+}
+
+html[data-theme="dark"] .topology-stat-grid,
+html[data-theme="dark"] .topology-stat-card {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] .topology-stat-card {
+    background: #111c2d;
+}
+
+html[data-theme="dark"] .topology-stat-label {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-stat-value {
+    color: #f0f5fb;
+}
+
+html[data-theme="dark"] .topology-map-header {
+    background: #111c2d;
+    border-bottom-color: #2b3a50;
+}
+
+html[data-theme="dark"] .topology-map-header h2 {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .topology-map-header p {
+    color: #a1b3c9;
+}
+
+html[data-theme="dark"] .topology-header-btn {
+    background: #172438;
+    border-color: #34465e;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .topology-header-btn:hover {
+    background: #22334b;
+    border-color: #536b88;
+}
+
+html[data-theme="dark"] .topology-canvas {
+    background: #0b1524;
+}
+
+html[data-theme="dark"] .topology-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(145, 164, 189, 0.1) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(145, 164, 189, 0.1) 1px,
+            transparent 1px
+        );
+}
+
+html[data-theme="dark"] .topology-links line {
+    stroke: #526d8a;
+}
+
+html[data-theme="dark"] .topology-links path {
+    fill: #526d8a;
+    stroke: #526d8a;
+}
+
+html[data-theme="dark"] .topology-node {
+    background: #142238;
+    border-color: #34465e;
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.2),
+        0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="dark"] .topology-node:hover {
+    border-color: #13b8ad;
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.26),
+        0 12px 25px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .topology-node-type,
+html[data-theme="dark"] .topology-node-code {
+    color: #9bb0c9;
+}
+
+html[data-theme="dark"] .topology-node-name,
+html[data-theme="dark"] .topology-node > strong {
+    color: #edf4fc;
+}
+
+html[data-theme="dark"] .topology-node > span {
+    color: #a1b3c9;
+}
+
+html[data-theme="dark"] .topology-node-status {
+    color: #43d6ad;
+}
+
+html[data-theme="dark"] .topology-node-status.maintenance {
+    color: #f4bd66;
+}
+
+html[data-theme="dark"] .topology-node-status.inactive,
+html[data-theme="dark"] .topology-node-status.retired,
+html[data-theme="dark"] .topology-node-status.unknown {
+    color: #a1b3c9;
+}
+
+html[data-theme="dark"] .topology-empty-state {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-empty-icon {
+    background: #1c3048;
+    color: #c0d1e5;
+}
+
+html[data-theme="dark"] .topology-empty-state strong {
+    color: #dce7f5;
+}
+
+html[data-theme="dark"] .topology-empty-state span {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-zoom-controls button {
+    background: rgba(23, 36, 56, 0.97);
+    border-color: #34465e;
+    color: #e5edf7;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .topology-zoom-controls button:hover {
+    background: #22334b;
+    border-color: #536b88;
+}
+
+html[data-theme="dark"] .topology-legend {
+    background: rgba(17, 28, 45, 0.97);
+    border-color: #34465e;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .topology-legend-title {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-legend-item {
+    color: #d0dcec;
+}
+
+html[data-theme="dark"] .topology-map-footer {
+    background: #111c2d;
+    border-top-color: #2b3a50;
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .topology-map-footer #topologyResultCount {
+    color: #d0dcec;
+}
+
+html[data-theme="dark"] .topology-footer-separator {
+    color: #62758d;
+}
+
+/* Keep the custom topology header and page surface aligned with the app theme. */
+html[data-theme="dark"] .network-topology-page {
+    color: #e5edf7;
+}

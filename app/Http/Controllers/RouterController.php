@@ -67,17 +67,19 @@ $retiredRouters = $routers
      */
     public function store(Request $request)
     {
+
+    $requireUniqueAssetCode = $this->settingEnabled('requireUniqueAssetCode');
         $validated = $request->validate([
             // =========================
             // ASSET INFORMATION
             // =========================
 
             'asset_code' => [
-                'required',
-                'string',
-                'max:50',
-                'unique:assets,asset_code',
-            ],
+    'required',
+    'string',
+    'max:50',
+    ...($requireUniqueAssetCode ? ['unique:assets,asset_code'] : []),
+],
 
             'name' => [
                 'required',
@@ -239,14 +241,16 @@ $retiredRouters = $routers
     return $asset;
 });
 
-Activity::create([
-    'user_id' => auth()->id(),
-    'action' => 'created',
-    'module' => 'Router',
-    'title' => 'Router Created',
-    'description' => "Router {$asset->asset_code} was created.",
-    'type' => 'created',
-]);
+        if ($this->settingEnabled('enableAssetAudit')) {
+            Activity::create([
+                'user_id' => auth()->id(),
+                'action' => 'created',
+                'module' => 'Router',
+                'title' => 'Router Created',
+                'description' => "Router {$asset->asset_code} was created.",
+                'type' => 'created',
+            ]);
+        }
 
         return redirect()
             ->route('routers.index')
@@ -281,6 +285,7 @@ Activity::create([
         $router = Router::with('asset')->findOrFail($id);
 
         $asset = $router->asset;
+        $requireUniqueAssetCode = $this->settingEnabled('requireUniqueAssetCode');
 
         $validated = $request->validate([
             // =========================
@@ -288,12 +293,13 @@ Activity::create([
             // =========================
 
             'asset_code' => [
-                'required',
-                'string',
-                'max:50',
-                Rule::unique('assets', 'asset_code')
-                    ->ignore($asset->id),
-            ],
+    'required',
+    'string',
+    'max:50',
+    ...($requireUniqueAssetCode
+        ? [Rule::unique('assets', 'asset_code')->ignore($asset->id)]
+        : []),
+],
 
             'name' => [
                 'required',
@@ -474,14 +480,16 @@ Activity::create([
             ]);
         });
 
-        Activity::create([
-    'user_id' => auth()->id(),
-    'action' => 'updated',
-    'module' => 'Router',
-    'title' => 'Router Updated',
-    'description' => "Router {$asset->asset_code} was updated.",
-    'type' => 'updated',
-]);
+             if ($this->settingEnabled('enableAssetAudit')) {
+            Activity::create([
+                'user_id' => auth()->id(),
+                'action' => 'updated',
+                'module' => 'Router',
+                'title' => 'Router Updated',
+                'description' => "Router {$asset->asset_code} was updated.",
+                'type' => 'updated',
+            ]);
+        }
 
         return redirect()
             ->route('routers.index')
@@ -508,17 +516,31 @@ Activity::create([
         }
     });
 
-    Activity::create([
-        'user_id' => auth()->id(),
-        'action' => 'deleted',
-        'module' => 'Router',
-        'title' => 'Router Deleted',
-        'description' => "Router {$assetCode} was deleted.",
-        'type' => 'deleted',
-    ]);
+       if ($this->settingEnabled('enableAssetAudit')) {
+        Activity::create([
+            'user_id' => auth()->id(),
+            'action' => 'deleted',
+            'module' => 'Router',
+            'title' => 'Router Deleted',
+            'description' => "Router {$assetCode} was deleted.",
+            'type' => 'deleted',
+        ]);
+    }
 
     return redirect()
         ->route('routers.index')
         ->with('success', 'Router successfully deleted.');
+}
+
+private function settingEnabled(string $key, bool $default = true): bool
+{
+    $value = DB::table('app_settings')
+        ->where('key', $key)
+        ->value('value');
+
+    return filter_var(
+        $value ?? ($default ? '1' : '0'),
+        FILTER_VALIDATE_BOOLEAN
+    );
 }
 }

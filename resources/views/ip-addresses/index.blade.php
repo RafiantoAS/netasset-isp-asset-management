@@ -445,316 +445,371 @@
          ADD IP ADDRESS MODAL
     ============================================================= --}}
 
-    <dialog
-        id="addIpAddressModal"
-        class="ip-address-modal"
-    >
+    {{-- ============================================================
+     ADD / EDIT IP ADDRESS MODAL — MASTER FORM
+============================================================= --}}
 
-        <div class="ip-address-modal-content">
+{{-- ============================================================
+     ADD / EDIT IP ADDRESS MODAL — MASTER FORM
+============================================================= --}}
 
-            <div class="ip-address-modal-header">
+<x-modals.form
+    id="ipAddressModal"
+    eyebrow="IP ADDRESS"
+    title="Add IP Address"
+    description="Create a new IP address resource."
+    formId="ipAddressForm"
+    submitText="Create IP Address"
+>
 
-                <div>
+    @csrf
 
-                    <h2>
-                        Add IP Address
-                    </h2>
+    {{-- ========================================================
+         CORE INFORMATION
+    ========================================================= --}}
 
-                    <p>
-                        Create a new IP address resource.
-                    </p>
+    <div class="ip-address-form-section">
 
-                </div>
+        <div class="ip-address-form-section-title">
+            CORE INFORMATION
+        </div>
 
+        <div class="netasset-form-modal__grid">
 
-                <button
-                    type="button"
-                    id="closeAddIpAddressModal"
-                    class="modal-close-btn"
+            {{-- IP POOL --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="ip_pool_id"
+                    class="netasset-form-modal__label"
                 >
-                    ×
-                </button>
+                    IP Pool
+                </label>
+
+                <select
+                    id="ip_pool_id"
+                    name="ip_pool_id"
+                    class="netasset-form-modal__select"
+                >
+                    <option value="">
+                        No IP Pool
+                    </option>
+
+                    @foreach ($ipPools as $pool)
+                        <option value="{{ $pool->id }}">
+                            {{ $pool->name }}
+                        </option>
+                    @endforeach
+                </select>
 
             </div>
 
 
-            <form
-                method="POST"
-                action="{{ route('ip-addresses.store') }}"
-                id="addIpAddressForm"
-                class="ip-address-form"
-            >
-
-                @csrf
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        CORE INFORMATION
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-
-                            <label for="add_ip_pool_id">
-                                IP Pool
-                            </label>
-
-                            <select
-                                id="add_ip_pool_id"
-                                name="ip_pool_id"
-                            >
-
-                                <option value="">
-                                    No IP Pool
-                                </option>
-
-                                @foreach ($ipPools as $pool)
-
-                                    <option value="{{ $pool->id }}">
-                                        {{ $pool->name }}
-                                    </option>
-
-                                @endforeach
-
-                            </select>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="add_address">
-                                IP Address
-                            </label>
-
-                            <input
-                                type="text"
-                                id="add_address"
-                                name="address"
-                                placeholder="10.0.0.10"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="add_status">
-                                Status
-                            </label>
-
-                            <select
-                                id="add_status"
-                                name="status"
-                                required
-                            >
-
-                                <option value="available">
-                                    Available
-                                </option>
-
-                                <option value="assigned">
-                                    Assigned
-                                </option>
-
-                                <option value="reserved">
-                                    Reserved
-                                </option>
-
-                                <option value="disabled">
-                                    Disabled
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="add_hostname">
-                                Hostname
-                            </label>
-
-                            <input
-                                type="text"
-                                id="add_hostname"
-                                name="hostname"
-                                placeholder="router-jkt-01"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group form-group-full">
-
-                            <label for="add_assigned_asset_id">
-                                Assigned Asset ID
-                            </label>
-
-                            <input
-                                type="number"
-                                id="add_assigned_asset_id"
-                                name="assigned_asset_id"
-                                placeholder="Optional"
-                            >
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        DESCRIPTION
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group form-group-full">
-
-                            <label for="add_description">
-                                Description
-                            </label>
-
-                            <textarea
-                                id="add_description"
-                                name="description"
-                                placeholder="Describe this IP address..."
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        NOTES
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group form-group-full">
-
-                            <label for="add_notes">
-                                Notes
-                            </label>
-
-                            <textarea
-                                id="add_notes"
-                                name="notes"
-                                placeholder="Additional notes..."
-                            ></textarea>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="ip-address-modal-footer">
-
-                    <button
-                        type="button"
-                        id="cancelAddIpAddress"
-                        class="secondary-btn"
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="primary-btn"
-                    >
-                        Create IP Address
-                    </button>
-
-                </div>
-
-            </form>
+            {{-- IP ADDRESS --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="address"
+                    class="netasset-form-modal__label"
+                >
+                    IP Address <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    class="netasset-form-modal__input"
+                    placeholder="10.0.0.10"
+                    required
+                >
+
+            </div>
+
+
+            {{-- STATUS --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="status"
+                    class="netasset-form-modal__label"
+                >
+                    Status <span>*</span>
+                </label>
+
+                <select
+                    id="status"
+                    name="status"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="available">
+                        Available
+                    </option>
+
+                    <option value="assigned">
+                        Assigned
+                    </option>
+
+                    <option value="reserved">
+                        Reserved
+                    </option>
+
+                    <option value="disabled">
+                        Disabled
+                    </option>
+                </select>
+
+            </div>
+
+
+            {{-- HOSTNAME --}}
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="hostname"
+                    class="netasset-form-modal__label"
+                >
+                    Hostname
+                </label>
+
+                <input
+                    type="text"
+                    id="hostname"
+                    name="hostname"
+                    class="netasset-form-modal__input"
+                    placeholder="router-jkt-01"
+                >
+
+            </div>
+
+
+            {{-- ASSIGNED ASSET ID --}}
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    for="assigned_asset_id"
+                    class="netasset-form-modal__label"
+                >
+                    Assigned Asset ID
+                </label>
+
+                <input
+                    type="number"
+                    id="assigned_asset_id"
+                    name="assigned_asset_id"
+                    class="netasset-form-modal__input"
+                    placeholder="Optional"
+                >
+
+            </div>
 
         </div>
 
-    </dialog>
+    </div>
+
+
+    {{-- ========================================================
+         DESCRIPTION
+    ========================================================= --}}
+
+    <div class="ip-address-form-section">
+
+        <div class="ip-address-form-section-title">
+            DESCRIPTION
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    for="description"
+                    class="netasset-form-modal__label"
+                >
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    class="netasset-form-modal__textarea"
+                    placeholder="Describe this IP address..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- ========================================================
+         NOTES
+    ========================================================= --}}
+
+    <div class="ip-address-form-section">
+
+        <div class="ip-address-form-section-title">
+            NOTES
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    for="notes"
+                    class="netasset-form-modal__label"
+                >
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    class="netasset-form-modal__textarea"
+                    placeholder="Additional notes..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</x-modals.form>
+
+{{-- ============================================================
+     VIEW IP ADDRESS MODAL — MASTER VIEW
+============================================================= --}}
+
+<x-modals.view
+    id="viewIpAddressModal"
+    eyebrow="IP ADDRESS"
+    title="IP Address"
+    description="IP address resource details."
+>
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Core Information
+        </h3>
+
+        <div class="netasset-view-modal__section-grid">
+
+            <div class="netasset-view-modal__item">
+                <span class="netasset-view-modal__item-label">
+                    IP Address
+                </span>
+
+                <strong
+                    id="viewIpAddress"
+                    class="netasset-view-modal__item-value"
+                >—</strong>
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+                <span class="netasset-view-modal__item-label">
+                    IP Pool
+                </span>
+
+                <strong
+                    id="viewIpPool"
+                    class="netasset-view-modal__item-value"
+                >—</strong>
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+                <span class="netasset-view-modal__item-label">
+                    Status
+                </span>
+
+                <strong
+                    id="viewIpStatus"
+                    class="netasset-view-modal__item-value"
+                >—</strong>
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+                <span class="netasset-view-modal__item-label">
+                    Hostname
+                </span>
+
+                <strong
+                    id="viewIpHostname"
+                    class="netasset-view-modal__item-value"
+                >—</strong>
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+                <span class="netasset-view-modal__item-label">
+                    Assigned Asset ID
+                </span>
+
+                <strong
+                    id="viewIpAssignedAsset"
+                    class="netasset-view-modal__item-value"
+                >—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Description
+        </h3>
+
+        <p
+            id="viewIpDescription"
+            class="netasset-view-modal__item-value"
+        >—</p>
+
+    </section>
+
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Notes
+        </h3>
+
+        <p
+            id="viewIpNotes"
+            class="netasset-view-modal__item-value"
+        >—</p>
+
+    </section>
+
+</x-modals.view>
 
     {{-- ============================================================
      DELETE IP ADDRESS MODAL
 ============================================================= --}}
 
-<dialog
-    id="deleteIpAddressModal"
-    class="ip-address-delete-modal"
->
-    <div class="ip-address-delete-content">
+{{-- ============================================================
+     DELETE IP ADDRESS MODAL — MASTER DELETE
+============================================================= --}}
 
-        <div class="ip-address-delete-header">
-
-            <div>
-                <h2>Delete IP Address</h2>
-
-                <p>
-                    This action cannot be undone.
-                </p>
-            </div>
-
-            <button
-                type="button"
-                id="closeDeleteIpAddressModal"
-                class="modal-close-btn"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <div class="ip-address-delete-body">
-
-            <p>
-                Are you sure you want to delete
-                <strong id="deleteIpAddressValue">this IP address</strong>?
-            </p>
-
-        </div>
-
-
-        <div class="ip-address-delete-footer">
-
-            <button
-                type="button"
-                id="cancelDeleteIpAddress"
-                class="secondary-btn"
-            >
-                Cancel
-            </button>
-
-            <button
-                type="button"
-                id="confirmDeleteIpAddress"
-                class="delete-confirm-btn"
-            >
-                Delete IP Address
-            </button>
-
-        </div>
-
-    </div>
-</dialog>
+<x-modals.delete
+    id="ipAddressDeleteModal"
+    title="Delete IP Address"
+    description="This action cannot be undone."
+    target="—"
+    targetLabel="IP ADDRESS"
+    confirmText="Delete IP Address"
+    formId="ipAddressDeleteForm"
+    formMethod="DELETE"
+/>
 
 
     {{-- ============================================================

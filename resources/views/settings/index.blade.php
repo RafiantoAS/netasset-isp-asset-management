@@ -14,8 +14,7 @@
 
 @section('breadcrumb')
     <span>Settings</span>
-    <span class="breadcrumb-separator">/</span>
-    <span>Master Data</span>
+   
 @endsection
 
 @section('shell_class', 'settings-shell')
@@ -678,23 +677,27 @@
 
                                 <select id="certificateWarning">
 
-                                    <option value="7">
-                                        7 days
-                                    </option>
+    <option value="7"
+        @selected((string) ($settings['certificateWarning'] ?? '30') === '7')>
+        7 days
+    </option>
 
-                                    <option value="30" selected>
-                                        30 days
-                                    </option>
+    <option value="30"
+        @selected((string) ($settings['certificateWarning'] ?? '30') === '30')>
+        30 days
+    </option>
 
-                                    <option value="60">
-                                        60 days
-                                    </option>
+    <option value="60"
+        @selected((string) ($settings['certificateWarning'] ?? '30') === '60')>
+        60 days
+    </option>
 
-                                    <option value="90">
-                                        90 days
-                                    </option>
+    <option value="90"
+        @selected((string) ($settings['certificateWarning'] ?? '30') === '90')>
+        90 days
+    </option>
 
-                                </select>
+</select>
 
                             </div>
 
@@ -707,23 +710,27 @@
 
                                 <select id="licenseWarning">
 
-                                    <option value="7">
-                                        7 days
-                                    </option>
+    <option value="7"
+        @selected((string) ($settings['licenseWarning'] ?? '30') === '7')>
+        7 days
+    </option>
 
-                                    <option value="30" selected>
-                                        30 days
-                                    </option>
+    <option value="30"
+        @selected((string) ($settings['licenseWarning'] ?? '30') === '30')>
+        30 days
+    </option>
 
-                                    <option value="60">
-                                        60 days
-                                    </option>
+    <option value="60"
+        @selected((string) ($settings['licenseWarning'] ?? '30') === '60')>
+        60 days
+    </option>
 
-                                    <option value="90">
-                                        90 days
-                                    </option>
+    <option value="90"
+        @selected((string) ($settings['licenseWarning'] ?? '30') === '90')>
+        90 days
+    </option>
 
-                                </select>
+</select>
 
                             </div>
 
@@ -1129,39 +1136,43 @@
                             </h3>
 
                             <p>
-                                User and role administration will be connected to
-                                the NETASSET backend.
+                                User accounts, access roles, and authorization permissions
+currently registered in NETASSET.
                             </p>
 
                         </div>
+<div class="admin-summary-grid">
 
-                        <div class="admin-summary-grid">
+    {{-- USERS --}}
+    <div class="admin-summary-card">
+        <span class="admin-summary-label">
+            USERS
+        </span>
+        <strong>{{ number_format($userCount ?? 0) }}</strong>
+        <small>System users</small>
+    </div>
 
-                            <div class="admin-summary-card">
-                                <span class="admin-summary-label">
-                                    USERS
-                                </span>
-                                <strong>—</strong>
-                                <small>System users</small>
-                            </div>
+    {{-- ROLES --}}
+    <div class="admin-summary-card">
+        <span class="admin-summary-label">
+            ROLES
+        </span>
+        <strong>{{ number_format($roleCount ?? 0) }}</strong>
+        <small>Access roles</small>
+    </div>
 
-                            <div class="admin-summary-card">
-                                <span class="admin-summary-label">
-                                    ROLES
-                                </span>
-                                <strong>—</strong>
-                                <small>Access roles</small>
-                            </div>
+    {{-- PERMISSIONS --}}
+    <div class="admin-summary-card">
+        <span class="admin-summary-label">
+            PERMISSIONS
+        </span>
+        <strong>{{ number_format($permissionCount ?? 0) }}</strong>
+        <small>Authorization rules</small>
+    </div>
 
-                            <div class="admin-summary-card">
-                                <span class="admin-summary-label">
-                                    PERMISSIONS
-                                </span>
-                                <strong>—</strong>
-                                <small>Authorization rules</small>
-                            </div>
+</div>
+                        
 
-                        </div>
 
                     </div>
 
@@ -1208,36 +1219,51 @@
 
                         </div>
 
-                        <div class="settings-toggle-list">
+                       <div class="settings-toggle-list">
 
-                            <label class="settings-toggle-row">
+    {{-- REQUIRE UNIQUE ASSET CODE --}}
+    <label class="settings-toggle-row">
+        <span>
+            <strong>Require Unique Asset Code</strong>
+            <small>
+                Asset codes must remain unique across NETASSET.
+            </small>
+        </span>
 
-                                <span>
-                                    <strong>Require Unique Asset Code</strong>
-                                    <small>
-                                        Asset codes must remain unique across NETASSET.
-                                    </small>
-                                </span>
+        <input
+            type="checkbox"
+            id="requireUniqueAssetCode"
+            @checked(($settings['requireUniqueAssetCode'] ?? '1') === '1')
+        >
+    </label>
 
-                                <input type="checkbox" checked>
+    {{-- ENABLE ASSET AUDIT --}}
+    <label class="settings-toggle-row">
+        <span>
+            <strong>Enable Asset Audit</strong>
+            <small>
+                Record changes made to asset records.
+            </small>
+        </span>
 
-                            </label>
+        <input
+            type="checkbox"
+            id="enableAssetAudit"
+            @checked(($settings['enableAssetAudit'] ?? '1') === '1')
+        >
+    </label>
 
+</div>
 
-                            <label class="settings-toggle-row">
-
-                                <span>
-                                    <strong>Enable Asset Audit</strong>
-                                    <small>
-                                        Record changes made to asset records.
-                                    </small>
-                                </span>
-
-                                <input type="checkbox" checked>
-
-                            </label>
-
-                        </div>
+<div class="settings-actions">
+    <button
+        type="button"
+        class="button button-primary"
+        data-settings-action="save"
+    >
+        Save Changes
+    </button>
+</div>
 
                     </div>
 
@@ -1293,11 +1319,13 @@
                                     Minimum VLAN
                                 </label>
 
-                                <input
-                                    type="number"
-                                    id="vlanMinimum"
-                                    value="1"
-                                >
+                              <input
+    type="number"
+    id="vlanMinimum"
+    value="{{ $settings['minimumVlan'] ?? '1' }}"
+    min="1"
+    max="4094"
+>
 
                             </div>
 
@@ -1308,11 +1336,13 @@
                                     Maximum VLAN
                                 </label>
 
-                                <input
-                                    type="number"
-                                    id="vlanMaximum"
-                                    value="4094"
-                                >
+                              <input
+    type="number"
+    id="vlanMaximum"
+    value="{{ $settings['maximumVlan'] ?? '4094' }}"
+    min="1"
+    max="4094"
+>
 
                             </div>
 
@@ -1362,21 +1392,85 @@
                     </div>
 
 
-                    <div class="settings-card">
+                    
+<div class="settings-card">
 
-                        <div class="settings-card-header">
+    <div class="settings-card-header">
 
-                            <h3>
-                                Location Rules
-                            </h3>
+        <h3>
+            Location Rules
+        </h3>
 
-                            <p>
-                                Physical assets may be associated with registered locations.
-                            </p>
+        <p>
+            Configure location hierarchy and required location information.
+        </p>
 
-                        </div>
+    </div>
 
-                    </div>
+    <div class="settings-toggle-list">
+
+        {{-- ALLOW HIERARCHICAL LOCATIONS --}}
+        <label class="settings-toggle-row">
+            <span>
+                <strong>Allow Hierarchical Locations</strong>
+                <small>
+                    Allow locations to be organized using parent and child relationships.
+                </small>
+            </span>
+
+            <input
+                type="checkbox"
+                id="allowHierarchicalLocations"
+                @checked(($settings['allowHierarchicalLocations'] ?? '1') === '1')
+            >
+        </label>
+
+        {{-- REQUIRE LOCATION CODE --}}
+        <label class="settings-toggle-row">
+            <span>
+                <strong>Require Location Code</strong>
+                <small>
+                    Require every location to have a unique location code.
+                </small>
+            </span>
+
+            <input
+                type="checkbox"
+                id="requireLocationCode"
+                @checked(($settings['requireLocationCode'] ?? '1') === '1')
+            >
+        </label>
+
+        {{-- REQUIRE LOCATION ADDRESS --}}
+        <label class="settings-toggle-row">
+            <span>
+                <strong>Require Location Address</strong>
+                <small>
+                    Require an address when creating or updating a location.
+                </small>
+            </span>
+
+            <input
+                type="checkbox"
+                id="requireLocationAddress"
+                @checked(($settings['requireLocationAddress'] ?? '0') === '1')
+            >
+        </label>
+
+    </div>
+
+    <div class="settings-actions">
+        <button
+            type="button"
+            class="button button-primary"
+            data-settings-action="save"
+        >
+            Save Changes
+        </button>
+    </div>
+
+</div>
+
 
                 </section>
 
@@ -1413,9 +1507,18 @@
 
                             <div class="integration-card-header">
 
-                                <span class="integration-icon">
-                                    API
-                                </span>
+                               
+<span class="integration-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</span>
+
 
                                 <span class="integration-status">
                                     Not Connected
@@ -1435,12 +1538,13 @@
                                 API endpoint
                             </div>
 
-                            <button
-                                type="button"
-                                class="button button-secondary"
-                            >
-                                Configure
-                            </button>
+                          <button
+    type="button"
+    class="button button-secondary"
+    data-integration-config="rest-api"
+>
+    Configure
+</button>
 
                         </div>
 
@@ -1449,9 +1553,19 @@
 
                             <div class="integration-card-header">
 
-                                <span class="integration-icon">
-                                    LDAP
-                                </span>
+                                
+<span class="integration-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <rect x="3.5" y="4" width="17" height="6" rx="1.5"
+              stroke="currentColor" stroke-width="1.8"/>
+        <rect x="3.5" y="14" width="17" height="6" rx="1.5"
+              stroke="currentColor" stroke-width="1.8"/>
+        <path d="M7 7h.01M7 17h.01M11 7h5M11 17h5"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round"/>
+    </svg>
+</span>
+
 
                                 <span class="integration-status">
                                     Not Connected
@@ -1472,11 +1586,12 @@
                             </div>
 
                             <button
-                                type="button"
-                                class="button button-secondary"
-                            >
-                                Configure
-                            </button>
+    type="button"
+    class="button button-secondary"
+    data-integration-config="ldap"
+>
+    Configure
+</button>
 
                         </div>
 
@@ -1485,9 +1600,21 @@
 
                             <div class="integration-card-header">
 
-                                <span class="integration-icon">
-                                    SYS
-                                </span>
+                              
+<span class="integration-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="18" cy="5" r="3"
+                stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="6" cy="12" r="3"
+                stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="18" cy="19" r="3"
+                stroke="currentColor" stroke-width="1.8"/>
+        <path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+    </svg>
+</span>
+
 
                                 <span class="integration-status">
                                     Not Connected
@@ -1508,11 +1635,12 @@
                             </div>
 
                             <button
-                                type="button"
-                                class="button button-secondary"
-                            >
-                                Configure
-                            </button>
+    type="button"
+    class="button button-secondary"
+    data-integration-config="external-system"
+>
+    Configure
+</button>
 
                         </div>
 
@@ -1615,225 +1743,233 @@
                 {{-- =================================================
                      SYSTEM
                 ================================================== --}}
-                <section
-                    class="settings-panel"
-                    data-settings-panel="system"
-                    hidden
-                >
+                
+{{-- =================================================
+     SYSTEM
+================================================== --}}
+<section
+    class="settings-panel"
+    data-settings-panel="system"
+    hidden
+>
 
-                    <div class="settings-panel-header">
+    {{-- PAGE HEADER --}}
+    <div class="settings-panel-header">
 
-                        <div class="settings-panel-eyebrow">
-                            APPLICATION STATUS
-                        </div>
+        <div class="settings-panel-eyebrow">
+            APPLICATION STATUS
+        </div>
 
-                        <h2>
-                            System
-                        </h2>
+        <h2>
+            System
+        </h2>
 
-                        <p>
-                            Review NETASSET application status and system information.
-                        </p>
+        <p>
+            Review NETASSET application status and system information.
+        </p>
 
-                    </div>
+    </div>
 
 
-                    <div class="settings-card">
+    {{-- SYSTEM INFORMATION --}}
+    <div class="settings-card">
 
-                        <div class="settings-card-header">
+        <div class="settings-card-header">
 
-                            <h3>
-                                System Information
-                            </h3>
+            <h3>
+                System Information
+            </h3>
 
-                            <p>
-                                Current NETASSET application environment.
-                            </p>
-
-                        </div>
-
-
-                        <div class="system-info-grid">
-
-                            <div class="system-info-card">
-
-                                <span>
-                                    APPLICATION
-                                </span>
-
-                                <strong>
-                                    NETASSET
-                                </strong>
-
-                                <small>
-                                    ISP Asset Management
-                                </small>
-
-                            </div>
-
-
-                            <div class="system-info-card">
-
-                                <span>
-                                    ENVIRONMENT
-                                </span>
-
-                                <strong>
-                                    Laravel
-                                </strong>
-
-                                <small>
-                                    Application framework
-                                </small>
-
-                            </div>
-
-
-                            <div class="system-info-card">
-
-                                <span>
-                                    DATABASE
-                                </span>
-
-                                <strong>
-                                    MySQL
-                                </strong>
-
-                                <small>
-                                    Application database
-                                </small>
-
-                            </div>
-
-
-                            <div class="system-info-card">
-
-                                <span>
-                                    STATUS
-                                </span>
-
-                                <strong>
-                                    Operational
-                                </strong>
-
-                                <small>
-                                    Application status
-                                </small>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="settings-card">
-
-                        <div class="settings-card-header">
-
-                            <h3>
-                                System Health
-                            </h3>
-
-                            <p>
-                                Current application health status.
-                            </p>
-
-                        </div>
-
-
-                        <div class="system-health-row">
-
-                            <div class="system-health-status">
-
-                                <span class="system-health-dot"></span>
-
-                                <span>
-                                    <strong>
-                                        System Operational
-                                    </strong>
-
-                                    <small>
-                                        NETASSET services are available.
-                                    </small>
-                                </span>
-
-                            </div>
-
-
-                            <span class="system-health-badge">
-                                HEALTHY
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="settings-card danger-zone">
-
-                        <div class="settings-card-header">
-
-                            <h3>
-                                Danger Zone
-                            </h3>
-
-                            <p>
-                                Destructive prototype configuration actions.
-                            </p>
-
-                        </div>
-
-
-                        <div class="danger-zone-row">
-
-                            <div>
-
-                                <strong>
-                                    Reset All Configuration
-                                </strong>
-
-                                <small>
-                                    Restore all prototype settings and master data
-                                    to their default values.
-                                </small>
-
-                            </div>
-
-
-                            <button
-                                type="button"
-                                class="button button-danger"
-                                data-settings-action="reset-all"
-                            >
-                                Reset All
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-            </section>
+            <p>
+                Current NETASSET application environment.
+            </p>
 
         </div>
 
-    </main>
+
+        <div class="system-info-grid">
+
+            {{-- APPLICATION --}}
+            <div class="system-info-card">
+
+                <span>APPLICATION</span>
+
+                <strong id="systemApplicationName">
+                    NETASSET
+                </strong>
+
+                <small id="systemApplicationDescription">
+                    ISP Asset Management
+                </small>
+
+            </div>
+
+
+            {{-- ENVIRONMENT --}}
+            <div class="system-info-card">
+
+                <span>ENVIRONMENT</span>
+
+                <strong id="systemEnvironment">
+                    Loading...
+                </strong>
+
+                <small id="systemFramework">
+                    Checking application framework
+                </small>
+
+            </div>
+
+
+            {{-- DATABASE --}}
+            <div class="system-info-card">
+
+                <span>DATABASE</span>
+
+                <strong id="systemDatabase">
+                    Loading...
+                </strong>
+
+                <small id="systemDatabaseStatus">
+                    Checking database connection
+                </small>
+
+            </div>
+
+
+            {{-- APPLICATION STATUS --}}
+            <div class="system-info-card">
+
+                <span>STATUS</span>
+
+                <strong id="systemApplicationStatus">
+                    Checking...
+                </strong>
+
+                <small>
+                    Application status
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- SYSTEM HEALTH --}}
+    <div class="settings-card">
+
+        <div class="settings-card-header">
+
+            <h3>
+                System Health
+            </h3>
+
+            <p>
+                Current application health status.
+            </p>
+
+        </div>
+
+        
+<div class="system-health-row">
+
+    <div class="system-health-status">
+
+        <span
+            class="system-health-dot"
+            id="systemHealthDot"
+        ></span>
+
+        <span>
+
+            <strong id="systemHealthTitle">
+                Checking System...
+            </strong>
+
+            <small id="systemHealthMessage">
+                Running system health checks.
+            </small>
+
+        </span>
+
+    </div>
+
+    <span
+        class="system-health-badge"
+        id="systemHealthBadge"
+    >
+        CHECKING
+    </span>
+
+</div>
+
+<div
+    class="system-health-checks"
+    id="systemHealthChecks"
+>
+    <div class="system-health-check">
+        <span>Waiting for health checks...</span>
+    </div>
+</div>
+
+    </div>
+
+    
+
+
+    {{-- DANGER ZONE --}}
+    <div class="settings-card danger-zone">
+
+        <div class="settings-card-header">
+
+            <h3>
+                Danger Zone
+            </h3>
+
+            <p>
+                Destructive prototype configuration actions.
+            </p>
+
+        </div>
+
+
+        <div class="danger-zone-row">
+
+            <div>
+
+                <strong>
+                    Reset All Configuration
+                </strong>
+
+                <small>
+                    Restore all prototype settings and master data
+                    to their default values.
+                </small>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="button button-danger"
+                data-settings-action="reset-all"
+            >
+                Reset All
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
 
 
     {{-- =====================================================
          REFRESH BUTTON
     ====================================================== --}}
-    <button
-        type="button"
-        id="settingsRefresh"
-        class="topbar-icon-button"
-        aria-label="Refresh settings"
-        style="position: fixed; top: 17px; right: 38px; z-index: 100;"
-    >
-        ↻
-    </button>
+
 
 
     {{-- =====================================================
@@ -1909,4 +2045,57 @@
 
     </dialog>
 
+    {{-- =====================================================
+     INTEGRATION CONFIGURATION DIALOG
+====================================================== --}}
+<dialog
+    id="integrationDialog"
+    class="master-data-dialog"
+>
+    <div class="master-data-dialog-header">
+        <div>
+            <h2 id="integrationDialogTitle">
+                Integration Configuration
+            </h2>
+
+            <p id="integrationDialogDescription">
+                Configure external system connection.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="closeIntegrationDialog"
+            class="dialog-close"
+            aria-label="Close"
+        >
+            ×
+        </button>
+    </div>
+
+    <form id="integrationForm">
+        <div
+            id="integrationDialogBody"
+            class="master-data-dialog-body"
+        ></div>
+
+        <div class="master-data-dialog-footer">
+            <button
+                type="button"
+                id="cancelIntegrationDialog"
+                class="button button-secondary"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                id="saveIntegration"
+                class="button button-primary"
+            >
+                Save Configuration
+            </button>
+        </div>
+    </form>
+</dialog>
 @endsection

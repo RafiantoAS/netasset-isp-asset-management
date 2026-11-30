@@ -1,55 +1,62 @@
+
 @extends('layouts.app')
 
-@section('content')
+@section('title', 'IP Address Utilization | NETASSET')
 
-<div class="report-page">
+{{-- =========================================================
+     REPORT HEADER
+========================================================= --}}
 
-    {{-- REPORT HEADER --}}
-    <div class="report-header">
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>IP Address Utilization</span>
+@endsection
 
-        <div>
-            <div class="report-eyebrow">
-                REPORTS / IP ADDRESS UTILIZATION
-            </div>
+@section('topbar_title')
+    IP Address Utilization
+@endsection
 
-            <h1 class="report-title">
-                IP Address Utilization
-            </h1>
+@section('topbar_subtitle')
+    Review IP allocation and utilization across registered IP pools.
+@endsection
 
-            <p class="report-description">
-                Review IP allocation and utilization across registered IP pools.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
+@section('topbar_actions')
     <a
         href="{{ route('reports.index') }}"
-        class="report-btn report-btn-secondary"
+        class="topbar-action-secondary"
     >
         ← Back to Reports
     </a>
 
     <a
         href="{{ route('reports.export.excel', ['report' => 'ip-address-utilization']) }}"
-        class="report-btn report-btn-primary"
+        class="topbar-action-primary"
     >
         Export Excel
     </a>
 
     <a
         href="{{ route('reports.export.pdf', ['report' => 'ip-address-utilization']) }}"
-        class="report-btn report-btn-pdf"
+        class="topbar-action-primary topbar-action-pdf"
     >
         Export PDF
     </a>
-
-</div>
-
-    </div>
+@endsection
 
 
-    {{-- REPORT META --}}
+{{-- =========================================================
+     REPORT CONTENT
+========================================================= --}}
+
+@section('content')
+
+<div class="report-page">
+
+    {{-- =====================================================
+         REPORT META
+    ====================================================== --}}
+
     <div class="report-meta">
 
         <div>
@@ -75,9 +82,13 @@
     </div>
 
 
-    {{-- REPORT STATS --}}
+    {{-- =====================================================
+         REPORT STATISTICS
+    ====================================================== --}}
+
     <div class="report-stats">
 
+        {{-- TOTAL IP ADDRESSES --}}
         <div class="report-stat">
 
             <span class="report-stat-label">
@@ -91,6 +102,7 @@
         </div>
 
 
+        {{-- ALLOCATED --}}
         <div class="report-stat">
 
             <span class="report-stat-label">
@@ -104,6 +116,7 @@
         </div>
 
 
+        {{-- AVAILABLE --}}
         <div class="report-stat">
 
             <span class="report-stat-label">
@@ -117,6 +130,7 @@
         </div>
 
 
+        {{-- UTILIZATION --}}
         <div class="report-stat">
 
             <span class="report-stat-label">
@@ -132,9 +146,13 @@
     </div>
 
 
-    {{-- REPORT TABLE --}}
+    {{-- =====================================================
+         IP POOL UTILIZATION TABLE
+    ====================================================== --}}
+
     <div class="report-panel">
 
+        {{-- PANEL HEADER --}}
         <div class="report-panel-header">
 
             <div>
@@ -152,6 +170,7 @@
         </div>
 
 
+        {{-- TABLE --}}
         <div class="report-table-wrapper">
 
             <table class="report-table">
@@ -175,30 +194,36 @@
 
                         <tr>
 
+                            {{-- IP POOL --}}
                             <td>
                                 <strong>
                                     {{ $row->name ?? $row['name'] ?? '-' }}
                                 </strong>
                             </td>
 
+                            {{-- NETWORK --}}
                             <td>
                                 <span class="report-code">
                                     {{ $row->network ?? $row['network'] ?? '-' }}
                                 </span>
                             </td>
 
+                            {{-- TOTAL --}}
                             <td>
                                 {{ $row->total ?? $row['total'] ?? '-' }}
                             </td>
 
+                            {{-- ALLOCATED --}}
                             <td>
                                 {{ $row->allocated ?? $row['allocated'] ?? '-' }}
                             </td>
 
+                            {{-- AVAILABLE --}}
                             <td>
                                 {{ $row->available ?? $row['available'] ?? '-' }}
                             </td>
 
+                            {{-- UTILIZATION --}}
                             <td>
                                 {{ $row->utilization ?? $row['utilization'] ?? '-' }}
                             </td>
@@ -208,10 +233,7 @@
                     @empty
 
                         <tr>
-                            <td
-                                colspan="6"
-                                class="report-empty"
-                            >
+                            <td colspan="6" class="report-empty">
                                 No IP pool data found.
                             </td>
                         </tr>

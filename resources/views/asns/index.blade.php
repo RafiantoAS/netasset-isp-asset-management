@@ -240,18 +240,17 @@
     data-asn-name="{{ $asn->name }}"
     data-asn-number="{{ $asn->asn }}"
 >
+    @csrf
+    @method('DELETE')
 
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button
-                                            type="submit"
-                                            class="action-btn action-delete"
-                                        >
-                                            Delete
-                                        </button>
-
-                                    </form>
+    <button
+        type="button"
+        class="action-btn action-delete"
+        data-delete-asn
+    >
+        Delete
+    </button>
+</form>
 
                                 </div>
 
@@ -296,787 +295,622 @@
     {{-- =====================================================
          ADD ASN MODAL
     ====================================================== --}}
+{{-- =========================================================
+   ADD ASN MODAL
+========================================================= --}}
 
-    <dialog id="addAsnModal" class="asn-modal">
+{{-- =====================================================
+     ADD ASN MODAL
+====================================================== --}}
 
-        <div class="modal-card">
+<x-modals.form
+    id="addAsnModal"
+    eyebrow="NETWORK RESOURCE"
+    title="Add ASN"
+    description="Create a new Autonomous System Number configuration."
+    formId="asnForm"
+    formAction="{{ route('asns.store') }}"
+    submitText="Add ASN"
+>
 
-            <div class="modal-header">
+    <input
+        type="hidden"
+        name="_asn_form"
+        value="add"
+    >
 
-                <div>
-                    <h2>Add ASN</h2>
+    {{-- =================================================
+         CORE INFORMATION
+    ================================================== --}}
 
-                    <p>
-                        Create a new Autonomous System Number configuration.
-                    </p>
-                </div>
+    <div class="form-section">
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="addAsnModal"
+        <div class="form-section-title">
+            CORE INFORMATION
+        </div>
+
+        <div class="form-grid">
+
+            {{-- ASN --}}
+            <div class="form-group">
+
+                <label for="add_asn">
+                    ASN
+                </label>
+
+                <input
+                    type="number"
+                    id="add_asn"
+                    name="asn"
+                    value="{{ old('asn') }}"
+                    placeholder="17974"
+                    min="1"
+                    max="4294967295"
+                    required
                 >
-                    ×
-                </button>
+
+                @error('asn')
+                    <div class="form-error">
+                        {{ $message }}
+                    </div>
+                @enderror
 
             </div>
 
 
-            <form
-                action="{{ route('asns.store') }}"
-                method="POST"
-                class="asn-form"
-            >
+            {{-- NAME --}}
+            <div class="form-group">
 
-                @csrf
+                <label for="add_name">
+                    Name
+                </label>
 
                 <input
-                    type="hidden"
-                    name="_asn_form"
-                    value="add"
+                    type="text"
+                    id="add_name"
+                    name="name"
+                    value="{{ old('name') }}"
+                    placeholder="ISP Primary ASN"
+                    required
                 >
 
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        CORE INFORMATION
+                @error('name')
+                    <div class="form-error">
+                        {{ $message }}
                     </div>
+                @enderror
+
+            </div>
 
 
-                    <div class="form-grid">
+            {{-- STATUS --}}
+            <div class="form-group">
 
-                        <div class="form-group">
+                <label for="add_status">
+                    Status
+                </label>
 
-                            <label for="add_asn">
-                                ASN
-                            </label>
+                <select
+                    id="add_status"
+                    name="status"
+                    required
+                >
+                    <option value="active">
+                        Active
+                    </option>
 
-                            <input
-                                type="number"
-                                id="add_asn"
-                                name="asn"
-                                value="{{ old('asn') }}"
-                                placeholder="17974"
-                                min="1"
-                                max="4294967295"
-                                required
-                            >
+                    <option value="inactive">
+                        Inactive
+                    </option>
+                </select>
 
-                            @if(old('_asn_form') === 'add')
-                                @error('asn')
-                                    <div class="form-error">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-                            @endif
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="add_name">
-                                Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="add_name"
-                                name="name"
-                                value="{{ old('name') }}"
-                                placeholder="ISP Primary ASN"
-                                required
-                            >
-
-                            @if(old('_asn_form') === 'add')
-                                @error('name')
-                                    <div class="form-error">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-                            @endif
-
-                        </div>
-
+                @error('status')
+                    <div class="form-error">
+                        {{ $message }}
                     </div>
+                @enderror
 
-
-                    <div class="form-group">
-
-                        <label for="add_status">
-                            Status
-                        </label>
-
-                        <select
-                            id="add_status"
-                            name="status"
-                            required
-                        >
-
-                            <option
-                                value="active"
-                                {{ old('status', 'active') === 'active' ? 'selected' : '' }}
-                            >
-                                Active
-                            </option>
-
-                            <option
-                                value="inactive"
-                                {{ old('status') === 'inactive' ? 'selected' : '' }}
-                            >
-                                Inactive
-                            </option>
-
-                        </select>
-
-                        @if(old('_asn_form') === 'add')
-                            @error('status')
-                                <div class="form-error">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        @endif
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        ORGANIZATION INFORMATION
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="add_organization">
-                            Organization
-                        </label>
-
-                        <input
-                            type="text"
-                            id="add_organization"
-                            name="organization"
-                            value="{{ old('organization') }}"
-                            placeholder="PT Example Network"
-                        >
-
-                        @if(old('_asn_form') === 'add')
-                            @error('organization')
-                                <div class="form-error">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        @endif
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        DESCRIPTION
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="add_description">
-                            Description
-                        </label>
-
-                        <textarea
-                            id="add_description"
-                            name="description"
-                            rows="4"
-                            placeholder="Describe this ASN..."
-                        >{{ old('description') }}</textarea>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        NOTES
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="add_notes">
-                            Notes
-                        </label>
-
-                        <textarea
-                            id="add_notes"
-                            name="notes"
-                            rows="4"
-                            placeholder="Additional notes..."
-                        >{{ old('notes') }}</textarea>
-
-                    </div>
-
-                </div>
-
-
-                <div class="modal-footer">
-
-                    <button
-                        type="button"
-                        class="action-btn"
-                        data-close-modal="addAsnModal"
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="primary-btn"
-                    >
-                        Create ASN
-                    </button>
-
-                </div>
-
-            </form>
+            </div>
 
         </div>
 
-    </dialog>
+    </div>
+
+
+    {{-- =================================================
+         ORGANIZATION INFORMATION
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            ORGANIZATION INFORMATION
+        </div>
+
+        <div class="form-group">
+
+            <label for="add_organization">
+                Organization
+            </label>
+
+            <input
+                type="text"
+                id="add_organization"
+                name="organization"
+                value="{{ old('organization') }}"
+                placeholder="PT Example Network"
+            >
+
+            @error('organization')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+
+    {{-- =================================================
+         DESCRIPTION
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            DESCRIPTION
+        </div>
+
+        <div class="form-group">
+
+            <label for="add_description">
+                Description
+            </label>
+
+            <textarea
+                id="add_description"
+                name="description"
+                rows="4"
+                placeholder="Describe this ASN..."
+            >{{ old('description') }}</textarea>
+
+            @error('description')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+
+    {{-- =================================================
+         NOTES
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            NOTES
+        </div>
+
+        <div class="form-group">
+
+            <label for="add_notes">
+                Notes
+            </label>
+
+            <textarea
+                id="add_notes"
+                name="notes"
+                rows="4"
+                placeholder="Additional notes..."
+            >{{ old('notes') }}</textarea>
+
+            @error('notes')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+</x-modals.form>
+    
 
 
     {{-- =====================================================
          VIEW ASN MODAL
     ====================================================== --}}
+{{-- =========================================================
+     VIEW ASN — MASTER VIEW
+========================================================= --}}
 
-    <dialog id="viewAsnModal" class="asn-modal">
+<x-modals.view
+    id="viewAsnModal"
+    eyebrow="NETWORK RESOURCE"
+    title="ASN Details"
+    description="Autonomous System Number configuration details."
+>
 
-        <div class="modal-card">
+    <section class="netasset-view-modal__section">
 
-            <div class="modal-header">
+        <h3 class="netasset-view-modal__section-title">
+            Core Information
+        </h3>
 
-                <div>
-                    <h2>ASN Details</h2>
+        <div class="netasset-view-modal__section-grid">
 
-                    <p>
-                        Autonomous System Number configuration details.
-                    </p>
-                </div>
+            <div class="netasset-view-modal__item">
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="viewAsnModal"
+                <span class="netasset-view-modal__item-label">
+                    ASN
+                </span>
+
+                <strong
+                    id="viewAsnNumber"
+                    class="netasset-view-modal__item-value"
                 >
-                    ×
-                </button>
+                    —
+                </strong>
 
             </div>
 
 
-            <div class="view-content">
+            <div class="netasset-view-modal__item">
 
-                <div class="detail-section">
+                <span class="netasset-view-modal__item-label">
+                    Name
+                </span>
 
-                    <div class="detail-section-title">
-                        CORE INFORMATION
-                    </div>
-
-                    <div class="detail-grid">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                ASN
-                            </div>
-
-                            <div
-                                class="detail-value technical-value"
-                                id="viewAsnNumber"
-                            >
-                                -
-                            </div>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Name
-                            </div>
-
-                            <div
-                                class="detail-value"
-                                id="viewAsnName"
-                            >
-                                -
-                            </div>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Status
-                            </div>
-
-                            <div
-                                class="detail-value"
-                                id="viewAsnStatus"
-                            >
-                                -
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="detail-section">
-
-                    <div class="detail-section-title">
-                        ORGANIZATION INFORMATION
-                    </div>
-
-                    <div class="detail-grid">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Organization
-                            </div>
-
-                            <div
-                                class="detail-value"
-                                id="viewAsnOrganization"
-                            >
-                                -
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="detail-section">
-
-                    <div class="detail-section-title">
-                        DESCRIPTION
-                    </div>
-
-                    <div
-                        class="detail-text"
-                        id="viewAsnDescription"
-                    >
-                        -
-                    </div>
-
-                </div>
-
-
-                <div class="detail-section">
-
-                    <div class="detail-section-title">
-                        NOTES
-                    </div>
-
-                    <div
-                        class="detail-text"
-                        id="viewAsnNotes"
-                    >
-                        -
-                    </div>
-
-                </div>
+                <strong
+                    id="viewAsnName"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
 
             </div>
 
 
-            <div class="modal-footer">
+            <div class="netasset-view-modal__item">
 
-                <button
-                    type="button"
-                    class="action-btn"
-                    data-close-modal="viewAsnModal"
-                >
-                    Close
-                </button>
+                <span class="netasset-view-modal__item-label">
+                    Status
+                </span>
 
-                <button
-                    type="button"
-                    class="primary-btn"
-                    id="viewAsnEditBtn"
+                <strong
+                    id="viewAsnStatus"
+                    class="netasset-view-modal__item-value"
                 >
-                    Edit ASN
-                </button>
+                    —
+                </strong>
 
             </div>
 
         </div>
 
-    </dialog>
+    </section>
+
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Organization Information
+        </h3>
+
+        <div class="netasset-view-modal__section-grid">
+
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    Organization
+                </span>
+
+                <strong
+                    id="viewAsnOrganization"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Description
+        </h3>
+
+        <p
+            id="viewAsnDescription"
+            class="netasset-view-modal__item-value"
+        >
+            —
+        </p>
+
+    </section>
+
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            Notes
+        </h3>
+
+        <p
+            id="viewAsnNotes"
+            class="netasset-view-modal__item-value"
+        >
+            —
+        </p>
+
+    </section>
+
+</x-modals.view>
+    
 
 
     {{-- =====================================================
          EDIT ASN MODAL
     ====================================================== --}}
+{{-- =====================================================
+     EDIT ASN MODAL
+====================================================== --}}
 
-    <dialog id="editAsnModal" class="asn-modal">
+<x-modals.form
+    id="editAsnModal"
+    eyebrow="NETWORK RESOURCE"
+    title="Edit ASN"
+    description="Update Autonomous System Number configuration."
+    formId="editAsnForm"
+    submitText="Update ASN"
+>
 
-        <div class="modal-card">
+    @method('PUT')
 
-            <div class="modal-header">
+    <input
+        type="hidden"
+        name="_asn_form"
+        value="edit"
+    >
 
-                <div>
-                    <h2>Edit ASN</h2>
+    <input
+        type="hidden"
+        name="_asn_id"
+        id="edit_asn_id"
+        value="{{ old('_asn_id') }}"
+    >
 
-                    <p>
-                        Update Autonomous System Number configuration.
-                    </p>
-                </div>
 
-                <button
-                    type="button"
-                    class="modal-close"
-                    data-close-modal="editAsnModal"
+    {{-- =================================================
+         CORE INFORMATION
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            CORE INFORMATION
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="edit_asn">
+                    ASN
+                </label>
+
+                <input
+                    type="number"
+                    id="edit_asn"
+                    name="asn"
+                    value="{{ old('asn') }}"
+                    min="1"
+                    max="4294967295"
+                    required
                 >
-                    ×
-                </button>
+
+                @error('asn')
+                    <div class="form-error">
+                        {{ $message }}
+                    </div>
+                @enderror
 
             </div>
 
 
-            <form
-                id="editAsnForm"
-                method="POST"
-                class="asn-form"
-            >
+            <div class="form-group">
 
-                @csrf
-                @method('PUT')
+                <label for="edit_name">
+                    Name
+                </label>
 
                 <input
-                    type="hidden"
-                    name="_asn_form"
-                    value="edit"
+                    type="text"
+                    id="edit_name"
+                    name="name"
+                    value="{{ old('name') }}"
+                    required
                 >
 
-                <input
-                    type="hidden"
-                    name="_asn_id"
-                    id="edit_asn_id"
-                    value="{{ old('_asn_id') }}"
+                @error('name')
+                    <div class="form-error">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="edit_status">
+                    Status
+                </label>
+
+                <select
+                    id="edit_status"
+                    name="status"
+                    required
                 >
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        CORE INFORMATION
-                    </div>
-
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-
-                            <label for="edit_asn">
-                                ASN
-                            </label>
-
-                            <input
-                                type="number"
-                                id="edit_asn"
-                                name="asn"
-                                value="{{ old('asn') }}"
-                                min="1"
-                                max="4294967295"
-                                required
-                            >
-
-                            @if(old('_asn_form') === 'edit')
-                                @error('asn')
-                                    <div class="form-error">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-                            @endif
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="edit_name">
-                                Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="edit_name"
-                                name="name"
-                                value="{{ old('name') }}"
-                                required
-                            >
-
-                            @if(old('_asn_form') === 'edit')
-                                @error('name')
-                                    <div class="form-error">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-                            @endif
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_status">
-                            Status
-                        </label>
-
-                        <select
-                            id="edit_status"
-                            name="status"
-                            required
-                        >
-
-                            <option
-                                value="active"
-                                {{ old('status') === 'active' ? 'selected' : '' }}
-                            >
-                                Active
-                            </option>
-
-                            <option
-                                value="inactive"
-                                {{ old('status') === 'inactive' ? 'selected' : '' }}
-                            >
-                                Inactive
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        ORGANIZATION INFORMATION
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="edit_organization">
-                            Organization
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_organization"
-                            name="organization"
-                            value="{{ old('organization') }}"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        DESCRIPTION
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="edit_description">
-                            Description
-                        </label>
-
-                        <textarea
-                            id="edit_description"
-                            name="description"
-                            rows="4"
-                        >{{ old('description') }}</textarea>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-section">
-
-                    <div class="form-section-title">
-                        NOTES
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="edit_notes">
-                            Notes
-                        </label>
-
-                        <textarea
-                            id="edit_notes"
-                            name="notes"
-                            rows="4"
-                        >{{ old('notes') }}</textarea>
-
-                    </div>
-
-                </div>
-
-
-                <div class="modal-footer">
-
-                    <button
-                        type="button"
-                        class="action-btn"
-                        data-close-modal="editAsnModal"
+                    <option
+                        value="active"
+                        {{ old('status') === 'active' ? 'selected' : '' }}
                     >
-                        Cancel
-                    </button>
+                        Active
+                    </option>
 
-                    <button
-                        type="submit"
-                        class="primary-btn"
+                    <option
+                        value="inactive"
+                        {{ old('status') === 'inactive' ? 'selected' : '' }}
                     >
-                        Update ASN
-                    </button>
+                        Inactive
+                    </option>
+                </select>
 
-                </div>
+                @error('status')
+                    <div class="form-error">
+                        {{ $message }}
+                    </div>
+                @enderror
 
-            </form>
+            </div>
 
         </div>
 
-    </dialog>
+    </div>
 
-</div>
+
+    {{-- =================================================
+         ORGANIZATION INFORMATION
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            ORGANIZATION INFORMATION
+        </div>
+
+        <div class="form-group">
+
+            <label for="edit_organization">
+                Organization
+            </label>
+
+            <input
+                type="text"
+                id="edit_organization"
+                name="organization"
+                value="{{ old('organization') }}"
+            >
+
+            @error('organization')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+
+    {{-- =================================================
+         DESCRIPTION
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            DESCRIPTION
+        </div>
+
+        <div class="form-group">
+
+            <label for="edit_description">
+                Description
+            </label>
+
+            <textarea
+                id="edit_description"
+                name="description"
+                rows="4"
+            >{{ old('description') }}</textarea>
+
+            @error('description')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+
+    {{-- =================================================
+         NOTES
+    ================================================== --}}
+
+    <div class="form-section">
+
+        <div class="form-section-title">
+            NOTES
+        </div>
+
+        <div class="form-group">
+
+            <label for="edit_notes">
+                Notes
+            </label>
+
+            <textarea
+                id="edit_notes"
+                name="notes"
+                rows="4"
+            >{{ old('notes') }}</textarea>
+
+            @error('notes')
+                <div class="form-error">
+                    {{ $message }}
+                </div>
+            @enderror
+
+        </div>
+
+    </div>
+
+</x-modals.form>
+   
 
     {{-- =====================================================
          DELETE ASN MODAL
     ====================================================== --}}
+{{-- =========================================================
+     DELETE ASN — MASTER DELETE
+========================================================= --}}
 
-    <dialog id="deleteAsnModal" class="asn-delete-modal">
-
-        <div class="delete-asn-card">
-
-            {{-- HEADER --}}
-            <div class="delete-asn-header">
-
-                <div>
-                    <h2>Delete ASN</h2>
-
-                    <p>
-                        Confirm that you want to delete this ASN.
-                    </p>
-                </div>
-
-                <button
-                    type="button"
-                    class="delete-asn-close"
-                    data-close-modal="deleteAsnModal"
-                >
-                    ×
-                </button>
-
-            </div>
-
-
-            {{-- BODY --}}
-            <div class="delete-asn-body">
-
-                <div class="delete-confirmation-box">
-
-                    <div class="delete-confirmation-title">
-                        DELETE CONFIRMATION
-                    </div>
-
-                    <p class="delete-confirmation-text">
-                        You are about to permanently delete:
-                    </p>
-
-                    <div
-                        class="delete-asn-resource"
-                        id="deleteAsnResourceName"
-                    >
-                        -
-                    </div>
-
-                    <p class="delete-confirmation-warning">
-                        This action cannot be undone. Please make sure this
-                        ASN is no longer required before continuing.
-                    </p>
-
-                </div>
-
-
-                <div class="delete-asn-warning">
-
-                    <strong>Warning:</strong>
-
-                    Deleting this ASN may affect related network resources,
-                    interfaces, and assignments.
-
-                </div>
-
-            </div>
-
-
-            {{-- FOOTER --}}
-            <div class="delete-asn-footer">
-
-                <button
-                    type="button"
-                    class="delete-asn-cancel"
-                    data-close-modal="deleteAsnModal"
-                >
-                    Cancel
-                </button>
-
-                <form
-                    id="deleteAsnForm"
-                    method="POST"
-                    class="delete-asn-confirm-form"
-                >
-
-                    @csrf
-                    @method('DELETE')
-
-                    <button
-                        type="submit"
-                        class="delete-asn-confirm-btn"
-                    >
-                        Delete ASN
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </dialog>
+<x-modals.delete
+    id="deleteAsnModal"
+    title="Delete ASN"
+    description="This action cannot be undone."
+    target="ASN"
+    targetLabel="ASN"
+    confirmText="Delete ASN"
+    formId="deleteAsnForm"
+    formMethod="DELETE"
+/>
+    
 
 @endsection
 

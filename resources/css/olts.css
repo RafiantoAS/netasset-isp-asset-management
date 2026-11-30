@@ -1,14 +1,13 @@
-/* =========================================================
-   NETASSET — OLT PAGE
-   FINAL CLEAN VERSION
-   Visual reference:
-   - Equipment page
-   - VMS master
-   ========================================================= */
+@import "./modal-template.css";
 
-/* =========================================================
+/* ============================================================
+   NETASSET — OLT PAGE
+   FULL CLEAN VERSION
+   ============================================================ */
+
+/* ============================================================
    PAGE
-   ========================================================= */
+   ============================================================ */
 
 .olts-page {
     width: 100%;
@@ -16,9 +15,9 @@
     box-sizing: border-box;
 }
 
-/* =========================================================
+/* ============================================================
    PAGE HEADER
-   ========================================================= */
+   ============================================================ */
 
 .olts-page .page-header {
     display: flex;
@@ -56,135 +55,58 @@
     line-height: 1.5;
 }
 
-/* =========================================================
-   HEADER ACTION
-   + Add OLT
-   ========================================================= */
+/* ============================================================
+   ADD OLT BUTTON
+   ============================================================ */
 
-.olts-page .topbar-action-primary {
+.olts-page .topbar-action-primary,
+#openAddOltModal {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
+    width: 158px;
     min-width: 158px;
     height: 48px;
     padding: 0 20px;
-
+    box-sizing: border-box;
     border: 0;
     border-radius: 10px;
-
     background: #12b8b4;
     color: #ffffff;
-
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
-
     cursor: pointer;
-
     transition:
         background-color 0.15s ease,
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
 }
 
-.olts-page .topbar-action-primary:hover {
+.olts-page .topbar-action-primary:hover,
+#openAddOltModal:hover {
     background: #0fa5a2;
     box-shadow: 0 4px 12px rgba(18, 184, 180, 0.18);
 }
 
-.olts-page .topbar-action-primary:active {
+.olts-page .topbar-action-primary:active,
+#openAddOltModal:active {
     transform: translateY(1px);
 }
 
-/* =========================================================
-   GENERIC BUTTONS
-   ========================================================= */
-
-.olts-page .primary-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 120px;
-    height: 44px;
-    padding: 0 20px;
-
-    border: 0;
-    border-radius: 8px;
-
-    background: #11b8b4;
-    color: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        transform 0.15s ease;
-}
-
-.olts-page .primary-btn:hover {
-    background: #0fa5a2;
-}
-
-.olts-page .primary-btn:active {
-    transform: translateY(1px);
-}
-
-.olts-page .secondary-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 92px;
-    height: 44px;
-    padding: 0 18px;
-
-    border: 1px solid #cfdae7;
-    border-radius: 8px;
-
-    background: #ffffff;
-    color: #24415f;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
-}
-
-.olts-page .secondary-btn:hover {
-    border-color: #b9c8d8;
-    background: #f7f9fc;
-}
-
-/* =========================================================
-   MAIN CARD — SEARCH / FILTER
-   ========================================================= */
+/* ============================================================
+   SEARCH / FILTER
+   ============================================================ */
 
 .olts-page > .table-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 250px;
     gap: 16px;
-
     width: 100%;
     padding: 20px 22px;
-
     box-sizing: border-box;
-
     border: 1px solid #d5e0eb;
-    border-bottom: 0;
     border-radius: 10px 10px 0 0;
-
     background: #ffffff;
 }
 
@@ -197,22 +119,15 @@
     width: 100%;
     min-width: 0;
     height: 48px;
-
     padding: 0 16px 0 42px;
-
     box-sizing: border-box;
-
     border: 1px solid #cfdae7;
     border-radius: 9px;
-
     outline: none;
-
     background: #ffffff;
     color: #173452;
-
     font-family: inherit;
     font-size: 14px;
-
     transition:
         border-color 0.15s ease,
         box-shadow 0.15s ease;
@@ -234,22 +149,15 @@
 .olts-page .table-toolbar .filter-group select {
     width: 100%;
     height: 48px;
-
     padding: 0 14px;
-
     box-sizing: border-box;
-
     border: 1px solid #cfdae7;
     border-radius: 9px;
-
     outline: none;
-
     background: #ffffff;
     color: #173452;
-
     font-family: inherit;
     font-size: 14px;
-
     cursor: pointer;
 }
 
@@ -258,45 +166,32 @@
     box-shadow: 0 0 0 3px rgba(17, 184, 180, 0.08);
 }
 
-/* =========================================================
+/* ============================================================
    SUMMARY CARDS
-   ========================================================= */
+   ============================================================ */
 
 .olts-page > .olts-summary {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-
     width: 100%;
-
     box-sizing: border-box;
-
     border: 1px solid #d5e0eb;
     border-top: 0;
-    border-radius: 0;
-
     overflow: hidden;
-
     background: #ffffff;
 }
 
 .olts-page .olts-stat {
     position: relative;
-
     min-width: 0;
     height: 110px;
     padding: 24px 26px;
-
     box-sizing: border-box;
-
     border: 0;
     border-right: 1px solid #d5e0eb;
-
     background: #ffffff;
-
     text-align: left;
-
     cursor: pointer;
-
     transition: background-color 0.15s ease;
 }
 
@@ -314,217 +209,124 @@
 
 .olts-page .olts-stat .stat-label {
     display: block;
-
     margin-bottom: 12px;
-
     color: #607a99;
-
     font-size: 12px;
     line-height: 1.3;
     font-weight: 700;
-
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 
 .olts-page .olts-stat .stat-value {
     display: block;
-
     color: #0b2340;
-
     font-size: 31px;
     line-height: 1;
     font-weight: 700;
 }
 
-/* =========================================================
+/* ============================================================
    TABLE CARD
-   ========================================================= */
+   ============================================================ */
 
 .olts-page > .table-card {
     width: 100%;
-
     box-sizing: border-box;
-
     overflow: hidden;
-
     border: 1px solid #d5e0eb;
     border-top: 0;
     border-radius: 0 0 10px 10px;
-
     background: #ffffff;
 }
 
 .olts-page .table-wrapper {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: auto;
 }
 
 .olts-page .table-wrapper table {
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
+    min-width: 1180px;
     table-layout: fixed;
     border-collapse: collapse;
-
-    box-sizing: border-box;
 }
-
-/* =========================================================
-   TABLE HEADER
-   ========================================================= */
 
 .olts-page .table-wrapper th {
     height: 56px;
-    padding: 0 22px;
-
+    padding: 0 18px;
     box-sizing: border-box;
-
     border-bottom: 1px solid #d5e0eb;
-
     background: #f7f9fc;
     color: #607895;
-
     font-size: 12px;
     line-height: 1;
     font-weight: 700;
-
     letter-spacing: 0.9px;
-
     text-align: center;
     text-transform: uppercase;
-
     white-space: nowrap;
 }
 
-/* =========================================================
-   TABLE BODY
-   ========================================================= */
-
 .olts-page .table-wrapper td {
     height: 92px;
-    padding: 16px 22px;
-
+    padding: 16px 18px;
     box-sizing: border-box;
-
     border-bottom: 1px solid #e0e7ef;
-
     color: #193753;
-
     font-size: 14px;
-
     text-align: center;
     vertical-align: middle;
-}
-
-.olts-page .table-wrapper tbody tr:last-child td {
-    border-bottom: 1px solid #e0e7ef;
 }
 
 .olts-page .table-wrapper tbody tr:hover {
     background: #fafcfe;
 }
 
-/* =========================================================
-   OLT COLUMN WIDTHS
-   ========================================================= */
-
-.olts-page .table-wrapper th:nth-child(1),
-.olts-page .table-wrapper td:nth-child(1) {
-    width: 8%;
+.olts-page .table-wrapper th:last-child,
+.olts-page .table-wrapper td:last-child {
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
 }
 
-.olts-page .table-wrapper th:nth-child(2),
-.olts-page .table-wrapper td:nth-child(2) {
-    width: 8%;
-}
-
-.olts-page .table-wrapper th:nth-child(3),
-.olts-page .table-wrapper td:nth-child(3) {
-    width: 8%;
-}
-
-.olts-page .table-wrapper th:nth-child(4),
-.olts-page .table-wrapper td:nth-child(4) {
-    width: 8%;
-}
-
-.olts-page .table-wrapper th:nth-child(5),
-.olts-page .table-wrapper td:nth-child(5) {
-    width: 7%;
-}
-
-.olts-page .table-wrapper th:nth-child(6),
-.olts-page .table-wrapper td:nth-child(6) {
-    width: 5%;
-}
-
-.olts-page .table-wrapper th:nth-child(7),
-.olts-page .table-wrapper td:nth-child(7) {
-    width: 6%;
-}
-
-.olts-page .table-wrapper th:nth-child(8),
-.olts-page .table-wrapper td:nth-child(8) {
-    width: 6%;
-}
-
-.olts-page .table-wrapper th:nth-child(9),
-.olts-page .table-wrapper td:nth-child(9) {
-    width: 6%;
-}
-
-.olts-page .table-wrapper th:nth-child(10),
-.olts-page .table-wrapper td:nth-child(10) {
-    width: 17%;
-}
-
-/* =========================================================
+/* ============================================================
    ASSET CELL
-   ========================================================= */
+   ============================================================ */
 
 .olts-page .asset-cell {
     display: flex;
     flex-direction: column;
     gap: 5px;
-
     min-width: 0;
     max-width: 100%;
+    text-align: left;
 }
 
 .olts-page .asset-cell strong {
     display: block;
-
     max-width: 100%;
-
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
     color: #102d4c;
-
     font-size: 14px;
     font-weight: 700;
 }
 
 .olts-page .asset-cell span {
     display: block;
-
     max-width: 100%;
-
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
     color: #7187a2;
-
     font-size: 12px;
 }
 
-/* =========================================================
-   MONOSPACE
-   ========================================================= */
+/* ============================================================
+   MONO
+   ============================================================ */
 
 .olts-page .mono {
     font-family: "IBM Plex Mono", monospace;
@@ -532,28 +334,22 @@
     color: #24415f;
 }
 
-/* =========================================================
+/* ============================================================
    STATUS BADGES
-   ========================================================= */
+   ============================================================ */
 
 .olts-page .status-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-width: 88px;
     height: 34px;
     padding: 0 14px;
-
     box-sizing: border-box;
-
     border-radius: 999px;
-
     font-size: 11px;
     font-weight: 700;
-
     letter-spacing: 0.6px;
-
     text-transform: uppercase;
     white-space: nowrap;
 }
@@ -582,9 +378,9 @@
     color: #a53d4a;
 }
 
-/* =========================================================
+/* ============================================================
    OPERATIONAL STATUS
-   ========================================================= */
+   ============================================================ */
 
 .olts-page .operational-up {
     color: #07948d;
@@ -601,116 +397,232 @@
     font-weight: 600;
 }
 
-/* =========================================================
-   ACTION COLUMN
-   ========================================================= */
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
 
-.olts-page .table-wrapper td:last-child {
-    overflow: visible;
-    white-space: nowrap;
-}
+/* ============================================================
+   ACTION BUTTONS — MATCH EQUIPMENT
+   ============================================================ */
+
+/* ============================================================
+   ACTION BUTTONS — MATCH SWITCH PAGE
+   ============================================================ */
 
 .olts-page .action-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-
-    gap: 8px;
-
-    flex-wrap: nowrap;
-    white-space: nowrap;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
 }
 
-/* =========================================================
-   ACTION BUTTONS
-   Visual target:
-   View   = blue/neutral
-   Edit   = teal
-   Delete = red
-   ========================================================= */
-
 .olts-page .olt-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-flex !important;
+    flex: 0 0 76px !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    flex: 0 0 76px;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
 
-    width: 76px;
-    min-width: 76px;
+    height: 44px !important;
+    min-height: 44px !important;
 
-    height: 44px;
-    min-height: 44px;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
 
-    padding: 0 14px;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
 
-    box-sizing: border-box;
-
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    box-shadow: none !important;
 
     transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease,
-        transform 0.15s ease;
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
 }
 
 /* VIEW */
-
-.olts-page .olt-action:not(.danger) {
-    border: 1px solid #cbdbea;
-    color: #173d62;
-    background: #ffffff;
+.olts-page .olt-action[data-action="view"] {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
 }
 
-/*
-   If the HTML uses a specific edit class,
-   this rule gives Edit the teal treatment.
-*/
-
-.olts-page .olt-action.edit {
-    border-color: #9edfdc;
-    background: #f7ffff;
-    color: #087f7b;
+.olts-page .olt-action[data-action="view"]:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
 }
 
-.olts-page .olt-action:not(.danger):hover {
-    border-color: #8ddbd5;
-    background: #e9faf8;
-    color: #087f7b;
+/* EDIT */
+.olts-page .olt-action[data-action="edit"] {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.olts-page .olt-action[data-action="edit"]:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
 }
 
 /* DELETE */
-
-.olts-page .olt-action.danger {
-    border: 1px solid #e8baba;
-    background: #fff7f7;
-    color: #b33a3a;
+.olts-page .olt-action[data-action="delete"] {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
 }
 
-.olts-page .olt-action.danger:hover {
-    border-color: #d99a9a;
-    background: #ffeded;
-    color: #a52f2f;
+.olts-page .olt-action[data-action="delete"]:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
 }
 
 .olts-page .olt-action:active {
-    transform: translateY(1px);
+    transform: translateY(0) !important;
+    box-shadow: none !important;
 }
 
-/* =========================================================
-   EMPTY STATE
-   ========================================================= */
+/* ============================================================
+   ACTION BUTTONS — MATCH SWITCH PAGE
+   ============================================================ */
+
+.olts-page .table-wrapper td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.olts-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.olts-page .olt-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.olts-page .olt-action[data-action="view"] {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.olts-page .olt-action[data-action="view"]:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* EDIT */
+.olts-page .olt-action[data-action="edit"] {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.olts-page .olt-action[data-action="edit"]:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* DELETE */
+.olts-page .olt-action[data-action="delete"] {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.olts-page .olt-action[data-action="delete"]:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+.olts-page .olt-action:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   TABLE FOOTER / EMPTY STATE
+   ============================================================ */
 
 .olts-page .empty-row td {
     height: 260px;
@@ -721,9 +633,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     color: #7187a2;
 }
 
@@ -736,511 +646,395 @@
     font-size: 13px;
 }
 
-/* =========================================================
-   TABLE FOOTER
-   ========================================================= */
-
 .olts-page .table-footer {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
     min-height: 62px;
     height: 62px;
-
     padding: 0 22px;
-
     box-sizing: border-box;
-
     border-top: 1px solid #d5e0eb;
-
     color: #7187a2;
-
     font-size: 13px;
 }
 
-/* =========================================================
-   MODAL
-   Note:
-   dialog may sit outside .olts-page,
-   so modal selectors intentionally remain global.
-   ========================================================= */
+/* ============================================================
+   OLD FORM CONTENT
+   Used inside master CREATE / EDIT modal
+   ============================================================ */
 
-.asset-modal {
-    width: min(1000px, calc(100vw - 40px));
-    max-width: 1000px;
-
-    max-height: 90vh;
-
-    margin: auto;
-    padding: 0;
-
-    border: 0;
-    border-radius: 14px;
-
-    overflow: hidden;
-
-    background: #ffffff;
-
-    box-shadow: 0 25px 70px rgba(10, 35, 60, 0.25);
-}
-
-.asset-modal::backdrop {
-    background: rgba(9, 25, 43, 0.58);
-}
-
-/* =========================================================
-   MODAL HEADER
-   ========================================================= */
-
-.modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    padding: 28px 34px;
-
-    border-bottom: 1px solid #dce5ee;
-
-    background: #ffffff;
-}
-
-.modal-header h2 {
-    margin: 0;
-
-    color: #102d4c;
-
-    font-size: 26px;
-    line-height: 1.2;
-    font-weight: 700;
-}
-
-.modal-header p {
-    margin: 8px 0 0;
-
-    color: #7187a2;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   MODAL CLOSE
-   ========================================================= */
-
-.modal-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 auto;
-
-    width: 44px;
-    height: 44px;
-
-    padding: 0;
-
-    border: 1px solid #d4dfeb;
-    border-radius: 9px;
-
-    background: #ffffff;
-    color: #183754;
-
-    font-family: inherit;
-    font-size: 24px;
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        border-color 0.15s ease,
-        color 0.15s ease,
-        background-color 0.15s ease;
-}
-
-.modal-close:hover {
-    border-color: #11b8b4;
-    background: #f7ffff;
-    color: #0b9e9a;
-}
-
-/* =========================================================
-   MODAL BODY
-   ========================================================= */
-
-#oltForm,
-#editOltForm {
-    max-height: calc(90vh - 110px);
-
-    overflow-y: auto;
-
-    background: #ffffff;
-}
-
-/* =========================================================
-   FORM SECTION
-   ========================================================= */
-
-.form-section {
-    padding: 28px 34px;
-
+.netasset-form-modal__grid > .form-section {
+    grid-column: 1 / -1;
+    padding: 26px 0 28px;
     border-bottom: 1px solid #e1e8ef;
 }
 
-.form-section:last-of-type {
+.netasset-form-modal__grid > .form-section:first-child {
+    padding-top: 0;
+}
+
+.netasset-form-modal__grid > .form-section:last-child {
+    padding-bottom: 0;
     border-bottom: 0;
 }
 
-.form-section-title {
-    margin: 0 0 22px;
-
+.netasset-form-modal__grid .form-section-title {
+    margin: 0 0 20px;
     color: #537292;
-
-    font-size: 13px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
     line-height: 1.2;
     font-weight: 700;
-
     letter-spacing: 1.2px;
-
     text-transform: uppercase;
 }
 
-/* =========================================================
-   FORM GRID
-   ========================================================= */
-
-.form-grid {
+.netasset-form-modal__grid .form-grid {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    gap: 20px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
 }
 
-.form-field {
+.netasset-form-modal__grid .form-field {
     display: flex;
     flex-direction: column;
-
     min-width: 0;
-
-    gap: 8px;
+    gap: 7px;
 }
 
-.form-field.full-width {
+.netasset-form-modal__grid .form-field.full-width {
     grid-column: 1 / -1;
 }
 
-/* =========================================================
-   FORM LABEL
-   ========================================================= */
-
-.form-field label {
+.netasset-form-modal__grid .form-field label {
     color: #3e5d7d;
-
-    font-size: 13px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
     line-height: 1.2;
     font-weight: 600;
 }
 
-/* =========================================================
-   FORM INPUTS
-   ========================================================= */
-
-.form-field input,
-.form-field select,
-.form-field textarea {
+.netasset-form-modal__grid .form-field input,
+.netasset-form-modal__grid .form-field select,
+.netasset-form-modal__grid .form-field textarea {
     width: 100%;
-
     box-sizing: border-box;
-
-    border: 1px solid #cfdae7;
+    border: 1px solid #c8d7e6;
     border-radius: 8px;
-
     outline: none;
-
     background: #ffffff;
     color: #173452;
-
-    font-family: inherit;
-    font-size: 14px;
-
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
     transition:
         border-color 0.15s ease,
         box-shadow 0.15s ease;
 }
 
-.form-field input,
-.form-field select {
-    height: 48px;
-    padding: 0 14px;
+.netasset-form-modal__grid .form-field input,
+.netasset-form-modal__grid .form-field select {
+    min-height: 46px;
+    height: 46px;
+    padding: 10px 13px;
 }
 
-.form-field textarea {
-    min-height: 100px;
-
-    padding: 13px 14px;
-
+.netasset-form-modal__grid .form-field textarea {
+    min-height: 96px;
+    padding: 10px 13px;
     resize: vertical;
 }
 
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-    color: #9aafc6;
+.netasset-form-modal__grid .form-field input:focus,
+.netasset-form-modal__grid .form-field select:focus,
+.netasset-form-modal__grid .form-field textarea:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
 }
 
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-    border-color: #11b8b4;
-    box-shadow: 0 0 0 3px rgba(17, 184, 180, 0.1);
+/* ============================================================
+   ============================================================
+   OLT VIEW — MASTER VISUAL
+   THIS IS THE IMPORTANT PART
+   ============================================================
+   ============================================================ */
+
+/* Outer content must NOT be a 2-column grid */
+dialog.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
 }
 
-/* =========================================================
-   MODAL FOOTER
-   ========================================================= */
+/* Each section occupies full width */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .olt-view-section {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
 
-.modal-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+    padding: 0 0 26px !important;
+    margin: 0 0 26px !important;
 
-    gap: 12px;
-
-    padding: 18px 34px;
-
-    border-top: 1px solid #dce5ee;
-
-    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0 !important;
 }
 
-/* CANCEL */
-
-.modal-actions .secondary-btn {
-    min-width: 92px;
-    height: 44px;
-
-    padding: 0 18px;
-
-    border: 1px solid #cfdae7;
-    border-radius: 8px;
-
-    background: #ffffff;
-    color: #24415f;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
+/* Last section */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .olt-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
 }
 
-.modal-actions .secondary-btn:hover {
-    border-color: #b9c8d8;
-    background: #f7f9fc;
+/* Section heading */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-section-title {
+    display: block !important;
+
+    margin: 0 0 18px !important;
+
+    color: #476887 !important;
+
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
 }
 
-/* CREATE / UPDATE */
+/* ============================================================
+   VIEW — TWO COLUMN INFORMATION GRID
+   ============================================================ */
 
-.modal-actions .primary-btn {
-    min-width: 120px;
-    height: 44px;
+dialog.netasset-view-modal .netasset-view-modal__detail-grid .olt-view-grid {
+    display: grid !important;
 
-    padding: 0 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 
-    border: 0;
-    border-radius: 8px;
+    gap: 20px 36px !important;
 
-    background: #11b8b4;
-    color: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        transform 0.15s ease;
+    width: 100% !important;
 }
 
-.modal-actions .primary-btn:hover {
-    background: #0fa5a2;
+/* Individual item */
+dialog.netasset-view-modal .netasset-view-modal__detail-grid .olt-view-item {
+    display: block !important;
+
+    min-width: 0 !important;
 }
 
-.modal-actions .primary-btn:active {
-    transform: translateY(1px);
+/* Label */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-item
+    > span {
+    display: block !important;
+
+    margin: 0 0 6px !important;
+
+    color: #7187a0 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
 }
 
-/* =========================================================
-   MODAL SCROLLBAR
-   ========================================================= */
+/* Value */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-item
+    > strong {
+    display: block !important;
 
-#oltForm::-webkit-scrollbar,
-#editOltForm::-webkit-scrollbar,
-#viewOltContent::-webkit-scrollbar {
-    width: 10px;
+    min-width: 0 !important;
+    margin: 0 !important;
+
+    color: #102a43 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+
+    word-break: break-word !important;
 }
 
-#oltForm::-webkit-scrollbar-track,
-#editOltForm::-webkit-scrollbar-track,
-#viewOltContent::-webkit-scrollbar-track {
-    background: #f5f8fb;
+/* Technical / mono values */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-item
+    > strong.olt-view-mono {
+    color: #334155 !important;
+
+    font-family:
+        "IBM Plex Mono", "SFMono-Regular", Consolas, monospace !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
 }
 
-#oltForm::-webkit-scrollbar-thumb,
-#editOltForm::-webkit-scrollbar-thumb,
-#viewOltContent::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    background: #c7d3df;
+/* Lifecycle badge inside value */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-item
+    > strong
+    .status-badge {
+    margin-top: 0 !important;
 }
 
-#oltForm::-webkit-scrollbar-thumb:hover,
-#editOltForm::-webkit-scrollbar-thumb:hover,
-#viewOltContent::-webkit-scrollbar-thumb:hover {
-    background: #aebdcb;
+/* ============================================================
+   OPERATIONAL STATUS
+   ============================================================ */
+
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational {
+    display: block !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
 }
 
-/* =========================================================
-   VIEW OLT MODAL
-   ========================================================= */
-
-#viewOltContent {
-    max-height: calc(90vh - 180px);
-
-    overflow-y: auto;
-
-    background: #ffffff;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational--up {
+    color: #07866f !important;
 }
 
-.view-section {
-    padding: 28px 34px;
-
-    border-bottom: 1px solid #e1e8ef;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational--down {
+    color: #dc2626 !important;
 }
 
-.view-section:last-child {
-    border-bottom: 0;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational--degraded,
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational--maintenance {
+    color: #a16207 !important;
 }
 
-.view-section-title {
-    margin: 0 0 20px;
-
-    color: #537292;
-
-    font-size: 13px;
-    line-height: 1.2;
-    font-weight: 700;
-
-    letter-spacing: 1.2px;
-
-    text-transform: uppercase;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-operational--unknown {
+    color: #64748b !important;
 }
 
-/* =========================================================
-   VIEW GRID
-   ========================================================= */
+/* ============================================================
+   DESCRIPTION / NOTES
+   ============================================================ */
 
-.view-grid {
-    display: grid;
+dialog.netasset-view-modal .netasset-view-modal__detail-grid .olt-view-text {
+    display: grid !important;
 
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 
-    gap: 18px 24px;
+    gap: 24px !important;
 }
 
-.view-field {
-    min-width: 0;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-text
+    > div {
+    display: block !important;
+
+    min-width: 0 !important;
 }
 
-.view-field.full-width {
-    grid-column: 1 / -1;
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .olt-view-text
+    > div
+    > span {
+    display: block !important;
+
+    margin: 0 0 6px !important;
+
+    color: #7187a0 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
 }
 
-.view-field-label {
-    margin-bottom: 6px;
+dialog.netasset-view-modal .netasset-view-modal__detail-grid .olt-view-text p {
+    display: block !important;
 
-    color: #7187a2;
+    margin: 0 !important;
+    min-height: 50px !important;
 
-    font-size: 11px;
-    font-weight: 700;
+    padding: 12px 14px !important;
 
-    letter-spacing: 0.8px;
+    box-sizing: border-box !important;
 
-    text-transform: uppercase;
+    border: 1px solid #d9e3ee !important;
+    border-radius: 8px !important;
+
+    background: #f8fafc !important;
+
+    color: #334e68 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
 }
 
-.view-field-value {
-    min-height: 20px;
+/* ============================================================
+   MASTER MODAL SAFETY
+   Shell dimensions remain in modal-template.css
+   ============================================================ */
 
-    color: #173452;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    line-height: 1.5;
-
-    word-break: break-word;
+dialog.netasset-form-modal,
+dialog.netasset-view-modal,
+dialog.netasset-delete-modal {
+    padding: 0 !important;
 }
 
-.view-field-value.mono {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
+dialog.netasset-form-modal > .netasset-form-modal__content,
+dialog.netasset-view-modal > .netasset-view-modal__content,
+dialog.netasset-delete-modal > .netasset-delete-modal__content {
+    box-sizing: border-box;
 }
 
-.view-field-value .status-badge {
-    margin-top: 1px;
+/* ============================================================
+   DELETE
+   ============================================================ */
+
+.netasset-delete-modal__target {
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 }
 
-/* =========================================================
-   VIEW LOADING / EMPTY
-   ========================================================= */
-
-.view-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 240px;
-
-    color: #7187a2;
-
-    font-size: 14px;
-}
-
-.view-empty {
-    color: #7187a2;
-}
-
-/* =========================================================
-   RESPONSIVE — 1100
-   ========================================================= */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 
 @media (max-width: 1100px) {
     .olts-page .table-wrapper {
         overflow-x: auto;
     }
-
-    .olts-page .table-wrapper table {
-        min-width: 1180px;
-        table-layout: fixed;
-    }
 }
-
-/* =========================================================
-   RESPONSIVE — 900
-   ========================================================= */
 
 @media (max-width: 900px) {
     .olts-page > .table-toolbar {
@@ -1251,82 +1045,64 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .olts-page .form-grid,
-    .olts-page .view-grid {
+    .netasset-form-modal__grid .form-grid {
         grid-template-columns: 1fr;
     }
 
-    .olts-page .form-field.full-width,
-    .olts-page .view-field.full-width {
+    .netasset-form-modal__grid .form-field.full-width {
         grid-column: auto;
     }
-}
 
-/* =========================================================
-   RESPONSIVE — 700
-   ========================================================= */
-
-@media (max-width: 700px) {
-    .olts-page {
-        padding: 28px 20px 36px;
+    dialog.netasset-view-modal
+        .netasset-view-modal__detail-grid
+        .olt-view-grid {
+        grid-template-columns: 1fr !important;
     }
 
-    .olts-page .page-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 18px;
-    }
-
-    .olts-page .topbar-action-primary {
-        width: 100%;
-    }
-
-    .olts-page h1 {
-        font-size: 32px;
-    }
-
-    .asset-modal {
-        width: calc(100vw - 20px);
-        max-width: calc(100vw - 20px);
-
-        max-height: 94vh;
-
-        border-radius: 12px;
-    }
-
-    .modal-header,
-    .form-section,
-    .modal-actions,
-    .view-section {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .modal-actions {
-        flex-wrap: wrap;
+    dialog.netasset-view-modal
+        .netasset-view-modal__detail-grid
+        .olt-view-text {
+        grid-template-columns: 1fr !important;
     }
 }
 
-/* =========================================================
-   RESPONSIVE — 600
-   ========================================================= */
-
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     .olts-page {
-        padding: 24px 16px 32px;
+        padding: 24px 18px 32px;
     }
 
-    .olts-page h1 {
-        font-size: 30px;
+    .olts-page > .olts-summary {
+        grid-template-columns: 1fr 1fr;
     }
 
+    .olts-page .olts-stat {
+        height: 96px;
+        padding: 20px;
+    }
+
+    .olts-page .olts-stat .stat-value {
+        font-size: 26px;
+    }
+
+    dialog.netasset-view-modal
+        .netasset-view-modal__detail-grid
+        .olt-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    dialog.netasset-view-modal
+        .netasset-view-modal__detail-grid
+        .olt-view-text {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 520px) {
     .olts-page > .olts-summary {
         grid-template-columns: 1fr;
     }
 
     .olts-page .olts-stat {
-        height: 100px;
-
         border-right: 0;
         border-bottom: 1px solid #d5e0eb;
     }
@@ -1334,729 +1110,3259 @@
     .olts-page .olts-stat:last-child {
         border-bottom: 0;
     }
+}
 
-    .modal-header {
-        padding-top: 22px;
-        padding-bottom: 22px;
-    }
+/* ============================================================
+   OLT TABLE — FIT TO CONTAINER
+   Remove horizontal overflow
+   ============================================================ */
 
-    .modal-header h2 {
-        font-size: 22px;
-    }
+.olts-page .table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+}
 
-    .modal-actions {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
+.olts-page .table-wrapper table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
 
-    .modal-actions .primary-btn,
-    .modal-actions .secondary-btn {
-        width: 100%;
-    }
+/* Column widths */
 
-    .view-grid {
-        grid-template-columns: 1fr;
+/* ============================================================
+   OLT TABLE — BALANCED COLUMN WIDTHS
+   Total: 100%
+   ============================================================ */
+
+/* ============================================================
+   OLT TABLE — BALANCED COLUMN WIDTHS
+   Actions column reserved for 3 full-size buttons
+   ============================================================ */
+
+.olts-page .table-wrapper th:nth-child(1),
+.olts-page .table-wrapper td:nth-child(1) {
+    width: 10% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(2),
+.olts-page .table-wrapper td:nth-child(2) {
+    width: 9% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(3),
+.olts-page .table-wrapper td:nth-child(3) {
+    width: 11% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(4),
+.olts-page .table-wrapper td:nth-child(4) {
+    width: 9% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(5),
+.olts-page .table-wrapper td:nth-child(5) {
+    width: 9% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(6),
+.olts-page .table-wrapper td:nth-child(6) {
+    width: 7% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(7),
+.olts-page .table-wrapper td:nth-child(7) {
+    width: 10% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(8),
+.olts-page .table-wrapper td:nth-child(8) {
+    width: 8% !important;
+}
+
+.olts-page .table-wrapper th:nth-child(9),
+.olts-page .table-wrapper td:nth-child(9) {
+    width: 10% !important;
+}
+
+/* ACTIONS — reserve enough room for all buttons */
+.olts-page .table-wrapper th:nth-child(10),
+.olts-page .table-wrapper td:nth-child(10) {
+    width: 23% !important;
+    min-width: 260px !important;
+    overflow: visible !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.olts-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+/* Prevent text from forcing the table wider */
+.olts-page .table-wrapper td {
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Asset cell */
+.olts-page .table-wrapper td:nth-child(1) .asset-cell {
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Actions */
+.olts-page .table-wrapper td:nth-child(10) {
+    overflow: visible !important;
+}
+
+.olts-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+}
+
+/* Keep important technical values compact */
+.olts-page .table-wrapper td:nth-child(2),
+.olts-page .table-wrapper td:nth-child(4),
+.olts-page .table-wrapper td:nth-child(6),
+.olts-page .table-wrapper td:nth-child(7) {
+    white-space: nowrap !important;
+}
+
+/* Location can wrap */
+.olts-page .table-wrapper td:nth-child(5) {
+    white-space: normal !important;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .olts-page .table-wrapper th,
+    .olts-page .table-wrapper td {
+        padding-left: 7px !important;
+        padding-right: 7px !important;
     }
 }
 
-/* =========================================================
-   OLT BUTTON FINAL FIX
-   Match Equipment / VMS master
-========================================================= */
+/* ============================================================
+   NETASSET — OLT PAGE DARK MODE
+   Keeps existing Blade markup and button dimensions unchanged
+   ============================================================ */
 
-/* =========================================================
-   TOPBAR — + ADD OLT
-   NOTE:
-   This button is outside .olts-page because it lives in
-   the layout topbar_actions section.
-========================================================= */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page {
+    color: #e5edf7;
+}
 
-#openAddOltModal {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* Toolbar / search / filter */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    > .table-toolbar {
+    background: #16263b;
+    border-color: #2a405a;
+}
 
-    width: 158px;
-    min-width: 158px;
-    height: 48px;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-toolbar
+    .search-box
+    input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-toolbar
+    .filter-group
+    select {
+    background-color: #1c3048;
+    color: #edf4fc;
+    border-color: #38536f;
+    color-scheme: dark;
+}
 
-    padding: 0 20px;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-toolbar
+    .search-box
+    input::placeholder {
+    color: #8fa9c4;
+}
 
-    box-sizing: border-box;
+/* Summary cards */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    > .olts-summary {
+    background: #111e30;
+    border-color: #2a405a;
+}
 
-    border: 0;
-    border-radius: 10px;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olts-stat {
+    background: #111e30;
+    border-right-color: #2a405a;
+}
 
-    background: #12b8b4;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olts-stat:hover {
+    background: #1a2c42;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olts-stat.active {
+    border-bottom: 3px solid #12c9bd;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olts-stat
+    .stat-label {
+    color: #8faecc;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olts-stat
+    .stat-value {
+    color: #f3f7fc;
+}
+
+/* Table card */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    > .table-card {
+    background: #111e30;
+    border-color: #2a405a;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-wrapper
+    th {
+    background: #1a2c42;
+    color: #91b0d0;
+    border-bottom-color: #304760;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-wrapper
+    td {
+    background: #111e30;
+    color: #dce7f4;
+    border-bottom-color: #2a405a;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-wrapper
+    tbody
+    tr:hover
+    td {
+    background: #192b41;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .asset-cell
+    strong {
+    color: #f0f6ff;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .asset-cell
+    span {
+    color: #91abc7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .mono {
+    color: #b6cce3;
+}
+
+/* Lifecycle badges */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.status-active {
+    background: #103b3d;
+    border-color: #087f7b;
+    color: #45e0d2;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.status-maintenance {
+    background: #3a3020;
+    border-color: #80652d;
+    color: #f4cd72;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.status-retired {
+    background: #3c2631;
+    border-color: #854454;
+    color: #ff9aaa;
+}
+
+/* Operational status */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-up {
+    color: #35ddc6;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-down {
+    color: #ff929e;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-maintenance {
+    color: #f4cd72;
+}
+
+/* Action buttons — preserve their current dimensions */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="view"] {
+    background: #1c3048;
+    border-color: #38536f;
+    color: #e2edf9;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="view"]:hover {
+    background: #263e59;
+    border-color: #527394;
     color: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        box-shadow 0.15s ease,
-        transform 0.15s ease;
 }
 
-#openAddOltModal:hover {
-    background: #0fa5a2;
-    box-shadow: 0 4px 12px rgba(18, 184, 180, 0.18);
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="edit"] {
+    background: #103b3d;
+    border-color: #087f7b;
+    color: #45e0d2;
 }
 
-#openAddOltModal:active {
-    transform: translateY(1px);
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="edit"]:hover {
+    background: #15504f;
+    border-color: #12b8ad;
+    color: #80fff0;
 }
 
-/* =========================================================
-   TABLE ACTION BUTTON CONTAINER
-========================================================= */
-
-.olts-page > .table-card .action-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    width: 100%;
-
-    flex-wrap: nowrap;
-    white-space: nowrap;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="delete"] {
+    background: #402530;
+    border-color: #854454;
+    color: #ff9aaa;
 }
 
-/* =========================================================
-   ALL OLT ACTION BUTTONS
-========================================================= */
-
-.olts-page > .table-card .olt-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 76px;
-
-    width: 76px;
-    min-width: 76px;
-
-    height: 44px;
-    min-height: 44px;
-
-    padding: 0 14px;
-
-    box-sizing: border-box;
-
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease,
-        transform 0.15s ease;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="delete"]:hover {
+    background: #542b39;
+    border-color: #b45c70;
+    color: #ffc0ca;
 }
 
-/* =========================================================
-   VIEW
-========================================================= */
-
-.olts-page > .table-card .olt-action[data-action="view"] {
-    border: 1px solid #cbdbea;
-
-    background: #ffffff;
-    color: #173d62;
+/* Footer / empty state */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .table-footer {
+    background: #111e30;
+    border-top-color: #2a405a;
+    color: #91abc7;
 }
 
-.olts-page > .table-card .olt-action[data-action="view"]:hover {
-    border-color: #b4c9dc;
-
-    background: #f7faff;
-    color: #173d62;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .empty-state {
+    color: #91abc7;
 }
 
-/* =========================================================
-   EDIT
-========================================================= */
-
-.olts-page > .table-card .olt-action[data-action="edit"] {
-    border: 1px solid #9edfdc;
-
-    background: #ffffff;
-    color: #087f7b;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .empty-state
+    strong {
+    color: #edf4fc;
 }
 
-.olts-page > .table-card .olt-action[data-action="edit"]:hover {
-    border-color: #75cbc7;
-
-    background: #effcfb;
-    color: #06716e;
+/* Add / Edit form modal */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-delete-modal {
+    background: #16263b;
+    color: #e5edf7;
+    border-color: #304760;
 }
 
-/* =========================================================
-   DELETE
-========================================================= */
-
-.olts-page > .table-card .olt-action[data-action="delete"] {
-    border: 1px solid #e8baba;
-
-    background: #ffffff;
-    color: #b33a3a;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal
+    .netasset-form-modal__content,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .netasset-view-modal__content,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content {
+    background: #16263b;
+    color: #e5edf7;
 }
 
-.olts-page > .table-card .olt-action[data-action="delete"]:hover {
-    border-color: #d99a9a;
-
-    background: #fff1f1;
-    color: #a52f2f;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    > .form-section {
+    border-bottom-color: #304760;
 }
 
-/* =========================================================
-   ACTION ACTIVE
-========================================================= */
-
-.olts-page > .table-card .olt-action:active {
-    transform: translateY(1px);
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-section-title {
+    color: #91b0d0;
 }
 
-/* =========================================================
-   ACTION COLUMN
-========================================================= */
-
-.olts-page > .table-card .table-wrapper th:last-child,
-.olts-page > .table-card .table-wrapper td:last-child {
-    text-align: center;
-    white-space: nowrap;
-    overflow: visible;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    label {
+    color: #b2c6dc;
 }
 
-/* =========================================================
-   OLT ACTION BUTTONS — MATCH EQUIPMENT
-   ========================================================= */
-
-/* VIEW */
-.olts-page > .table-card .olt-action[data-action="view"] {
-    border: 1px solid #cbdbea;
-    background: #ffffff;
-    color: #173d62;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    select,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    textarea {
+    background: #1c3048;
+    color: #edf4fc;
+    border-color: #38536f;
+    color-scheme: dark;
 }
 
-/* EDIT
-   Light turquoise background like Equipment
-*/
-.olts-page > .table-card .olt-action[data-action="edit"] {
-    border: 1px solid #9edfdc;
-    background: #f6fbfb;
-    color: #087f7b;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    input::placeholder,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .netasset-form-modal__grid
+    .form-field
+    textarea::placeholder {
+    color: #8fa9c4;
 }
 
-/* DELETE
-   Light red background like Equipment
-*/
-.olts-page > .table-card .olt-action[data-action="delete"] {
-    border: 1px solid #e8baba;
-    background: #fff7f7;
-    color: #b33a3a;
+/* View modal detail sections */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-section {
+    border-bottom-color: #304760 !important;
 }
 
-/* Hover */
-.olts-page > .table-card .olt-action[data-action="view"]:hover {
-    background: #f7faff;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-section-title {
+    color: #91b0d0 !important;
 }
 
-.olts-page > .table-card .olt-action[data-action="edit"]:hover {
-    background: #eaf9f8;
-    border-color: #75cbc7;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-item
+    > span,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-text
+    > div
+    > span {
+    color: #91abc7 !important;
 }
 
-.olts-page > .table-card .olt-action[data-action="delete"]:hover {
-    background: #ffeded;
-    border-color: #d99a9a;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-item
+    > strong {
+    color: #edf4fc !important;
 }
 
-/* ============================================================
-   OLT ACTION BUTTONS
-   FINAL MASTER MATCH — EQUIPMENT / VMS
-   ============================================================ */
-
-.olts-page > .table-card .action-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    flex-wrap: nowrap;
-    white-space: nowrap;
-
-    width: 100%;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-item
+    > strong.olt-view-mono {
+    color: #b6cce3 !important;
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
-
-.olts-page > .table-card .olt-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 76px;
-
-    width: 76px;
-    min-width: 76px;
-
-    height: 44px;
-    min-height: 44px;
-
-    padding: 0 15px;
-
-    box-sizing: border-box;
-
-    border-radius: 9px;
-
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-
-    text-decoration: none;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal
+    .olt-view-text
+    p {
+    background: #1c3048 !important;
+    color: #c7d8ea !important;
+    border-color: #38536f !important;
 }
 
-/* ============================================================
-   VIEW
-   ============================================================ */
-
-.olts-page > .table-card .olt-action[data-action="view"] {
-    border: 1px solid #c7d4e2;
-
-    background: #f6f8fb;
-
-    color: #315a80;
+/* Modal footer actions */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal
+    .modal-actions {
+    border-top-color: #304760;
 }
 
-.olts-page > .table-card .olt-action[data-action="view"]:hover {
-    border-color: #9eb3c8;
-
-    background: #edf3f8;
-
-    color: #173f65;
-
-    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
-
-    transform: translateY(-1px);
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal
+    .secondary-btn {
+    background: #1c3048;
+    border-color: #38536f;
+    color: #e2edf9;
 }
 
-/* ============================================================
-   EDIT
-   ============================================================ */
-
-.olts-page > .table-card .olt-action[data-action="edit"] {
-    border: 1px solid #8ddbd5;
-
-    background: #e9faf8;
-
-    color: #087f7b;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal
+    .secondary-btn:hover {
+    background: #263e59;
+    color: #ffffff;
 }
 
-.olts-page > .table-card .olt-action[data-action="edit"]:hover {
-    border-color: #12b8b5;
-
-    background: #d9f7f4;
-
-    color: #056d69;
-
-    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
-
-    transform: translateY(-1px);
-}
-
-/* ============================================================
-   DELETE
-   ============================================================ */
-
-.olts-page > .table-card .olt-action[data-action="delete"] {
-    border: 1px solid #e5bcbc;
-
-    background: #fff5f5;
-
-    color: #b33b3b;
-}
-
-.olts-page > .table-card .olt-action[data-action="delete"]:hover {
-    border-color: #d88f8f;
-
-    background: #ffeaea;
-
-    color: #9f2f2f;
-
-    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
-
-    transform: translateY(-1px);
-}
-
-/* ============================================================
-   ACTIVE / CLICK
-   ============================================================ */
-
-.olts-page > .table-card .olt-action:active {
-    transform: translateY(0);
-
-    box-shadow: none;
-}
-
-/* ============================================================
-   ACTION COLUMN
-   ============================================================ */
-
-.olts-page > .table-card .table-wrapper th:last-child,
-.olts-page > .table-card .table-wrapper td:last-child {
-    text-align: center;
-
-    white-space: nowrap;
-}
-
-/* ============================================================
-   RIGHT EDGE SPACING
-   ============================================================ */
-
-.olts-page > .table-card .olt-action:last-child {
-    margin-right: 2px;
-}
-
-/* =========================================================
-   OLT — FINAL VISIBLE DIVIDER
-   ========================================================= */
-
-.olts-page > .table-toolbar {
-    position: relative;
-    z-index: 2;
-    border-bottom: 1px solid #d5e0eb !important;
-}
-
-.olts-page > .olts-summary {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid #d5e0eb !important;
-}
-
-/* Force visible horizontal divider */
-.olts-page > .olts-summary::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: #d5e0eb;
-    pointer-events: none;
-}
-
-/* ==========================================================================
-   DELETE OLT MODAL
-   ========================================================================== */
-
-.delete-modal {
-    width: min(720px, calc(100vw - 40px));
-    max-width: 720px;
-    padding: 0;
-    border: none;
-    border-radius: 18px;
-    background: #ffffff;
-    color: #173d63;
-    box-shadow: 0 24px 70px rgba(15, 39, 64, 0.24);
-    overflow: hidden;
-}
-
-.delete-modal::backdrop {
-    background: rgba(19, 39, 61, 0.58);
+/* Modal backdrop */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-form-modal::backdrop,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-view-modal::backdrop,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog.netasset-delete-modal::backdrop {
+    background: rgba(2, 8, 18, 0.76);
     backdrop-filter: blur(4px);
 }
 
-/* ==========================================================================
-   HEADER
-   ========================================================================== */
-
-.delete-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-
-    padding: 34px 38px 30px;
-
-    border-bottom: 1px solid #dbe4ed;
+/* Responsive modal form */
+@media (max-width: 760px) {
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            .dark-mode
+        )
+        .netasset-form-modal__grid
+        .form-field
+        input,
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            .dark-mode
+        )
+        .netasset-form-modal__grid
+        .form-field
+        select,
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            .dark-mode
+        )
+        .netasset-form-modal__grid
+        .form-field
+        textarea {
+        color-scheme: dark;
+    }
 }
 
-.delete-modal-eyebrow {
-    display: block;
+/* ============================================================
+   OLT — OPERATIONAL STATUS BADGE (DARK MODE)
+   Samakan tampilan UP dengan badge ACTIVE
+   ============================================================ */
 
-    margin-bottom: 8px;
-
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-
-    color: #527293;
-}
-
-.delete-modal-header h2 {
-    margin: 0;
-
-    font-size: 30px;
-    line-height: 1.15;
-    font-weight: 700;
-
-    color: #173d63;
-}
-
-.delete-modal-header p {
-    margin: 12px 0 0;
-
-    font-size: 15px;
-    line-height: 1.5;
-
-    color: #7189a1;
-}
-
-/* ==========================================================================
-   CLOSE BUTTON
-   ========================================================================== */
-
-.delete-modal-close {
-    flex: 0 0 auto;
-
-    width: 54px;
-    height: 54px;
-
-    display: flex;
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.operational-up {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #cbd9e7;
-    border-radius: 13px;
+    min-width: 80px;
+    height: 38px;
+    padding: 0 14px;
+    box-sizing: border-box;
 
-    background: #ffffff;
+    background: #103b3d !important;
+    border: 1px solid #087f7b !important;
+    border-radius: 999px !important;
 
-    color: #527293;
-
-    font-size: 30px;
-    font-weight: 300;
+    color: #45e0d2 !important;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
     line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.delete-modal-close:hover {
-    background: #f4f8fb;
-    border-color: #9eb4c9;
-    color: #173d63;
-}
-
-/* ==========================================================================
-   BODY
-   ========================================================================== */
-
-.delete-modal-body {
-    display: flex;
-    align-items: flex-start;
-    gap: 22px;
-
-    padding: 38px;
-}
-
-.delete-warning-icon {
-    flex: 0 0 auto;
-
-    width: 54px;
-    height: 54px;
-
-    display: flex;
+/* DOWN */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.operational-down {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #f3caca;
-    border-radius: 50%;
+    min-width: 80px;
+    height: 38px;
+    padding: 0 14px;
+    box-sizing: border-box;
 
-    background: #fff8f8;
+    background: #402530 !important;
+    border: 1px solid #854454 !important;
+    border-radius: 999px !important;
 
-    color: #d84c4c;
-
-    font-size: 22px;
+    color: #ff9aaa !important;
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.delete-modal-message {
-    padding-top: 2px;
-}
-
-.delete-modal-message h3 {
-    margin: 0 0 10px;
-
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 700;
-
-    color: #173d63;
-}
-
-.delete-modal-message p {
-    margin: 0;
-
-    font-size: 15px;
-    line-height: 1.6;
-
-    color: #7189a1;
-}
-
-/* ==========================================================================
-   ACTIONS
-   ========================================================================== */
-
-.delete-modal-actions {
-    display: flex;
+/* MAINTENANCE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .status-badge.operational-maintenance {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 14px;
+    justify-content: center;
 
-    padding: 22px 38px;
+    min-width: 80px;
+    height: 38px;
+    padding: 0 14px;
+    box-sizing: border-box;
 
-    border-top: 1px solid #dbe4ed;
-}
+    background: #3a3020 !important;
+    border: 1px solid #80652d !important;
+    border-radius: 999px !important;
 
-.delete-cancel-btn,
-.delete-confirm-btn {
-    min-width: 118px;
-    height: 50px;
-
-    padding: 0 22px;
-
-    border-radius: 10px;
-
-    font-size: 14px;
+    color: #f4cd72 !important;
+    font-size: 11px;
     font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.15s ease;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.delete-cancel-btn {
-    border: 1px solid #cbd9e7;
+/* =========================================================
+   OLT VIEW MODAL — OPERATIONAL STATUS + FOOTER SPACING
+   ========================================================= */
 
-    background: #ffffff;
-
-    color: #315675;
+/* 1. Pastikan konten modal punya ruang scroll di atas footer */
+#viewOltModal.netasset-view-modal {
+    grid-template-rows: auto minmax(0, 1fr);
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-.delete-cancel-btn:hover {
-    background: #f5f8fb;
-    border-color: #aebfd0;
+#viewOltModal .netasset-view-modal__content {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
 }
 
-.delete-confirm-btn {
-    border: 1px solid #d84c4c;
-
-    background: #d84c4c;
-
-    color: #ffffff;
+#viewOltModal .netasset-view-modal__body {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 28px 32px;
+    box-sizing: border-box;
+    scrollbar-gutter: stable;
 }
 
-.delete-confirm-btn:hover {
-    background: #c83f3f;
-    border-color: #c83f3f;
+#viewOltModal .netasset-view-modal__footer {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    min-height: 72px;
+    padding: 14px 28px;
+    box-sizing: border-box;
+    background: var(--modal-bg, #16263b);
+    border-top: 1px solid #344a63;
 }
 
-.delete-confirm-btn:active,
-.delete-cancel-btn:active {
-    transform: translateY(1px);
+/* Beri jarak agar bagian terakhir tidak menempel footer */
+#viewOltModal .netasset-view-modal__body > :last-child {
+    margin-bottom: 8px;
 }
 
-/* ==========================================================================
-   RESPONSIVE
-   ========================================================================== */
+/* 2. Operational Status — badge dark mode */
+#viewOltModal .status-badge.operational-up,
+#viewOltModal .operational-status.operational-up,
+#viewOltModal [data-operational-status="up"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 80px;
+    min-height: 36px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    color: #45e0d2 !important;
+    background: #103b3d !important;
+    border: 1px solid #087f7b !important;
+    border-radius: 999px !important;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* Operational status lain */
+#viewOltModal .status-badge.operational-down,
+#viewOltModal .operational-status.operational-down,
+#viewOltModal [data-operational-status="down"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    min-height: 36px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    color: #ff9aaa !important;
+    background: #402530 !important;
+    border: 1px solid #854454 !important;
+    border-radius: 999px !important;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    text-transform: uppercase;
+}
 
 @media (max-width: 640px) {
-    .delete-modal {
-        width: calc(100vw - 24px);
-        border-radius: 14px;
+    #viewOltModal .netasset-view-modal__body {
+        padding: 20px 18px 28px;
     }
 
-    .delete-modal-header {
-        padding: 26px 24px 24px;
-    }
-
-    .delete-modal-header h2 {
-        font-size: 25px;
-    }
-
-    .delete-modal-close {
-        width: 46px;
-        height: 46px;
-    }
-
-    .delete-modal-body {
-        padding: 28px 24px;
-        gap: 16px;
-    }
-
-    .delete-modal-actions {
-        padding: 18px 24px;
+    #viewOltModal .netasset-view-modal__footer {
+        padding: 12px 18px;
     }
 }
 
 /* =========================================================
-   VIEW OLT — CENTER CLOSE BUTTON
+   NETASSET — OLT VIEW MODAL FINAL OVERRIDE
+   Fix scroll body, footer overlap, operational status
    ========================================================= */
 
-#viewOltModal .modal-actions {
+#viewOltModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    min-height: 0 !important;
+}
+
+#viewOltModal.netasset-view-modal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+}
+
+#viewOltModal.netasset-view-modal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+}
+
+/* Hanya area isi yang scroll, bukan footer */
+#viewOltModal.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 24px 28px 32px !important;
+    box-sizing: border-box !important;
+    overscroll-behavior: contain;
+}
+
+/* Pastikan bagian terakhir memiliki jarak dari footer */
+#viewOltModal.netasset-view-modal .netasset-view-modal__detail-grid {
+    padding-bottom: 12px !important;
+    box-sizing: border-box !important;
+}
+
+#viewOltModal.netasset-view-modal .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 72px !important;
+    padding: 12px 28px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: #16263b !important;
+    border-top: 1px solid #304760 !important;
+    z-index: 3 !important;
+}
+
+/* Operational status: gunakan class yang memang ada di OLT CSS */
+#viewOltModal .olt-view-item > .olt-view-operational--up {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 80px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+
+    color: #45e0d2 !important;
+    background: #103b3d !important;
+    border: 1px solid #087f7b !important;
+    border-radius: 999px !important;
+
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+#viewOltModal .olt-view-item > .olt-view-operational--down {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 80px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+
+    color: #ff9aaa !important;
+    background: #402530 !important;
+    border: 1px solid #854454 !important;
+    border-radius: 999px !important;
+
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+#viewOltModal .olt-view-item > .olt-view-operational--maintenance,
+#viewOltModal .olt-view-item > .olt-view-operational--degraded {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 80px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+
+    color: #f4cd72 !important;
+    background: #3a3020 !important;
+    border: 1px solid #80652d !important;
+    border-radius: 999px !important;
+
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+@media (max-width: 640px) {
+    #viewOltModal.netasset-view-modal .netasset-view-modal__body {
+        padding: 20px 18px 28px !important;
+    }
+
+    #viewOltModal.netasset-view-modal .netasset-view-modal__footer {
+        padding: 12px 18px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — OLT VIEW MODAL LIFECYCLE BADGE (DARK MODE)
+   Samakan dengan badge ACTIVE pada tabel OLT
+   ========================================================= */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .netasset-view-modal__detail-grid
+    .status-badge.status-active,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .netasset-view-modal__detail-grid
+    .status-badge.active,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .netasset-view-modal__detail-grid
+    [class~="status-active"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 80px !important;
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+
+    background: #103b3d !important;
+    border: 1px solid #087f7b !important;
+    border-radius: 999px !important;
+
+    color: #45e0d2 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+/* Maintenance */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .netasset-view-modal__detail-grid
+    .status-badge.status-maintenance {
+    background: #3a3020 !important;
+    border: 1px solid #80652d !important;
+    color: #f4cd72 !important;
+}
+
+/* Retired */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .netasset-view-modal__detail-grid
+    .status-badge.status-retired {
+    background: #3c2631 !important;
+    border: 1px solid #854454 !important;
+    color: #ff9aaa !important;
+}
+
+/* ============================================================
+   OLT MODALS — HIDE UNTIL EXPLICITLY OPENED
+   ============================================================ */
+
+dialog.netasset-view-modal:not([open]),
+dialog.netasset-form-modal:not([open]),
+dialog.netasset-delete-modal:not([open]) {
+    display: none !important;
+}
+
+/* ============================================================
+   OLT MODALS — LIGHT MODE OVERRIDE
+   Fix dark backgrounds leaking into Light Mode
+   ============================================================ */
+
+html[data-theme="light"] dialog.netasset-delete-modal,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content,
+html[data-theme="light"] dialog.netasset-view-modal,
+html[data-theme="light"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__content,
+html[data-theme="light"] dialog.netasset-form-modal,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__content {
+    background: #ffffff !important;
+    color: #173452 !important;
+    border-color: #d5e0eb !important;
+    color-scheme: light !important;
+}
+
+/* Header and footer */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer,
+html[data-theme="light"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__header,
+html[data-theme="light"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__header,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer {
+    background: #ffffff !important;
+    color: #173452 !important;
+    border-color: #d5e0eb !important;
+}
+
+/* Modal headings and descriptions */
+html[data-theme="light"] dialog.netasset-delete-modal h1,
+html[data-theme="light"] dialog.netasset-delete-modal h2,
+html[data-theme="light"] dialog.netasset-view-modal h1,
+html[data-theme="light"] dialog.netasset-view-modal h2,
+html[data-theme="light"] dialog.netasset-form-modal h1,
+html[data-theme="light"] dialog.netasset-form-modal h2 {
+    color: #123456 !important;
+}
+
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content
+    p,
+html[data-theme="light"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__content
+    p,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__content
+    p {
+    color: #607895;
+}
+
+/* Delete warning panel */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning-box {
+    background: #fff7f7 !important;
+    color: #173452 !important;
+    border-color: #fecaca !important;
+}
+
+/* Asset code / target being deleted */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #fff0f0 !important;
+    color: #b42323 !important;
+    border: 1px solid #fecaca !important;
+}
+
+/* Confirmation note */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirmation {
+    background: #f6f9fc !important;
+    color: #607895 !important;
+    border-color: #d5e0eb !important;
+}
+
+/* Close / cancel buttons */
+html[data-theme="light"] dialog.netasset-delete-modal button,
+html[data-theme="light"] dialog.netasset-view-modal button,
+html[data-theme="light"] dialog.netasset-form-modal button {
+    color-scheme: light;
+}
+
+/* Keep the delete action red */
+html[data-theme="light"] dialog.netasset-delete-modal button[type="submit"] {
+    background: #e33434;
+    color: #ffffff;
+    border-color: #e33434;
+}
+
+/* View modal content sections */
+html[data-theme="light"] dialog.netasset-view-modal .olt-view-section {
+    background: #ffffff !important;
+    border-color: #dbe5ef !important;
+}
+
+html[data-theme="light"] dialog.netasset-view-modal .olt-view-section-title {
+    color: #476887 !important;
+}
+
+html[data-theme="light"] dialog.netasset-view-modal .olt-view-item > span {
+    color: #7187a0 !important;
+}
+
+html[data-theme="light"] dialog.netasset-view-modal .olt-view-item > strong {
+    color: #102a43 !important;
+}
+
+/* Form sections */
+html[data-theme="light"] .netasset-form-modal__grid > .form-section {
+    background: transparent !important;
+    border-color: #e1e8ef !important;
+}
+
+html[data-theme="light"] .netasset-form-modal__grid .form-section-title {
+    color: #537292 !important;
+}
+
+html[data-theme="light"] .netasset-form-modal__grid .form-field label {
+    color: #3e5d7d !important;
+}
+
+html[data-theme="light"] .netasset-form-modal__grid .form-field input,
+html[data-theme="light"] .netasset-form-modal__grid .form-field select,
+html[data-theme="light"] .netasset-form-modal__grid .form-field textarea {
+    background: #ffffff !important;
+    color: #173452 !important;
+    border-color: #c8d7e6 !important;
+    color-scheme: light !important;
+}
+
+/* ============================================================
+   OLT DELETE MODAL — LIGHT MODE FINAL FIX
+   Scope to the shared delete modal and override older dark rules.
+   Keeps existing modal sizing and layout unchanged.
+   ============================================================ */
+
+html[data-theme="light"] body dialog.netasset-delete-modal,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border-color: #d5e0eb !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #f7f9fc !important;
+    background-color: #f7f9fc !important;
+    color: #173452 !important;
+    border-color: #d5e0eb !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__title {
+    color: #123456 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__description {
+    color: #607895 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+    background-color: #fff7f7 !important;
+    color: #173452 !important;
+    border: 1px solid #efcaca !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning-title {
+    color: #b42323 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning-text,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning-description {
+    color: #607895 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #fff0f0 !important;
+    background-color: #fff0f0 !important;
+    color: #a92b35 !important;
+    border: 1px solid #f0caca !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirmation,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirm-note {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #607895 !important;
+    border: 1px solid #d5e0eb !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-modal__close,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__close {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border: 1px solid #cbd8e6 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__cancel {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border: 1px solid #cbd8e6 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__cancel:hover {
+    background: #eef3f8 !important;
+    border-color: #aebfd1 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirm,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    button[type="submit"] {
+    background: #fff0f0 !important;
+    background-color: #fff0f0 !important;
+    color: #b42323 !important;
+    border: 1px solid #e6a6a6 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirm:hover,
+html[data-theme="light"]
+    body
+    dialog.netasset-delete-modal
+    button[type="submit"]:hover {
+    background: #ffe2e2 !important;
+    border-color: #d88f8f !important;
+}
+
+html[data-theme="light"] body dialog.netasset-delete-modal::backdrop {
+    background: rgb(18 39 62 / 42%) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* Dark mode is intentionally retained, and only applies to Dark Mode. */
+html[data-theme="dark"] body dialog.netasset-delete-modal,
+html[data-theme="dark"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content,
+html[data-theme="dark"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background: #111f32 !important;
+    background-color: #111f32 !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="dark"]
+    body
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #17263a !important;
+    background-color: #17263a !important;
+    color: #e5edf8 !important;
+    border-color: #2b4059 !important;
+}
+
+/* ============================================================
+   OLT DELETE MODAL — MATCH SERVER DELETE TEMPLATE (LIGHT MODE)
+   Final targeted override: dark asset-code field + solid red action.
+   ============================================================ */
+
+html[data-theme="light"] body dialog#deleteOltModal.netasset-delete-modal,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__content,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border-color: #d7e1ec !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #ffaaa9 !important;
+    border: 1px solid #354b65 !important;
+    border-radius: 9px !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-weight: 700 !important;
+    padding: 14px 16px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__confirm,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    form
+    button[type="submit"] {
+    background: #e53935 !important;
+    background-color: #e53935 !important;
+    color: #ffffff !important;
+    border: 1px solid #e53935 !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__confirm:hover,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    form
+    button[type="submit"]:hover {
+    background: #cf2e2e !important;
+    background-color: #cf2e2e !important;
+    color: #ffffff !important;
+    border-color: #cf2e2e !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__cancel {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border: 1px solid #cbd8e6 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__cancel:hover {
+    background: #f3f6fa !important;
+    border-color: #b7c7d8 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+    background-color: #fff7f7 !important;
+    border-color: #fecaca !important;
+    color: #173452 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__confirmation,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__confirm-note {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #607895 !important;
+    border: 1px solid #d5e0eb !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-modal__close,
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__close {
+    background: #ffffff !important;
+    color: #173452 !important;
+    border-color: #cbd8e6 !important;
+}
+
+/* ============================================================
+   FINAL FIX — OLT DELETE TARGET MUST MATCH SERVER LIGHT TEMPLATE
+   The target/code field is WHITE with red text in the reference.
+   ============================================================ */
+
+html[data-theme="light"]
+    body
+    dialog#deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__target,
+html[data-theme="light"]
+    body
+    #deleteOltModal.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #b42323 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 9px !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 14px 16px !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   NETASSET — OLT MODALS FINAL LIGHT MODE FIX
+   View footer: white
+   Edit Save Changes: turquoise green
+   Dark Mode remains unchanged
+   ========================================================= */
+
+/* 1. OLT DETAILS — force footer to white */
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #173452 !important;
+    border-top: 1px solid #d5e0eb !important;
+    box-shadow: none !important;
+}
+
+/* Close button in View OLT */
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border: 1px solid #cddbea !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover {
+    background: #f4f8fc !important;
+    color: #173452 !important;
+    border-color: #b8cadd !important;
+}
+
+/* 2. EDIT OLT — footer must be white */
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border-top: 1px solid #d5e0eb !important;
+}
+
+/* Save Changes — turquoise green */
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button[type="submit"],
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    .primary-btn,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    .btn-primary {
+    background: #12b8ad !important;
+    background-color: #12b8ad !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #12b8ad !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    .primary-btn:hover,
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    .btn-primary:hover {
+    background: #0d9996 !important;
+    background-color: #0d9996 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #0d9996 !important;
+}
+
+/* Cancel stays white */
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    .secondary-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173452 !important;
+    border: 1px solid #cddbea !important;
+}
+
+/* Preserve Dark Mode */
+
+/* =====================================================
+   NETASSET — OLT TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   ===================================================== */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .olts-page .table-wrapper th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .olts-page .table-wrapper td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — PRESERVE NORMAL HEIGHT */
+html[data-tables="comfortable"] .olts-page .table-wrapper th {
+    height: 56px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .olts-page .table-wrapper td {
+    height: 92px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* Keep Management IP heading readable */
+.olts-page .table-wrapper th:nth-child(4) {
+    white-space: normal !important;
+    line-height: 1.25;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+/* ============================================================
+   OLT TABLE — OPERATIONAL INDICATOR
+   Dot + text treatment, aligned with the Server table.
+   Lifecycle badges remain unchanged.
+   ============================================================ */
+
+.olts-page .operational-indicator {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-#viewOltModal .modal-actions .secondary-btn {
-    min-width: 100px;
+.olts-page .operational-indicator__dot {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
 }
 
-#viewOltModal > .modal-actions {
+.olts-page .operational-indicator--up {
+    color: #07866f;
+}
+
+.olts-page .operational-indicator--up .operational-indicator__dot {
+    background: #0b9b78;
+}
+
+.olts-page .operational-indicator--down {
+    color: #c62836;
+}
+
+.olts-page .operational-indicator--down .operational-indicator__dot {
+    background: #dc3545;
+}
+
+.olts-page .operational-indicator--maintenance {
+    color: #a66b08;
+}
+
+.olts-page .operational-indicator--maintenance .operational-indicator__dot {
+    background: #d99a22;
+}
+
+.olts-page .operational-indicator--unknown {
+    color: #64748b;
+}
+
+.olts-page .operational-indicator--unknown .operational-indicator__dot {
+    background: #94a3b8;
+}
+
+/* Keep the same indicator legible in NETASSET dark mode. */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--up {
+    color: #35c9a5;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--up
+    .operational-indicator__dot {
+    background: #35c9a5;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--down {
+    color: #ff8995;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--down
+    .operational-indicator__dot {
+    background: #ff8995;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--maintenance {
+    color: #f4cd72;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--maintenance
+    .operational-indicator__dot {
+    background: #f4cd72;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--unknown {
+    color: #b6c2d1;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .operational-indicator--unknown
+    .operational-indicator__dot {
+    background: #94a3b8;
+}
+
+/* ============================================================
+   NETASSET — OLT VIEW MODAL
+   MATCH SERVER VIEW MODAL TYPOGRAPHY
+   Reference: Server Details
+   ============================================================ */
+
+/* 1. MODAL TITLE */
+#viewOltModal .netasset-view-modal__title {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+}
+
+/* 2. HEADER DESCRIPTION */
+#viewOltModal .netasset-view-modal__header p {
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* 3. EYEBROW */
+#viewOltModal .netasset-view-modal__header {
+    padding: 24px 32px !important;
+}
+
+/* 4. BODY SPACING */
+#viewOltModal .netasset-view-modal__body {
+    padding: 24px 32px !important;
+}
+
+/* 5. SECTION */
+#viewOltModal .olt-view-section {
+    padding-bottom: 26px !important;
+    margin-bottom: 26px !important;
+}
+
+/* 6. SECTION HEADING */
+#viewOltModal .olt-view-section-title {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+
+    margin-bottom: 18px !important;
+}
+
+/* 7. INFORMATION GRID */
+#viewOltModal .olt-view-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 36px !important;
+    row-gap: 22px !important;
+}
+
+/* 8. FIELD LABEL */
+#viewOltModal .olt-view-item > span {
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+
+    margin-bottom: 6px !important;
+}
+
+/* 9. FIELD VALUE */
+#viewOltModal .olt-view-item > strong {
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+}
+
+/* 10. TECHNICAL / MONOSPACE VALUE */
+#viewOltModal .olt-view-item > strong.olt-view-mono {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* 11. FOOTER */
+#viewOltModal .netasset-view-modal__footer {
+    min-height: 84px !important;
+    padding: 14px 32px !important;
+}
+
+/* 12. CLOSE BUTTON */
+#viewOltModal .netasset-view-modal__footer button {
+    min-width: 140px !important;
+    min-height: 46px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    border-radius: 9px !important;
+}
+
+/* ============================================================
+   LIGHT MODE — SERVER COLOR REFERENCE
+   ============================================================ */
+
+html[data-theme="light"] #viewOltModal .netasset-view-modal__title {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"] #viewOltModal .olt-view-section-title {
+    color: #31577a !important;
+}
+
+html[data-theme="light"] #viewOltModal .olt-view-item > span {
+    color: #6c86a2 !important;
+}
+
+html[data-theme="light"] #viewOltModal .olt-view-item > strong {
+    color: #173454 !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 640px) {
+    #viewOltModal .netasset-view-modal__header {
+        padding: 20px 18px !important;
+    }
+
+    #viewOltModal .netasset-view-modal__body {
+        padding: 20px 18px 28px !important;
+    }
+
+    #viewOltModal .olt-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #viewOltModal .netasset-view-modal__footer {
+        padding: 12px 18px !important;
+    }
+}
+
+/* ============================================================
+   OLT VIEW — OPERATIONAL STATUS
+   Match OLT inventory table: dot + UP / DOWN
+   ============================================================ */
+
+#viewOltModal .olt-view-item > .olt-view-operational {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* Indicator dot */
+#viewOltModal .olt-view-operational::before {
+    content: "" !important;
+
+    display: inline-block !important;
+    flex: 0 0 8px !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* UP */
+#viewOltModal .olt-view-operational--up {
+    color: #07866f !important;
+}
+
+/* DOWN */
+#viewOltModal .olt-view-operational--down {
+    color: #dc2626 !important;
+}
+
+/* MAINTENANCE / DEGRADED */
+#viewOltModal .olt-view-operational--maintenance,
+#viewOltModal .olt-view-operational--degraded {
+    color: #a16207 !important;
+}
+
+/* UNKNOWN */
+#viewOltModal .olt-view-operational--unknown {
+    color: #64748b !important;
+}
+
+/* ============================================================
+   OLT VIEW — LIFECYCLE BADGE
+   Match inventory table
+   ============================================================ */
+
+#viewOltModal .olt-view-item > strong .status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 102px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+
+    box-sizing: border-box !important;
+    border-radius: 999px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: capitalize !important;
+}
+
+html[data-theme="light"] #viewOltModal .status-badge.status-active {
+    background: #e9faf8 !important;
+    border: 1px solid #9edfdc !important;
+    color: #087f7b !important;
+}
+
+html[data-theme="light"] #viewOltModal .status-badge.status-maintenance {
+    background: #fff6df !important;
+    border: 1px solid #f0d08e !important;
+    color: #a16207 !important;
+}
+
+html[data-theme="light"] #viewOltModal .status-badge.status-retired {
+    background: #f4f6f8 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #64748b !important;
+}
+
+/* ============================================================
+   OLT VIEW — FOOTER AND CLOSE BUTTON
+   Match Server view modal
+   ============================================================ */
+
+#viewOltModal .netasset-view-modal__footer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+
+    min-height: 76px !important;
+    padding: 16px 32px !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-sizing: border-box !important;
+}
+
+#viewOltModal .netasset-view-modal__footer button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 140px !important;
+    height: 46px !important;
+    padding: 0 20px !important;
+
+    background: #ffffff !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+
+    color: #102a43 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+}
+
+#viewOltModal .netasset-view-modal__footer button:hover {
+    background: #f5f8fb !important;
+    border-color: #b6c9dd !important;
+}
+
+/* ============================================================
+   NETASSET — FINAL OLT VIEW STATUS FIX
+   Match Lifecycle & Operational indicators with OLT table
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. LIFECYCLE STATUS
+   ------------------------------------------------------------ */
+
+#viewOltModal .netasset-view-modal__detail-grid .status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 98px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+
+    padding: 0 16px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 999px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+/* Active */
+html[data-theme="light"] #viewOltModal .status-badge.status-active {
+    background: #e8f9f7 !important;
+    border: 1px solid #9fe4df !important;
+    color: #078c87 !important;
+}
+
+/* Maintenance */
+html[data-theme="light"] #viewOltModal .status-badge.status-maintenance {
+    background: #fff7df !important;
+    border: 1px solid #ead29b !important;
+    color: #a16d00 !important;
+}
+
+/* Retired */
+html[data-theme="light"] #viewOltModal .status-badge.status-retired {
+    background: #fff0f2 !important;
+    border: 1px solid #e1b8bf !important;
+    color: #a53d4a !important;
+}
+
+/* ------------------------------------------------------------
+   2. OPERATIONAL STATUS
+   Match OLT inventory: colored dot + text
+   ------------------------------------------------------------ */
+
+#viewOltModal
+    .netasset-view-modal__detail-grid
+    :is(.operational-indicator, .olt-view-operational, .operational-status) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+
+    width: fit-content !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+}
+
+/* Remove old pseudo indicators */
+#viewOltModal .operational-indicator::before,
+#viewOltModal .operational-indicator::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Operational dot */
+#viewOltModal .operational-indicator__dot,
+#viewOltModal .olt-view-operational::before {
+    display: inline-block !important;
+    flex: 0 0 8px !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* UP */
+#viewOltModal
+    :is(
+        .operational-indicator--up,
+        .olt-view-operational--up,
+        .operational-up
+    ) {
+    color: #07948d !important;
+}
+
+/* DOWN */
+#viewOltModal
+    :is(
+        .operational-indicator--down,
+        .olt-view-operational--down,
+        .operational-down
+    ) {
+    color: #dc2626 !important;
+}
+
+/* MAINTENANCE */
+#viewOltModal
+    :is(
+        .operational-indicator--maintenance,
+        .olt-view-operational--maintenance,
+        .operational-maintenance
+    ) {
+    color: #a16d00 !important;
+}
+
+/* DEGRADED */
+#viewOltModal
+    :is(.operational-indicator--degraded, .olt-view-operational--degraded) {
+    color: #d97706 !important;
+}
+
+/* UNKNOWN */
+#viewOltModal
+    :is(.operational-indicator--unknown, .olt-view-operational--unknown) {
+    color: #64748b !important;
+}
+
+/* Operational label */
+#viewOltModal .operational-indicator__label {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+/* Dark mode lifecycle */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .status-badge.status-active {
+    background: #103b3d !important;
+    border-color: #087f7b !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .status-badge.status-maintenance {
+    background: #3a3020 !important;
+    border-color: #80652d !important;
+    color: #f4cd72 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal
+    .status-badge.status-retired {
+    background: #3c2631 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
+}
+
+/* =========================================================
+   OLT VIEW MODAL — OPERATIONAL & FIELD LABEL FINAL FIX
+   ========================================================= */
+
+/* 1. OPERATIONAL STATUS — UP (GREEN) */
+#viewOltModal
+    :is(.operational-indicator--up, .olt-view-operational--up, .operational-up),
+#viewOltModal
+    :is(.operational-indicator--up, .olt-view-operational--up, .operational-up)
+    * {
+    color: #07948d !important;
+}
+
+/* 2. OPERATIONAL STATUS — DOWN (RED) */
+#viewOltModal
+    :is(
+        .operational-indicator--down,
+        .olt-view-operational--down,
+        .operational-down
+    ),
+#viewOltModal
+    :is(
+        .operational-indicator--down,
+        .olt-view-operational--down,
+        .operational-down
+    )
+    * {
+    color: #dc3545 !important;
+}
+
+/* DOWN indicator dot */
+#viewOltModal
+    :is(
+        .operational-indicator--down,
+        .olt-view-operational--down,
+        .operational-down
+    )
+    .operational-indicator__dot {
+    background-color: #dc3545 !important;
+}
+
+/* UP indicator dot */
+#viewOltModal
+    :is(.operational-indicator--up, .olt-view-operational--up, .operational-up)
+    .operational-indicator__dot {
+    background-color: #07948d !important;
+}
+
+/* Support pseudo-element indicators */
+#viewOltModal .operational-indicator--down::before,
+#viewOltModal .olt-view-operational--down::before {
+    background-color: #dc3545 !important;
+}
+
+#viewOltModal .operational-indicator--up::before,
+#viewOltModal .olt-view-operational--up::before {
+    background-color: #07948d !important;
+}
+
+/* 3. ADDITIONAL INFORMATION — FIELD LABELS */
+/* DESCRIPTION and NOTES should match OPERATIONAL STATUS label */
+
+#viewOltModal
+    .netasset-view-modal__detail-grid
+    :is(.detail-label, .field-label, .form-label, .view-field-label, label) {
+    color: #7892ad !important;
+}
+
+/* Preserve dark navy for actual field values */
+#viewOltModal
+    .netasset-view-modal__detail-grid
+    :is(.detail-value, .field-value, .view-field-value) {
+    color: #173b60;
+}
+
+/* =========================================================
+   OLT VIEW MODAL — OPERATIONAL STATUS
+   ========================================================= */
+
+/* Operational status layout */
+.olt-view-item--operational {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Operational status indicator */
+.olt-view-operational {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* Status dot */
+.olt-view-operational__dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+}
+
+/* Status text */
+.olt-view-operational__text {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* UP — GREEN */
+.olt-view-operational--up .olt-view-operational__dot {
+    background-color: #16a34a;
+}
+
+.olt-view-operational--up .olt-view-operational__text {
+    color: #16a34a;
+}
+
+/* DOWN — RED */
+.olt-view-operational--down .olt-view-operational__dot {
+    background-color: #dc2626;
+}
+
+.olt-view-operational--down .olt-view-operational__text {
+    color: #dc2626;
+}
+
+/* UNKNOWN */
+.olt-view-operational--unknown .olt-view-operational__dot {
+    background-color: #94a3b8;
+}
+
+.olt-view-operational--unknown .olt-view-operational__text {
+    color: #64748b;
+}
+
+/* =========================================================
+   OLT VIEW MODAL — FIELD LABELS
+   ========================================================= */
+
+/* Operational Status, Description, Notes */
+.olt-view-label {
+    display: block;
+    color: #8493a7 !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+}
+
+/* Additional information layout */
+.olt-view-text-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.olt-view-text-item p {
+    margin: 0;
+}
+
+/* Dark mode */
+[data-theme="dark"] .olt-view-label {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .olt-view-operational--up .olt-view-operational__text {
+    color: #4ade80;
+}
+
+[data-theme="dark"] .olt-view-operational--up .olt-view-operational__dot {
+    background-color: #4ade80;
+}
+
+[data-theme="dark"] .olt-view-operational--down .olt-view-operational__text {
+    color: #f87171;
+}
+
+[data-theme="dark"] .olt-view-operational--down .olt-view-operational__dot {
+    background-color: #f87171;
+}
+
+/* Prevent duplicate operational status indicators */
+.olt-view-operational::before,
+.olt-view-operational::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Keep only one status dot */
+.olt-view-operational__dot {
+    display: inline-block !important;
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   OLT ACTION BUTTONS — FINAL OVERRIDE
+   ============================================================ */
+
+.olts-page .table-wrapper th:last-child,
+.olts-page .table-wrapper td:last-child {
+    min-width: 280px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 14px 12px !important;
+    white-space: nowrap !important;
+}
+
+.olts-page .action-buttons {
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-end !important;
+    justify-content: center !important;
+    gap: 10px !important;
     width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 10px 32px !important;
-    margin: 0 !important;
-    border-top: 1px solid #e2e8f0 !important;
-    background: #ffffff !important;
+    flex-wrap: nowrap !important;
+    margin: 0 auto !important;
 }
 
-#viewOltModal > .modal-actions > .secondary-btn {
-    margin-left: auto !important;
+.olts-page .action-buttons .olt-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 82px !important;
+    width: 82px !important;
+    min-width: 82px !important;
+    max-width: 82px !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    appearance: none !important;
+    box-shadow: none !important;
+
+    transition: all 0.18s ease !important;
+}
+
+/* VIEW */
+.olts-page .olt-action[data-action="view"] {
+    background: #f6f8fb !important;
+    border: 1px solid #c7d4e2 !important;
+    color: #315a80 !important;
+}
+
+.olts-page .olt-action[data-action="view"]:hover {
+    background: #edf3f8 !important;
+    border-color: #9eb3c8 !important;
+    color: #173f65 !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.olts-page .olt-action[data-action="edit"] {
+    background: #e9faf8 !important;
+    border: 1px solid #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+.olts-page .olt-action[data-action="edit"]:hover {
+    background: #d9f7f4 !important;
+    border-color: #12b8b5 !important;
+    color: #056d69 !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.olts-page .olt-action[data-action="delete"] {
+    background: #ffeaea !important;
+    border: 1px solid #e9aaaa !important;
+    color: #b33b3b !important;
+}
+
+.olts-page .olt-action[data-action="delete"]:hover {
+    background: #ffdede !important;
+    border-color: #d88f8f !important;
+    color: #9f2f2f !important;
+    transform: translateY(-1px);
+}
+
+/* DARK MODE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="view"] {
+    background: #1c3048 !important;
+    border-color: #38536f !important;
+    color: #e2edf9 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="edit"] {
+    background: #103b3d !important;
+    border-color: #087f7b !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .olts-page
+    .olt-action[data-action="delete"] {
+    background: #402530 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
+}
+
+/* ============================================================
+   OLT ACTION BUTTONS — MATCH SWITCH PAGE
+   Final sizing and alignment override
+   ============================================================ */
+
+.olts-page .table-wrapper th:last-child,
+.olts-page .table-wrapper td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    white-space: nowrap !important;
+}
+
+.olts-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.olts-page .action-buttons .olt-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 8px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    appearance: none !important;
+    box-shadow: none !important;
+}
+
+/* VIEW */
+.olts-page .olt-action[data-action="view"] {
+    background: #f7fbff !important;
+    border: 1px solid #cbdceb !important;
+    color: #173b61 !important;
+}
+
+/* EDIT */
+.olts-page .olt-action[data-action="edit"] {
+    background: #effcfb !important;
+    border: 1px solid #8edfd9 !important;
+    color: #087f79 !important;
+}
+
+/* DELETE */
+.olts-page .olt-action[data-action="delete"] {
+    background: #ffeaea !important;
+    border: 1px solid #e9aaaa !important;
+    color: #b33b3b !important;
+}
+
+/* HOVER */
+.olts-page .olt-action[data-action="view"]:hover {
+    background: #eef6fc !important;
+    border-color: #a9c2d9 !important;
+}
+
+.olts-page .olt-action[data-action="edit"]:hover {
+    background: #e4f9f7 !important;
+    border-color: #5fcfc8 !important;
+}
+
+.olts-page .olt-action[data-action="delete"]:hover {
+    background: #ffdede !important;
+    border-color: #d88f8f !important;
+    color: #9f2f2f !important;
+}
+
+.olts-page .olt-action:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
 }

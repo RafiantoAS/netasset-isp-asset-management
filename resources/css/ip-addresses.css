@@ -3412,3 +3412,958 @@ body > dialog.ip-address-modal > .ip-address-modal-content {
         width: 100%;
     }
 }
+
+/* ============================================================
+   IP ADDRESS — MASTER FORM SECTION
+============================================================ */
+
+.netasset-form-modal .ip-address-form-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0 22px;
+    border-top: 1px solid var(--modal-divider);
+}
+
+.netasset-form-modal .ip-address-form-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.netasset-form-modal .ip-address-form-section-title {
+    margin: 0 0 16px;
+
+    font-family: var(--modal-font-heading);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+.netasset-form-modal .ip-address-form-section .netasset-form-modal__grid {
+    width: 100%;
+}
+
+/* ============================================================
+   IP ADDRESS — MASTER FORM CONTENT
+============================================================ */
+
+.netasset-form-modal .ip-address-form-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 28px;
+    border-bottom: 1px solid #e1e8ef;
+}
+
+.netasset-form-modal .ip-address-form-section:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.netasset-form-modal .ip-address-form-section-title {
+    margin: 0 0 20px;
+
+    color: #476887;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.netasset-form-modal .ip-address-form-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 18px 20px !important;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.netasset-form-modal .ip-address-field-full {
+    grid-column: 1 / -1 !important;
+}
+
+@media (max-width: 760px) {
+    .netasset-form-modal .ip-address-form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .netasset-form-modal .ip-address-field-full {
+        grid-column: auto !important;
+    }
+}
+
+/* =========================================================
+   IP ADDRESS — FINAL MASTER MODAL
+   ========================================================= */
+
+/* =========================
+   ADD / EDIT MODAL
+   ========================= */
+
+#ipAddressModal .netasset-form-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+
+    width: 100% !important;
+    max-height: calc(100vh - 48px) !important;
+
+    overflow: hidden !important;
+}
+
+/* Scrollable modal body */
+#ipAddressModal .netasset-form-modal__body {
+    min-height: 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    padding: 0 26px !important;
+}
+
+/* Main modal grid */
+#ipAddressModal .netasset-form-modal__body > form {
+    width: 100% !important;
+}
+
+#ipAddressModal .netasset-form-modal__body > form > .netasset-form-modal__grid {
+    display: block !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* =========================
+   SECTION
+   ========================= */
+
+#ipAddressModal .ip-address-form-section {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 26px 0 28px !important;
+
+    border-bottom: 1px solid #dfe7ef !important;
+}
+
+/* First section */
+#ipAddressModal .ip-address-form-section:first-child {
+    padding-top: 22px !important;
+}
+
+/* Last section */
+/* Last section — give NOTES enough breathing room */
+#ipAddressModal .ip-address-form-section:last-child {
+    padding-bottom: 28px !important;
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+/* =========================
+   SECTION TITLE
+   ========================= */
+
+#ipAddressModal .ip-address-form-section-title {
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+
+    color: #476887 !important;
+
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* =========================
+   SECTION FIELD GRID
+   ========================= */
+
+#ipAddressModal .ip-address-form-section > .netasset-form-modal__grid {
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr) !important;
+
+    column-gap: 20px !important;
+    row-gap: 18px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 0 !important;
+}
+
+/* =========================
+   FIELD
+   ========================= */
+
+#ipAddressModal .netasset-form-modal__field {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* Full width */
+#ipAddressModal .netasset-form-modal__field--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* =========================
+   LABEL
+   ========================= */
+
+#ipAddressModal .netasset-form-modal__label {
+    display: block !important;
+
+    margin: 0 0 7px !important;
+    padding: 0 !important;
+
+    color: #315a80 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+}
+
+/* =========================
+   INPUT / SELECT / TEXTAREA
+   ========================= */
+
+#ipAddressModal .netasset-form-modal__field input,
+#ipAddressModal .netasset-form-modal__field select,
+#ipAddressModal .netasset-form-modal__field textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #cbdbea !important;
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+    color: #173c62 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+
+    outline: none !important;
+}
+
+/* Input + select */
+#ipAddressModal .netasset-form-modal__field input,
+#ipAddressModal .netasset-form-modal__field select {
+    height: 46px !important;
+
+    padding: 0 14px !important;
+}
+
+/* Textarea */
+#ipAddressModal .netasset-form-modal__field textarea {
+    min-height: 105px !important;
+
+    padding: 12px 14px !important;
+
+    line-height: 1.5 !important;
+    resize: vertical !important;
+}
+
+/* Focus */
+#ipAddressModal .netasset-form-modal__field input:focus,
+#ipAddressModal .netasset-form-modal__field select:focus,
+#ipAddressModal .netasset-form-modal__field textarea:focus {
+    border-color: #12b8b5 !important;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1) !important;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+#ipAddressModal .netasset-form-modal__footer {
+    min-height: 72px !important;
+    height: 72px !important;
+
+    padding: 14px 26px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    border-top: 1px solid #d9e3ed !important;
+
+    background: #ffffff !important;
+}
+
+/* =========================
+   VIEW MODAL
+   ========================= */
+
+#viewIpAddressModal .netasset-view-modal__content {
+    display: grid !important;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        72px !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+}
+
+#viewIpAddressModal .netasset-view-modal__body {
+    min-height: 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+#viewIpAddressModal .netasset-view-modal__footer {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    min-height: 72px !important;
+    height: 72px !important;
+
+    padding: 14px 26px !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 760px) {
+    #ipAddressModal .ip-address-form-section > .netasset-form-modal__grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #ipAddressModal .netasset-form-modal__field--full {
+        grid-column: auto !important;
+    }
+
+    #ipAddressModal .netasset-form-modal__body {
+        padding: 0 20px !important;
+    }
+
+    #ipAddressModal .netasset-form-modal__footer {
+        padding: 14px 20px !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — IP ADDRESSES DARK THEME
+   Append at the END of resources/css/ip-addresses.css
+   ============================================================ */
+
+/* ============================================================
+   NETASSET — IP ADDRESSES THEME OVERRIDES
+   Dark-mode rules must only apply to html[data-theme="dark"].
+   ============================================================ */
+
+/* -------------------------
+   DARK MODE — MAIN PAGE
+------------------------- */
+
+html[data-theme="dark"] .ip-addresses-page {
+    color: #dce7f3;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-table-card,
+html[data-theme="dark"] .ip-addresses-page .ip-address-toolbar,
+html[data-theme="dark"] .ip-addresses-page .ip-address-stats,
+html[data-theme="dark"] .ip-addresses-page .ip-address-stat-card,
+html[data-theme="dark"] .ip-addresses-page .table-wrapper,
+html[data-theme="dark"] .ip-addresses-page .ip-address-table {
+    background: #111e30 !important;
+    border-color: #2b4058 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .search-input,
+html[data-theme="dark"] .ip-addresses-page .filter-select {
+    background: #1b2d43 !important;
+    color: #e2ebf5 !important;
+    border-color: #38516d !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .ip-addresses-page .search-input::placeholder {
+    color: #8fa8c2 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-stat-card:hover,
+html[data-theme="dark"] .ip-addresses-page .ip-address-stat-card.active-card {
+    background: #17283d !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .stat-label {
+    color: #8eaccb !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .stat-value {
+    color: #f1f6fc !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-table thead th {
+    background: #192a40 !important;
+    color: #8eaccb !important;
+    border-color: #2b4058 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-table tbody td {
+    background: #111e30 !important;
+    color: #dce7f3 !important;
+    border-color: #2b4058 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-table tbody tr:hover td {
+    background: #17283d !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .technical-text,
+html[data-theme="dark"] .ip-addresses-page .ip-pool-value,
+html[data-theme="dark"] .ip-addresses-page .hostname-value,
+html[data-theme="dark"] .ip-addresses-page .assigned-asset-value {
+    color: #dce7f3 !important;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .ip-addresses-page .table-footer,
+html[data-theme="dark"] .ip-addresses-page .ip-address-result-bar {
+    background: #111e30 !important;
+    color: #8eaccb !important;
+    border-color: #2b4058 !important;
+}
+
+/* Dark-mode status badges */
+
+html[data-theme="dark"] .ip-addresses-page .status-available {
+    background: #103b3a !important;
+    color: #2de0cf !important;
+    border-color: #087f78 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .status-assigned {
+    background: #1b3550 !important;
+    color: #9bc9ff !important;
+    border-color: #345b80 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .status-reserved {
+    background: #42391f !important;
+    color: #f5d77d !important;
+    border-color: #76622d !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .status-disabled {
+    background: #26374b !important;
+    color: #a9bfd7 !important;
+    border-color: #354d69 !important;
+}
+
+/* Dark-mode action buttons */
+
+html[data-theme="dark"] .ip-addresses-page .action-view {
+    background: #1b2d43 !important;
+    color: #e3edf8 !important;
+    border-color: #38516d !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .action-edit {
+    background: #103b3a !important;
+    color: #2de0cf !important;
+    border-color: #087f78 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .action-delete {
+    background: #40232d !important;
+    color: #ff9aaa !important;
+    border-color: #773b49 !important;
+}
+
+/* -------------------------
+   DARK MODE — ADD / EDIT
+------------------------- */
+
+html[data-theme="dark"] #ipAddressModal {
+    color-scheme: dark;
+    background: #152438 !important;
+    color: #dce7f3 !important;
+    border-color: #304861 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__content,
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__body {
+    background: #152438 !important;
+    color: #dce7f3 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__header,
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__footer {
+    background: #17283d !important;
+    border-color: #304861 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__title {
+    color: #f1f6fc !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__description {
+    color: #9bb6d2 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .ip-address-form-section {
+    background: transparent !important;
+    border-color: #304861 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .ip-address-form-section-title {
+    color: #9bb6d2 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__label {
+    color: #c8d7e8 !important;
+}
+
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__field input,
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__field select,
+html[data-theme="dark"] #ipAddressModal .netasset-form-modal__field textarea {
+    background: #1b2d43 !important;
+    color: #e2ebf5 !important;
+    border-color: #38516d !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    #ipAddressModal
+    .netasset-form-modal__field
+    input::placeholder,
+html[data-theme="dark"]
+    #ipAddressModal
+    .netasset-form-modal__field
+    textarea::placeholder {
+    color: #8fa8c2 !important;
+}
+
+html[data-theme="dark"]
+    #ipAddressModal
+    .netasset-form-modal__field
+    select
+    option {
+    background: #1b2d43;
+    color: #e2ebf5;
+}
+
+/* -------------------------
+   DARK MODE — VIEW DETAILS
+------------------------- */
+
+html[data-theme="dark"] #viewIpAddressModal {
+    color-scheme: dark;
+    background: #152438 !important;
+    color: #dce7f3 !important;
+    border-color: #304861 !important;
+}
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__content,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__body {
+    background: #152438 !important;
+    color: #dce7f3 !important;
+}
+
+/* Prevent the white rectangles seen in the screenshot. */
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__section,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__detail-grid,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__section-grid,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__item {
+    background: transparent !important;
+    border-color: #304861 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__header,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__footer {
+    background: #17283d !important;
+    border-color: #304861 !important;
+}
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__title,
+html[data-theme="dark"]
+    #viewIpAddressModal
+    .netasset-view-modal__section-title {
+    color: #eaf2fb !important;
+}
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__description,
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__item-label {
+    color: #9bb6d2 !important;
+}
+
+html[data-theme="dark"] #viewIpAddressModal .netasset-view-modal__item-value,
+html[data-theme="dark"] #viewIpAddressModal #viewIpAddress,
+html[data-theme="dark"] #viewIpAddressModal #viewIpPool,
+html[data-theme="dark"] #viewIpAddressModal #viewIpStatus,
+html[data-theme="dark"] #viewIpAddressModal #viewIpHostname,
+html[data-theme="dark"] #viewIpAddressModal #viewIpAssignedAsset,
+html[data-theme="dark"] #viewIpAddressModal #viewIpDescription,
+html[data-theme="dark"] #viewIpAddressModal #viewIpNotes {
+    color: #e2ebf5 !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Close buttons */
+
+html[data-theme="dark"] #ipAddressModal .netasset-modal__close,
+html[data-theme="dark"] #viewIpAddressModal .netasset-modal__close {
+    background: #1b2d43 !important;
+    color: #e2ebf5 !important;
+    border-color: #38516d !important;
+}
+
+/* -------------------------
+   RESPONSIVE — KEEP LAYOUT
+------------------------- */
+
+@media (max-width: 900px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: minmax(0, 1fr) 180px 180px;
+    }
+}
+
+@media (max-width: 760px) {
+    .ip-addresses-page .ip-address-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-addresses-page .ip-address-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ip-addresses-page .ip-address-table {
+        min-width: 850px;
+    }
+
+    .ip-addresses-page .table-wrapper {
+        overflow-x: auto;
+    }
+
+    #ipAddressModal .ip-address-form-section > .netasset-form-modal__grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #ipAddressModal .netasset-form-modal__field--full {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* ============================================================
+   IP ADDRESS — DELETE MODAL MATCH TEMPLATE
+   ============================================================ */
+
+/* Solid red confirmation button, matching Delete Equipment */
+
+#ipAddressDeleteModal .netasset-delete-modal__confirm {
+    background: #e93434 !important;
+    border: 1px solid #e93434 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    min-height: 48px;
+    box-shadow: none !important;
+}
+
+#ipAddressDeleteModal .netasset-delete-modal__confirm:hover {
+    background: #cc2828 !important;
+    border-color: #cc2828 !important;
+    color: #ffffff !important;
+}
+
+/* Keep the delete dialog white in Light Mode */
+
+html[data-theme="light"] #ipAddressDeleteModal,
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__content,
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__header,
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__body,
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    color: #173d62 !important;
+}
+
+/* Match the template's compact footer */
+
+#ipAddressDeleteModal .netasset-delete-modal__footer {
+    gap: 10px;
+    padding: 14px 32px !important;
+}
+
+#ipAddressDeleteModal .netasset-delete-modal__cancel {
+    min-height: 48px;
+    background: #ffffff !important;
+    color: #173d62 !important;
+    border: 1px solid #cbdbea !important;
+}
+
+/* Fix: delete IP Address target box — match Light Mode template */
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__target {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #ffcaca !important;
+    color: #b91c1c !important;
+    box-shadow: none !important;
+}
+
+/* Ensure the asset/IP label inside the target box stays red */
+html[data-theme="light"] #ipAddressDeleteModal .netasset-delete-modal__target,
+html[data-theme="light"]
+    #ipAddressDeleteModal
+    .netasset-delete-modal__target
+    * {
+    color: #b91c1c !important;
+}
+
+/* Keep the target box white on hover/focus too */
+html[data-theme="light"]
+    #ipAddressDeleteModal
+    .netasset-delete-modal__target:hover,
+html[data-theme="light"]
+    #ipAddressDeleteModal
+    .netasset-delete-modal__target:focus,
+html[data-theme="light"]
+    #ipAddressDeleteModal
+    .netasset-delete-modal__target:active {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #b91c1c !important;
+}
+
+/* ============================================================
+   NETASSET — IP ADDRESSES MODAL FLASH FIX
+   Keep shared component dialogs hidden until explicitly opened.
+   The validation dialog is intentionally rendered with [open]
+   only when Laravel has validation errors.
+   ============================================================ */
+
+dialog#ipAddressModal:not([open]),
+dialog#viewIpAddressModal:not([open]),
+dialog#ipAddressDeleteModal:not([open]),
+dialog.ip-address-error-modal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Do not hide dialogs that are explicitly opened by JS or validation. */
+dialog#ipAddressModal[open],
+dialog#viewIpAddressModal[open],
+dialog#ipAddressDeleteModal[open],
+dialog.ip-address-error-modal[open] {
+    visibility: visible;
+}
+
+/* ============================================================
+   NETASSET — IP ADDRESS TABLE DENSITY SETTINGS
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal padding and theme colors.
+   ============================================================ */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .ip-addresses-page .ip-address-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .ip-addresses-page .ip-address-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — restore existing dimensions */
+html[data-tables="comfortable"] .ip-addresses-page .ip-address-table thead th {
+    height: 48px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .ip-addresses-page .ip-address-table tbody td {
+    height: 78px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* ============================================================
+   NETASSET — IP ADDRESS ACTION BUTTONS
+   Match Switches action button design
+   ============================================================ */
+
+.ip-addresses-page .ip-address-table th:last-child,
+.ip-addresses-page .ip-address-table td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.ip-addresses-page .ip-address-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.ip-addresses-page .ip-address-actions form {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.ip-addresses-page .ip-address-actions .action-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.ip-addresses-page .ip-address-actions .action-view {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.ip-addresses-page .ip-address-actions .action-view:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.ip-addresses-page .ip-address-actions .action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.ip-addresses-page .ip-address-actions .action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.ip-addresses-page .ip-address-actions .action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.ip-addresses-page .ip-address-actions .action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+.ip-addresses-page .ip-address-actions .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* DARK MODE — preserve dark theme */
+html[data-theme="dark"] .ip-addresses-page .ip-address-actions .action-view {
+    background: #1b2d43 !important;
+    color: #e3edf8 !important;
+    border-color: #38516d !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-actions .action-edit {
+    background: #103b3a !important;
+    color: #2de0cf !important;
+    border-color: #087f78 !important;
+}
+
+html[data-theme="dark"] .ip-addresses-page .ip-address-actions .action-delete {
+    background: #40232d !important;
+    color: #ff9aaa !important;
+    border-color: #773b49 !important;
+}

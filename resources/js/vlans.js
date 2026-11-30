@@ -87,10 +87,9 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =========================================================
        CLOSE BUTTONS
     ========================================================== */
-
-    document.querySelectorAll("[data-close-modal]").forEach((button) => {
-        button.addEventListener("click", () => {
-            const modalId = button.dataset.closeModal;
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
+        button.addEventListener("click", function () {
+            const modalId = button.dataset.modalClose;
 
             closeModal(document.getElementById(modalId));
         });
@@ -120,15 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        element.innerHTML = "";
+        const normalizedStatus =
+            (status || "").toLowerCase() === "active" ? "active" : "inactive";
 
-        const badge = document.createElement("span");
-
-        badge.className = `status-badge status-${status}`;
-
-        badge.textContent = (status || "").toUpperCase();
-
-        element.appendChild(badge);
+        element.className = `status-badge status-${normalizedStatus}`;
+        element.textContent = normalizedStatus.toUpperCase();
     }
 
     function openViewModal(button) {
@@ -220,42 +215,61 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =========================================================
    DELETE VLAN
 ========================================================= */
+    /* =========================================================
+   DELETE VLAN — MASTER DELETE MODAL
+========================================================= */
 
+    const deleteVlanModal = document.getElementById("deleteVlanModal");
     const deleteVlanForm = document.getElementById("deleteVlanForm");
-    const deleteVlanName = document.getElementById("deleteVlanName");
 
-    function openDeleteModal(button) {
-        if (!deleteModal || !deleteVlanForm) {
-            return;
-        }
-
-        const vlanId = button.dataset.vlanId || "";
-        const name = button.dataset.name || "Unnamed VLAN";
-        const deleteUrl = button.dataset.deleteUrl || "";
-
-        /*
-         * Show VLAN name + ID
-         */
-        if (deleteVlanName) {
-            if (vlanId) {
-                deleteVlanName.textContent = `${name} (VLAN ${vlanId})`;
-            } else {
-                deleteVlanName.textContent = name;
-            }
-        }
-
-        /*
-         * Set Laravel DELETE route
-         */
-        deleteVlanForm.action = deleteUrl;
-
-        closeAllModals();
-        openModal(deleteModal);
-    }
+    const deleteVlanTarget = deleteVlanModal?.querySelector(
+        "[data-delete-target]",
+    );
 
     document.querySelectorAll(".delete-vlan-btn").forEach((button) => {
-        button.addEventListener("click", () => {
-            openDeleteModal(button);
+        button.addEventListener("click", function () {
+            if (!deleteVlanModal) {
+                console.error("Delete VLAN modal tidak ditemukan.");
+                return;
+            }
+
+            if (!deleteVlanForm) {
+                console.error("Delete VLAN form tidak ditemukan.");
+                return;
+            }
+
+            const deleteUrl = this.dataset.deleteUrl || "";
+            const vlanName = this.dataset.name || "Unnamed VLAN";
+            const vlanId = this.dataset.vlanId || "";
+
+            if (!deleteUrl) {
+                console.error("Delete VLAN URL tidak ditemukan.");
+                return;
+            }
+
+            /*
+             * Set nama VLAN ke Master Delete Modal
+             */
+            if (deleteVlanTarget) {
+                deleteVlanTarget.textContent = vlanName;
+            }
+
+            /*
+             * Set Laravel DELETE route
+             */
+            deleteVlanForm.action = deleteUrl;
+
+            /*
+             * Tutup modal lain
+             */
+            closeAllModals();
+
+            /*
+             * Buka Master Delete Modal
+             */
+            if (!deleteVlanModal.open) {
+                deleteVlanModal.showModal();
+            }
         });
     });
 

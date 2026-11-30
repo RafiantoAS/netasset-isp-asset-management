@@ -1,15 +1,18 @@
 import "../css/app.css";
+import "../css/modal-template.css";
+
 import "../css/locations.css";
 import "../css/location-detail.css";
 import "../css/providers.css";
+import "../css/racks.css";
 import "../css/switches.css";
 import "../css/servers.css";
 import "../css/olts.css";
 import "../css/equipments.css";
-import "./servers";
+
+import "./racks";
 import "./olts";
 import "./switches";
-import "./equipments";
 
 document.addEventListener("DOMContentLoaded", () => {
     /*
@@ -375,8 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
             viewServerModal.showModal();
         } catch (error) {
             console.error("Failed to load server:", error);
-
-            alert("Gagal mengambil data server.");
         }
     }
 
@@ -819,8 +820,6 @@ document.addEventListener("DOMContentLoaded", () => {
             addServerModal.showModal();
         } catch (error) {
             console.error("Failed to load server for edit:", error);
-
-            alert("Gagal mengambil data server.");
         }
     }
 
@@ -877,4 +876,284 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    /* =========================================================
+   NETASSET — GLOBAL MODAL SYSTEM
+========================================================= */
+
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const modalId = button.dataset.modalClose;
+            const modal = document.getElementById(modalId);
+
+            if (modal?.open) {
+                modal.close();
+            }
+        });
+    });
+
+    document.querySelectorAll("dialog").forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+            const rect = modal.getBoundingClientRect();
+
+            const clickedInside =
+                event.clientX >= rect.left &&
+                event.clientX <= rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY <= rect.bottom;
+
+            if (!clickedInside) {
+                modal.close();
+            }
+        });
+    });
+});
+
+/* =========================================================
+   NETASSET — GLOBAL MODAL SYSTEM
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const modalId = button.dataset.modalClose;
+            const modal = document.getElementById(modalId);
+
+            if (modal?.open) {
+                modal.close();
+            }
+        });
+    });
+
+    document
+        .querySelectorAll(
+            ".netasset-view-modal, .netasset-form-modal, .netasset-delete-modal",
+        )
+        .forEach((modal) => {
+            modal.addEventListener("click", (event) => {
+                const rect = modal.getBoundingClientRect();
+
+                const clickedInside =
+                    event.clientX >= rect.left &&
+                    event.clientX <= rect.right &&
+                    event.clientY >= rect.top &&
+                    event.clientY <= rect.bottom;
+
+                if (!clickedInside && modal.open) {
+                    modal.close();
+                }
+            });
+        });
+});
+
+import "../css/app.css";
+
+import "../css/modal-template.css";
+
+import "../css/locations.css";
+
+import "../css/location-detail.css";
+
+import "../css/providers.css";
+
+import "../css/switches.css";
+
+import "../css/servers.css";
+
+import "../css/olts.css";
+
+import "../css/equipments.css";
+
+import "./olts";
+
+import "./switches";
+
+document.addEventListener("DOMContentLoaded", () => {
+    /*
+    |--------------------------------------------------------------------------
+    | ROUTER PAGE
+    |--------------------------------------------------------------------------
+    */
+
+    const routerPage = document.querySelector(".routers-page");
+
+    if (routerPage) {
+        const searchInput = document.getElementById("routerSearch");
+
+        const roleFilter = document.getElementById("routerRoleFilter");
+
+        const lifecycleFilter = document.getElementById(
+            "routerLifecycleFilter",
+        );
+
+        const routerRows = Array.from(
+            routerPage.querySelectorAll(".router-row"),
+        );
+
+        const visibleCount = document.getElementById("visibleRoutersCount");
+
+        const summaryChips = routerPage.querySelectorAll(
+            ".router-summary-chip",
+        );
+
+        let currentSummaryFilter = "all";
+
+        function filterRouters() {
+            const searchValue = (searchInput?.value || "").trim().toLowerCase();
+
+            const selectedRole = (roleFilter?.value || "all").toLowerCase();
+
+            const selectedLifecycle = (
+                lifecycleFilter?.value || "all"
+            ).toLowerCase();
+
+            let visibleRows = 0;
+
+            routerRows.forEach((row) => {
+                const searchText = (row.dataset.search || "").toLowerCase();
+
+                const role = (row.dataset.role || "").toLowerCase();
+
+                const lifecycle = (row.dataset.status || "").toLowerCase();
+
+                const matchesSearch =
+                    searchValue === "" || searchText.includes(searchValue);
+
+                const matchesRole =
+                    selectedRole === "all" || role === selectedRole;
+
+                const matchesLifecycle =
+                    selectedLifecycle === "all" ||
+                    lifecycle === selectedLifecycle;
+
+                const matchesSummary =
+                    currentSummaryFilter === "all" ||
+                    lifecycle === currentSummaryFilter;
+
+                const shouldShow =
+                    matchesSearch &&
+                    matchesRole &&
+                    matchesLifecycle &&
+                    matchesSummary;
+
+                row.style.display = shouldShow ? "" : "none";
+
+                if (shouldShow) {
+                    visibleRows++;
+                }
+            });
+
+            if (visibleCount) {
+                visibleCount.textContent = visibleRows;
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filterRouters);
+        }
+
+        if (roleFilter) {
+            roleFilter.addEventListener("change", filterRouters);
+        }
+
+        if (lifecycleFilter) {
+            lifecycleFilter.addEventListener("change", filterRouters);
+        }
+
+        summaryChips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                currentSummaryFilter = chip.dataset.filterType || "all";
+
+                summaryChips.forEach((item) => {
+                    item.classList.remove("active");
+                });
+
+                chip.classList.add("active");
+
+                if (lifecycleFilter) {
+                    lifecycleFilter.value = currentSummaryFilter;
+                }
+
+                filterRouters();
+            });
+        });
+
+        filterRouters();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    */
+
+    initDashboard();
+
+    function initDashboard() {
+        initDashboardCards();
+    }
+
+    function initDashboardCards() {
+        const cards = document.querySelectorAll(
+            ".dashboard-category-card, .dashboard-master-card",
+        );
+
+        cards.forEach((card) => {
+            card.addEventListener("mouseenter", () => {
+                card.classList.add("is-hovered");
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.classList.remove("is-hovered");
+            });
+        });
+    }
+});
+
+/* =========================================================
+   NETASSET — GLOBAL MODAL SYSTEM
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    /*
+     * Close buttons
+     */
+
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const modalId = button.dataset.modalClose;
+
+            const modal = document.getElementById(modalId);
+
+            if (modal?.open) {
+                modal.close();
+            }
+        });
+    });
+
+    /*
+     * Click outside
+     *
+     * Only NETASSET master modals.
+     */
+
+    document
+        .querySelectorAll(
+            ".netasset-view-modal, .netasset-form-modal, .netasset-delete-modal",
+        )
+        .forEach((modal) => {
+            modal.addEventListener("click", (event) => {
+                const rect = modal.getBoundingClientRect();
+
+                const clickedInside =
+                    event.clientX >= rect.left &&
+                    event.clientX <= rect.right &&
+                    event.clientY >= rect.top &&
+                    event.clientY <= rect.bottom;
+
+                if (!clickedInside && modal.open) {
+                    modal.close();
+                }
+            });
+        });
 });

@@ -10,7 +10,6 @@
     @vite('resources/js/racks.js')
 @endpush
 
-
 @section('breadcrumb')
     <span>Physical Assets</span>
     <span class="breadcrumb-separator">/</span>
@@ -48,13 +47,14 @@
     ========================================================== --}}
 
     @php
-
         $rackRows = $racks ?? collect([
-
             (object) [
                 'rack_id' => 1,
-                'rack_code' => 'RACK-JKT-001',
-                'location_name' => 'Jakarta Main Data Center',
+                'rack_name' => 'RACK-JKT-001',
+                'location_id' => 1,
+                'location' => (object) [
+                    'name' => 'Jakarta Main Data Center',
+                ],
                 'rack_type' => '42U',
                 'row' => 'A',
                 'created_at' => '2026-08-01',
@@ -62,8 +62,11 @@
 
             (object) [
                 'rack_id' => 2,
-                'rack_code' => 'RACK-JKT-002',
-                'location_name' => 'Jakarta Main Data Center',
+                'rack_name' => 'RACK-JKT-002',
+                'location_id' => 1,
+                'location' => (object) [
+                    'name' => 'Jakarta Main Data Center',
+                ],
                 'rack_type' => '42U',
                 'row' => 'A',
                 'created_at' => '2026-08-02',
@@ -71,8 +74,11 @@
 
             (object) [
                 'rack_id' => 3,
-                'rack_code' => 'RACK-JKT-003',
-                'location_name' => 'Jakarta Main Data Center',
+                'rack_name' => 'RACK-JKT-003',
+                'location_id' => 1,
+                'location' => (object) [
+                    'name' => 'Jakarta Main Data Center',
+                ],
                 'rack_type' => '24U',
                 'row' => 'B',
                 'created_at' => '2026-08-03',
@@ -80,15 +86,16 @@
 
             (object) [
                 'rack_id' => 4,
-                'rack_code' => 'RACK-BDG-001',
-                'location_name' => 'Bandung Main Data Center',
+                'rack_name' => 'RACK-BDG-001',
+                'location_id' => 2,
+                'location' => (object) [
+                    'name' => 'Bandung Main Data Center',
+                ],
                 'rack_type' => '42U',
                 'row' => 'A',
                 'created_at' => '2026-08-04',
             ],
-
         ]);
-
     @endphp
 
 
@@ -98,10 +105,7 @@
 
     <div class="rack-main-card">
 
-        {{-- =====================================================
-             TOOLBAR
-        ====================================================== --}}
-
+        {{-- TOOLBAR --}}
         <div class="rack-toolbar">
 
             <div class="rack-search-wrap">
@@ -127,7 +131,6 @@
                     id="rackTypeFilter"
                     class="rack-filter-select"
                 >
-
                     <option value="">
                         All Rack Types
                     </option>
@@ -147,7 +150,6 @@
                     <option value="Other">
                         Other
                     </option>
-
                 </select>
 
             </div>
@@ -159,17 +161,14 @@
                     id="rackLocationFilter"
                     class="rack-filter-select"
                 >
-
                     <option value="">
                         All Locations
                     </option>
 
-                    @foreach ($locations as $location)
-
+                    @foreach ($locations ?? collect() as $location)
                         <option value="{{ strtolower($location->name) }}">
                             {{ $location->name }}
                         </option>
-
                     @endforeach
 
                 </select>
@@ -185,15 +184,12 @@
 
         <div class="rack-stats">
 
-            {{-- TOTAL RACKS --}}
-
             <button
                 type="button"
                 class="rack-stat active"
                 id="rackStatTotal"
                 data-stat-filter=""
             >
-
                 <span class="stat-label">
                     Total Racks
                 </span>
@@ -204,18 +200,14 @@
                 >
                     {{ $rackRows->count() }}
                 </strong>
-
             </button>
 
-
-            {{-- LOCATIONS --}}
 
             <button
                 type="button"
                 class="rack-stat"
                 id="rackStatLocations"
             >
-
                 <span class="stat-label">
                     Locations
                 </span>
@@ -226,11 +218,8 @@
                 >
                     {{ $rackRows->pluck('location.name')->filter()->unique()->count() }}
                 </strong>
-
             </button>
 
-
-            {{-- 42U --}}
 
             <button
                 type="button"
@@ -238,7 +227,6 @@
                 id="rackStat42U"
                 data-stat-filter="42u"
             >
-
                 <span class="stat-label">
                     42U Racks
                 </span>
@@ -249,11 +237,8 @@
                 >
                     {{ $rackRows->where('rack_type', '42U')->count() }}
                 </strong>
-
             </button>
 
-
-            {{-- 24U --}}
 
             <button
                 type="button"
@@ -261,7 +246,6 @@
                 id="rackStat24U"
                 data-stat-filter="24u"
             >
-
                 <span class="stat-label">
                     24U Racks
                 </span>
@@ -272,7 +256,6 @@
                 >
                     {{ $rackRows->where('rack_type', '24U')->count() }}
                 </strong>
-
             </button>
 
         </div>
@@ -290,7 +273,6 @@
             >
 
                 <thead>
-
                     <tr>
 
                         <th>
@@ -318,7 +300,6 @@
                         </th>
 
                     </tr>
-
                 </thead>
 
 
@@ -333,30 +314,28 @@
                         >
 
                             {{-- RACK --}}
-
                             <td>
+
                                 <div class="rack-identity">
 
-    <div class="rack-identity-text">
+                                    <div class="rack-identity-text">
 
-        <strong>
-            {{ $rack->rack_name ?? 'RACK-' . str_pad($rack->rack_id, 3, '0', STR_PAD_LEFT) }}
-        </strong>
+                                        <strong>
+                                            {{ $rack->rack_name ?? 'RACK-' . str_pad($rack->rack_id, 3, '0', STR_PAD_LEFT) }}
+                                        </strong>
 
-        <span>
-            Rack ID #{{ $rack->rack_id }}
-        </span>
+                                        <span>
+                                            Rack ID #{{ $rack->rack_id }}
+                                        </span>
 
-    </div>
+                                    </div>
 
-</div>
-                               
+                                </div>
 
                             </td>
 
 
                             {{-- LOCATION --}}
-
                             <td>
 
                                 <div class="rack-location">
@@ -375,7 +354,6 @@
 
 
                             {{-- RACK TYPE --}}
-
                             <td>
 
                                 <span class="rack-type-badge">
@@ -386,7 +364,6 @@
 
 
                             {{-- ROW --}}
-
                             <td>
 
                                 <span class="rack-row-value">
@@ -397,7 +374,6 @@
 
 
                             {{-- CREATED --}}
-
                             <td>
 
                                 <span class="rack-date">
@@ -408,7 +384,6 @@
 
 
                             {{-- ACTIONS --}}
-
                             <td>
 
                                 <div class="rack-actions">
@@ -417,11 +392,11 @@
                                         type="button"
                                         class="rack-action rack-action-view"
                                         data-rack-id="{{ $rack->rack_id }}"
-                                        data-rack-name="{{ $rack->rack_name }}"
+                                        data-rack-name="{{ $rack->rack_name ?? 'RACK-' . str_pad($rack->rack_id, 3, '0', STR_PAD_LEFT) }}"
                                         data-location="{{ $rack->location->name ?? '—' }}"
-                                        data-rack-type="{{ $rack->rack_type }}"
+                                        data-rack-type="{{ $rack->rack_type ?? '—' }}"
                                         data-row="{{ $rack->row ?? '—' }}"
-                                        data-created="{{ $rack->created_at }}"
+                                        data-created="{{ $rack->created_at ?? '—' }}"
                                     >
                                         View
                                     </button>
@@ -431,10 +406,10 @@
                                         type="button"
                                         class="rack-action rack-action-edit"
                                         data-rack-id="{{ $rack->rack_id }}"
-                                        data-rack-name="{{ $rack->rack_name }}"
-                                        data-location-id="{{ $rack->location_id }}"
-                                        data-rack-type="{{ $rack->rack_type }}"
-                                        data-row="{{ $rack->row }}"
+                                        data-rack-name="{{ $rack->rack_name ?? '' }}"
+                                        data-location-id="{{ $rack->location_id ?? '' }}"
+                                        data-rack-type="{{ $rack->rack_type ?? '' }}"
+                                        data-row="{{ $rack->row ?? '' }}"
                                     >
                                         Edit
                                     </button>
@@ -444,7 +419,7 @@
                                         type="button"
                                         class="rack-action rack-action-delete"
                                         data-rack-id="{{ $rack->rack_id }}"
-                                        data-rack-name="{{ $rack->rack_name }}"
+                                        data-rack-name="{{ $rack->rack_name ?? 'Rack' }}"
                                     >
                                         Delete
                                     </button>
@@ -489,10 +464,7 @@
         </div>
 
 
-        {{-- =====================================================
-             TABLE FOOTER
-        ====================================================== --}}
-
+        {{-- TABLE FOOTER --}}
         <div class="rack-table-footer">
 
             <span id="rackResultCount">
@@ -507,246 +479,144 @@
 
 
 {{-- =============================================================
-     ADD / EDIT RACK MODAL
+     ADD / EDIT RACK MODAL — MASTER FORM
 ============================================================= --}}
 
-<dialog
-    class="rack-modal"
+<x-modals.form
     id="rackModal"
+    eyebrow="PHYSICAL ASSET"
+    title="Add Rack"
+    description="Create a new rack record in NETASSET."
+    formId="rackForm"
+    submitText="Add Rack"
 >
 
-    <div class="rack-modal-container">
+    <div class="rack-form-section">
 
-        {{-- HEADER --}}
+        <h3 class="rack-form-section-title">
+            Basic Information
+        </h3>
 
-        <div class="rack-modal-header">
+        <div class="rack-form-grid">
 
-            <div>
+            {{-- Rack Name --}}
+            <div class="netasset-form-modal__field">
+                <label
+                    for="rack_name"
+                    class="netasset-form-modal__label"
+                >
+                    Rack Name <span>*</span>
+                </label>
 
-                <div class="rack-modal-eyebrow">
-                    RACK MANAGEMENT
-                </div>
-
-                <h2 id="rackModalTitle">
-                    Add Rack
-                </h2>
-
-                <p id="rackModalDescription">
-                    Create a new rack record in NETASSET.
-                </p>
-
+                <input
+                    type="text"
+                    id="rack_name"
+                    name="rack_name"
+                    class="netasset-form-modal__input"
+                    placeholder="RACK-JKT-001"
+                    required
+                >
             </div>
 
 
-            <button
-                type="button"
-                class="rack-modal-close"
-                id="closeRackModal"
-            >
-                ×
-            </button>
+            {{-- Location --}}
+            <div class="netasset-form-modal__field">
+                <label
+                    for="location_id"
+                    class="netasset-form-modal__label"
+                >
+                    Location <span>*</span>
+                </label>
+
+                <select
+                    id="location_id"
+                    name="location_id"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="">
+                        Select location
+                    </option>
+
+                    @foreach ($locations as $location)
+                        <option value="{{ $location->id }}">
+                            {{ $location->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+
+            {{-- Rack Type --}}
+            <div class="netasset-form-modal__field">
+                <label
+                    for="rack_type"
+                    class="netasset-form-modal__label"
+                >
+                    Rack Type <span>*</span>
+                </label>
+
+                <select
+                    id="rack_type"
+                    name="rack_type"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="">
+                        Select rack type
+                    </option>
+
+                    <option value="42U">42U</option>
+                    <option value="24U">24U</option>
+                    <option value="12U">12U</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+
+            {{-- Row --}}
+            <div class="netasset-form-modal__field">
+                <label
+                    for="row"
+                    class="netasset-form-modal__label"
+                >
+                    Row
+                </label>
+
+                <input
+                    type="text"
+                    id="row"
+                    name="row"
+                    class="netasset-form-modal__input"
+                    placeholder="A"
+                >
+            </div>
 
         </div>
-
-
-        {{-- FORM --}}
-
-        <form
-            method="POST"
-            action="{{ route('racks.store') }}"
-            id="rackForm"
-        >
-
-            @csrf
-
-            <div id="rackMethodContainer"></div>
-
-
-            <div class="rack-form-body">
-
-                {{-- RACK NAME --}}
-
-                <div class="rack-form-field">
-
-                    <label for="rack_name">
-                        Rack Name
-                        <span>*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="rack_name"
-                        name="rack_name"
-                        placeholder="RACK-JKT-001"
-                        required
-                    >
-
-                </div>
-
-
-                {{-- LOCATION --}}
-
-                <div class="rack-form-field">
-
-                    <label for="location_id">
-                        Location
-                        <span>*</span>
-                    </label>
-
-                    <select
-                        id="location_id"
-                        name="location_id"
-                        required
-                    >
-
-                        <option value="">
-                            Select location
-                        </option>
-
-                        @foreach ($locations as $location)
-
-                            <option value="{{ $location->id }}">
-                                {{ $location->name }}
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                </div>
-
-
-                {{-- RACK TYPE --}}
-
-                <div class="rack-form-field">
-
-                    <label for="rack_type">
-                        Rack Type
-                        <span>*</span>
-                    </label>
-
-                    <select
-                        id="rack_type"
-                        name="rack_type"
-                        required
-                    >
-
-                        <option value="">
-                            Select rack type
-                        </option>
-
-                        <option value="42U">
-                            42U
-                        </option>
-
-                        <option value="24U">
-                            24U
-                        </option>
-
-                        <option value="12U">
-                            12U
-                        </option>
-
-                        <option value="Other">
-                            Other
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                {{-- ROW --}}
-
-                <div class="rack-form-field">
-
-                    <label for="row">
-                        Row
-                    </label>
-
-                    <input
-                        type="text"
-                        id="row"
-                        name="row"
-                        placeholder="A"
-                    >
-
-                </div>
-
-            </div>
-
-
-            {{-- FOOTER --}}
-
-            <div class="rack-modal-footer">
-
-                <button
-                    type="button"
-                    class="secondary-btn"
-                    id="cancelRackModal"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="submit"
-                    class="primary-btn"
-                    id="rackSubmitButton"
-                >
-                    Add Rack
-                </button>
-
-            </div>
-
-        </form>
 
     </div>
 
-</dialog>
+</x-modals.form>
 
 
 {{-- =============================================================
-     VIEW RACK MODAL
+     VIEW RACK MODAL — MASTER VIEW
 ============================================================= --}}
 
-<dialog
-    class="rack-modal"
+<x-modals.view
     id="rackViewModal"
+    eyebrow="RACK MANAGEMENT"
+    title="Rack Details"
+    description="View rack information and physical placement."
 >
+    {{-- BASIC INFORMATION --}}
+    <section class="rack-view-section">
 
-    <div class="rack-modal-container">
+        <h3 class="rack-view-section-title">
+            Basic Information
+        </h3>
 
-        <div class="rack-modal-header">
-
-            <div>
-
-                <div class="rack-modal-eyebrow">
-                    RACK MANAGEMENT
-                </div>
-
-                <h2>
-                    Rack Details
-                </h2>
-
-                <p>
-                    View rack information and physical placement.
-                </p>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="rack-modal-close"
-                id="closeRackViewModal"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <div class="rack-view-body">
+        <div class="rack-view-grid">
 
             <div class="rack-view-item">
                 <span>Rack Name</span>
@@ -768,6 +638,20 @@
                 <strong id="viewRackRow">—</strong>
             </div>
 
+        </div>
+
+    </section>
+
+
+    {{-- SYSTEM INFORMATION --}}
+    <section class="rack-view-section">
+
+        <h3 class="rack-view-section-title">
+            System Information
+        </h3>
+
+        <div class="rack-view-grid">
+
             <div class="rack-view-item">
                 <span>Rack ID</span>
                 <strong id="viewRackId">—</strong>
@@ -780,119 +664,23 @@
 
         </div>
 
-
-        <div class="rack-modal-footer">
-
-            <button
-                type="button"
-                class="secondary-btn"
-                id="closeRackViewButton"
-            >
-                Close
-            </button>
-
-        </div>
-
-    </div>
-
-</dialog>
+    </section>
+</x-modals.view>
 
 
 {{-- =============================================================
-     DELETE RACK MODAL
+     DELETE RACK MODAL — MASTER DELETE
 ============================================================= --}}
 
-<dialog
-    class="rack-modal rack-delete-modal"
+<x-modals.delete
     id="rackDeleteModal"
->
+    title="Delete Rack"
+    description="This action cannot be undone."
+    target="Rack"
+    targetLabel="Rack"
+    confirmText="Delete Rack"
+    formId="rackDeleteForm"
+/>
 
-    <div class="rack-modal-container">
-
-        <div class="rack-modal-header">
-
-            <div>
-
-                <div class="rack-modal-eyebrow">
-                    RACK MANAGEMENT
-                </div>
-
-                <h2>
-                    Delete Rack
-                </h2>
-
-                <p>
-                    This action cannot be undone.
-                </p>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="rack-modal-close"
-                id="closeRackDeleteModal"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <div class="rack-delete-body">
-
-            <div class="rack-delete-icon">
-                !
-            </div>
-
-            <div>
-
-                <strong>
-                    Delete <span id="deleteRackName">Rack</span>?
-                </strong>
-
-                <p>
-                    Are you sure you want to delete this rack?
-                    The rack record will be permanently removed.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <form
-            method="POST"
-            id="rackDeleteForm"
-        >
-
-            @csrf
-
-            @method('DELETE')
-
-            <div class="rack-modal-footer">
-
-                <button
-                    type="button"
-                    class="secondary-btn"
-                    id="cancelRackDelete"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="submit"
-                    class="rack-delete-confirm-btn"
-                >
-                    Delete Rack
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</dialog>
 
 @endsection

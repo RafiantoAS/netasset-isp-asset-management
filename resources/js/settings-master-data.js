@@ -445,6 +445,10 @@ document.addEventListener("DOMContentLoaded", () => {
         vlanMaximum: 4094,
 
         auditRetention: "365",
+
+        requireUniqueAssetCode: true,
+
+        enableAssetAudit: true,
     };
 
     /* =====================================================
@@ -458,6 +462,104 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeMasterData = null;
 
     let editingId = null;
+
+    const ASSET_TYPES_API = "/asset-types";
+
+    const ASSET_TYPE_FIELDS_API = "/asset-type-fields";
+
+    function getCsrfToken() {
+        return document.querySelector('meta[name="csrf-token"]')?.content;
+    }
+
+    async function assetTypesRequest(url, method = "GET", payload = null) {
+        const headers = {
+            Accept: "application/json",
+            "X-CSRF-TOKEN": getCsrfToken(),
+        };
+
+        if (payload) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        const response = await fetch(url, {
+            method,
+            headers,
+            body: payload ? JSON.stringify(payload) : null,
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            const message = result.errors
+                ? Object.values(result.errors).flat().join(" ")
+                : result.message;
+
+            throw new Error(message || "Asset Types request failed.");
+        }
+
+        return result;
+    }
+
+    async function loadAssetTypes() {
+        const result = await assetTypesRequest(ASSET_TYPES_API);
+
+        state.masterData["asset-types"] = result.data;
+
+        updateAssetTypeCount();
+
+        return result.data;
+    }
+
+    function updateAssetTypeCount() {
+        const card = document.querySelector('[data-master-data="asset-types"]');
+
+        const count = card
+            ?.closest(".master-data-card")
+            ?.querySelector(".master-data-card-meta span");
+
+        const total = state.masterData["asset-types"]?.length ?? 0;
+
+        if (count) {
+            count.textContent = `${total} records`;
+        }
+    }
+
+    async function loadAssetTypeFields() {
+        const result = await assetTypesRequest(ASSET_TYPE_FIELDS_API);
+
+        state.masterData["asset-type-fields"] = result.data.map((item) => ({
+            id: item.id,
+            asset_type_id: item.asset_type_id,
+            assetTypeId: String(item.asset_type_id),
+            assetType: item.asset_type?.name || "—",
+            field: item.field_label,
+            type: item.field_type,
+            required: Boolean(item.is_required),
+            is_active: Boolean(item.is_active),
+            options: item.options || null,
+            sort_order: item.sort_order,
+        }));
+
+        updateAssetTypeFieldCount();
+
+        return state.masterData["asset-type-fields"];
+    }
+
+    function updateAssetTypeFieldCount() {
+        const card = document.querySelector(
+            '[data-master-data="asset-type-fields"]',
+        );
+
+        const count = card
+            ?.closest(".master-data-card")
+            ?.querySelector(".master-data-card-meta span");
+
+        if (count) {
+            const total = state.masterData["asset-type-fields"]?.length || 0;
+
+            count.textContent = `${total} records`;
+        }
+    }
 
     /* =====================================================
        DOM REFERENCES
@@ -498,6 +600,44 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const saveMasterData = document.getElementById("saveMasterData");
+
+    const auditRetentionSelect = document.getElementById("auditRetention");
+
+    const auditRetentionSaveButton = document.querySelector(
+        '[data-settings-panel="audit-logs"] [data-settings-action="save"]',
+    );
+
+    /* =====================================================
+   INTEGRATION DOM REFERENCES
+====================================================== */
+
+    const integrationDialog = document.getElementById("integrationDialog");
+
+    const integrationDialogTitle = document.getElementById(
+        "integrationDialogTitle",
+    );
+
+    const integrationDialogDescription = document.getElementById(
+        "integrationDialogDescription",
+    );
+
+    const integrationDialogBody = document.getElementById(
+        "integrationDialogBody",
+    );
+
+    const integrationForm = document.getElementById("integrationForm");
+
+    const closeIntegrationDialog = document.getElementById(
+        "closeIntegrationDialog",
+    );
+
+    const cancelIntegrationDialog = document.getElementById(
+        "cancelIntegrationDialog",
+    );
+
+    const saveIntegrationButton = document.getElementById("saveIntegration");
+
+    let activeIntegration = null;
 
     /* =====================================================
        LOAD STATE
@@ -540,10 +680,15 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================================
        SAVE STATE
     ====================================================== */
-
     function saveState() {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            const stateToSave = clone(state);
+
+            // These collections are managed by Laravel database.
+            delete stateToSave.masterData["asset-types"];
+            delete stateToSave.masterData["asset-type-fields"];
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
         } catch (error) {
             console.warn("NETASSET settings could not be saved.", error);
         }
@@ -652,20 +797,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         "asset-type-fields": {
             title: "Asset Type Fields",
-
             description:
                 "Configure dynamic fields associated with asset types.",
-
             searchPlaceholder: "Search field...",
-
             columns: ["Asset Type", "Field", "Type", "Required"],
-
             fields: [
                 {
-                    name: "assetType",
+                    name: "assetTypeId",
                     label: "Asset Type",
                     type: "select",
-                    options: ["Router", "Switch", "Server", "OLT", "Equipment"],
+                    options: [],
                     required: true,
                 },
                 {
@@ -679,12 +820,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     label: "Field Type",
                     type: "select",
                     options: [
-                        "Text",
-                        "Number",
-                        "IP Address",
-                        "Date",
-                        "Boolean",
-                        "Select",
+                        { value: "text", label: "Text" },
+                        { value: "number", label: "Number" },
+                        { value: "ip_address", label: "IP Address" },
+                        { value: "date", label: "Date" },
+                        { value: "boolean", label: "Boolean" },
+                        { value: "select", label: "Select" },
                     ],
                     required: true,
                 },
@@ -980,7 +1121,7 @@ document.addEventListener("DOMContentLoaded", () => {
        OPEN MASTER DATA
     ====================================================== */
 
-    function openMasterData(type) {
+    async function openMasterData(type) {
         const config = masterDataConfig[type];
 
         if (!config) {
@@ -988,19 +1129,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         activeMasterData = type;
-
         editingId = null;
 
         masterDataDialogTitle.textContent = config.title;
-
         masterDataDialogDescription.textContent = config.description;
 
-        renderMasterDataWorkspace();
+        try {
+            if (type === "asset-type-fields") {
+                await loadAssetTypes();
 
-        if (typeof masterDataDialog.showModal === "function") {
-            masterDataDialog.showModal();
-        } else {
-            masterDataDialog.setAttribute("open", "");
+                const assetTypeField = masterDataConfig[
+                    "asset-type-fields"
+                ].fields.find((field) => field.name === "assetTypeId");
+
+                assetTypeField.options = state.masterData["asset-types"].map(
+                    (item) => ({
+                        value: String(item.id),
+                        label: item.name,
+                    }),
+                );
+
+                await loadAssetTypeFields();
+            }
+
+            renderMasterDataWorkspace();
+
+            if (typeof masterDataDialog.showModal === "function") {
+                masterDataDialog.showModal();
+            } else {
+                masterDataDialog.setAttribute("open", "");
+            }
+        } catch (error) {
+            console.error(error);
+            showToast(error.message, "error");
         }
     }
 
@@ -1213,16 +1374,21 @@ document.addEventListener("DOMContentLoaded", () => {
                             `;
                 }
 
-                if (key === "required") {
+                if (key === "type") {
+                    const typeLabels = {
+                        text: "Text",
+                        number: "Number",
+                        ip_address: "IP Address",
+                        date: "Date",
+                        boolean: "Boolean",
+                        select: "Select",
+                    };
+
                     return `
-                                <td>
-                                    <span class="md-required ${
-                                        value ? "is-required" : "is-optional"
-                                    }">
-                                        ${value ? "Required" : "Optional"}
-                                    </span>
-                                </td>
-                            `;
+        <td>
+            ${escapeHtml(typeLabels[value] || value || "—")}
+        </td>
+    `;
                 }
 
                 return `
@@ -1451,24 +1617,24 @@ document.addEventListener("DOMContentLoaded", () => {
                             Select...
                         </option>
 
-                        ${field.options
-                            .map(
-                                (option) =>
-                                    `
-                                    <option
-                                        value="${escapeHtml(option)}"
-                                        ${
-                                            String(value ?? "") ===
-                                            String(option)
-                                                ? "selected"
-                                                : ""
-                                        }
-                                    >
-                                        ${escapeHtml(option)}
-                                    </option>
-                                    `,
-                            )
-                            .join("")}
+            ${field.options
+                .map((option) => {
+                    const optionValue =
+                        typeof option === "object" ? option.value : option;
+
+                    const optionLabel =
+                        typeof option === "object" ? option.label : option;
+
+                    return `
+            <option
+                value="${escapeHtml(optionValue)}"
+                ${String(value ?? "") === String(optionValue) ? "selected" : ""}
+            >
+                ${escapeHtml(optionLabel)}
+            </option>
+        `;
+                })
+                .join("")}
 
                     </select>
 
@@ -1499,7 +1665,7 @@ document.addEventListener("DOMContentLoaded", () => {
        HANDLE MASTER DATA SUBMIT
     ====================================================== */
 
-    function handleMasterDataSubmit(event) {
+    async function handleMasterDataSubmit(event) {
         event.preventDefault();
 
         const config = masterDataConfig[activeMasterData];
@@ -1542,6 +1708,61 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // Asset Type Fields are persisted through Laravel API.
+
+        // Asset Type Fields are persisted through Laravel API.
+        if (activeMasterData === "asset-type-fields") {
+            try {
+                const payload = {
+                    asset_type_id: Number(newRecord.assetTypeId),
+                    field_label: newRecord.field,
+                    field_type: newRecord.type,
+                    is_required: Boolean(newRecord.required),
+                    is_active:
+                        editingId !== null
+                            ? Boolean(
+                                  state.masterData["asset-type-fields"].find(
+                                      (item) =>
+                                          Number(item.id) === Number(editingId),
+                                  )?.is_active,
+                              )
+                            : true,
+                };
+
+                const isEditing = editingId !== null;
+
+                const url = isEditing
+                    ? `${ASSET_TYPE_FIELDS_API}/${editingId}`
+                    : ASSET_TYPE_FIELDS_API;
+
+                const result = await assetTypesRequest(
+                    url,
+                    isEditing ? "PUT" : "POST",
+                    payload,
+                );
+
+                await loadAssetTypeFields();
+
+                editingId = null;
+
+                showToast(
+                    result.message || "Asset Type Field saved successfully.",
+                );
+
+                renderMasterDataWorkspace();
+            } catch (error) {
+                console.error("Asset Type Field save failed:", error);
+                showToast(error.message, "error");
+            }
+
+            return;
+        }
+
+        // Asset Types are persisted through Laravel API.
+        // Asset Type Fields are persisted through Laravel API.
+        // Asset Types are persisted through Laravel API.
+
+        // KEEP EXISTING LOCAL STORAGE LOGIC FOR OTHER MASTER DATA
         const records = state.masterData[activeMasterData];
 
         if (editingId !== null) {
@@ -1579,7 +1800,11 @@ document.addEventListener("DOMContentLoaded", () => {
        DELETE MASTER DATA
     ====================================================== */
 
-    function deleteMasterDataRecord(id) {
+    /* =====================================================
+       DELETE MASTER DATA
+    ====================================================== */
+
+    async function deleteMasterDataRecord(id) {
         const config = masterDataConfig[activeMasterData];
 
         const records = state.masterData[activeMasterData];
@@ -1593,23 +1818,111 @@ document.addEventListener("DOMContentLoaded", () => {
         const recordName =
             record.name || record.field || record.code || "this record";
 
-        const confirmed = window.confirm(
-            `Delete "${recordName}" from ${config.title}?`,
-        );
+        masterDataDialogBody.innerHTML = `
+        <div class="md-delete-confirm">
 
-        if (!confirmed) {
-            return;
-        }
+            <div class="md-delete-icon">!</div>
 
-        state.masterData[activeMasterData] = records.filter(
-            (item) => Number(item.id) !== Number(id),
-        );
+            <h3>Delete Record?</h3>
 
-        saveState();
+            <p>
+                Are you sure you want to delete
+                <strong>${escapeHtml(recordName)}</strong>
+                from ${escapeHtml(config.title)}?
+                This action cannot be undone.
+            </p>
 
-        showToast(`${config.title} record deleted.`);
+            <div class="md-delete-actions">
 
-        renderMasterDataWorkspace();
+                <button
+                    type="button"
+                    class="md-delete-cancel"
+                    id="cancelMasterDataDelete"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="md-delete-confirm-button"
+                    id="confirmMasterDataDelete"
+                >
+                    Delete Record
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+        document
+            .getElementById("cancelMasterDataDelete")
+            ?.addEventListener("click", () => {
+                renderMasterDataWorkspace();
+            });
+
+        document
+            .getElementById("confirmMasterDataDelete")
+            ?.addEventListener("click", async () => {
+                // DELETE ASSET TYPE FIELDS THROUGH LARAVEL API
+                if (activeMasterData === "asset-type-fields") {
+                    try {
+                        const result = await assetTypesRequest(
+                            `${ASSET_TYPE_FIELDS_API}/${id}`,
+                            "DELETE",
+                        );
+
+                        await loadAssetTypeFields();
+
+                        showToast(
+                            result.message ||
+                                "Asset Type Field deleted successfully.",
+                        );
+
+                        renderMasterDataWorkspace();
+                    } catch (error) {
+                        console.error("Asset Type Field delete failed:", error);
+                        showToast(error.message, "error");
+                    }
+
+                    return;
+                }
+                // DELETE ASSET TYPES THROUGH LARAVEL API
+                if (activeMasterData === "asset-types") {
+                    try {
+                        const result = await assetTypesRequest(
+                            `${ASSET_TYPES_API}/${id}`,
+                            "DELETE",
+                        );
+
+                        await loadAssetTypes();
+
+                        showToast(
+                            result.message ||
+                                "Asset Type deleted successfully.",
+                        );
+
+                        renderMasterDataWorkspace();
+                    } catch (error) {
+                        console.error("Asset Type delete failed:", error);
+
+                        showToast(error.message, "error");
+                    }
+
+                    return;
+                }
+
+                // KEEP EXISTING DELETE LOGIC FOR OTHER MASTER DATA
+                state.masterData[activeMasterData] = state.masterData[
+                    activeMasterData
+                ].filter((item) => Number(item.id) !== Number(id));
+
+                saveState();
+
+                showToast(`${config.title} record deleted.`);
+
+                renderMasterDataWorkspace();
+            });
     }
 
     /* =====================================================
@@ -1664,15 +1977,153 @@ document.addEventListener("DOMContentLoaded", () => {
        SAVE SETTINGS
     ====================================================== */
 
+    /* =====================================================
+       SAVE SETTINGS
+       Persist General Settings to Laravel database.
+       Keep other sections using existing localStorage.
+    ====================================================== */
+
     document
         .querySelectorAll('[data-settings-action="save"]')
         .forEach((button) => {
-            button.addEventListener("click", () => {
+            button.addEventListener("click", async () => {
                 collectSettings();
 
-                saveState();
+                // Keep existing behavior for sections other than General
+                // and Notifications.
+                const isGeneral = activeSection === "general";
+                const isNotifications = activeSection === "notifications";
+                const isAssetConfiguration =
+                    activeSection === "asset-configuration";
 
-                showToast("Settings saved successfully.");
+                const isNetworkConfiguration =
+                    activeSection === "network-configuration";
+
+                if (
+                    !isGeneral &&
+                    !isNotifications &&
+                    !isAssetConfiguration &&
+                    !isNetworkConfiguration
+                ) {
+                    saveState();
+                    applyGlobalSettings();
+                    showToast("Settings saved successfully.");
+                    return;
+                }
+
+                const csrfToken = document.querySelector(
+                    'meta[name="csrf-token"]',
+                )?.content;
+
+                if (!csrfToken) {
+                    showToast(
+                        "CSRF token not found. Check app.blade.php.",
+                        "error",
+                    );
+                    return;
+                }
+
+                const originalText = button.textContent;
+
+                button.disabled = true;
+                button.textContent = "Saving...";
+
+                try {
+                    const endpoint = isNotifications
+                        ? "/settings/notifications"
+                        : isAssetConfiguration
+                          ? "/settings/asset-configuration"
+                          : isNetworkConfiguration
+                            ? "/settings/network-configuration"
+                            : "/settings/general";
+
+                    const payload = isNotifications
+                        ? {
+                              settings: {
+                                  certificateWarning:
+                                      state.settings.certificateWarning,
+
+                                  licenseWarning: state.settings.licenseWarning,
+                              },
+                          }
+                        : isAssetConfiguration
+                          ? {
+                                settings: {
+                                    requireUniqueAssetCode:
+                                        state.settings.requireUniqueAssetCode,
+
+                                    enableAssetAudit:
+                                        state.settings.enableAssetAudit,
+                                },
+                            }
+                          : isNetworkConfiguration
+                            ? {
+                                  settings: {
+                                      minimumVlan: state.settings.vlanMinimum,
+                                      maximumVlan: state.settings.vlanMaximum,
+                                  },
+                              }
+                            : {
+                                  settings: {
+                                      systemName: state.settings.systemName,
+                                      organizationName:
+                                          state.settings.organizationName,
+                                      systemDescription:
+                                          state.settings.systemDescription,
+                                      environment: state.settings.environment,
+                                      timezone: state.settings.timezone,
+                                      dateFormat: state.settings.dateFormat,
+                                      timeFormat: state.settings.timeFormat,
+                                      firstDay: state.settings.firstDay,
+                                  },
+                              };
+
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                            "X-CSRF-TOKEN": csrfToken,
+                        },
+                        body: JSON.stringify({
+                            settings: payload,
+                        }),
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        const validationMessage = result.errors
+                            ? Object.values(result.errors).flat().join(" ")
+                            : result.message;
+
+                        throw new Error(
+                            validationMessage || "Failed to save settings.",
+                        );
+                    }
+
+                    // Update local state only after database confirms success.
+                    state.settings = {
+                        ...state.settings,
+                        ...result.settings,
+                    };
+
+                    saveState();
+                    applyGlobalSettings();
+
+                    showToast(result.message || "Settings saved successfully.");
+                } catch (error) {
+                    console.error("Settings save failed:", error);
+
+                    showToast(
+                        error.message ||
+                            "Unable to save settings. Please try again.",
+                        "error",
+                    );
+                } finally {
+                    button.disabled = false;
+                    button.textContent = originalText;
+                }
             });
         });
 
@@ -1724,6 +2175,12 @@ document.addEventListener("DOMContentLoaded", () => {
         state.settings.licenseWarning =
             getValue("licenseWarning") ?? state.settings.licenseWarning;
 
+        state.settings.requireUniqueAssetCode = getChecked(
+            "requireUniqueAssetCode",
+        );
+
+        state.settings.enableAssetAudit = getChecked("enableAssetAudit");
+
         state.settings.vlanMinimum =
             Number(getValue("vlanMinimum")) || state.settings.vlanMinimum;
 
@@ -1758,6 +2215,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 saveState();
 
                 applySettingsToForm();
+                applyGlobalSettings();
 
                 showToast("Settings restored to defaults.");
             });
@@ -1788,6 +2246,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 saveState();
 
                 applySettingsToForm();
+                applyGlobalSettings();
 
                 showToast("All prototype configuration has been reset.");
             });
@@ -1796,6 +2255,21 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================================
        APPLY SETTINGS TO FORM
     ====================================================== */
+
+    function applyGlobalSettings() {
+        const settings = state.settings;
+        const root = document.documentElement;
+
+        root.dataset.theme = settings.theme === "dark" ? "dark" : "light";
+        root.dataset.sidebar = settings.expandedSidebar
+            ? "expanded"
+            : "compact";
+        root.dataset.tables = settings.compactTables
+            ? "compact"
+            : "comfortable";
+
+        document.body.dataset.theme = root.dataset.theme;
+    }
 
     function applySettingsToForm() {
         const settings = state.settings;
@@ -1815,10 +2289,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setValue("timeFormat", settings.timeFormat);
 
         setValue("firstDay", settings.firstDay);
-
-        setValue("certificateWarning", settings.certificateWarning);
-
-        setValue("licenseWarning", settings.licenseWarning);
 
         setValue("vlanMinimum", settings.vlanMinimum);
 
@@ -1880,6 +2350,484 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* =====================================================
+   INTEGRATIONS
+====================================================== */
+
+    const integrationConfig = {
+        "rest-api": {
+            title: "REST API Configuration",
+            description: "Configure NETASSET API access.",
+            fields: [
+                {
+                    name: "endpoint",
+                    label: "API Endpoint",
+                    type: "url",
+                    placeholder: "https://api.example.com",
+                },
+                {
+                    name: "api_key",
+                    label: "API Key",
+                    type: "password",
+                    placeholder: "Enter API Key",
+                    secret: true,
+                },
+                {
+                    name: "api_secret",
+                    label: "API Secret",
+                    type: "password",
+                    placeholder: "Enter API Secret",
+                    secret: true,
+                },
+            ],
+        },
+
+        ldap: {
+            title: "LDAP Configuration",
+            description: "Configure directory authentication.",
+            fields: [
+                {
+                    name: "host",
+                    label: "LDAP Host",
+                    type: "text",
+                    placeholder: "ldap.example.com",
+                    required: true,
+                },
+                {
+                    name: "port",
+                    label: "Port",
+                    type: "number",
+                    placeholder: "389",
+                    required: true,
+                },
+                {
+                    name: "base_dn",
+                    label: "Base DN",
+                    type: "text",
+                    placeholder: "dc=example,dc=com",
+                    required: true,
+                },
+                {
+                    name: "bind_username",
+                    label: "Bind Username",
+                    type: "text",
+                    placeholder: "Enter Bind Username",
+                },
+                {
+                    name: "bind_password",
+                    label: "Bind Password",
+                    type: "password",
+                    placeholder: "Enter Bind Password",
+                    secret: true,
+                },
+            ],
+            ssl: true,
+        },
+
+        "external-system": {
+            title: "External System Configuration",
+            description: "Configure external system connectivity.",
+            fields: [
+                {
+                    name: "name",
+                    label: "System Name",
+                    type: "text",
+                    placeholder: "External System",
+                    required: true,
+                },
+                {
+                    name: "endpoint",
+                    label: "Endpoint URL",
+                    type: "url",
+                    placeholder: "https://example.com/api",
+                    required: true,
+                },
+            ],
+            authentication: true,
+        },
+    };
+
+    function renderIntegrationFields(integration, config = {}) {
+        const definition = integrationConfig[integration];
+
+        if (!definition || !integrationDialogBody) {
+            return;
+        }
+
+        let html = definition.fields
+            .map((field) => {
+                const value = field.secret ? "" : (config[field.name] ?? "");
+
+                const configured = field.secret
+                    ? Boolean(config[`${field.name}_configured`])
+                    : false;
+
+                return `
+            <div class="integration-field">
+                <label for="integration_${field.name}">
+                    ${escapeHtml(field.label)}
+                    ${field.required ? "<span>*</span>" : ""}
+                </label>
+
+                <input
+                    id="integration_${field.name}"
+                    name="${escapeHtml(field.name)}"
+                    type="${escapeHtml(field.type)}"
+                    value="${escapeHtml(value)}"
+                    placeholder="${escapeHtml(field.placeholder || "")}"
+                    ${field.required ? "required" : ""}
+                >
+
+                ${
+                    field.secret && configured
+                        ? "<small>Credential already configured. Leave blank to keep the existing value.</small>"
+                        : ""
+                }
+            </div>
+        `;
+            })
+            .join("");
+
+        if (definition.authentication) {
+            html += `
+            <div class="integration-field">
+                <label for="integration_auth_type">
+                    Authentication Type
+                </label>
+
+                <select id="integration_auth_type" name="auth_type">
+                    <option value="none" ${config.auth_type === "none" ? "selected" : ""}>
+                        None
+                    </option>
+
+                    <option value="api_key" ${config.auth_type === "api_key" ? "selected" : ""}>
+                        API Key
+                    </option>
+
+                    <option value="bearer" ${config.auth_type === "bearer" ? "selected" : ""}>
+                        Bearer Token
+                    </option>
+
+                    <option value="basic" ${config.auth_type === "basic" ? "selected" : ""}>
+                        Basic Authentication
+                    </option>
+                </select>
+            </div>
+
+            <div class="integration-field">
+                <label for="integration_api_key">API Key / Bearer Token</label>
+
+                <input
+                    id="integration_api_key"
+                    name="api_key"
+                    type="password"
+                    placeholder="Enter API Key or Token"
+                >
+
+                ${
+                    config.api_key_configured
+                        ? "<small>Credential already configured. Leave blank to keep it.</small>"
+                        : ""
+                }
+            </div>
+
+            <div class="integration-field">
+                <label for="integration_username">Username</label>
+
+                <input
+                    id="integration_username"
+                    name="username"
+                    type="text"
+                    value="${escapeHtml(config.username || "")}"
+                >
+            </div>
+
+            <div class="integration-field">
+                <label for="integration_password">Password</label>
+
+                <input
+                    id="integration_password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter Password"
+                >
+
+                ${
+                    config.password_configured
+                        ? "<small>Password already configured. Leave blank to keep it.</small>"
+                        : ""
+                }
+            </div>
+        `;
+        }
+
+        if (definition.ssl) {
+            html += `
+            <div class="integration-field integration-checkbox">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="use_ssl"
+                        id="integration_use_ssl"
+                        ${config.use_ssl ? "checked" : ""}
+                    >
+                    Enable SSL
+                </label>
+            </div>
+        `;
+        }
+
+        integrationDialogBody.innerHTML = html;
+    }
+
+    async function openIntegrationDialog(integration) {
+        const definition = integrationConfig[integration];
+
+        if (!definition || !integrationDialog) {
+            return;
+        }
+
+        activeIntegration = integration;
+
+        integrationDialogTitle.textContent = definition.title;
+
+        integrationDialogDescription.textContent = definition.description;
+
+        integrationDialogBody.innerHTML = "<p>Loading configuration...</p>";
+
+        integrationDialog.showModal();
+
+        try {
+            const response = await fetch(
+                `/settings/integrations/${integration}`,
+                {
+                    headers: {
+                        Accept: "application/json",
+                    },
+                },
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                        "Unable to load integration configuration.",
+                );
+            }
+
+            renderIntegrationFields(integration, result.config || {});
+        } catch (error) {
+            console.error("Integration loading failed:", error);
+
+            integrationDialogBody.innerHTML = `
+            <p class="integration-error">
+                ${escapeHtml(error.message)}
+            </p>
+        `;
+
+            showToast(error.message, "error");
+        }
+    }
+
+    document.querySelectorAll("[data-integration-config]").forEach((button) => {
+        button.addEventListener("click", () => {
+            openIntegrationDialog(button.dataset.integrationConfig);
+        });
+    });
+
+    async function submitIntegrationConfiguration(event) {
+        event.preventDefault();
+
+        if (!activeIntegration || !integrationForm) {
+            return;
+        }
+
+        const csrfToken = getCsrfToken();
+
+        if (!csrfToken) {
+            showToast("CSRF token not found.", "error");
+            return;
+        }
+
+        const formData = new FormData(integrationForm);
+
+        const payload = Object.fromEntries(formData.entries());
+
+        payload.use_ssl = Boolean(
+            document.getElementById("integration_use_ssl")?.checked,
+        );
+
+        const originalText = saveIntegrationButton.textContent;
+
+        saveIntegrationButton.disabled = true;
+        saveIntegrationButton.textContent = "Saving...";
+
+        try {
+            const response = await fetch(
+                `/settings/integrations/${activeIntegration}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    body: JSON.stringify({
+                        settings: payload,
+                    }),
+                },
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                const message = result.errors
+                    ? Object.values(result.errors).flat().join(" ")
+                    : result.message;
+
+                throw new Error(message || "Unable to save integration.");
+            }
+
+            integrationDialog.close();
+
+            showToast(
+                result.message ||
+                    "Integration configuration saved successfully.",
+            );
+        } catch (error) {
+            console.error("Integration save failed:", error);
+
+            showToast(error.message, "error");
+        } finally {
+            saveIntegrationButton.disabled = false;
+            saveIntegrationButton.textContent = originalText;
+        }
+    }
+
+    integrationForm?.addEventListener("submit", submitIntegrationConfiguration);
+
+    function closeIntegrationConfiguration() {
+        if (integrationDialog?.open) {
+            integrationDialog.close();
+        }
+
+        activeIntegration = null;
+    }
+
+    closeIntegrationDialog?.addEventListener(
+        "click",
+        closeIntegrationConfiguration,
+    );
+
+    cancelIntegrationDialog?.addEventListener(
+        "click",
+        closeIntegrationConfiguration,
+    );
+
+    integrationDialog?.addEventListener("click", (event) => {
+        if (event.target === integrationDialog) {
+            closeIntegrationConfiguration();
+        }
+    });
+
+    /* =====================================================
+   AUDIT RETENTION CONFIGURATION
+====================================================== */
+
+    async function loadAuditRetention() {
+        if (!auditRetentionSelect) return;
+
+        try {
+            const response = await fetch("/settings/audit-retention", {
+                method: "GET",
+                headers: {
+                    Accept: "application/json",
+                },
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                        "Failed to load audit retention settings.",
+                );
+            }
+
+            auditRetentionSelect.value = String(result.retention);
+
+            state.settings.auditRetention = String(result.retention);
+            saveState();
+        } catch (error) {
+            console.error("Audit retention loading failed:", error);
+
+            showToast(
+                error.message || "Unable to load audit retention settings.",
+                "error",
+            );
+        }
+    }
+
+    async function saveAuditRetention() {
+        if (!auditRetentionSelect || !auditRetentionSaveButton) return;
+
+        const retention = auditRetentionSelect.value;
+
+        const originalText = auditRetentionSaveButton.textContent;
+
+        auditRetentionSaveButton.disabled = true;
+        auditRetentionSaveButton.textContent = "Saving...";
+
+        try {
+            const response = await fetch("/settings/audit-retention", {
+                method: "PUT",
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": getCsrfToken(),
+                },
+                body: JSON.stringify({
+                    retention: retention,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                const message = result.errors
+                    ? Object.values(result.errors).flat().join(" ")
+                    : result.message;
+
+                throw new Error(
+                    message || "Failed to save audit retention settings.",
+                );
+            }
+
+            state.settings.auditRetention = String(result.retention);
+            saveState();
+
+            auditRetentionSelect.value = String(result.retention);
+
+            showToast(
+                result.message ||
+                    "Audit retention settings saved successfully.",
+            );
+        } catch (error) {
+            console.error("Audit retention save failed:", error);
+
+            showToast(
+                error.message || "Unable to save audit retention settings.",
+                "error",
+            );
+        } finally {
+            auditRetentionSaveButton.disabled = false;
+            auditRetentionSaveButton.textContent = originalText;
+        }
+    }
+
+    auditRetentionSaveButton?.addEventListener("click", saveAuditRetention);
+
+    /* =====================================================
        TOAST
     ====================================================== */
 
@@ -1917,12 +2865,185 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================================
+   SYSTEM INFORMATION
+====================================================== */
+
+    async function loadSystemInformation() {
+        const applicationName = document.getElementById(
+            "systemApplicationName",
+        );
+
+        const applicationDescription = document.getElementById(
+            "systemApplicationDescription",
+        );
+
+        const environment = document.getElementById("systemEnvironment");
+
+        const framework = document.getElementById("systemFramework");
+
+        const database = document.getElementById("systemDatabase");
+
+        const databaseStatus = document.getElementById("systemDatabaseStatus");
+
+        const applicationStatus = document.getElementById(
+            "systemApplicationStatus",
+        );
+
+        if (!applicationName) return;
+
+        try {
+            const response = await fetch("/settings/system-information", {
+                method: "GET",
+                headers: {
+                    Accept: "application/json",
+                },
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to retrieve system information.",
+                );
+            }
+
+            applicationName.textContent = result.application.name;
+
+            applicationDescription.textContent = result.application.description;
+
+            environment.textContent = result.environment.name;
+
+            framework.textContent = result.environment.framework;
+
+            database.textContent = String(result.database.driver).toUpperCase();
+
+            databaseStatus.textContent = result.database.connected
+                ? "Database connection available"
+                : "Database connection unavailable";
+
+            applicationStatus.textContent = result.status;
+        } catch (error) {
+            console.error("System information loading failed:", error);
+
+            environment.textContent = "Unavailable";
+            framework.textContent = "Unable to retrieve information";
+
+            database.textContent = "Unavailable";
+            databaseStatus.textContent = "Connection check failed";
+
+            applicationStatus.textContent = "Unavailable";
+        }
+    }
+
+    /* =====================================================
+   SYSTEM HEALTH
+====================================================== */
+
+    async function loadSystemHealth() {
+        const healthTitle = document.getElementById("systemHealthTitle");
+
+        const healthMessage = document.getElementById("systemHealthMessage");
+
+        const healthBadge = document.getElementById("systemHealthBadge");
+
+        const healthDot = document.getElementById("systemHealthDot");
+
+        const healthChecks = document.getElementById("systemHealthChecks");
+
+        if (!healthTitle || !healthBadge) return;
+
+        try {
+            const response = await fetch("/settings/system-health", {
+                method: "GET",
+                headers: {
+                    Accept: "application/json",
+                },
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to check system health.",
+                );
+            }
+
+            const isHealthy = result.status === "healthy";
+
+            healthTitle.textContent = result.label;
+            healthMessage.textContent = result.message;
+
+            healthBadge.textContent = isHealthy ? "HEALTHY" : "DEGRADED";
+
+            healthBadge.dataset.status = result.status;
+
+            if (healthDot) {
+                healthDot.dataset.status = result.status;
+            }
+
+            if (healthChecks) {
+                healthChecks.innerHTML = result.checks
+                    .map((check) => {
+                        const healthy = check.status === "healthy";
+
+                        return `
+                <div class="system-health-check">
+                    <div class="system-health-check-info">
+                        <strong>${escapeHtml(check.label)}</strong>
+                        <small>${escapeHtml(check.message)}</small>
+                    </div>
+
+                    <span class="system-health-check-badge"
+                        data-status="${escapeHtml(check.status)}">
+                        ${healthy ? "HEALTHY" : "UNHEALTHY"}
+                    </span>
+                </div>
+            `;
+                    })
+                    .join("");
+            }
+        } catch (error) {
+            console.error("System health check failed:", error);
+
+            healthTitle.textContent = "Health Check Unavailable";
+            healthMessage.textContent =
+                "Unable to retrieve system health information.";
+
+            healthBadge.textContent = "UNKNOWN";
+            healthBadge.dataset.status = "unknown";
+
+            if (healthDot) {
+                healthDot.dataset.status = "unknown";
+            }
+        }
+    }
+
+    /* =====================================================
        INITIALIZE
     ====================================================== */
+
+    /* =====================================================
+   INITIALIZE
+====================================================== */
+
+    applyGlobalSettings();
 
     applySettingsToForm();
 
     activateSection("general");
+
+    // Load current system information.
+    loadSystemInformation();
+
+    // Load current system health.
+    loadSystemHealth();
+    // Load Asset Types after application state is initialized.
+    loadAssetTypes().catch((error) => {
+        console.error("Unable to load Asset Types:", error);
+    });
+
+    // Load Audit Retention from database.
+    loadAuditRetention();
 
     /* =====================================================
        DEBUG ACCESS
@@ -1937,12 +3058,10 @@ document.addEventListener("DOMContentLoaded", () => {
         reset() {
             state = {
                 settings: clone(defaultSettings),
-
                 masterData: clone(defaultMasterData),
             };
 
             saveState();
-
             applySettingsToForm();
         },
 
@@ -1950,4 +3069,6 @@ document.addEventListener("DOMContentLoaded", () => {
             openMasterData(type);
         },
     };
+
+    // End of DOMContentLoaded callback
 });

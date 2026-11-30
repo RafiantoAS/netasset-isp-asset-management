@@ -1,2281 +1,1410 @@
-/* ============================================================
-   VLAN PAGE
-============================================================ */
+/* =========================================================
+   NETASSET — VLAN PAGE
+   Clean consolidated stylesheet
+   Replaces the previous duplicated vlans.css
+========================================================= */
 
-.vlans-page {
-    width: 100%;
-    padding: 32px 36px 48px;
+:root {
+    --vlan-ink: #12395e;
+    --vlan-ink-strong: #092f54;
+    --vlan-muted: #6c86a3;
+    --vlan-muted-soft: #91a8c1;
+    --vlan-border: #d5e0eb;
+    --vlan-border-soft: #e1e8ef;
+    --vlan-surface: #ffffff;
+    --vlan-surface-soft: #f7fafd;
+    --vlan-teal: #12b8b5;
+    --vlan-teal-dark: #087f7b;
+    --vlan-danger: #b33b3b;
+    --vlan-danger-border: #e5bcbc;
+    --vlan-danger-bg: #fff5f5;
+}
 
+.vlans-page,
+.vlans-page *,
+dialog#viewVlanModal,
+dialog#viewVlanModal *,
+dialog#addVlanModal,
+dialog#addVlanModal *,
+dialog#editVlanModal,
+dialog#editVlanModal *,
+dialog#deleteVlanModal,
+dialog#deleteVlanModal * {
     box-sizing: border-box;
-
-    color: #173a5d;
-
-    font-family: "Inter", sans-serif;
 }
-
-/* ============================================================
-   SUCCESS / VALIDATION MESSAGE
-============================================================ */
-
-.vlans-page .success-message,
-.vlans-page .validation-message {
-    margin-bottom: 18px;
-
-    padding: 13px 16px;
-
-    border: 1px solid #b8e4df;
-    border-radius: 8px;
-
-    background: #effcfb;
-
-    color: #087f7b;
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.vlans-page .validation-message {
-    border-color: #e5caca;
-
-    background: #fff7f7;
-
-    color: #9a4848;
-}
-
-/* ============================================================
-   MAIN TABLE CARD
-============================================================ */
-
-.vlans-page .vlan-table-card {
-    width: 100%;
-
-    overflow: hidden;
-
-    border: 1px solid #d3dfec;
-    border-radius: 10px;
-
-    background: #ffffff;
-}
-
-/* ============================================================
-   TOOLBAR
-============================================================ */
-
-.vlans-page .vlan-toolbar {
-    display: grid;
-
-    grid-template-columns: minmax(0, 1fr) 250px;
-
-    gap: 16px;
-
-    padding: 20px 22px;
-
-    border-bottom: 1px solid #d9e3ed;
-
-    background: #ffffff;
-
-    align-items: center;
-}
-
-/* ============================================================
-   SEARCH / FILTER
-============================================================ */
-
-.vlans-page .search-input,
-.vlans-page .filter-select {
-    width: 100%;
-    height: 52px;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cddceb;
-    border-radius: 9px;
-
-    outline: none;
-
-    background: #ffffff;
-    color: #173c62;
-
-    font-family: "Inter", sans-serif;
-    font-size: 15px;
-
-    transition:
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
-}
-
-.vlans-page .search-input {
-    padding: 0 17px;
-}
-
-.vlans-page .filter-select {
-    padding: 0 15px;
-
-    cursor: pointer;
-}
-
-.vlans-page .search-input::placeholder {
-    color: #91a8c1;
-}
-
-.vlans-page .search-input:focus,
-.vlans-page .filter-select:focus {
-    border-color: #12b8b5;
-
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
-}
-
-/* ============================================================
-   STATISTICS
-============================================================ */
-
-.vlans-page .vlan-stats {
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    width: 100%;
-
-    overflow: hidden;
-
-    background: #ffffff;
-}
-
-.vlans-page .vlan-stats .stat-card {
-    position: relative;
-
-    min-height: 84px;
-
-    padding: 18px 24px;
-
-    box-sizing: border-box;
-
-    border-right: 1px solid #d5e0eb;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease;
-}
-
-.vlans-page .vlan-stats .stat-card:last-child {
-    border-right: none;
-}
-
-.vlans-page .vlan-stats .stat-card:hover {
-    background: #fbfdff;
-}
-
-.vlans-page .vlan-stats .stat-card.active-filter::after {
-    content: "";
-
-    position: absolute;
-
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    height: 3px;
-
-    background: #12b8b5;
-}
-
-.vlans-page .vlan-stats .stat-label {
-    margin-bottom: 8px;
-
-    color: #5d7592;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-}
-
-.vlans-page .vlan-stats .stat-value {
-    color: #092f54;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 26px;
-
-    line-height: 1;
-
-    font-weight: 700;
-}
-
-/* ============================================================
-   TABLE
-============================================================ */
-
-.vlans-page .table-wrapper {
-    width: 100%;
-
-    overflow-x: hidden;
-}
-
-.vlans-page .vlan-table {
-    width: 100%;
-
-    min-width: 0;
-    max-width: 100%;
-
-    border-collapse: collapse;
-
-    table-layout: fixed;
-
-    background: #ffffff;
-}
-
-.vlans-page .vlan-table thead {
-    background: #f7fafd;
-}
-
-.vlans-page .vlan-table th {
-    height: 48px;
-
-    padding: 0 14px;
-
-    box-sizing: border-box;
-
-    background: #f6f8fb;
-
-    border-bottom: 1px solid #d5e0eb;
-
-    color: #5d7592;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    letter-spacing: 0.08em;
-
-    text-align: center;
-
-    text-transform: uppercase;
-
-    white-space: nowrap;
-}
-
-/* ============================================================
-   COLUMN WIDTHS
-============================================================ */
-
-.vlans-page .vlan-table th:nth-child(1),
-.vlans-page .vlan-table td:nth-child(1) {
-    width: 9%;
-
-    text-align: center;
-}
-
-.vlans-page .vlan-table th:nth-child(2),
-.vlans-page .vlan-table td:nth-child(2) {
-    width: 27%;
-}
-
-.vlans-page .vlan-table th:nth-child(3),
-.vlans-page .vlan-table td:nth-child(3) {
-    width: 1%;
-}
-
-.vlans-page .vlan-table th:nth-child(4),
-.vlans-page .vlan-table td:nth-child(4) {
-    width: 16%;
-}
-
-.vlans-page .vlan-table th:nth-child(5),
-.vlans-page .vlan-table td:nth-child(5) {
-    width: 13%;
-
-    text-align: center;
-}
-
-.vlans-page .vlan-table th:nth-child(6),
-.vlans-page .vlan-table td:nth-child(6) {
-    width: 17%;
-}
-
-/* ============================================================
-   TABLE BODY
-============================================================ */
-
-.vlans-page .vlan-table tbody td {
-    height: 78px;
-
-    padding: 12px 14px;
-
-    box-sizing: border-box;
-
-    border-bottom: 1px solid #e0e7ef;
-
-    color: #294b6c;
-
-    font-size: 13px;
-
-    vertical-align: middle;
-}
-
-.vlans-page .vlan-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.vlans-page .vlan-table tbody tr:hover {
-    background: #fbfdff;
-}
-
-/* ============================================================
-   VLAN ID
-============================================================ */
-
-.vlans-page .vlan-id {
-    color: #0d416d;
-
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-
-    font-size: 13px;
-
-    font-weight: 600;
-}
-
-/* ============================================================
-   VLAN NAME
-============================================================ */
-
-.vlans-page .vlan-name {
-    color: #173a5d;
-
-    font-size: 13px;
-
-    font-weight: 600;
-
-    line-height: 1.4;
-}
-
-.vlans-page .vlan-description {
-    margin-top: 4px;
-
-    overflow: hidden;
-
-    color: #7a91aa;
-
-    font-size: 11px;
-
-    line-height: 1.4;
-
-    text-overflow: ellipsis;
-
-    white-space: nowrap;
-}
-
-/* ============================================================
-   TECHNICAL VALUES
-============================================================ */
-
-.vlans-page .technical-value {
-    color: #193f64;
-
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-
-    font-size: 12px;
-
-    white-space: nowrap;
-}
-
-/* ============================================================
-   STATUS BADGE
-============================================================ */
-
-.vlans-page .status-badge {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 82px;
-    height: 30px;
-
-    padding: 0 12px;
-
-    box-sizing: border-box;
-
-    border-radius: 999px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.4px;
-}
-
-.vlans-page .status-active {
-    border: 1px solid #a9e5df;
-
-    background: #e9faf8;
-
-    color: #087f7b;
-}
-
-.vlans-page .status-inactive {
-    border: 1px solid #d3dce6;
-
-    background: #f3f6f9;
-
-    color: #647b93;
-}
-
-/* ============================================================
-   ACTIONS
-============================================================ */
-
-/* ============================================================
-   EMPTY STATE
-============================================================ */
-
-.vlans-page .empty-state {
-    height: 150px;
-
-    padding: 0 20px !important;
-
-    color: #7891ad !important;
-
-    font-size: 14px !important;
-
-    text-align: center;
-
-    vertical-align: middle !important;
-}
-
-/* ============================================================
-   TABLE FOOTER
-============================================================ */
-
-.vlans-page .table-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    min-height: 58px;
-
-    padding: 0 22px;
-
-    border-top: 1px solid #dce5ee;
-
-    color: #718aa6;
-
-    font-size: 13px;
-}
-
-/* ============================================================
-   MODAL
-============================================================ */
-
-dialog.vlan-modal {
-    position: fixed;
-
-    width: min(900px, calc(100vw - 64px));
-    max-width: 900px;
-
-    height: min(720px, calc(100vh - 64px));
-    max-height: calc(100vh - 64px);
-
-    margin: auto;
-    padding: 0;
-
-    border: 1px solid #d3dfec;
-    border-radius: 14px;
-
-    background: #ffffff;
-
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-
-    overflow: hidden;
-}
-
-dialog.vlan-modal::backdrop {
-    background: rgba(7, 24, 41, 0.58);
-}
-
-/* ============================================================
-   MODAL CONTENT
-============================================================ */
-
-dialog.vlan-modal .vlan-modal-content {
-    display: flex;
-
-    flex-direction: column;
-
-    width: 100%;
-    height: 100%;
-
-    min-height: 0;
-
-    overflow: hidden;
-}
-
-/* ============================================================
-   MODAL HEADER
-============================================================ */
-
-dialog.vlan-modal .vlan-modal-header {
-    display: flex;
-
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    flex: 0 0 auto;
-
-    padding: 24px 32px;
-
-    border-bottom: 1px solid #d4e0ec;
-
-    background: #ffffff;
-}
-
-dialog.vlan-modal .vlan-modal-header h2 {
-    margin: 0 0 6px;
-
-    color: #0b2d4f;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 27px;
-    line-height: 1.2;
-
-    font-weight: 700;
-}
-
-dialog.vlan-modal .vlan-modal-header p {
-    margin: 0;
-
-    color: #6c86a3;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.5;
-}
-
-/* ============================================================
-   CLOSE BUTTON
-============================================================ */
-
-dialog.vlan-modal .modal-close-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 46px;
-    height: 46px;
-
-    flex: 0 0 46px;
-
-    padding: 0;
-
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #173a5d;
-
-    font-size: 25px;
-    line-height: 1;
-
-    cursor: pointer;
-}
-
-dialog.vlan-modal .modal-close-btn:hover {
-    background: #f5f8fb;
-
-    border-color: #12b8b3;
-
-    color: #078b84;
-}
-
-/* ============================================================
-   MODAL FORM
-============================================================ */
-
-dialog.vlan-modal .vlan-form {
-    display: flex;
-
-    flex-direction: column;
-
-    flex: 1 1 auto;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-/* ============================================================
-   VIEW CONTENT
-============================================================ */
-
-dialog.vlan-modal .vlan-view-content {
-    flex: 1 1 auto;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-/* ============================================================
-   FORM SECTIONS
-============================================================ */
-
-dialog.vlan-modal .form-section {
-    padding: 26px 32px;
-
-    border-bottom: 1px solid #e1e8ef;
-}
-
-dialog.vlan-modal .form-section:last-child {
-    border-bottom: none;
-}
-
-dialog.vlan-modal .form-section-title {
-    margin-bottom: 20px;
-
-    color: #315a80;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-}
-
-/* ============================================================
-   FORM GRID
-============================================================ */
-
-dialog.vlan-modal .form-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    column-gap: 22px;
-    row-gap: 20px;
-}
-
-dialog.vlan-modal .form-group {
-    min-width: 0;
-}
-
-dialog.vlan-modal .form-group label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: #315a80;
-
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* ============================================================
-   FORM INPUTS
-============================================================ */
-
-dialog.vlan-modal .form-group input,
-dialog.vlan-modal .form-group select,
-dialog.vlan-modal .form-group textarea {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cddceb;
-    border-radius: 9px;
-
-    outline: none;
-
-    background: #ffffff;
-    color: #173c62;
-
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-
-    transition:
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
-}
-
-dialog.vlan-modal .form-group input,
-dialog.vlan-modal .form-group select {
-    height: 52px;
-
-    padding: 0 15px;
-}
-
-dialog.vlan-modal .form-group textarea {
-    min-height: 120px;
-
-    padding: 14px 15px;
-
-    resize: vertical;
-
-    line-height: 1.5;
-}
-
-dialog.vlan-modal .form-group input:focus,
-dialog.vlan-modal .form-group select:focus,
-dialog.vlan-modal .form-group textarea:focus {
-    border-color: #12b8b5;
-
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
-}
-
-/* ============================================================
-   FORM ERROR
-============================================================ */
-
-dialog.vlan-modal .form-error {
-    margin-top: 6px;
-
-    color: #a54a4a;
-
-    font-size: 12px;
-
-    line-height: 1.4;
-}
-
-/* ============================================================
-   VIEW GRID
-============================================================ */
-
-dialog.vlan-modal .view-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 24px;
-}
-
-dialog.vlan-modal .view-item {
-    min-width: 0;
-}
-
-dialog.vlan-modal .view-item label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: #31597d;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    font-weight: 600;
-}
-
-dialog.vlan-modal .modal-value {
-    color: #173a5d;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.6;
-
-    word-break: break-word;
-}
-
-dialog.vlan-modal .modal-text {
-    color: #173a5d;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.6;
-
-    white-space: pre-wrap;
-
-    word-break: break-word;
-}
-
-/* ============================================================
-   MODAL FOOTER
-============================================================ */
-
-dialog.vlan-modal .vlan-modal-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    flex: 0 0 auto;
-
-    padding: 18px 30px;
-
-    border-top: 1px solid #d9e3ed;
-
-    background: #ffffff;
-}
-
-/* ============================================================
-   SECONDARY BUTTON
-============================================================ */
-
-dialog.vlan-modal .secondary-btn {
-    min-height: 44px;
-
-    padding: 0 18px;
-
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #173d62;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-dialog.vlan-modal .secondary-btn:hover {
-    border-color: #12b8b5;
-
-    color: #087f7b;
-
-    background: #f5fffe;
-}
-
-/* ============================================================
-   PRIMARY BUTTON
-============================================================ */
-
-dialog.vlan-modal .primary-btn {
-    min-height: 44px;
-
-    padding: 0 18px;
-
-    border: 1px solid #12b8ad;
-    border-radius: 9px;
-
-    background: #12b8ad;
-
-    color: #ffffff;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-dialog.vlan-modal .primary-btn:hover {
-    background: #078f88;
-
-    border-color: #078f88;
-}
-
-/* ============================================================
-   MODAL SCROLLBAR
-============================================================ */
-
-dialog.vlan-modal .vlan-form::-webkit-scrollbar,
-dialog.vlan-modal .vlan-view-content::-webkit-scrollbar {
-    width: 8px;
-}
-
-dialog.vlan-modal .vlan-form::-webkit-scrollbar-track,
-dialog.vlan-modal .vlan-view-content::-webkit-scrollbar-track {
-    background: #f1f4f8;
-}
-
-dialog.vlan-modal .vlan-form::-webkit-scrollbar-thumb,
-dialog.vlan-modal .vlan-view-content::-webkit-scrollbar-thumb {
-    background: #c4d0dc;
-
-    border-radius: 8px;
-}
-
-dialog.vlan-modal .vlan-form::-webkit-scrollbar-thumb:hover,
-dialog.vlan-modal .vlan-view-content::-webkit-scrollbar-thumb:hover {
-    background: #aebdcb;
-}
-
-/* ============================================================
-   RESPONSIVE
-============================================================ */
-
-@media (max-width: 900px) {
-    .vlans-page {
-        padding: 28px 24px 40px;
-    }
-
-    .vlans-page .vlan-toolbar {
-        grid-template-columns: 1fr;
-    }
-
-    dialog.vlan-modal {
-        width: calc(100vw - 32px);
-
-        height: calc(100vh - 32px);
-
-        max-height: calc(100vh - 32px);
-    }
-
-    dialog.vlan-modal .vlan-modal-header {
-        padding: 22px 24px;
-    }
-
-    dialog.vlan-modal .form-section {
-        padding: 24px;
-    }
-
-    dialog.vlan-modal .vlan-modal-footer {
-        padding: 15px 24px;
-    }
-
-    dialog.vlan-modal .form-grid,
-    dialog.vlan-modal .view-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 700px) {
-    .vlans-page {
-        padding: 24px 20px 40px;
-    }
-
-    .vlans-page .vlan-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .vlans-page .vlan-stats .stat-card {
-        border-right: none;
-
-        border-bottom: 1px solid #d5e0eb;
-    }
-
-    .vlans-page .vlan-stats .stat-card:last-child {
-        border-bottom: none;
-    }
-
-    .vlans-page .table-wrapper {
-        overflow-x: auto;
-    }
-
-    .vlans-page .vlan-table {
-        min-width: 900px;
-    }
-}
-
-@media (max-width: 520px) {
-    dialog.vlan-modal {
-        width: calc(100vw - 20px);
-
-        height: calc(100vh - 20px);
-
-        max-height: calc(100vh - 20px);
-
-        border-radius: 11px;
-    }
-
-    dialog.vlan-modal .vlan-modal-header {
-        padding: 20px;
-    }
-
-    dialog.vlan-modal .form-section {
-        padding: 21px 20px;
-    }
-
-    dialog.vlan-modal .vlan-modal-footer {
-        padding: 14px 20px;
-    }
-}
-
-/* ============================================================
-   NETASSET — VLAN FINAL OVERRIDE
-   CLEAN VERSION
-   ============================================================ */
-
-/* ============================================================
-   PAGE
-   ============================================================ */
 
 .vlans-page {
     width: 100%;
     min-width: 0;
     padding: 36px 30px 45px;
-    box-sizing: border-box;
+    color: var(--vlan-ink);
+    font-family: "Inter", sans-serif;
 }
 
-/* ============================================================
-   MAIN TABLE CARD
-   ============================================================ */
+.vlans-page .success-message,
+.vlans-page .validation-message {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid #b8e4df;
+    border-radius: 8px;
+    background: #effcfb;
+    color: #087f7b;
+    font-size: 13px;
+    font-weight: 600;
+}
+.vlans-page .validation-message {
+    border-color: #e5caca;
+    background: #fff7f7;
+    color: #9a4848;
+}
 
+/* Main card and toolbar */
 .vlans-page .vlan-table-card {
     width: 100%;
     min-width: 0;
     overflow: hidden;
-
-    border: 1px solid #d5e0eb;
+    border: 1px solid var(--vlan-border);
     border-radius: 10px;
-
-    background: #ffffff;
-    box-sizing: border-box;
+    background: var(--vlan-surface);
 }
-
-/* ============================================================
-   TOOLBAR
-   ============================================================ */
 
 .vlans-page .vlan-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 250px;
-
-    gap: 16px;
     align-items: center;
-
+    gap: 16px;
     padding: 20px 22px;
-
     border-bottom: 1px solid #d9e3ed;
-    background: #ffffff;
-
-    box-sizing: border-box;
+    background: var(--vlan-surface);
 }
 
-.vlans-page .vlan-toolbar .search-input,
-.vlans-page .vlan-toolbar .filter-select {
+.vlans-page .search-input,
+.vlans-page .filter-select {
+    display: block;
     width: 100%;
+    min-width: 0;
     height: 48px;
-
-    box-sizing: border-box;
-
+    padding: 0 16px;
     border: 1px solid #cddceb;
     border-radius: 9px;
-
     outline: none;
-
-    background: #ffffff;
-    color: #173c62;
-
-    font-family: inherit;
-    font-size: 14px;
-
+    background: #fff;
+    color: var(--vlan-ink);
+    font:
+        14px "Inter",
+        sans-serif;
     transition:
         border-color 0.18s ease,
         box-shadow 0.18s ease;
 }
-
-.vlans-page .vlan-toolbar .search-input {
-    padding: 0 16px;
-}
-
-.vlans-page .vlan-toolbar .filter-select {
-    padding: 0 14px;
+.vlans-page .filter-select {
+    padding-right: 14px;
     cursor: pointer;
 }
-
-.vlans-page .vlan-toolbar .search-input::placeholder {
-    color: #91a8c1;
+.vlans-page .search-input::placeholder {
+    color: var(--vlan-muted-soft);
+}
+.vlans-page .search-input:focus,
+.vlans-page .filter-select:focus {
+    border-color: var(--vlan-teal);
+    box-shadow: 0 0 0 3px rgb(18 184 181 / 10%);
 }
 
-.vlans-page .vlan-toolbar .search-input:focus,
-.vlans-page .vlan-toolbar .filter-select:focus {
-    border-color: #12b8b5;
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
-}
-
-/* ============================================================
-   STATISTICS
-   ============================================================ */
-
+/* Summary cards */
 .vlans-page .vlan-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     width: 100%;
-
-    border-bottom: 1px solid #d5e0eb;
-    background: #ffffff;
-
-    box-sizing: border-box;
+    border-bottom: 1px solid var(--vlan-border);
+    background: var(--vlan-surface);
 }
-
 .vlans-page .vlan-stats .stat-card {
     position: relative;
-
     min-width: 0;
     min-height: 110px;
-
     padding: 24px 26px;
-
-    border-right: 1px solid #d5e0eb;
-    background: #ffffff;
-
-    box-sizing: border-box;
-
+    border-right: 1px solid var(--vlan-border);
+    background: var(--vlan-surface);
     cursor: pointer;
+    transition: background-color 0.18s ease;
 }
-
 .vlans-page .vlan-stats .stat-card:last-child {
-    border-right: none;
+    border-right: 0;
 }
-
 .vlans-page .vlan-stats .stat-card:hover {
     background: #fbfdff;
 }
-
 .vlans-page .vlan-stats .stat-card::after {
-    content: "";
-
     position: absolute;
-
     right: 0;
     bottom: 0;
     left: 0;
-
     height: 3px;
-
     background: transparent;
+    content: "";
 }
-
 .vlans-page .vlan-stats .stat-card:first-child::after,
 .vlans-page .vlan-stats .stat-card.active-filter::after,
 .vlans-page .vlan-stats .stat-card.is-active::after {
-    background: #12b8b5;
+    background: var(--vlan-teal);
 }
-
-.vlans-page .vlan-stats .stat-label {
+.vlans-page .stat-label {
     margin-bottom: 12px;
-
     color: #5b789b;
-
-    font-family: "Inter", sans-serif;
     font-size: 12px;
     font-weight: 700;
-
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
-
-.vlans-page .vlan-stats .stat-value {
-    color: #092f54;
-
-    font-family: "Inter", sans-serif;
+.vlans-page .stat-value {
+    color: var(--vlan-ink-strong);
+    font-family: "Space Grotesk", sans-serif;
     font-size: 31px;
     font-weight: 700;
-
     line-height: 1;
 }
 
-/* ============================================================
-   TABLE
-   ============================================================ */
-
+/* Table */
 .vlans-page .table-wrapper {
     width: 100%;
     overflow-x: auto;
-    box-sizing: border-box;
 }
-
 .vlans-page .vlan-table {
     width: 100%;
     min-width: 1000px;
-
+    border: 0;
     border-collapse: collapse;
     border-spacing: 0;
-
     table-layout: fixed;
+    background: var(--vlan-surface);
 }
-
 .vlans-page .vlan-table th {
     height: 52px;
-
-    padding: 0 20px;
-
-    border-top: none;
-    border-bottom: 1px solid #d5e0eb;
-
-    background: #f7fafd;
-
+    padding: 0 16px;
+    border-bottom: 1px solid var(--vlan-border);
+    background: var(--vlan-surface-soft);
     color: #567496;
-
-    font-family: "Inter", sans-serif;
     font-size: 11px;
     font-weight: 700;
-
     letter-spacing: 0.9px;
-
     text-align: center;
-    vertical-align: middle;
-
+    text-transform: uppercase;
     white-space: nowrap;
-
-    box-sizing: border-box;
 }
-
-/* ============================================================
-   COLUMN WIDTHS
-   ============================================================ */
-
 .vlans-page .vlan-table th:nth-child(1),
 .vlans-page .vlan-table td:nth-child(1) {
     width: 9%;
     text-align: center;
 }
-
 .vlans-page .vlan-table th:nth-child(2),
 .vlans-page .vlan-table td:nth-child(2) {
-    width: 27%;
-    text-align: center;
+    width: 24%;
+    text-align: left;
 }
-
 .vlans-page .vlan-table th:nth-child(3),
 .vlans-page .vlan-table td:nth-child(3) {
     width: 15%;
     text-align: center;
 }
-
 .vlans-page .vlan-table th:nth-child(4),
 .vlans-page .vlan-table td:nth-child(4) {
     width: 15%;
     text-align: center;
 }
-
 .vlans-page .vlan-table th:nth-child(5),
 .vlans-page .vlan-table td:nth-child(5) {
-    width: 15%;
+    width: 13%;
     text-align: center;
 }
-
 .vlans-page .vlan-table th:nth-child(6),
 .vlans-page .vlan-table td:nth-child(6) {
-    width: 22%;
+    width: 24%;
     text-align: center;
 }
-
-/* ============================================================
-   TABLE BODY
-   ============================================================ */
 
 .vlans-page .vlan-table tbody td {
     height: 84px;
-
-    padding: 16px 20px;
-
+    padding: 16px;
     border-bottom: 1px solid #dce5ee;
-
-    background: #ffffff;
-
+    background: #fff;
     color: #183c61;
-
     font-size: 14px;
-
     vertical-align: middle;
-
-    box-sizing: border-box;
 }
-
 .vlans-page .vlan-table tbody tr:last-child td {
-    border-bottom: none;
+    border-bottom: 0;
 }
-
 .vlans-page .vlan-table tbody tr:hover td {
     background: #fbfdff;
 }
-
-/* ============================================================
-   VLAN VALUES
-   ============================================================ */
-
 .vlans-page .vlan-id {
     color: #073b70;
-
     font-family: "IBM Plex Mono", "Courier New", monospace;
-
     font-size: 13px;
     font-weight: 600;
-
     white-space: nowrap;
 }
-
 .vlans-page .vlan-name {
     color: #0c3358;
-
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-
     line-height: 1.4;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
-
 .vlans-page .vlan-description {
     margin-top: 5px;
-
     overflow: hidden;
-
     color: #7891ad;
-
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.4;
-
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
 .vlans-page .technical-value {
     color: #193f64;
-
     font-family: "IBM Plex Mono", "Courier New", monospace;
-
-    font-size: 13px;
-
+    font-size: 12px;
     white-space: nowrap;
 }
-
-/* ============================================================
-   STATUS
-   ============================================================ */
-
 .vlans-page .status-badge {
     display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
     min-width: 82px;
     height: 30px;
-
+    align-items: center;
+    justify-content: center;
     padding: 0 12px;
-
-    box-sizing: border-box;
-
+    border: 1px solid #d3dce6;
     border-radius: 999px;
-
+    background: #f3f6f9;
+    color: #647b93;
     font-size: 11px;
     font-weight: 700;
-
     letter-spacing: 0.4px;
     line-height: 1;
-
     text-transform: uppercase;
     white-space: nowrap;
 }
-
-.vlans-page .status-active {
-    border: 1px solid #a9e5df;
+.vlans-page .status-badge.status-active {
+    border-color: #a9e5df;
     background: #e9faf8;
     color: #087f7b;
 }
-
-.vlans-page .status-inactive {
-    border: 1px solid #d3dce6;
+.vlans-page .status-badge.status-inactive {
+    border-color: #d3dce6;
     background: #f3f6f9;
     color: #647b93;
 }
-
-/* ============================================================
-   ACTION BUTTONS
-   ============================================================ */
-
-.vlans-page .vlan-table .action-buttons {
+.vlans-page .action-buttons {
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     flex-wrap: nowrap;
     white-space: nowrap;
 }
-
-.vlans-page .vlan-table .action-buttons form {
+.vlans-page .action-buttons form {
     display: inline-flex;
-
     margin: 0;
     padding: 0;
 }
-
-.vlans-page .vlan-table .action-btn {
+.vlans-page .action-btn,
+.vlans-page .delete-vlan-btn {
     display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
     min-width: 70px;
     height: 44px;
-
-    padding: 0 15px;
-
-    box-sizing: border-box;
-
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 14px;
     border: 1px solid #c7d4e2;
     border-radius: 9px;
-
     background: #f6f8fb;
     color: #315a80;
-
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-
+    font:
+        600 13px "Inter",
+        sans-serif;
     line-height: 1;
-
     text-decoration: none;
     cursor: pointer;
-
     transition:
         background-color 0.18s ease,
         border-color 0.18s ease,
         color 0.18s ease,
-        box-shadow 0.18s ease,
         transform 0.18s ease;
 }
-
-.vlans-page .vlan-table .action-btn:hover {
-    border-color: #9eb3c8;
-
-    background: #edf3f8;
-    color: #173f65;
-
-    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
-
+.vlans-page .action-btn:hover,
+.vlans-page .delete-vlan-btn:hover {
     transform: translateY(-1px);
 }
-
-.vlans-page .vlan-table .action-edit {
+.vlans-page .action-btn.action-view:hover {
+    border-color: #9eb3c8;
+    background: #edf3f8;
+}
+.vlans-page .action-btn.action-edit {
     border-color: #8ddbd5;
     background: #e9faf8;
     color: #087f7b;
 }
-
-.vlans-page .vlan-table .action-edit:hover {
-    border-color: #12b8b5;
+.vlans-page .action-btn.action-edit:hover {
+    border-color: var(--vlan-teal);
     background: #d9f7f4;
-    color: #056d69;
-
-    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
 }
-
-.vlans-page .vlan-table .action-delete {
-    border-color: #e5bcbc;
-    background: #fff5f5;
-    color: #b33b3b;
+.vlans-page .delete-vlan-btn,
+.vlans-page .action-btn.action-delete {
+    border-color: var(--vlan-danger-border);
+    background: var(--vlan-danger-bg);
+    color: var(--vlan-danger);
 }
-
-.vlans-page .vlan-table .action-delete:hover {
+.vlans-page .delete-vlan-btn:hover,
+.vlans-page .action-btn.action-delete:hover {
     border-color: #d88f8f;
     background: #ffeaea;
-    color: #9f2f2f;
-
-    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
 }
-
-.vlans-page .vlan-table .action-btn:active {
-    transform: translateY(0);
-    box-shadow: none;
+.vlans-page .action-btn:active,
+.vlans-page .delete-vlan-btn:active {
+    transform: none;
 }
-
-/* ============================================================
-   EMPTY STATE
-   ============================================================ */
-
 .vlans-page .empty-state {
     height: 150px;
-
-    padding: 0 20px !important;
-
-    color: #7891ad !important;
-
-    font-size: 14px !important;
-
-    text-align: center !important;
-    vertical-align: middle !important;
+    padding: 0 20px;
+    color: #7891ad;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
 }
-
-/* ============================================================
-   TABLE FOOTER
-   ============================================================ */
-
 .vlans-page .table-footer {
     display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
     min-height: 58px;
-
+    align-items: center;
+    justify-content: space-between;
     padding: 0 22px;
-
     border-top: 1px solid #d9e3ed;
-
-    background: #ffffff;
-
+    background: #fff;
     color: #6e87a0;
-
-    font-family: "Inter", sans-serif;
     font-size: 13px;
-
-    box-sizing: border-box;
 }
 
-/* ============================================================
-   DELETE VLAN MODAL — CLEAN FINAL
-============================================================ */
-
-/* DIALOG
------------------------------------------------------------- */
-dialog#deleteVlanModal {
+/* Shared master form modal */
+dialog.netasset-form-modal,
+dialog.netasset-view-modal,
+dialog.vlan-modal {
     position: fixed;
-
-    width: min(680px, calc(100vw - 48px)) !important;
-    max-width: 680px !important;
-
-    height: 530px !important;
-    min-height: 0 !important;
-    max-height: 570px !important;
-
+    inset: 0;
+    width: min(900px, calc(100vw - 40px));
+    max-width: 900px;
+    max-height: calc(100dvh - 40px);
     margin: auto;
-    padding: 0 !important;
-
-    border: 1px solid #d3dfec !important;
-    border-radius: 14px !important;
-
-    background: #ffffff !important;
-
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-
-    overflow: hidden !important;
-
-    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid var(--vlan-border);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--vlan-ink);
+    box-shadow: 0 24px 70px rgb(7 30 52 / 28%);
+    overflow: hidden;
 }
-dialog#deleteVlanModal.vlan-modal::backdrop {
-    background: rgba(7, 24, 41, 0.58);
+dialog.netasset-form-modal::backdrop,
+dialog.netasset-view-modal::backdrop,
+dialog.vlan-modal::backdrop {
+    background: rgb(7 24 41 / 58%);
 }
 
-/* CONTENT
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .vlan-modal-content.delete-vlan-modal {
-    display: flex !important;
-
-    flex-direction: column !important;
-
-    width: 100% !important;
-
-    height: auto !important;
-    max-height: calc(100vh - 40px) !important;
-
-    min-height: 0 !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: 0 !important;
-    border-radius: 0 !important;
-
-    background: #ffffff !important;
-
-    overflow: hidden !important;
-
-    box-sizing: border-box;
-}
-
-/* HEADER
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .modal-header {
-    display: flex !important;
-
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-
-    gap: 20px;
-
-    flex: 0 0 auto !important;
-
+/* Form component structure */
+dialog.netasset-form-modal .netasset-form-modal__content {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-
-    padding: 24px 34px 22px !important;
-
-    border-bottom: 1px solid #d4e0ec !important;
-
-    background: #ffffff !important;
-
-    box-sizing: border-box;
+    max-height: calc(100dvh - 40px);
+    min-height: 0;
+    overflow: hidden;
 }
-
-dialog#deleteVlanModal.vlan-modal .modal-header h2 {
-    margin: 0 0 6px !important;
-
-    color: #0c3358 !important;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 28px !important;
-    font-weight: 700 !important;
-
-    line-height: 1.2;
+dialog.netasset-form-modal .netasset-form-modal__header,
+dialog.netasset-view-modal .netasset-view-modal__header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--vlan-border);
+    background: #fff;
 }
-
-dialog#deleteVlanModal.vlan-modal .modal-header p {
-    margin: 0 !important;
-
-    color: #7891ad !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px !important;
-
+dialog.netasset-form-modal .netasset-form-modal__title,
+dialog.netasset-view-modal .netasset-view-modal__title {
+    margin: 0 0 6px;
+    color: #0b2d4f;
+    font:
+        700 26px/1.2 "Space Grotesk",
+        sans-serif;
+}
+dialog.netasset-form-modal .netasset-form-modal__description,
+dialog.netasset-view-modal .netasset-view-modal__description {
+    margin: 0;
+    color: var(--vlan-muted);
+    font:
+        13px/1.5 "Inter",
+        sans-serif;
+}
+dialog.netasset-form-modal .netasset-form-modal__eyebrow,
+dialog.netasset-view-modal .netasset-view-modal__eyebrow {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--vlan-teal-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+dialog.netasset-form-modal .netasset-modal__close,
+dialog.netasset-view-modal .netasset-modal__close {
+    display: inline-flex;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--vlan-ink);
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+dialog.netasset-form-modal .netasset-form-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0;
+    overflow: auto;
+}
+dialog.netasset-form-modal .vlan-form-section,
+dialog.netasset-form-modal .netasset-form-modal__section {
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--vlan-border-soft);
+}
+dialog.netasset-form-modal .vlan-form-section-title {
+    margin-bottom: 20px;
+    color: #315a80;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+dialog.netasset-form-modal .netasset-form-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+}
+dialog.netasset-form-modal .netasset-form-modal__field {
+    min-width: 0;
+}
+dialog.netasset-form-modal .netasset-form-modal__field--full {
+    grid-column: 1 / -1;
+}
+dialog.netasset-form-modal .netasset-form-modal__label {
+    display: block;
+    margin-bottom: 8px;
+    color: #315a80;
+    font-size: 13px;
+    font-weight: 600;
+}
+dialog.netasset-form-modal .netasset-form-modal__input,
+dialog.netasset-form-modal .netasset-form-modal__select,
+dialog.netasset-form-modal .netasset-form-modal__textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--vlan-ink);
+    font:
+        14px "Inter",
+        sans-serif;
+}
+dialog.netasset-form-modal .netasset-form-modal__input,
+dialog.netasset-form-modal .netasset-form-modal__select {
+    height: 48px;
+    padding: 0 14px;
+}
+dialog.netasset-form-modal .netasset-form-modal__textarea {
+    min-height: 110px;
+    padding: 12px 14px;
+    resize: vertical;
     line-height: 1.5;
 }
-
-/* CLOSE BUTTON
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .modal-close {
-    display: inline-flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 46px !important;
-    height: 46px !important;
-
-    flex: 0 0 46px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: 1px solid #cbdbea !important;
-    border-radius: 9px !important;
-
-    background: #ffffff !important;
-    color: #173d62 !important;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 25px !important;
-    line-height: 1;
-
+dialog.netasset-form-modal .netasset-form-modal__input:focus,
+dialog.netasset-form-modal .netasset-form-modal__select:focus,
+dialog.netasset-form-modal .netasset-form-modal__textarea:focus {
+    border-color: var(--vlan-teal);
+    box-shadow: 0 0 0 3px rgb(18 184 181 / 10%);
+}
+dialog.netasset-form-modal .netasset-form-modal__footer,
+dialog.netasset-view-modal .netasset-view-modal__footer {
+    display: flex;
+    flex: 0 0 auto;
+    min-height: 76px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 14px 30px;
+    border-top: 1px solid var(--vlan-border);
+    background: #fff;
+}
+dialog.netasset-form-modal .netasset-form-modal__footer button,
+dialog.netasset-form-modal .netasset-form-modal__footer .secondary-btn,
+dialog.netasset-form-modal .netasset-form-modal__footer .primary-btn,
+dialog.netasset-view-modal .netasset-view-modal__footer button {
+    display: inline-flex;
+    min-width: 112px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--vlan-ink);
+    font:
+        600 14px "Inter",
+        sans-serif;
     cursor: pointer;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    box-sizing: border-box;
+}
+dialog.netasset-form-modal .netasset-form-modal__footer .primary-btn {
+    border-color: var(--vlan-teal);
+    background: var(--vlan-teal);
+    color: #fff;
 }
 
-/* BODY
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .modal-body {
-    display: block !important;
-
-    flex: 0 1 auto !important;
-
-    width: 100% !important;
-
-    min-height: 0 !important;
-
-    padding: 28px 34px 24px !important;
-
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-
-    background: #ffffff !important;
-
-    box-sizing: border-box;
+/* View modal: header, scrollable body and fixed footer.
+   The header/footer must be direct children of the content wrapper. */
+dialog#viewVlanModal.netasset-view-modal {
+    display: none;
+    height: min(760px, calc(100dvh - 40px));
+}
+dialog#viewVlanModal.netasset-view-modal[open] {
+    display: block;
+}
+dialog#viewVlanModal.netasset-view-modal > .netasset-view-modal__content {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+}
+dialog#viewVlanModal.netasset-view-modal
+    > .netasset-view-modal__content
+    > .netasset-view-modal__header {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0;
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--vlan-border);
+    background: #fff;
+    overflow: visible;
+}
+dialog#viewVlanModal.netasset-view-modal
+    > .netasset-view-modal__content
+    > .netasset-view-modal__body {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+dialog.netasset-view-modal .netasset-view-modal__section {
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--vlan-border-soft);
+}
+dialog.netasset-view-modal .netasset-view-modal__section:last-child {
+    border-bottom: 0;
+}
+dialog.netasset-view-modal .netasset-view-modal__section-title {
+    margin: 0 0 20px;
+    color: #315a80;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+dialog.netasset-view-modal .netasset-view-modal__section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 30px;
+}
+dialog.netasset-view-modal .netasset-view-modal__item {
+    min-width: 0;
+}
+dialog.netasset-view-modal .netasset-view-modal__item-label {
+    display: block;
+    margin: 0 0 10px;
+    color: #5d7897;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+dialog.netasset-view-modal .netasset-view-modal__item-value {
+    display: block;
+    margin: 0;
+    color: #173f65;
+    font:
+        600 14px/1.5 "Inter",
+        sans-serif;
+    overflow-wrap: anywhere;
+}
+dialog.netasset-view-modal p.netasset-view-modal__item-value {
+    white-space: pre-wrap;
+}
+dialog#viewVlanModal.netasset-view-modal
+    > .netasset-view-modal__content
+    > .netasset-view-modal__footer {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 14px 26px;
+    border-top: 1px solid var(--vlan-border);
+    background: #fff;
 }
 
-/* CONFIRMATION BOX
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .delete-confirmation-box {
-    display: block !important;
-
-    width: 100% !important;
-
-    margin: 0 !important;
-    padding: 22px 24px !important;
-
-    border: 1px solid #e5bcbc !important;
-    border-radius: 10px !important;
-
-    background: #fff7f7 !important;
-
-    box-sizing: border-box;
+/* Delete modal component */
+dialog#deleteVlanModal {
+    width: min(680px, calc(100vw - 40px));
+    max-height: calc(100dvh - 40px);
+}
+dialog#deleteVlanModal .netasset-delete-modal__content,
+dialog#deleteVlanModal .netasset-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 40px);
+    overflow: hidden;
+}
+dialog#deleteVlanModal .netasset-delete-modal__body,
+dialog#deleteVlanModal .netasset-modal-body {
+    min-height: 0;
+    overflow-y: auto;
 }
 
-dialog#deleteVlanModal.vlan-modal .delete-confirmation-box h3 {
-    margin: 0 0 14px !important;
-
-    color: #b33b3b !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 15px !important;
-    font-weight: 800 !important;
-
-    letter-spacing: 0.7px;
+/* Dark mode */
+html[data-theme="dark"] {
+    --vlan-ink: #d7e4f2;
+    --vlan-ink-strong: #e1edf8;
+    --vlan-muted: #91a8c1;
+    --vlan-muted-soft: #8197b0;
+    --vlan-border: #293b50;
+    --vlan-border-soft: #293b50;
+    --vlan-surface: #111c2d;
+    --vlan-surface-soft: #172538;
+}
+html[data-theme="dark"] .vlans-page .vlan-table-card,
+html[data-theme="dark"] .vlans-page .vlan-toolbar,
+html[data-theme="dark"] .vlans-page .vlan-stats,
+html[data-theme="dark"] .vlans-page .vlan-stats .stat-card,
+html[data-theme="dark"] .vlans-page .vlan-table,
+html[data-theme="dark"] .vlans-page .vlan-table tbody td,
+html[data-theme="dark"] .vlans-page .table-footer {
+    background: #111c2d;
+    border-color: #293b50;
+}
+html[data-theme="dark"] .vlans-page .search-input,
+html[data-theme="dark"] .vlans-page .filter-select,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__input,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__select,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea {
+    border-color: #344a62;
+    background: #172538;
+    color: #d7e4f2;
+}
+html[data-theme="dark"] .vlans-page .vlan-table th {
+    border-color: #293b50;
+    background: #172538;
+    color: #91a9c3;
+}
+html[data-theme="dark"] .vlans-page .vlan-table tbody td,
+html[data-theme="dark"] .vlans-page .vlan-name,
+html[data-theme="dark"] .vlans-page .vlan-id,
+html[data-theme="dark"] .vlans-page .technical-value,
+html[data-theme="dark"] .vlans-page .stat-value {
+    color: #d7e4f2;
+}
+html[data-theme="dark"] .vlans-page .stat-label,
+html[data-theme="dark"] .vlans-page .vlan-description,
+html[data-theme="dark"] .vlans-page .table-footer {
+    color: #91a8c1;
+}
+html[data-theme="dark"] .vlans-page .vlan-table tbody tr:hover td,
+html[data-theme="dark"] .vlans-page .vlan-stats .stat-card:hover {
+    background: #162438;
+}
+html[data-theme="dark"] .vlans-page .status-active {
+    border-color: #147c79;
+    background: #103637;
+    color: #5eead4;
+}
+html[data-theme="dark"] .vlans-page .status-inactive {
+    border-color: #40536a;
+    background: #202d3e;
+    color: #b3c5da;
+}
+html[data-theme="dark"] .vlans-page .action-btn.action-view {
+    border-color: #40536a;
+    background: #202d3e;
+    color: #c4d4e5;
+}
+html[data-theme="dark"] .vlans-page .action-btn.action-edit {
+    border-color: #147c79;
+    background: #103637;
+    color: #5eead4;
+}
+html[data-theme="dark"] .vlans-page .delete-vlan-btn {
+    border-color: #7d3c48;
+    background: #3b2029;
+    color: #ffb4bf;
+}
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.vlan-modal {
+    border-color: #293b50;
+    background: #111c2d;
+    color: #d7e4f2;
+}
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__footer,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer {
+    border-color: #293b50;
+    background: #111c2d;
+}
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__title,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__title,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__item-value {
+    color: #e1edf8;
+}
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__item-label,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .vlan-form-section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__label {
+    color: #91a9c3;
+}
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__section {
+    border-color: #293b50;
 }
 
-dialog#deleteVlanModal.vlan-modal .delete-confirmation-box p {
-    margin: 0 0 12px !important;
-
-    color: #617993 !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px !important;
-
-    line-height: 1.55;
-}
-
-/* RESOURCE NAME
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .delete-resource-name {
-    display: block !important;
-
-    width: 100% !important;
-
-    margin: 0 0 14px !important;
-
-    padding: 13px 14px !important;
-
-    border: 1px solid #e5bcbc !important;
-    border-radius: 8px !important;
-
-    background: #ffffff !important;
-
-    color: #a83232 !important;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 14px !important;
-    font-weight: 700 !important;
-
-    line-height: 1.4;
-
-    box-sizing: border-box;
-}
-
-dialog#deleteVlanModal.vlan-modal .delete-confirmation-box .delete-description {
-    margin: 0 !important;
-
-    color: #617993 !important;
-}
-
-/* WARNING
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .delete-warning {
-    display: block !important;
-
-    width: 100% !important;
-
-    margin-top: 18px !important;
-
-    padding: 14px 17px !important;
-
-    border: 1px solid #d9e3ed !important;
-    border-radius: 9px !important;
-
-    background: #f8fafc !important;
-
-    color: #647b93 !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px !important;
-
-    line-height: 1.55;
-
-    box-sizing: border-box;
-}
-
-dialog#deleteVlanModal.vlan-modal .delete-warning strong {
-    color: #315a80 !important;
-}
-
-/* FOOTER
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .modal-footer.delete-modal-footer {
-    display: flex !important;
-
-    flex-direction: row !important;
-
-    align-items: center !important;
-    justify-content: flex-end !important;
-
-    flex-wrap: nowrap !important;
-
-    gap: 10px !important;
-
-    flex: 0 0 auto !important;
-
-    width: 100% !important;
-
-    min-height: 76px !important;
-    height: auto !important;
-
-    margin: 0 !important;
-    padding: 14px 34px !important;
-
-    border-top: 1px solid #d9e3ed !important;
-
-    background: #ffffff !important;
-
-    box-sizing: border-box;
-
-    overflow: visible !important;
-}
-
-/* DELETE FORM
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .delete-form {
-    display: block !important;
-
-    width: auto !important;
-
-    flex: 0 0 auto !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* CANCEL
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .btn-cancel {
-    display: inline-flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: auto !important;
-    min-width: 108px !important;
-
-    height: 46px !important;
-
-    margin: 0 !important;
-    padding: 0 20px !important;
-
-    border: 1px solid #cbdbea !important;
-    border-radius: 9px !important;
-
-    background: #ffffff !important;
-    color: #173d62 !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px !important;
-    font-weight: 700 !important;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    box-sizing: border-box;
-}
-
-/* DELETE VLAN
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .delete-confirm-btn {
-    display: inline-flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: auto !important;
-    min-width: 138px !important;
-
-    height: 46px !important;
-
-    margin: 0 !important;
-    padding: 0 20px !important;
-
-    border: 1px solid #bd3d3d !important;
-    border-radius: 9px !important;
-
-    background: #bd3d3d !important;
-    color: #ffffff !important;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px !important;
-    font-weight: 700 !important;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    box-sizing: border-box;
-}
-
-/* HOVER
------------------------------------------------------------- */
-
-dialog#deleteVlanModal.vlan-modal .btn-cancel:hover {
-    background: #f5f8fb !important;
-    border-color: #9eb3c8 !important;
-}
-
-dialog#deleteVlanModal.vlan-modal .delete-confirm-btn:hover {
-    background: #9f2f2f !important;
-    border-color: #9f2f2f !important;
-}
-
-/* ============================================================
-   DELETE MODAL RESPONSIVE
-============================================================ */
-
-@media (max-width: 700px) {
-    dialog#deleteVlanModal.vlan-modal {
-        width: calc(100vw - 32px) !important;
-
-        max-height: calc(100vh - 32px) !important;
-    }
-
-    dialog#deleteVlanModal.vlan-modal .vlan-modal-content.delete-vlan-modal {
-        max-height: calc(100vh - 32px) !important;
-    }
-
-    dialog#deleteVlanModal.vlan-modal .modal-header {
-        padding: 22px 24px !important;
-    }
-
-    dialog#deleteVlanModal.vlan-modal .modal-body {
-        padding: 20px 24px !important;
-    }
-
-    dialog#deleteVlanModal.vlan-modal .modal-footer.delete-modal-footer {
-        padding: 14px 24px !important;
-    }
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-@media (max-width: 1200px) {
+@media (max-width: 1000px) {
     .vlans-page {
-        padding-left: 24px;
-        padding-right: 24px;
+        padding: 28px 24px 40px;
     }
-}
-
-@media (max-width: 900px) {
-    .vlans-page {
-        padding: 28px 20px 40px;
-    }
-
     .vlans-page .vlan-toolbar {
         grid-template-columns: minmax(0, 1fr) 220px;
     }
 }
-
-@media (max-width: 700px) {
+@media (max-width: 760px) {
     .vlans-page {
-        padding: 24px 18px 40px;
+        padding: 24px 18px 36px;
     }
-
     .vlans-page .vlan-toolbar {
-        grid-template-columns: 1fr;
-
-        gap: 12px;
-
-        padding: 18px;
+        grid-template-columns: minmax(0, 1fr);
     }
-
     .vlans-page .vlan-stats {
         grid-template-columns: 1fr;
     }
-
     .vlans-page .vlan-stats .stat-card {
-        border-right: none;
-        border-bottom: 1px solid #d5e0eb;
+        border-right: 0;
+        border-bottom: 1px solid var(--vlan-border);
     }
-
     .vlans-page .vlan-stats .stat-card:last-child {
-        border-bottom: none;
+        border-bottom: 0;
     }
-
-    .vlans-page .vlan-table {
-        min-width: 1000px;
+    dialog.netasset-form-modal .netasset-form-modal__grid,
+    dialog.netasset-view-modal .netasset-view-modal__section-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
-
-    dialog#deleteVlanModal.vlan-modal {
-        width: calc(100vw - 32px);
-        max-height: calc(100vh - 32px);
+    dialog.netasset-form-modal .netasset-form-modal__header,
+    dialog.netasset-view-modal .netasset-view-modal__header {
+        padding: 20px 22px;
     }
-
-    dialog#deleteVlanModal .delete-vlan-modal {
-        max-height: calc(100vh - 32px);
-    }
-
-    dialog#deleteVlanModal .modal-header {
-        padding: 22px 24px;
-    }
-
-    dialog#deleteVlanModal .modal-body {
-        padding: 20px 24px;
-    }
-
-    dialog#deleteVlanModal .modal-footer {
-        padding: 14px 24px;
+    dialog.netasset-form-modal .vlan-form-section,
+    dialog.netasset-view-modal .netasset-view-modal__section {
+        padding: 22px;
     }
 }
-
 @media (max-width: 520px) {
     .vlans-page {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 20px 12px 30px;
     }
-
-    dialog#deleteVlanModal.vlan-modal {
+    .vlans-page .vlan-toolbar {
+        padding: 14px;
+    }
+    .vlans-page .table-footer {
+        min-height: 54px;
+        padding: 12px 16px;
+    }
+    dialog.netasset-form-modal,
+    dialog.netasset-view-modal,
+    dialog.vlan-modal {
         width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        border-radius: 11px;
     }
-
-    dialog#deleteVlanModal .delete-vlan-modal {
-        max-height: calc(100vh - 20px);
+    dialog.netasset-form-modal .netasset-form-modal__content {
+        max-height: calc(100dvh - 20px);
     }
-
-    dialog#deleteVlanModal .modal-header {
-        padding: 20px;
+    dialog#viewVlanModal.netasset-view-modal {
+        height: calc(100dvh - 20px);
     }
-
-    dialog#deleteVlanModal .modal-body {
-        padding: 18px 20px;
+    dialog.netasset-form-modal .netasset-form-modal__header,
+    dialog.netasset-view-modal .netasset-view-modal__header {
+        padding: 18px;
     }
-
-    dialog#deleteVlanModal .modal-footer {
-        padding: 12px 20px;
+    dialog.netasset-form-modal .vlan-form-section,
+    dialog.netasset-view-modal .netasset-view-modal__section {
+        padding: 18px;
     }
-
-    dialog#deleteVlanModal .modal-footer .btn-cancel,
-    dialog#deleteVlanModal .modal-footer .delete-confirm-btn {
-        flex: 1;
-        min-width: 0;
+    dialog.netasset-form-modal .netasset-form-modal__footer,
+    dialog.netasset-view-modal .netasset-view-modal__footer {
+        padding: 12px 18px;
     }
 }
 
-/* ============================================================
-   DELETE VLAN TABLE BUTTON
-============================================================ */
+/* =========================================================
+   VLAN VIEW MODAL — MATCH IP POOL VIEW MODAL
+   Keep this block at the very end of vlans.css
+========================================================= */
 
-.vlans-page .vlan-table .action-buttons .delete-vlan-btn {
-    display: inline-flex !important;
-
-    align-items: center;
-    justify-content: center;
-
-    width: auto;
-    min-width: 70px;
-    height: 44px;
-
-    margin: 0;
-    padding: 0 15px;
-
-    box-sizing: border-box;
-
-    border: 1px solid #e5bcbc !important;
-    border-radius: 9px;
-
-    background: #fff5f5 !important;
-    color: #b33b3b !important;
-
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1;
-    text-decoration: none;
-
-    cursor: pointer;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease;
-}
-
-.vlans-page .vlan-table .action-buttons .delete-vlan-btn:hover {
-    border-color: #d88f8f !important;
-
-    background: #ffeaea !important;
-    color: #9f2f2f !important;
-
-    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
-
-    transform: translateY(-1px);
-}
-
-.vlans-page .vlan-table .action-buttons .delete-vlan-btn:active {
-    transform: translateY(0);
-    box-shadow: none;
-}
-
-/* ============================================================
-   VLAN MODAL — FINAL BUTTON POLISH
-   ============================================================ */
-
-dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 12px !important;
-
-    padding: 16px 34px !important;
-    min-height: 78px !important;
-
-    box-sizing: border-box;
-}
-
-/* CANCEL */
-dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .secondary-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 112px !important;
-    min-width: 112px !important;
-    height: 46px !important;
-
-    margin: 0 !important;
+#viewVlanModal.netasset-view-modal {
+    width: min(904px, calc(100vw - 40px)) !important;
+    max-width: 904px !important;
+    height: min(748px, calc(100dvh - 40px)) !important;
+    max-height: calc(100dvh - 40px) !important;
     padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    color: #173452 !important;
+    box-shadow: 0 24px 70px rgb(7 30 52 / 28%) !important;
+    overflow: hidden !important;
+}
 
-    border: 1px solid #cbdbea !important;
-    border-radius: 9px !important;
+#viewVlanModal.netasset-view-modal[open] {
+    display: block !important;
+}
 
-    background: #ffffff !important;
-    color: #173d62 !important;
+#viewVlanModal .netasset-view-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
 
+#viewVlanModal .netasset-view-modal__header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    padding: 26px 30px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #d5e0eb !important;
+    background: #fff !important;
+}
+
+#viewVlanModal .netasset-view-modal__eyebrow {
+    margin: 0 0 8px !important;
+    color: #58779a !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+}
+
+#viewVlanModal .netasset-view-modal__title {
+    margin: 0 0 6px !important;
+    color: #123456 !important;
+    font-family: "Space Grotesk", "Inter", sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+#viewVlanModal .netasset-view-modal__description {
+    margin: 0 !important;
+    color: #607895 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+#viewVlanModal .netasset-view-modal__body {
+    min-height: 0 !important;
+    padding: 28px 30px !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #fff !important;
+}
+
+#viewVlanModal .netasset-view-modal__section {
+    padding: 0 0 26px !important;
+    margin: 0 0 26px !important;
+    border-bottom: 1px solid #dbe5ef !important;
+    background: #fff !important;
+}
+
+#viewVlanModal .netasset-view-modal__section:last-child {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+#viewVlanModal .netasset-view-modal__section-title {
+    margin: 0 0 18px !important;
+    color: #476887 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+}
+
+#viewVlanModal .netasset-view-modal__section-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 24px !important;
+    width: 100% !important;
+    background: #fff !important;
+}
+
+#viewVlanModal .netasset-view-modal__item {
+    min-width: 0 !important;
+}
+
+#viewVlanModal .netasset-view-modal__item-label {
+    display: block !important;
+    margin: 0 0 7px !important;
+    color: #7187a0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+}
+
+#viewVlanModal .netasset-view-modal__item-value {
+    display: block !important;
+    margin: 0 !important;
+    color: #173452 !important;
     font-family: "Inter", sans-serif !important;
     font-size: 14px !important;
     font-weight: 600 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
 
-    line-height: 1 !important;
+#viewVlanModal p.netasset-view-modal__item-value {
+    white-space: pre-wrap !important;
+}
+
+#viewVlanModal .netasset-view-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    min-height: 78px !important;
+    padding: 14px 28px !important;
+    margin: 0 !important;
+    border-top: 1px solid #d5e0eb !important;
+    background: #fff !important;
+}
+
+#viewVlanModal .netasset-view-modal__footer button {
+    min-width: 130px !important;
+    height: 48px !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #123456 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
     cursor: pointer !important;
+}
 
+/* Light/Dark mode support */
+html[data-theme="dark"] #viewVlanModal.netasset-view-modal,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__content,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__header,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__body,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__section,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__section-grid,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__footer {
+    background: #162438 !important;
+    color: #e5edf7 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__title,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__item-value {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__description,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__section-title,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__item-label,
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__eyebrow {
+    color: #91abc7 !important;
+}
+
+html[data-theme="dark"] #viewVlanModal .netasset-view-modal__footer button {
+    border-color: #40536a !important;
+    background: #202d3e !important;
+    color: #e5edf7 !important;
+}
+
+@media (max-width: 600px) {
+    #viewVlanModal.netasset-view-modal {
+        width: calc(100vw - 20px) !important;
+        height: calc(100dvh - 20px) !important;
+        max-height: calc(100dvh - 20px) !important;
+        border-radius: 12px !important;
+    }
+
+    #viewVlanModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    #viewVlanModal .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    #viewVlanModal .netasset-view-modal__section-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #viewVlanModal .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — VLAN MODAL INITIAL VISIBILITY FIX
+   Keep all VLAN dialogs hidden until explicitly opened.
+   Place this block at the very end of vlans.css.
+========================================================= */
+
+dialog#addVlanModal:not([open]),
+dialog#viewVlanModal:not([open]),
+dialog#editVlanModal:not([open]),
+dialog#deleteVlanModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Restore visibility only when the dialog is explicitly opened. */
+dialog#addVlanModal[open],
+dialog#editVlanModal[open],
+dialog#deleteVlanModal[open] {
+    visibility: visible !important;
+}
+
+dialog#viewVlanModal[open] {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* =========================================================
+   NETASSET — VLAN TABLE DENSITY SETTINGS
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal padding and theme colors.
+   ========================================================= */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .vlans-page .vlan-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .vlans-page .vlan-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — restore original dimensions */
+html[data-tables="comfortable"] .vlans-page .vlan-table th {
+    height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .vlans-page .vlan-table tbody td {
+    height: 84px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   VLAN ACTION BUTTONS — MATCH SWITCH PAGE
+========================================================= */
+
+.vlans-page .vlan-table td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.vlans-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0;
+}
+
+.vlans-page .action-btn,
+.vlans-page .delete-vlan-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 15px !important;
     box-sizing: border-box !important;
-
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
     transition:
         background-color 0.18s ease,
         border-color 0.18s ease,
         color 0.18s ease,
         box-shadow 0.18s ease,
-        transform 0.18s ease;
+        transform 0.18s ease !important;
 }
 
-dialog.vlan-modal:not(#deleteVlanModal)
-    .vlan-modal-footer
-    .secondary-btn:hover {
-    background: #f5f8fb !important;
+/* VIEW */
+.vlans-page .action-btn.action-view {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.vlans-page .action-btn.action-view:hover {
     border-color: #9eb3c8 !important;
-    color: #173d62 !important;
-
-    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
 }
 
-/* UPDATE VLAN */
-dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .primary-btn {
+/* EDIT */
+.vlans-page .action-btn.action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.vlans-page .action-btn.action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* DELETE — RED LIKE SWITCH */
+.vlans-page .delete-vlan-btn,
+.vlans-page .action-btn.action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.vlans-page .delete-vlan-btn:hover,
+.vlans-page .action-btn.action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+.vlans-page .action-btn:active,
+.vlans-page .delete-vlan-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   VLAN ACTION BUTTONS — MATCH SWITCH PAGE
+========================================================= */
+
+.vlans-page .vlan-table td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.vlans-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.vlans-page .action-buttons form {
     display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.vlans-page .action-buttons .action-btn,
+.vlans-page .action-buttons .delete-vlan-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: inline-flex !important;
+    flex: 0 0 76px !important;
+
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
     align-items: center !important;
     justify-content: center !important;
 
-    width: 138px !important;
-    min-width: 138px !important;
-    height: 46px !important;
-
     margin: 0 !important;
-    padding: 0 !important;
-
-    border: 1px solid #12b8ad !important;
-    border-radius: 9px !important;
-
-    background: #12b8ad !important;
-    color: #ffffff !important;
-
-    font-family: "Inter", sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-
-    line-height: 1 !important;
-    cursor: pointer !important;
+    padding: 0 10px !important;
 
     box-sizing: border-box !important;
+    border-radius: 9px !important;
 
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: all 0.18s ease !important;
 }
 
-dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .primary-btn:hover {
-    background: #078f88 !important;
-    border-color: #078f88 !important;
-
-    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
-
-    transform: translateY(-1px);
+/* VIEW */
+.vlans-page .action-buttons .action-view {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
 }
 
-dialog.vlan-modal:not(#deleteVlanModal)
-    .vlan-modal-footer
-    .secondary-btn:active,
-dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .primary-btn:active {
-    transform: translateY(0);
-    box-shadow: none;
+/* EDIT */
+.vlans-page .action-buttons .action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
 }
 
-/* MOBILE */
-@media (max-width: 520px) {
-    dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer {
-        gap: 10px !important;
-        padding: 14px 20px !important;
-    }
+/* DELETE */
+.vlans-page .action-buttons .delete-vlan-btn,
+.vlans-page .action-buttons .action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
 
-    dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .secondary-btn,
-    dialog.vlan-modal:not(#deleteVlanModal) .vlan-modal-footer .primary-btn {
-        flex: 1 1 0 !important;
-        width: auto !important;
-        min-width: 0 !important;
-    }
+/* HOVER */
+.vlans-page .action-buttons .action-view:hover {
+    background: #edf3f8 !important;
+    border-color: #9eb3c8 !important;
+}
+
+.vlans-page .action-buttons .action-edit:hover {
+    background: #d9f7f4 !important;
+    border-color: #12b8b5 !important;
+}
+
+.vlans-page .action-buttons .delete-vlan-btn:hover,
+.vlans-page .action-buttons .action-delete:hover {
+    background: #ffdede !important;
+    border-color: #d88f8f !important;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .vlans-page .action-buttons .action-view {
+    border-color: #40536a !important;
+    background: #202d3e !important;
+    color: #c4d4e5 !important;
+}
+
+html[data-theme="dark"] .vlans-page .action-buttons .action-edit {
+    border-color: #147c79 !important;
+    background: #103637 !important;
+    color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .vlans-page .action-buttons .delete-vlan-btn,
+html[data-theme="dark"] .vlans-page .action-buttons .action-delete {
+    border-color: #7d3c48 !important;
+    background: #3b2029 !important;
+    color: #ffb4bf !important;
 }

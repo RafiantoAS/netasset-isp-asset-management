@@ -2952,3 +2952,1265 @@ dialog#deleteVpnModal::backdrop {
         width: 100% !important;
     }
 }
+
+/* =========================================================
+   VPN MODAL FIX
+   Keep the header and action footer visible.
+   Scope: VPN page only.
+========================================================= */
+
+dialog.netasset-form-modal:has(#editVpnForm),
+dialog.netasset-form-modal:has(#addVpnForm) {
+    display: none;
+    flex-direction: column;
+    height: min(760px, calc(100vh - 48px));
+    max-height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+dialog.netasset-form-modal:has(#editVpnForm)[open],
+dialog.netasset-form-modal:has(#addVpnForm)[open] {
+    display: flex;
+}
+
+dialog.netasset-form-modal:has(#editVpnForm) > .netasset-form-modal__content,
+dialog.netasset-form-modal:has(#addVpnForm) > .netasset-form-modal__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+dialog.netasset-form-modal:has(#editVpnForm)
+    > .netasset-form-modal__content
+    > form,
+dialog.netasset-form-modal:has(#addVpnForm)
+    > .netasset-form-modal__content
+    > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+dialog.netasset-form-modal:has(#editVpnForm) .netasset-form-modal__body,
+dialog.netasset-form-modal:has(#addVpnForm) .netasset-form-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+dialog.netasset-form-modal:has(#editVpnForm) .netasset-form-modal__footer,
+dialog.netasset-form-modal:has(#addVpnForm) .netasset-form-modal__footer {
+    flex: 0 0 auto;
+    margin-top: 0;
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+}
+
+@media (max-width: 600px) {
+    dialog.netasset-form-modal:has(#editVpnForm),
+    dialog.netasset-form-modal:has(#addVpnForm) {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        height: calc(100vh - 24px);
+    }
+}
+
+/* =========================================================
+   VPN VIEW — STATUS BADGE REFINEMENT
+   Scoped to the VPN detail modal only.
+========================================================= */
+
+dialog.netasset-view-modal .netasset-view-modal__detail-grid [class*="status"] {
+    min-width: 0;
+}
+
+/* Status value: compact badge, not a full-width field */
+dialog.netasset-view-modal .vpn-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 5px 12px;
+    border: 1px solid #a9e5de;
+    border-radius: 999px;
+    background: #effbf9;
+    color: #087f78;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   VPN MODAL OVERRIDES
+   Scoped to VPN only — does not change shared modal CSS
+========================================================= */
+
+/* 1. VIEW VPN — compact status badge */
+#viewVpnModal #view_vpn_status .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 5px 12px;
+    border: 1px solid #a9e5de;
+    border-radius: 999px;
+    background: #effbf9;
+    color: #087f78;
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-sizing: border-box;
+}
+
+/* Keep the badge compact if its parent is a grid item */
+#viewVpnModal #view_vpn_status {
+    min-width: 0;
+}
+
+#viewVpnModal #view_vpn_status .status-active {
+    border-color: #a9e5de;
+    background: #effbf9;
+    color: #087f78;
+}
+
+#viewVpnModal #view_vpn_status .status-inactive {
+    border-color: #ead7a0;
+    background: #fff9e9;
+    color: #946b13;
+}
+
+#viewVpnModal #view_vpn_status .status-disabled {
+    border-color: #edc4c8;
+    background: #fff1f2;
+    color: #b4232f;
+}
+
+/* 2. DELETE VPN — fix default browser close button */
+#deleteVpnModal .netasset-delete-modal__close {
+    display: inline-flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    padding: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173f66;
+
+    font-family: Inter, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+#deleteVpnModal .netasset-delete-modal__close:hover {
+    border-color: #9dbbd8;
+    background: #f5f9fd;
+    color: #123b63;
+}
+
+#deleteVpnModal .netasset-delete-modal__close:focus-visible {
+    outline: 2px solid #8bb8e2;
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   NETASSET — VPN PAGE DARK THEME
+   Uses the application theme switch: html[data-theme="dark"].
+   Scoped to the VPN page and its own modal dialogs.
+   ============================================================ */
+
+html[data-theme="dark"] .vpns-page .vpn-main-card,
+html[data-theme="dark"] .vpns-page .vpn-toolbar,
+html[data-theme="dark"] .vpns-page .vpn-stats,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card,
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr,
+html[data-theme="dark"] .vpns-page .vpn-table tbody td,
+html[data-theme="dark"] .vpns-page .vpn-table-footer {
+    background-color: #111c2d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-main-card {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-toolbar,
+html[data-theme="dark"] .vpns-page .vpn-stats,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card,
+html[data-theme="dark"] .vpns-page .vpn-table thead th,
+html[data-theme="dark"] .vpns-page .vpn-table tbody td {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] .vpns-page .search-input,
+html[data-theme="dark"] .vpns-page .filter-select {
+    background-color: #0b1524;
+    border-color: #354760;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .vpns-page .search-input::placeholder {
+    color: #91a4bd;
+}
+
+/* ============================================================
+   VPN STAT CARDS — REMOVE SELECTED BACKGROUND
+   Keep the template background; show selection with teal line.
+   ============================================================ */
+
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card:hover,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card.active,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card.active:hover {
+    background-color: #111c2d !important;
+}
+
+/* Keep the existing table-row hover effect */
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover,
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover td {
+    background-color: #172438;
+}
+
+/* Selected card indicator only */
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-card.active::after {
+    background-color: #12b8b5;
+}
+
+html[data-theme="dark"] .vpns-page .stat-label,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-label,
+html[data-theme="dark"] .vpns-page .vpn-table thead th {
+    color: #a7bbd2;
+}
+
+html[data-theme="dark"] .vpns-page .stat-value,
+html[data-theme="dark"] .vpns-page .vpn-stats .stat-value,
+html[data-theme="dark"] .vpns-page .vpn-name,
+html[data-theme="dark"] .vpns-page .vpn-table tbody td {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-description,
+html[data-theme="dark"] .vpns-page .vpn-table-footer {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .vpns-page .technical-value {
+    color: #c4d4e7;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-btn:not(.action-edit):not(.action-delete) {
+    background-color: #1a2a40;
+    border-color: #40536d;
+    color: #d9e6f5;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-btn:not(.action-edit):not(.action-delete):hover {
+    background-color: #243952;
+    border-color: #617b9b;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .vpns-page .action-edit {
+    background-color: #123a3d;
+    border-color: #247b79;
+    color: #80e0d6;
+}
+
+html[data-theme="dark"] .vpns-page .action-edit:hover {
+    background-color: #174b4d;
+    border-color: #36aaa2;
+    color: #b0fff4;
+}
+
+html[data-theme="dark"] .vpns-page .action-delete {
+    background-color: #3b2029;
+    border-color: #81404b;
+    color: #ffb6bd;
+}
+
+html[data-theme="dark"] .vpns-page .action-delete:hover {
+    background-color: #502630;
+    border-color: #b85b68;
+    color: #ffe0e3;
+}
+
+html[data-theme="dark"] .vpns-page .success-message {
+    background-color: #123a36;
+    border-color: #286e65;
+    color: #9af0df;
+}
+
+html[data-theme="dark"] .vpns-page .form-error-summary {
+    background-color: #3a2028;
+    border-color: #7c3c48;
+    color: #ffc5cb;
+}
+
+/* Form and view dialogs used by the current VPN Blade template */
+html[data-theme="dark"] #addVpnModal,
+html[data-theme="dark"] #editVpnModal,
+html[data-theme="dark"] #viewVpnModal,
+html[data-theme="dark"] #deleteVpnModal {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-delete-modal {
+    background-color: #111c2d;
+    border-color: #354760;
+    color: #e5edf7;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal::backdrop,
+html[data-theme="dark"] dialog.netasset-view-modal::backdrop,
+html[data-theme="dark"] dialog.netasset-delete-modal::backdrop {
+    background: rgba(2, 8, 18, 0.76);
+    backdrop-filter: blur(3px);
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__content,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__content,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__content {
+    background-color: #111c2d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__header,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header {
+    background-color: #162438;
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__title,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__title,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__title,
+html[data-theme="dark"] dialog .router-form-section-title,
+html[data-theme="dark"] dialog .router-detail-section-title {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__eyebrow,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__description {
+    color: #a7bbd2;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__body,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__body,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background-color: #111c2d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog .router-form-section,
+html[data-theme="dark"] dialog .router-detail-section {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] dialog .router-form-field label,
+html[data-theme="dark"] dialog .router-detail-grid span {
+    color: #a7bbd2;
+}
+
+html[data-theme="dark"] dialog .router-detail-grid strong,
+html[data-theme="dark"] dialog #view_vpn_description,
+html[data-theme="dark"] dialog #view_vpn_notes {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog .netasset-form-modal__input,
+html[data-theme="dark"] dialog .netasset-form-modal__select,
+html[data-theme="dark"] dialog .netasset-form-modal__textarea {
+    background-color: #0b1524;
+    border-color: #354760;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog .netasset-form-modal__input::placeholder,
+html[data-theme="dark"] dialog .netasset-form-modal__textarea::placeholder {
+    color: #8196b0;
+}
+
+html[data-theme="dark"] dialog .netasset-form-modal__input:focus,
+html[data-theme="dark"] dialog .netasset-form-modal__select:focus,
+html[data-theme="dark"] dialog .netasset-form-modal__textarea:focus {
+    border-color: #16b7b1;
+    box-shadow: 0 0 0 3px rgba(22, 183, 177, 0.16);
+}
+
+html[data-theme="dark"] dialog .netasset-form-modal__footer,
+html[data-theme="dark"] dialog .netasset-view-modal__footer,
+html[data-theme="dark"] dialog .netasset-delete-modal__footer {
+    background-color: #162438;
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] dialog .netasset-modal__close,
+html[data-theme="dark"] dialog .netasset-delete-modal__close {
+    background-color: #1a2a40;
+    border-color: #40536d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog .netasset-modal__close:hover,
+html[data-theme="dark"] dialog .netasset-delete-modal__close:hover {
+    background-color: #243952;
+    border-color: #617b9b;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] dialog .netasset-modal__secondary-btn,
+html[data-theme="dark"] dialog .netasset-delete-modal__cancel {
+    background-color: #1a2a40;
+    border-color: #40536d;
+    color: #d9e6f5;
+}
+
+html[data-theme="dark"] dialog .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"] dialog .netasset-delete-modal__cancel:hover {
+    background-color: #243952;
+    border-color: #617b9b;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] dialog .netasset-delete-modal__warning {
+    background-color: #30232b;
+    border-color: #65404b;
+}
+
+html[data-theme="dark"] dialog .netasset-delete-modal__warning-title,
+html[data-theme="dark"] dialog .netasset-delete-modal__warning-text,
+html[data-theme="dark"] dialog .netasset-delete-modal__warning-description,
+html[data-theme="dark"] dialog .netasset-delete-modal__target,
+html[data-theme="dark"] dialog .netasset-delete-modal__confirm-note {
+    color: #f1dce1;
+}
+
+html[data-theme="dark"] dialog .netasset-delete-modal__confirm-note {
+    background-color: #30232b;
+    border-color: #65404b;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal::-webkit-scrollbar,
+html[data-theme="dark"] dialog.netasset-view-modal::-webkit-scrollbar,
+html[data-theme="dark"] dialog.netasset-form-modal *::-webkit-scrollbar,
+html[data-theme="dark"] dialog.netasset-view-modal *::-webkit-scrollbar {
+    width: 10px;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal *::-webkit-scrollbar-track,
+html[data-theme="dark"] dialog.netasset-view-modal *::-webkit-scrollbar-track {
+    background: #111c2d;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal *::-webkit-scrollbar-thumb,
+html[data-theme="dark"] dialog.netasset-view-modal *::-webkit-scrollbar-thumb {
+    background: #405873;
+    border: 2px solid #111c2d;
+    border-radius: 999px;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    *::-webkit-scrollbar-thumb:hover,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    *::-webkit-scrollbar-thumb:hover {
+    background: #58718f;
+}
+
+html[data-theme="dark"] dialog.netasset-view-modal .vpn-status-badge,
+html[data-theme="dark"] #viewVpnModal #view_vpn_status .status-active {
+    background-color: #123a36;
+    border-color: #286e65;
+    color: #8fe9d9;
+}
+
+html[data-theme="dark"] #viewVpnModal #view_vpn_status .status-inactive {
+    background-color: #3a3020;
+    border-color: #79622e;
+    color: #f2d58b;
+}
+
+html[data-theme="dark"] #viewVpnModal #view_vpn_status .status-disabled {
+    background-color: #3b2029;
+    border-color: #81404b;
+    color: #ffb6bd;
+}
+
+/* Support legacy VPN modal markup if it is used on another view */
+html[data-theme="dark"] dialog.vpn-modal {
+    background-color: #111c2d;
+    border-color: #354760;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog.vpn-modal .vpn-modal-header,
+html[data-theme="dark"] dialog.vpn-modal .form-section,
+html[data-theme="dark"] dialog.vpn-modal .detail-section,
+html[data-theme="dark"] dialog.vpn-modal .form-footer,
+html[data-theme="dark"] dialog.vpn-modal .detail-footer {
+    background-color: #111c2d;
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] dialog.vpn-modal .vpn-modal-header h2,
+html[data-theme="dark"] dialog.vpn-modal .detail-value,
+html[data-theme="dark"] dialog.vpn-modal .detail-text {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog.vpn-modal .vpn-modal-header .breadcrumb,
+html[data-theme="dark"] dialog.vpn-modal .vpn-modal-header p,
+html[data-theme="dark"] dialog.vpn-modal .form-section-title,
+html[data-theme="dark"] dialog.vpn-modal .detail-section-title,
+html[data-theme="dark"] dialog.vpn-modal .detail-label,
+html[data-theme="dark"] dialog.vpn-modal .form-group label {
+    color: #a7bbd2;
+}
+
+html[data-theme="dark"] dialog.vpn-modal .form-group input,
+html[data-theme="dark"] dialog.vpn-modal .form-group select,
+html[data-theme="dark"] dialog.vpn-modal .form-group textarea {
+    background-color: #0b1524;
+    border-color: #354760;
+    color: #e5edf7;
+    color-scheme: dark;
+}
+
+/* ============================================================
+   VPN DARK MODE PATCH — match the NETASSET Licenses template
+   Strong, page-scoped overrides for table header, badges and actions.
+   Supports theme attributes placed on either html or body.
+   ============================================================ */
+html[data-theme="dark"] .vpns-page .vpn-table thead th,
+body[data-theme="dark"] .vpns-page .vpn-table thead th,
+html[data-theme="dark"] .vpns-page table.vpn-table > thead > tr > th,
+body[data-theme="dark"] .vpns-page table.vpn-table > thead > tr > th {
+    background: #172438 !important;
+    background-color: #172438 !important;
+    color: #91a4bd !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr,
+body[data-theme="dark"] .vpns-page .vpn-table tbody tr,
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr > td,
+body[data-theme="dark"] .vpns-page .vpn-table tbody tr > td {
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover,
+body[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover,
+html[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover > td,
+body[data-theme="dark"] .vpns-page .vpn-table tbody tr:hover > td {
+    background-color: #172438 !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table .status-badge,
+body[data-theme="dark"] .vpns-page .vpn-table .status-badge {
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-active,
+body[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-active {
+    background: #123a36 !important;
+    background-color: #123a36 !important;
+    border-color: #286e65 !important;
+    color: #8fe9d9 !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-inactive,
+body[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-inactive {
+    background: #3a3020 !important;
+    background-color: #3a3020 !important;
+    border-color: #79622e !important;
+    color: #f2d58b !important;
+}
+
+html[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-disabled,
+body[data-theme="dark"] .vpns-page .vpn-table .status-badge.status-disabled {
+    background: #3b2029 !important;
+    background-color: #3b2029 !important;
+    border-color: #81404b !important;
+    color: #ffb6bd !important;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn:not(.action-edit):not(.action-delete),
+body[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn:not(.action-edit):not(.action-delete) {
+    background: #1a2a40 !important;
+    background-color: #1a2a40 !important;
+    border-color: #40536d !important;
+    color: #d9e6f5 !important;
+}
+
+html[data-theme="dark"] .vpns-page .action-buttons .action-btn.action-edit,
+body[data-theme="dark"] .vpns-page .action-buttons .action-btn.action-edit {
+    background: #123a3d !important;
+    background-color: #123a3d !important;
+    border-color: #247b79 !important;
+    color: #80e0d6 !important;
+}
+
+html[data-theme="dark"] .vpns-page .action-buttons .action-btn.action-delete,
+body[data-theme="dark"] .vpns-page .action-buttons .action-btn.action-delete {
+    background: #3b2029 !important;
+    background-color: #3b2029 !important;
+    border-color: #81404b !important;
+    color: #ffb6bd !important;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn:not(.action-edit):not(.action-delete):hover,
+body[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn:not(.action-edit):not(.action-delete):hover {
+    background: #243952 !important;
+    background-color: #243952 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn.action-edit:hover,
+body[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn.action-edit:hover {
+    background: #174b4d !important;
+    background-color: #174b4d !important;
+    color: #b0fff4 !important;
+}
+
+html[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn.action-delete:hover,
+body[data-theme="dark"]
+    .vpns-page
+    .action-buttons
+    .action-btn.action-delete:hover {
+    background: #502630 !important;
+    background-color: #502630 !important;
+    color: #ffe0e3 !important;
+}
+
+/* ============================================================
+   VPN MODALS — FINAL DARK THEME OVERRIDE
+   Fix white detail fields and edit-form sections; align all three
+   modals with the NETASSET dark template.
+   ============================================================ */
+html[data-theme="dark"] dialog#viewVpnModal,
+html[data-theme="dark"] dialog#editVpnModal,
+html[data-theme="dark"] dialog#addVpnModal,
+html[data-theme="dark"] dialog#deleteVpnModal,
+body[data-theme="dark"] dialog#viewVpnModal,
+body[data-theme="dark"] dialog#editVpnModal,
+body[data-theme="dark"] dialog#addVpnModal,
+body[data-theme="dark"] dialog#deleteVpnModal {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #354760 !important;
+}
+
+/* Modal content surfaces: prevent default/light form sections from painting white */
+html[data-theme="dark"] dialog#viewVpnModal > *,
+html[data-theme="dark"] dialog#editVpnModal > *,
+html[data-theme="dark"] dialog#addVpnModal > *,
+body[data-theme="dark"] dialog#viewVpnModal > *,
+body[data-theme="dark"] dialog#editVpnModal > *,
+body[data-theme="dark"] dialog#addVpnModal > * {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] dialog#viewVpnModal .detail-section,
+html[data-theme="dark"] dialog#viewVpnModal .detail-section *,
+html[data-theme="dark"] dialog#editVpnModal .form-section,
+html[data-theme="dark"] dialog#editVpnModal .form-section *,
+html[data-theme="dark"] dialog#addVpnModal .form-section,
+html[data-theme="dark"] dialog#addVpnModal .form-section *,
+body[data-theme="dark"] dialog#viewVpnModal .detail-section,
+body[data-theme="dark"] dialog#viewVpnModal .detail-section *,
+body[data-theme="dark"] dialog#editVpnModal .form-section,
+body[data-theme="dark"] dialog#editVpnModal .form-section *,
+body[data-theme="dark"] dialog#addVpnModal .form-section,
+body[data-theme="dark"] dialog#addVpnModal .form-section * {
+    background-color: transparent;
+}
+
+html[data-theme="dark"] dialog#viewVpnModal .detail-section,
+html[data-theme="dark"] dialog#editVpnModal .form-section,
+html[data-theme="dark"] dialog#addVpnModal .form-section,
+body[data-theme="dark"] dialog#viewVpnModal .detail-section,
+body[data-theme="dark"] dialog#editVpnModal .form-section,
+body[data-theme="dark"] dialog#addVpnModal .form-section {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#viewVpnModal .detail-section-title,
+html[data-theme="dark"] dialog#editVpnModal .form-section-title,
+html[data-theme="dark"] dialog#addVpnModal .form-section-title,
+html[data-theme="dark"] dialog#viewVpnModal h2,
+html[data-theme="dark"] dialog#editVpnModal h2,
+html[data-theme="dark"] dialog#addVpnModal h2,
+body[data-theme="dark"] dialog#viewVpnModal .detail-section-title,
+body[data-theme="dark"] dialog#editVpnModal .form-section-title,
+body[data-theme="dark"] dialog#addVpnModal .form-section-title {
+    color: #dbe7f5 !important;
+}
+
+html[data-theme="dark"] dialog#viewVpnModal .detail-label,
+html[data-theme="dark"] dialog#viewVpnModal .form-group label,
+html[data-theme="dark"] dialog#editVpnModal .detail-label,
+html[data-theme="dark"] dialog#editVpnModal .form-group label,
+html[data-theme="dark"] dialog#addVpnModal .form-group label,
+body[data-theme="dark"] dialog#viewVpnModal .detail-label,
+body[data-theme="dark"] dialog#viewVpnModal .form-group label,
+body[data-theme="dark"] dialog#editVpnModal .detail-label,
+body[data-theme="dark"] dialog#editVpnModal .form-group label,
+body[data-theme="dark"] dialog#addVpnModal .form-group label {
+    color: #a7bbd2 !important;
+}
+
+/* View modal: Description and Notes are display-only, not white input boxes */
+html[data-theme="dark"] dialog#viewVpnModal #view_vpn_description,
+html[data-theme="dark"] dialog#viewVpnModal #view_vpn_notes,
+body[data-theme="dark"] dialog#viewVpnModal #view_vpn_description,
+body[data-theme="dark"] dialog#viewVpnModal #view_vpn_notes {
+    background: #172438 !important;
+    background-color: #172438 !important;
+    color: #dbe7f5 !important;
+    border: 1px solid #354760 !important;
+    border-radius: 8px;
+    padding: 12px 14px;
+    min-height: 44px;
+}
+
+/* Edit/Add modal: dark controls with readable text and labels */
+html[data-theme="dark"] dialog#editVpnModal input,
+html[data-theme="dark"] dialog#editVpnModal select,
+html[data-theme="dark"] dialog#editVpnModal textarea,
+html[data-theme="dark"] dialog#addVpnModal input,
+html[data-theme="dark"] dialog#addVpnModal select,
+html[data-theme="dark"] dialog#addVpnModal textarea,
+body[data-theme="dark"] dialog#editVpnModal input,
+body[data-theme="dark"] dialog#editVpnModal select,
+body[data-theme="dark"] dialog#editVpnModal textarea,
+body[data-theme="dark"] dialog#addVpnModal input,
+body[data-theme="dark"] dialog#addVpnModal select,
+body[data-theme="dark"] dialog#addVpnModal textarea {
+    background: #1a2c43 !important;
+    background-color: #1a2c43 !important;
+    color: #e5edf7 !important;
+    border: 1px solid #40536d !important;
+    box-shadow: none !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog#editVpnModal input::placeholder,
+html[data-theme="dark"] dialog#editVpnModal textarea::placeholder,
+html[data-theme="dark"] dialog#addVpnModal input::placeholder,
+html[data-theme="dark"] dialog#addVpnModal textarea::placeholder {
+    color: #7f94ad !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] dialog#editVpnModal input:focus,
+html[data-theme="dark"] dialog#editVpnModal select:focus,
+html[data-theme="dark"] dialog#editVpnModal textarea:focus,
+html[data-theme="dark"] dialog#addVpnModal input:focus,
+html[data-theme="dark"] dialog#addVpnModal select:focus,
+html[data-theme="dark"] dialog#addVpnModal textarea:focus {
+    border-color: #14b8b0 !important;
+    outline: 2px solid rgb(20 184 176 / 16%);
+    outline-offset: 1px;
+}
+
+/* Ensure inherited light backgrounds cannot leak into modal inner wrappers */
+html[data-theme="dark"] dialog#viewVpnModal .vpn-modal-body,
+html[data-theme="dark"] dialog#editVpnModal .vpn-modal-body,
+html[data-theme="dark"] dialog#addVpnModal .vpn-modal-body,
+html[data-theme="dark"] dialog#viewVpnModal form,
+html[data-theme="dark"] dialog#editVpnModal form,
+html[data-theme="dark"] dialog#addVpnModal form,
+body[data-theme="dark"] dialog#viewVpnModal .vpn-modal-body,
+body[data-theme="dark"] dialog#editVpnModal .vpn-modal-body,
+body[data-theme="dark"] dialog#addVpnModal .vpn-modal-body,
+body[data-theme="dark"] dialog#viewVpnModal form,
+body[data-theme="dark"] dialog#editVpnModal form,
+body[data-theme="dark"] dialog#addVpnModal form {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+/* Keep modal footer consistent with the shared template */
+html[data-theme="dark"] dialog#viewVpnModal .detail-footer,
+html[data-theme="dark"] dialog#editVpnModal .form-footer,
+html[data-theme="dark"] dialog#addVpnModal .form-footer,
+body[data-theme="dark"] dialog#viewVpnModal .detail-footer,
+body[data-theme="dark"] dialog#editVpnModal .form-footer,
+body[data-theme="dark"] dialog#addVpnModal .form-footer {
+    background: #172438 !important;
+    background-color: #172438 !important;
+    border-color: #2b3a50 !important;
+}
+
+/* ============================================================
+   NETASSET VPN — DEFINITIVE DARK THEME FIX
+   Actual Blade selectors:
+   .netasset-form-modal / .netasset-form-modal__body
+   .router-form-section / .router-form-field
+   ============================================================ */
+
+/* Modal shell and its actual inner content wrappers */
+html[data-theme="dark"] dialog.netasset-form-modal,
+body[data-theme="dark"] dialog.netasset-form-modal {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__content,
+html[data-theme="dark"] dialog.netasset-form-modal form,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__body,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__content,
+body[data-theme="dark"] dialog.netasset-form-modal form,
+body[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__body {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+/* These are the real section classes in the VPN Blade, not .form-section */
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section,
+body[data-theme="dark"] dialog.netasset-form-modal .router-form-section {
+    background: #111c2d !important;
+    background-color: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section *,
+body[data-theme="dark"] dialog.netasset-form-modal .router-form-section * {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field label,
+html[data-theme="dark"] dialog.netasset-form-modal label,
+body[data-theme="dark"] dialog.netasset-form-modal .router-form-section-title,
+body[data-theme="dark"] dialog.netasset-form-modal .router-form-field label,
+body[data-theme="dark"] dialog.netasset-form-modal label {
+    color: #c4d4e7 !important;
+    opacity: 1 !important;
+}
+
+/* Inputs already looked dark, but make the actual template classes consistent */
+html[data-theme="dark"] dialog.netasset-form-modal input,
+html[data-theme="dark"] dialog.netasset-form-modal select,
+html[data-theme="dark"] dialog.netasset-form-modal textarea,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__input,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea,
+body[data-theme="dark"] dialog.netasset-form-modal input,
+body[data-theme="dark"] dialog.netasset-form-modal select,
+body[data-theme="dark"] dialog.netasset-form-modal textarea,
+body[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__input,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea {
+    background: #1a2c43 !important;
+    background-color: #1a2c43 !important;
+    color: #e5edf7 !important;
+    border: 1px solid #40536d !important;
+    box-shadow: none !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal input::placeholder,
+html[data-theme="dark"] dialog.netasset-form-modal textarea::placeholder,
+body[data-theme="dark"] dialog.netasset-form-modal input::placeholder,
+body[data-theme="dark"] dialog.netasset-form-modal textarea::placeholder {
+    color: #91a4bd !important;
+    opacity: 1 !important;
+}
+
+/* Header and footer remain aligned with the dark template */
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__footer,
+body[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer {
+    background: #172438 !important;
+    background-color: #172438 !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__eyebrow,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__title,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__eyebrow,
+body[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__title,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description {
+    color: #e5edf7 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description {
+    color: #a7bbd2 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__body::-webkit-scrollbar-track,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__body::-webkit-scrollbar-track {
+    background: #111c2d !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__body::-webkit-scrollbar-thumb,
+body[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__body::-webkit-scrollbar-thumb {
+    background: #40536d !important;
+    border: 2px solid #111c2d !important;
+}
+
+/* ============================================================
+   NETASSET VPN — DELETE MODAL CLOSE BUTTON FINAL OVERRIDE
+   Match the dark-mode modal template; overrides legacy white button.
+   ============================================================ */
+html[data-theme="dark"] #deleteVpnModal .netasset-delete-modal__close,
+body[data-theme="dark"] #deleteVpnModal .netasset-delete-modal__close,
+html.dark #deleteVpnModal .netasset-delete-modal__close,
+body.dark #deleteVpnModal .netasset-delete-modal__close,
+body.dark-mode #deleteVpnModal .netasset-delete-modal__close {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #334963 !important;
+    border-radius: 10px !important;
+    background: #1a2a40 !important;
+    color: #e5edf7 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 23px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+html[data-theme="dark"] #deleteVpnModal .netasset-delete-modal__close:hover,
+body[data-theme="dark"] #deleteVpnModal .netasset-delete-modal__close:hover,
+html.dark #deleteVpnModal .netasset-delete-modal__close:hover,
+body.dark #deleteVpnModal .netasset-delete-modal__close:hover,
+body.dark-mode #deleteVpnModal .netasset-delete-modal__close:hover {
+    border-color: #58718f !important;
+    background: #243952 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"]
+    #deleteVpnModal
+    .netasset-delete-modal__close:focus-visible,
+body[data-theme="dark"]
+    #deleteVpnModal
+    .netasset-delete-modal__close:focus-visible,
+html.dark #deleteVpnModal .netasset-delete-modal__close:focus-visible,
+body.dark #deleteVpnModal .netasset-delete-modal__close:focus-visible,
+body.dark-mode #deleteVpnModal .netasset-delete-modal__close:focus-visible {
+    outline: 2px solid #17b8c3 !important;
+    outline-offset: 2px !important;
+}
+
+/* ============================================================
+   NETASSET VPN — PREVENT CLOSED MODAL FLASH
+   Scoped to the actual dialog IDs in vpns/index.blade.php.
+   Keep the shared modal template responsible for open-state layout.
+   ============================================================ */
+
+dialog#addVpnModal:not([open]),
+dialog#viewVpnModal:not([open]),
+dialog#editVpnModal:not([open]),
+dialog#deleteVpnModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+dialog#addVpnModal[open],
+dialog#viewVpnModal[open],
+dialog#editVpnModal[open],
+dialog#deleteVpnModal[open] {
+    visibility: visible;
+}
+
+/* ============================================================
+   NETASSET — VPNS TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal padding, colors and modals.
+   ============================================================ */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .vpns-page .vpn-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .vpns-page .vpn-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — restore original dimensions */
+html[data-tables="comfortable"] .vpns-page .vpn-table thead th {
+    height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .vpns-page .vpn-table tbody td {
+    height: 84px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* ============================================================
+   NETASSET — VPN ACTION BUTTONS
+   FINAL MATCH WITH SWITCH PAGE
+   ============================================================ */
+
+.vpns-page .vpn-table td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.vpns-page .vpn-table .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.vpns-page .vpn-table .action-buttons form {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* BASE BUTTON */
+.vpns-page .vpn-table .action-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.vpns-page .vpn-table .action-btn:not(.action-edit):not(.action-delete) {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.vpns-page .vpn-table .action-btn:not(.action-edit):not(.action-delete):hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* EDIT */
+.vpns-page .vpn-table .action-btn.action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.vpns-page .vpn-table .action-btn.action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* DELETE */
+.vpns-page .vpn-table .action-btn.action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.vpns-page .vpn-table .action-btn.action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ACTIVE */
+.vpns-page .vpn-table .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}

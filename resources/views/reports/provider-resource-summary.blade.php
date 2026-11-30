@@ -1,51 +1,48 @@
+
 @extends('layouts.app')
 
+@section('title', 'Provider Resource Summary | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Provider Resource Summary</span>
+@endsection
+
+@section('topbar_title')
+    Provider Resource Summary
+@endsection
+
+@section('topbar_subtitle')
+    Review assets and network resources associated with providers.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'provider-resource-summary']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'provider-resource-summary']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
+
 @section('content')
+
 <div class="report-page">
-
-    {{-- =========================================
-         REPORT HEADER
-    ========================================== --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                Reports / Provider Resource Summary
-            </div>
-
-            <h1 class="report-title">
-                Provider Resource Summary
-            </h1>
-
-            <p class="report-description">
-                Review assets and network resources associated with providers.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a href="{{ route('reports.index') }}"
-               class="topbar-action-secondary">
-                ← Back to Reports
-            </a>
-
-            <a 
-    href="{{ route('reports.export.excel', ['report' => 'provider-resource-summary']) }}" 
-    class="topbar-action-primary"
-> 
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'provider-resource-summary']) }}" 
-    class="topbar-action-pdf"
-> 
-    Export PDF 
-</a>
-        </div>
-
-    </div>
-
 
     {{-- =========================================
          REPORT META
@@ -209,4 +206,5 @@
     </div>
 
 </div>
+
 @endsection

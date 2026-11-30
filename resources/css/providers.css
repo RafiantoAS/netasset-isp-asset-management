@@ -1,16 +1,24 @@
 /* =========================================================
+
    NETASSET — PROVIDERS PAGE
+
    FINAL CSS
+
    Synced with providers/index.blade.php
+
    Visual reference: Customers / Users / Departments template
+
    ========================================================= */
 
 /* =========================================================
+
    PAGE
+
    ========================================================= */
 
 .providers-page {
     width: 100%;
+
     min-width: 0;
 
     padding: 36px 30px 45px;
@@ -20,13 +28,16 @@
 
 .providers-page .page-content {
     width: 100%;
+
     min-width: 0;
 
     box-sizing: border-box;
 }
 
 /* =========================================================
+
    SUCCESS MESSAGE
+
    ========================================================= */
 
 .providers-page .provider-success-message {
@@ -35,6 +46,7 @@
     padding: 13px 16px;
 
     border: 1px solid #a9e5df;
+
     border-radius: 9px;
 
     background: #e9faf8;
@@ -42,22 +54,27 @@
     color: #087f7b;
 
     font-size: 13px;
+
     font-weight: 500;
 
     box-sizing: border-box;
 }
 
 /* =========================================================
+
    MAIN CARD
+
    ========================================================= */
 
 .providers-page .provider-list-card {
     width: 100%;
+
     min-width: 0;
 
     overflow: hidden;
 
     border: 1px solid #d5e0eb;
+
     border-radius: 10px;
 
     background: #ffffff;
@@ -66,7 +83,9 @@
 }
 
 /* =========================================================
+
    TOOLBAR
+
    ========================================================= */
 
 .providers-page .provider-toolbar {
@@ -88,13 +107,16 @@
 }
 
 /* =========================================================
+
    SEARCH
+
    ========================================================= */
 
 .providers-page .provider-search {
     position: relative;
 
     width: 100%;
+
     min-width: 0;
 }
 
@@ -102,6 +124,7 @@
     position: absolute;
 
     top: 50%;
+
     left: 16px;
 
     transform: translateY(-50%);
@@ -117,6 +140,7 @@
 
 .providers-page .provider-search input {
     width: 100%;
+
     height: 52px;
 
     padding: 0 16px 0 44px;
@@ -124,6 +148,7 @@
     box-sizing: border-box;
 
     border: 1px solid #cddceb;
+
     border-radius: 9px;
 
     outline: none;
@@ -133,6 +158,7 @@
     color: #173c62;
 
     font-family: "Inter", sans-serif;
+
     font-size: 14px;
 
     transition:
@@ -151,10 +177,9 @@
 }
 
 /* =========================================================
+
    STATUS FILTER
-   ========================================================= */
-/* =========================================================
-   STATUS FILTER
+
    ========================================================= */
 
 .providers-page .provider-filter {
@@ -163,6 +188,7 @@
     align-items: center;
 
     width: 100%;
+
     min-width: 0;
 }
 
@@ -174,14 +200,17 @@
     display: block;
 
     width: 100%;
+
     height: 52px;
 
     margin: 0;
+
     padding: 0 40px 0 15px;
 
     box-sizing: border-box;
 
     border: 1px solid #cddceb;
+
     border-radius: 9px;
 
     outline: none;
@@ -191,7 +220,9 @@
     color: #173c62;
 
     font-family: "Inter", sans-serif;
+
     font-size: 14px;
+
     font-weight: 400;
 
     line-height: 1.4;
@@ -214,7 +245,9 @@
 }
 
 /* =========================================================
+
    SUMMARY
+
    ========================================================= */
 
 .providers-page .provider-summary {
@@ -232,18 +265,22 @@
 }
 
 /* =========================================================
+
    SUMMARY CHIP
+
    ========================================================= */
 
 .providers-page .provider-summary-chip {
     position: relative;
 
     min-width: 0;
+
     min-height: 120px;
 
     padding: 26px 30px;
 
     border: 0;
+
     border-right: 1px solid #d5e0eb;
 
     background: #ffffff;
@@ -277,7 +314,9 @@
     position: absolute;
 
     right: 0;
+
     bottom: 0;
+
     left: 0;
 
     height: 3px;
@@ -292,7 +331,9 @@
 }
 
 /* =========================================================
+
    SUMMARY LABEL
+
    ========================================================= */
 
 .providers-page .provider-summary-chip span {
@@ -303,6 +344,7 @@
     color: #5b789b;
 
     font-size: 12px;
+
     font-weight: 700;
 
     letter-spacing: 0.8px;
@@ -313,7 +355,9 @@
 }
 
 /* =========================================================
+
    SUMMARY VALUE
+
    ========================================================= */
 
 .providers-page .provider-summary-chip strong {
@@ -326,13 +370,16 @@
     font-family: "Inter", sans-serif;
 
     font-size: 31px;
+
     font-weight: 700;
 
     line-height: 1;
 }
 
 /* =========================================================
+
    TABLE WRAPPER
+
    ========================================================= */
 
 .providers-page .provider-table-wrapper {
@@ -344,7 +391,9 @@
 }
 
 /* =========================================================
+
    PROVIDER TABLE
+
    ========================================================= */
 
 .providers-page .provider-table {
@@ -360,7 +409,9 @@
 }
 
 /* =========================================================
+
    TABLE HEADER
+
    ========================================================= */
 
 .providers-page .provider-table thead tr {
@@ -379,6 +430,7 @@
     color: #567496;
 
     font-size: 11px;
+
     font-weight: 700;
 
     letter-spacing: 0.9px;
@@ -393,7 +445,9 @@
 }
 
 /* =========================================================
+
    TABLE BODY
+
    ========================================================= */
 
 .providers-page .provider-table tbody td {
@@ -425,12 +479,16 @@
 }
 
 /* =========================================================
+
    COLUMN WIDTHS
+
    ========================================================= */
 
 /* PROVIDER */
+
 .providers-page .provider-table th:nth-child(1) {
     text-align: center;
+
     width: 20%;
 }
 
@@ -477,6 +535,7 @@
 }
 
 /* ACTIONS */
+
 /* ACTIONS */
 
 .providers-page .provider-table th:nth-child(6),
@@ -487,7 +546,9 @@
 }
 
 /* =========================================================
+
    PROVIDER IDENTITY
+
    ========================================================= */
 
 .providers-page .provider-identity {
@@ -503,23 +564,28 @@
 }
 
 /* =========================================================
+
    PROVIDER AVATAR
+
    ========================================================= */
 
 .providers-page .provider-avatar {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex: 0 0 44px;
 
     width: 44px;
+
     height: 44px;
 
     box-sizing: border-box;
 
     border: 1px solid #a8dfe0;
+
     border-radius: 9px;
 
     background: #effafa;
@@ -527,17 +593,21 @@
     color: #07979a;
 
     font-size: 13px;
+
     font-weight: 700;
 }
 
 /* =========================================================
+
    PROVIDER IDENTITY COPY
+
    ========================================================= */
 
 .providers-page .provider-identity-copy {
     display: flex;
 
     flex-direction: column;
+
     align-items: flex-start;
 
     min-width: 0;
@@ -555,6 +625,7 @@
     color: #0c3e68;
 
     font-size: 15px;
+
     font-weight: 700;
 
     line-height: 1.4;
@@ -587,16 +658,20 @@
 }
 
 /* =========================================================
+
    PROVIDER TYPE
+
    ========================================================= */
 
 .providers-page .provider-type-badge {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     min-width: 60px;
+
     min-height: 38px;
 
     padding: 0 13px;
@@ -604,6 +679,7 @@
     box-sizing: border-box;
 
     border: 1px solid #d2dfeb;
+
     border-radius: 8px;
 
     background: #f8fbfe;
@@ -611,6 +687,7 @@
     color: #52749a;
 
     font-size: 12px;
+
     font-weight: 500;
 
     line-height: 1;
@@ -619,7 +696,9 @@
 }
 
 /* =========================================================
+
    ASN
+
    ========================================================= */
 
 .providers-page .provider-asn {
@@ -635,13 +714,16 @@
 }
 
 /* =========================================================
+
    CONTACT
+
    ========================================================= */
 
 .providers-page .provider-contact {
     display: flex;
 
     flex-direction: column;
+
     align-items: center;
 
     gap: 3px;
@@ -657,6 +739,7 @@
     color: #173f66;
 
     font-size: 14px;
+
     font-weight: 600;
 
     line-height: 1.3;
@@ -683,18 +766,22 @@
 }
 
 /* =========================================================
+
    STATUS BADGE
+
    ========================================================= */
 
 .providers-page .provider-status-badge {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     gap: 7px;
 
     min-width: 96px;
+
     min-height: 38px;
 
     padding: 0 13px;
@@ -702,6 +789,7 @@
     box-sizing: border-box;
 
     border: 1px solid #d3dce6;
+
     border-radius: 999px;
 
     background: #f3f6f9;
@@ -709,6 +797,7 @@
     color: #647b93;
 
     font-size: 11px;
+
     font-weight: 700;
 
     letter-spacing: 0.4px;
@@ -726,6 +815,7 @@
     flex: 0 0 7px;
 
     width: 7px;
+
     height: 7px;
 
     border-radius: 50%;
@@ -750,13 +840,16 @@
 }
 
 /* =========================================================
+
    FOOTER
+
    ========================================================= */
 
 .providers-page .provider-list-footer {
     display: flex;
 
     align-items: center;
+
     justify-content: space-between;
 
     min-height: 62px;
@@ -783,7 +876,9 @@
 }
 
 /* =========================================================
+
    PAGINATION
+
    ========================================================= */
 
 .providers-page .provider-pagination {
@@ -807,14 +902,17 @@
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     width: 36px;
+
     height: 36px;
 
     padding: 0;
 
     border: 1px solid #cbdbea;
+
     border-radius: 7px;
 
     background: #ffffff;
@@ -824,6 +922,7 @@
     font-family: "Inter", sans-serif;
 
     font-size: 13px;
+
     font-weight: 600;
 
     cursor: pointer;
@@ -846,15 +945,20 @@
 }
 
 /* =========================================================
+
    =========================================================
+
    PROVIDER FORM MODAL
+
    =========================================================
+
    ========================================================= */
 
 dialog.provider-dialog {
     position: fixed;
 
     top: 50%;
+
     left: 50%;
 
     transform: translate(-50%, -50%);
@@ -866,6 +970,7 @@ dialog.provider-dialog {
     height: min(860px, calc(100vh - 48px));
 
     margin: 0;
+
     padding: 0;
 
     border: 1px solid #d3dfec;
@@ -891,7 +996,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    DIALOG HEADER
+
    ========================================================= */
 
 .provider-dialog .provider-dialog-header,
@@ -899,6 +1006,7 @@ dialog.provider-details-dialog::backdrop {
     display: flex;
 
     align-items: flex-start;
+
     justify-content: space-between;
 
     gap: 24px;
@@ -922,6 +1030,7 @@ dialog.provider-details-dialog::backdrop {
     font-family: "Inter", sans-serif;
 
     font-size: 12px;
+
     font-weight: 700;
 
     letter-spacing: 0.8px;
@@ -938,6 +1047,7 @@ dialog.provider-details-dialog::backdrop {
     font-family: "Space Grotesk", sans-serif;
 
     font-size: 28px;
+
     font-weight: 600;
 
     line-height: 1.2;
@@ -956,23 +1066,28 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    CLOSE BUTTON
+
    ========================================================= */
 
 .provider-dialog-close {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex: 0 0 46px;
 
     width: 46px;
+
     height: 46px;
 
     padding: 0;
 
     border: 1px solid #cbdbea;
+
     border-radius: 9px;
 
     background: #ffffff;
@@ -982,6 +1097,7 @@ dialog.provider-details-dialog::backdrop {
     font-family: "Inter", sans-serif;
 
     font-size: 28px;
+
     font-weight: 300;
 
     line-height: 1;
@@ -1005,7 +1121,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    FORM SECTION
+
    ========================================================= */
 
 .provider-dialog .provider-form-section {
@@ -1016,6 +1134,7 @@ dialog.provider-details-dialog::backdrop {
     max-height: calc(100vh - 250px);
 
     overflow-x: hidden;
+
     overflow-y: auto;
 
     padding: 28px 30px;
@@ -1044,7 +1163,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    FORM GRID
+
    ========================================================= */
 
 .provider-dialog .provider-form-grid {
@@ -1053,6 +1174,7 @@ dialog.provider-details-dialog::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     column-gap: 24px;
+
     row-gap: 20px;
 
     width: 100%;
@@ -1061,7 +1183,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    FORM FIELD
+
    ========================================================= */
 
 .provider-dialog .provider-field {
@@ -1073,7 +1197,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    FORM LABEL
+
    ========================================================= */
 
 .provider-dialog .provider-field label {
@@ -1086,13 +1212,16 @@ dialog.provider-details-dialog::backdrop {
     font-family: "Inter", sans-serif;
 
     font-size: 14px;
+
     font-weight: 600;
 
     line-height: 1.4;
 }
 
 /* =========================================================
+
    FORM INPUTS
+
    ========================================================= */
 
 .provider-dialog .provider-field input,
@@ -1160,7 +1289,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    FORM ACTIONS
+
    ========================================================= */
 
 .provider-dialog .provider-form-actions,
@@ -1168,6 +1299,7 @@ dialog.provider-details-dialog::backdrop {
     display: flex;
 
     align-items: center;
+
     justify-content: flex-end;
 
     gap: 10px;
@@ -1184,7 +1316,9 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    MODAL BUTTONS
+
    ========================================================= */
 
 .provider-dialog .provider-button,
@@ -1192,6 +1326,7 @@ dialog.provider-details-dialog::backdrop {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     min-height: 42px;
@@ -1203,6 +1338,7 @@ dialog.provider-details-dialog::backdrop {
     font-family: "Inter", sans-serif;
 
     font-size: 13px;
+
     font-weight: 600;
 
     line-height: 1;
@@ -1257,15 +1393,20 @@ dialog.provider-details-dialog::backdrop {
 }
 
 /* =========================================================
+
    =========================================================
+
    PROVIDER DETAILS MODAL
+
    =========================================================
+
    ========================================================= */
 
 dialog.provider-details-dialog {
     position: fixed;
 
     top: 50%;
+
     left: 50%;
 
     transform: translate(-50%, -50%);
@@ -1277,6 +1418,7 @@ dialog.provider-details-dialog {
     max-height: calc(100vh - 48px);
 
     margin: 0;
+
     padding: 0;
 
     border: 1px solid #d3dfec;
@@ -1295,7 +1437,9 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
+
    DETAILS SECTION
+
    ========================================================= */
 
 .provider-details-dialog .provider-details-section {
@@ -1336,6 +1480,7 @@ dialog.provider-details-dialog {
     color: #315a80;
 
     font-size: 13px;
+
     font-weight: 600;
 }
 
@@ -1349,6 +1494,7 @@ dialog.provider-details-dialog {
     box-sizing: border-box;
 
     border: 1px solid #d6e2ef;
+
     border-radius: 9px;
 
     background: #fbfdff;
@@ -1363,7 +1509,9 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
+
    FOCUS VISIBLE
+
    ========================================================= */
 
 .providers-page button:focus-visible,
@@ -1381,7 +1529,9 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
+
    RESPONSIVE — 1200px
+
    ========================================================= */
 
 @media (max-width: 1200px) {
@@ -1403,11 +1553,15 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
+
    RESPONSIVE — 900px
+
    ========================================================= */
 
 /* =========================================================
+
    RESPONSIVE — 680px
+
    ========================================================= */
 
 @media (max-width: 680px) {
@@ -1493,7 +1647,9 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
+
    RESPONSIVE — SMALL MOBILE
+
    ========================================================= */
 
 @media (max-width: 480px) {
@@ -1501,47 +1657,6 @@ dialog.provider-details-dialog {
         gap: 6px !important;
     }
 
-    /* =========================================================
-   BASE ROW ACTION BUTTON
-   ========================================================= */
-
-    .providers-page .provider-row-action {
-        display: inline-flex !important;
-
-        align-items: center !important;
-        justify-content: center !important;
-
-        width: 82px !important;
-        min-width: 82px !important;
-        max-width: 82px !important;
-
-        height: 46px !important;
-        min-height: 46px !important;
-        max-height: 46px !important;
-
-        padding: 0 12px !important;
-
-        box-sizing: border-box !important;
-
-        border-radius: 9px !important;
-
-        font-family: "Inter", sans-serif !important;
-
-        font-size: 14px !important;
-        font-weight: 600 !important;
-
-        line-height: 1 !important;
-
-        text-decoration: none !important;
-
-        cursor: pointer !important;
-
-        transition:
-            background-color 0.18s ease,
-            border-color 0.18s ease,
-            color 0.18s ease,
-            box-shadow 0.18s ease !important;
-    }
     .provider-dialog .provider-form-actions,
     .provider-details-dialog .provider-details-actions {
         align-items: stretch;
@@ -1568,6 +1683,7 @@ dialog.provider-details-dialog {
         flex: 0 0 40px;
 
         width: 40px;
+
         height: 40px;
 
         font-size: 24px;
@@ -1575,201 +1691,34 @@ dialog.provider-details-dialog {
 }
 
 /* =========================================================
-   VIEW BUTTON
-   ========================================================= */
 
-.providers-button-view {
-    border: 1px solid #cbdbea !important;
-    background: #f1f4f7 !important;
-    color: #173d62 !important;
-}
-
-.providers-button-view:hover {
-    background: #e5eaef !important;
-    border-color: #8ddbd5 !important;
-    color: #087f7b !important;
-}
-
-/* =========================================================
-   PROVIDER ROW ACTIONS
-   SINKRON DENGAN providers.blade.php
-========================================================= */
-
-.providers-page .provider-row-actions {
-    display: flex !important;
-
-    align-items: center !important;
-
-    justify-content: center !important;
-
-    gap: 8px !important;
-
-    flex-wrap: nowrap !important;
-
-    white-space: nowrap !important;
-}
-
-/* =========================================================
-   BASE ROW ACTION BUTTON
-========================================================= */
-
-/* =========================================================
-   BASE ROW ACTION BUTTON
-   ========================================================= */
-
-.providers-page .provider-row-action {
-    display: inline-flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 82px !important;
-    min-width: 82px !important;
-    max-width: 82px !important;
-
-    height: 46px !important;
-    min-height: 46px !important;
-    max-height: 46px !important;
-
-    padding: 0 12px !important;
-
-    box-sizing: border-box !important;
-
-    border-radius: 9px !important;
-
-    font-family: "Inter", sans-serif !important;
-
-    font-size: 14px !important;
-    font-weight: 600 !important;
-
-    line-height: 1 !important;
-
-    text-decoration: none !important;
-
-    cursor: pointer !important;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease !important;
-}
-
-/* =========================================================
-   VIEW
-   Blade:
-   .provider-row-actions > .provider-row-action
-   (BUTTON PERTAMA)
-========================================================= */
-
-.providers-page .provider-row-actions > .provider-row-action:nth-child(1) {
-    border: 1px solid #cbdbea !important;
-
-    /* GREY BACKGROUND */
-    background: #f5f7fa !important;
-
-    color: #173d62 !important;
-}
-
-.providers-page
-    .provider-row-actions
-    > .provider-row-action:nth-child(1):hover {
-    border-color: #b7c9dc !important;
-
-    background: #e9eef3 !important;
-
-    color: #173d62 !important;
-
-    box-shadow: 0 2px 6px rgba(23, 61, 98, 0.06) !important;
-}
-
-/* =========================================================
-   EDIT
-   Blade:
-   .provider-row-actions > .provider-row-action
-   (BUTTON KEDUA)
-========================================================= */
-
-.providers-page .provider-row-actions > .provider-row-action:nth-child(2) {
-    border: 1px solid #8ddbd5 !important;
-
-    background: #e9faf8 !important;
-
-    color: #087f7b !important;
-}
-
-.providers-page
-    .provider-row-actions
-    > .provider-row-action:nth-child(2):hover {
-    border-color: #12b8b5 !important;
-
-    background: #d9f7f4 !important;
-
-    color: #056d69 !important;
-
-    box-shadow: 0 2px 6px rgba(18, 184, 181, 0.08) !important;
-}
-
-/* =========================================================
-   DELETE
-   Blade:
-   .provider-delete-form
-   >
-   .provider-row-action-danger
-========================================================= */
-
-/* =========================================================
-   DELETE
-   ========================================================= */
-
-.providers-page .provider-row-actions > .provider-row-action-danger {
-    border: 1px solid #f0bcbc !important;
-
-    background: #fff8f8 !important;
-
-    color: #c43f3f !important;
-}
-
-.providers-page .provider-row-actions > .provider-row-action-danger:hover {
-    border-color: #e28f8f !important;
-
-    background: #ffeded !important;
-
-    color: #a92f2f !important;
-
-    box-shadow: 0 2px 6px rgba(179, 59, 59, 0.07) !important;
-}
-
-/* =========================================================
-   ACTIVE
-========================================================= */
-
-.providers-page .provider-row-action:active {
-    transform: translateY(0) !important;
-    box-shadow: none !important;
-}
-
-/* =========================================================
    FOCUS
-========================================================= */
+
+   ========================================================= */
 
 .providers-page .provider-row-action:focus-visible {
     outline: 2px solid rgba(7, 159, 157, 0.45) !important;
+
     outline-offset: 2px !important;
 }
 
 /* =========================================================
+
    DELETE PROVIDER MODAL
+
    ========================================================= */
 
 /* =========================================================
+
    DIALOG
+
    ========================================================= */
 
 dialog.provider-delete-dialog {
     position: fixed;
 
     top: 50%;
+
     left: 50%;
 
     transform: translate(-50%, -50%);
@@ -1781,6 +1730,7 @@ dialog.provider-delete-dialog {
     max-height: calc(100vh - 48px);
 
     margin: 0;
+
     padding: 0;
 
     border: 1px solid #d3dfec;
@@ -1799,7 +1749,9 @@ dialog.provider-delete-dialog {
 }
 
 /* =========================================================
+
    BACKDROP
+
    ========================================================= */
 
 dialog.provider-delete-dialog::backdrop {
@@ -1809,7 +1761,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    HEADER
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-header {
@@ -1833,7 +1787,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    HEADER CONTENT
+
    ========================================================= */
 
 .provider-delete-header-content {
@@ -1883,18 +1839,22 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    CLOSE BUTTON
+
    ========================================================= */
 
 .provider-delete-close {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex: 0 0 46px;
 
     width: 46px;
+
     height: 46px;
 
     padding: 0;
@@ -1934,7 +1894,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    BODY
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-body {
@@ -1948,7 +1910,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    PROVIDER IDENTITY
+
    ========================================================= */
 
 .provider-delete-identity {
@@ -1974,18 +1938,22 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    AVATAR
+
    ========================================================= */
 
 .provider-delete-avatar {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex: 0 0 50px;
 
     width: 50px;
+
     height: 50px;
 
     border: 1px solid #a8dfe0;
@@ -2006,7 +1974,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    IDENTITY COPY
+
    ========================================================= */
 
 .provider-delete-identity-copy {
@@ -2056,7 +2026,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    WARNING
+
    ========================================================= */
 
 .provider-delete-warning {
@@ -2104,7 +2076,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    FOOTER
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-footer {
@@ -2130,7 +2104,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    CONFIRM FORM
+
    ========================================================= */
 
 .provider-delete-confirm-form {
@@ -2150,13 +2126,16 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    BUTTON BASE
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-button {
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     min-width: 130px;
@@ -2187,7 +2166,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    CANCEL
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-button-cancel {
@@ -2207,7 +2188,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    DELETE
+
    ========================================================= */
 
 .provider-delete-dialog .provider-delete-button-danger {
@@ -2231,7 +2214,9 @@ dialog.provider-delete-dialog::backdrop {
 }
 
 /* =========================================================
+
    RESPONSIVE
+
    ========================================================= */
 
 @media (max-width: 680px) {
@@ -2281,5 +2266,1550 @@ dialog.provider-delete-dialog::backdrop {
     .provider-dialog .provider-field-wide,
     .provider-details-dialog .provider-detail-item-wide {
         grid-column: auto;
+    }
+}
+
+/* =========================================================
+   TEMPLATE GEOMETRY — MATCH CUSTOMERS PAGE
+   ========================================================= */
+
+.providers-page {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 34px 56px;
+    box-sizing: border-box;
+}
+
+.providers-page > .page-content,
+.providers-page .page-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.providers-page .provider-list-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+    .providers-page {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    .providers-page {
+        padding: 22px 18px 42px;
+    }
+}
+
+/* =========================================================
+   PROVIDERS — MATCH CUSTOMER DETAILS TYPOGRAPHY
+   ========================================================= */
+
+#providerDetailsModal .provider-detail-label {
+    display: block;
+    margin: 0 0 5px;
+    color: #647b93;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+#providerDetailsModal .provider-detail-item > strong {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#providerDetailsModal .provider-detail-item > strong.provider-asn {
+    color: #173d62;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROVIDERS — FORCE CUSTOMER DETAILS TYPOGRAPHY
+   ========================================================= */
+
+dialog#providerDetailsModal .provider-detail-label {
+    display: block !important;
+    margin: 0 0 5px !important;
+    color: #647b93 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+dialog#providerDetailsModal .provider-detail-item > strong,
+dialog#providerDetailsModal .provider-detail-item > strong#detailsProviderType,
+dialog#providerDetailsModal
+    .provider-detail-item
+    > strong#detailsProviderContact,
+dialog#providerDetailsModal .provider-detail-item > strong#detailsProviderEmail,
+dialog#providerDetailsModal .provider-detail-item > strong#detailsProviderPhone,
+dialog#providerDetailsModal
+    .provider-detail-item
+    > strong#detailsProviderAddress,
+dialog#providerDetailsModal
+    .provider-detail-item
+    > strong#detailsProviderStatus {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+dialog#providerDetailsModal .provider-detail-item > strong#detailsProviderASN,
+dialog#providerDetailsModal .provider-detail-item > strong.provider-asn {
+    color: #173d62 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* Providers — align selectors with the actual Blade markup */
+#providerDetailsModal .netasset-view-modal__label {
+    font-weight: 400;
+}
+
+#providerDetailsModal .netasset-view-modal__value {
+    color: #173f67;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#providerDetailsModal .netasset-view-modal__value.technical-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+/* =========================================================
+   PROVIDERS — VIEW MODAL DETAIL TYPOGRAPHY FIX
+   ========================================================= */
+
+dialog.netasset-view-modal .netasset-view-modal__label {
+    display: block !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    color: #173f67 !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__value {
+    display: block !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.6 !important;
+    color: #173f67 !important;
+    overflow-wrap: anywhere !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__value.technical-value {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   PROVIDERS VIEW MODAL — LABEL NORMAL, VALUES BOLD
+   ========================================================= */
+
+/* Labels yang dilingkari biru: normal seperti Customer modal */
+dialog.netasset-view-modal .netasset-view-modal__label {
+    font-weight: 400 !important;
+}
+
+/* Nilai yang dilingkari merah: tetap bold */
+dialog.netasset-view-modal .netasset-view-modal__value {
+    font-weight: 700 !important;
+}
+
+/* ASN dan nomor telepon: monospace dan tetap bold */
+dialog.netasset-view-modal .netasset-view-modal__value.technical-value {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-weight: 700 !important;
+}
+
+/* FINAL OVERRIDE — PROVIDER VIEW MODAL */
+
+dialog#providerDetailsModal #detailsProviderName,
+dialog#providerDetailsModal #detailsProviderASN,
+dialog#providerDetailsModal #detailsProviderPhone {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #173f67 !important;
+    line-height: 1.6 !important;
+}
+
+/* Labels tetap normal */
+dialog#providerDetailsModal .netasset-view-modal__label {
+    font-weight: 400 !important;
+}
+
+/* PROVIDERS VIEW MODAL — STATUS BADGE MATCH TABLE */
+
+dialog#providerDetailsModal .netasset-view-modal__value#detailsProviderStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    min-height: 38px !important;
+    padding: 0 16px !important;
+
+    border: 1px solid #c9ebdf !important;
+    border-radius: 999px !important;
+    background: #eaf8f3 !important;
+
+    color: #188b70 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+/* Inactive: match the table's grey badge */
+dialog#providerDetailsModal
+    .netasset-view-modal__value#detailsProviderStatus.is-inactive {
+    border-color: #d3dce6 !important;
+    background: #f3f6f9 !important;
+    color: #647b93 !important;
+}
+
+/* Status badge — add colored dot */
+dialog#providerDetailsModal #detailsProviderStatus::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* =========================================================
+   NETASSET — PROVIDERS
+   DARK MODE TEMPLATE ALIGNMENT
+   Reference: Lifecycle / Status
+   Light Mode remains unchanged
+   ========================================================= */
+
+html[data-theme="dark"] .providers-page {
+    --provider-navy: #e7eef8;
+    --provider-text: #dce7f3;
+    --provider-muted: #8fa8c5;
+    --provider-border: #344963;
+    --provider-soft: #1b2d44;
+    --provider-bg: #0f1c2e;
+    --provider-card: #15263b;
+
+    --provider-accent: #12b8ad;
+    --provider-accent-dark: #0f9994;
+    --provider-accent-soft: #173b49;
+
+    background: transparent;
+    color: var(--provider-text);
+}
+
+/* ---------- MAIN CARD ---------- */
+
+html[data-theme="dark"] .providers-page .provider-list-card {
+    background: #111f32 !important;
+    border: 1px solid #344963 !important;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+/* ---------- TOOLBAR ---------- */
+
+html[data-theme="dark"] .providers-page .provider-toolbar {
+    background: #111f32 !important;
+    border-bottom: 1px solid #344963 !important;
+}
+
+/* ---------- SEARCH ---------- */
+
+html[data-theme="dark"] .providers-page .provider-search input {
+    background: #1a2c43 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #3a526e !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-search input::placeholder {
+    color: #8fa8c5 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-search input:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+}
+
+html[data-theme="dark"] .providers-page .provider-search-icon {
+    color: #8fa8c5 !important;
+}
+
+/* ---------- STATUS FILTER ---------- */
+
+html[data-theme="dark"] .providers-page .provider-filter select {
+    background-color: #1a2c43 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #3a526e !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .providers-page .provider-filter select:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12);
+}
+
+/* ---------- SUMMARY CARDS ---------- */
+
+html[data-theme="dark"] .providers-page .provider-summary {
+    background: #15263b !important;
+    border-bottom: 1px solid #344963 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-summary-chip {
+    background: #15263b !important;
+    color: #e7eef8 !important;
+    border-right: 1px solid #344963 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-summary-chip:hover {
+    background: #1a2d44 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-summary-chip span {
+    color: #91abc9 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-summary-chip strong {
+    color: #f1f6fc !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-summary-chip.active::after {
+    background: #12b8ad !important;
+}
+
+/* ---------- TABLE ---------- */
+
+html[data-theme="dark"] .providers-page .provider-table {
+    background: #111f32 !important;
+    color: #dce7f3 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-table thead th {
+    background: #1b2d44 !important;
+    color: #91abc9 !important;
+    border-bottom: 1px solid #405873 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-table tbody td {
+    background: #142338 !important;
+    color: #dce7f3 !important;
+    border-bottom: 1px solid #344963 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-table tbody tr:hover td {
+    background: #1a2d44 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* ---------- PROVIDER IDENTITY ---------- */
+
+html[data-theme="dark"] .providers-page .provider-avatar {
+    background: #172f45 !important;
+    color: #73dcd5 !important;
+    border: 1px solid #32616e !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-name {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-contact-secondary {
+    color: #8fa8c5 !important;
+}
+
+/* ---------- TYPE BADGE ---------- */
+
+html[data-theme="dark"] .providers-page .provider-type-badge {
+    background: #192b41 !important;
+    color: #c4d5e8 !important;
+    border: 1px solid #3a526e !important;
+}
+
+/* ---------- ASN ---------- */
+
+html[data-theme="dark"] .providers-page .provider-asn {
+    color: #a8bed8 !important;
+}
+
+/* ---------- CONTACT ---------- */
+
+html[data-theme="dark"] .providers-page .provider-contact-name {
+    color: #e0eaf5 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-contact-email {
+    color: #8fa8c5 !important;
+}
+
+/* ---------- STATUS BADGES ---------- */
+
+html[data-theme="dark"] .providers-page .provider-status-active {
+    background: #173b35 !important;
+    color: #70dbc0 !important;
+    border: 1px solid #286957 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-status-inactive {
+    background: #243247 !important;
+    color: #a9bdd5 !important;
+    border: 1px solid #405873 !important;
+}
+
+/* ---------- ROW ACTIONS ---------- */
+
+/* ---------- TABLE FOOTER ---------- */
+
+html[data-theme="dark"] .providers-page .provider-list-footer {
+    background: #111f32 !important;
+    color: #a9bdd5 !important;
+    border-top: 1px solid #344963 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-list-footer strong {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"] .providers-page .pagination-button,
+html[data-theme="dark"] .providers-page .pagination-page {
+    background: #1b2d44 !important;
+    color: #dce7f3 !important;
+    border: 1px solid #405873 !important;
+}
+
+html[data-theme="dark"] .providers-page .pagination-page.active {
+    background: #173b49 !important;
+    color: #83e4dc !important;
+    border-color: #287b80 !important;
+}
+
+/* ---------- EMPTY STATE ---------- */
+
+html[data-theme="dark"] .providers-page .provider-empty-state {
+    background: #142338 !important;
+    color: #dce7f3 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-empty-state h3 {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"] .providers-page .provider-empty-state p {
+    color: #91abc9 !important;
+}
+
+/* ---------- SUCCESS MESSAGE ---------- */
+
+html[data-theme="dark"] .providers-page .provider-success-message {
+    background: #173b35 !important;
+    border-color: #286957 !important;
+    color: #8ce5ce !important;
+}
+
+/* =========================================================
+   NETASSET — PROVIDERS MODALS
+   DARK MODE — TEMPLATE-ALIGNED OVERRIDE
+   ========================================================= */
+
+/* FORM: ADD / EDIT PROVIDER */
+
+html[data-theme="dark"] body:has(.providers-page) dialog.netasset-form-modal,
+html[data-theme="dark"] body:has(.providers-page) dialog.netasset-view-modal,
+html[data-theme="dark"] body:has(.providers-page) dialog.netasset-delete-modal {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344963 !important;
+}
+
+/* Header */
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-form-modal__header,
+html[data-theme="dark"] body:has(.providers-page) .netasset-view-modal__header,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__header {
+    background: #16283e !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-form-modal__title,
+html[data-theme="dark"] body:has(.providers-page) .netasset-view-modal__title,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__title {
+    color: #f1f6fc !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-form-modal__description,
+html[data-theme="dark"] body:has(.providers-page) .netasset-form-modal__eyebrow,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__description {
+    color: #91abc9 !important;
+}
+
+/* Form body */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__body {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+}
+
+/* Labels — force readable contrast */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__label,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .provider-field
+    label {
+    color: #e7eef8 !important;
+}
+
+/* Inputs / dropdowns / textarea */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__input,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__select,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea {
+    background-color: #1b2d44 !important;
+    color: #f3f7fc !important;
+    border: 1px solid #405873 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__input::placeholder,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea::placeholder {
+    color: #91a7c0 !important;
+    opacity: 1;
+}
+
+/* Teal focus ring */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__input:focus,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__select:focus,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-form-modal
+    .netasset-form-modal__textarea:focus {
+    border-color: #12b8ad !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.16) !important;
+}
+
+/* View modal body and details */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-view-modal
+    .netasset-view-modal__body {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    .provider-detail-label {
+    color: #a9bdd5 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    .provider-detail-item
+    > strong {
+    color: #e7eef8 !important;
+}
+
+/* Keep status badge readable */
+
+html[data-theme="dark"] body:has(.providers-page) #detailsProviderStatus {
+    color: #70dbc0 !important;
+    background: #173b35 !important;
+    border-color: #286957 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #detailsProviderStatus.is-inactive {
+    color: #b4c4d8 !important;
+    background: #243247 !important;
+    border-color: #405873 !important;
+}
+
+/* Section dividers */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    dialog.netasset-view-modal
+    .netasset-view-modal__section {
+    border-color: #344963 !important;
+}
+
+/* Footer */
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-form-modal__footer,
+html[data-theme="dark"] body:has(.providers-page) .netasset-view-modal__footer,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__footer {
+    background: #16283e !important;
+    border-color: #344963 !important;
+}
+
+/* Cancel / Close buttons */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__cancel {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__cancel:hover {
+    background: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* Save button — teal */
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-modal__primary-btn {
+    background: #12b8ad !important;
+    color: #ffffff !important;
+    border-color: #0f9994 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-modal__primary-btn:hover {
+    background: #0f9994 !important;
+    border-color: #27c9bd !important;
+}
+
+/* Delete warning */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__warning {
+    background: #1b293c !important;
+    border-color: #75434a !important;
+    color: #dce7f3 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__warning-title {
+    color: #ff8d93 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__warning-text,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__warning-description {
+    color: #c4d2e2 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__target {
+    background: #111f32 !important;
+    color: #ffb8bd !important;
+    border-color: #75434a !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__confirm-note {
+    background: #1b2d44 !important;
+    color: #b7c7da !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__confirm {
+    background: #b93643 !important;
+    color: #ffffff !important;
+    border-color: #d14c59 !important;
+}
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    .netasset-delete-modal__confirm:hover {
+    background: #d04753 !important;
+    border-color: #ed6972 !important;
+}
+
+/* Close icon */
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-modal__close {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body:has(.providers-page) .netasset-modal__close:hover {
+    background: #263d58 !important;
+    border-color: #12b8ad !important;
+}
+
+/* =========================================================
+   NETASSET — PROVIDERS MODALS
+   DARK MODE OVERRIDE
+   Scope: Providers page only
+   Preserve existing modal dimensions and layout
+   ========================================================= */
+
+html[data-theme="dark"]:has(.providers-page) {
+    --modal-border: #344963;
+    --modal-divider: #344963;
+    --modal-input-border: #405873;
+    --modal-text: #e7eef8;
+    --modal-muted: #91abc9;
+    --modal-accent: #12b8ad;
+    --modal-accent-ring: rgba(18, 184, 173, 0.18);
+}
+
+/* ---------- MODAL SHELLS ---------- */
+
+html[data-theme="dark"]:has(.providers-page) dialog.provider-dialog,
+html[data-theme="dark"]:has(.providers-page) dialog.provider-details-dialog,
+html[data-theme="dark"]:has(.providers-page) dialog.netasset-view-modal,
+html[data-theme="dark"]:has(.providers-page) dialog.netasset-form-modal,
+html[data-theme="dark"]:has(.providers-page) dialog.netasset-delete-modal {
+    color: #e7eef8 !important;
+    background: #111f32 !important;
+    border-color: #344963 !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* ---------- MODAL BACKDROP ---------- */
+
+html[data-theme="dark"]:has(.providers-page) dialog.provider-dialog::backdrop,
+html[data-theme="dark"]:has(.providers-page)
+    dialog.provider-details-dialog::backdrop,
+html[data-theme="dark"]:has(.providers-page)
+    dialog.netasset-view-modal::backdrop,
+html[data-theme="dark"]:has(.providers-page)
+    dialog.netasset-form-modal::backdrop,
+html[data-theme="dark"]:has(.providers-page)
+    dialog.netasset-delete-modal::backdrop {
+    background: rgba(2, 8, 18, 0.76) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* ---------- HEADERS ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-dialog-header,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-details-header,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__header,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__header,
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__header {
+    background: #16283e !important;
+    border-color: #344963 !important;
+}
+
+/* ---------- TITLES ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-dialog-header
+    h2,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-details-header
+    h2,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__title,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__title,
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__title {
+    color: #f1f6fc !important;
+}
+
+/* ---------- DESCRIPTIONS / BREADCRUMBS ---------- */
+
+html[data-theme="dark"]:has(.providers-page) .provider-dialog-eyebrow,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-dialog-header
+    p,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__description,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__description,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__eyebrow,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__description {
+    color: #91abc9 !important;
+}
+
+/* ---------- MODAL BODY ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-form-section,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-details-section,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__body,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__body,
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__body {
+    background: #111f32 !important;
+    color: #dce7f3 !important;
+}
+
+/* ---------- SECTION HEADINGS ---------- */
+
+html[data-theme="dark"]:has(.providers-page) .provider-details-section h3,
+html[data-theme="dark"]:has(.providers-page) .provider-details-section h4,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__section-title,
+html[data-theme="dark"]:has(.providers-page) .router-detail-section-title {
+    color: #e7eef8 !important;
+    border-color: #344963 !important;
+}
+
+/* ---------- FIELD LABELS ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    label,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-detail-label,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__label,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__label,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__item-label,
+html[data-theme="dark"]:has(.providers-page) .router-detail-grid span {
+    color: #a9bdd5 !important;
+}
+
+/* ---------- INPUTS / SELECTS / TEXTAREAS ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    input,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    select,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    textarea,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__input,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__select,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__textarea {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border-color: #405873 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    input::placeholder,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    textarea::placeholder,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-form-modal__input::placeholder,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-form-modal__textarea::placeholder {
+    color: #8fa8c5 !important;
+    opacity: 1;
+}
+
+/* Focus remains teal */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    input:focus,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    select:focus,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-field
+    textarea:focus,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__input:focus,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__select:focus,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-form-modal__textarea:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.16) !important;
+}
+
+/* ---------- VIEW DETAILS VALUES ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-detail-item
+    strong,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__item-value,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__value,
+html[data-theme="dark"]:has(.providers-page) .router-detail-grid strong {
+    color: #e7eef8 !important;
+}
+
+/* ASN and other technical values */
+
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__value.technical-value {
+    color: #a8c7e8 !important;
+}
+
+/* ---------- STATUS BADGES ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    #providerDetailsModal
+    #detailsProviderStatus {
+    background: #173b35 !important;
+    border-color: #286957 !important;
+    color: #70dbc0 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    #providerDetailsModal
+    #detailsProviderStatus.is-inactive {
+    background: #243247 !important;
+    border-color: #405873 !important;
+    color: #a9bdd5 !important;
+}
+
+/* ---------- CLOSE BUTTON ---------- */
+
+html[data-theme="dark"]:has(.providers-page) .provider-dialog-close,
+html[data-theme="dark"]:has(.providers-page) .netasset-modal__close {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page) .provider-dialog-close:hover,
+html[data-theme="dark"]:has(.providers-page) .netasset-modal__close:hover {
+    background: #173b49 !important;
+    color: #83e4dc !important;
+    border-color: #12b8ad !important;
+}
+
+/* ---------- FOOTERS ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-form-actions,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-details-actions,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__footer,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__footer,
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__footer {
+    background: #16283e !important;
+    border-color: #344963 !important;
+}
+
+/* ---------- SECONDARY / CANCEL BUTTONS ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-button-secondary,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-button-secondary,
+html[data-theme="dark"]:has(.providers-page) .netasset-modal__secondary-btn,
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__cancel,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__close-footer {
+    background: #1b2d44 !important;
+    color: #e0eaf5 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-button-secondary:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-button-secondary:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__cancel:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__close-footer:hover {
+    background: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* ---------- PRIMARY BUTTONS: KEEP TEAL ---------- */
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-button-primary,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-button-primary,
+html[data-theme="dark"]:has(.providers-page) .netasset-modal__primary-btn {
+    background: #12b8ad !important;
+    color: #ffffff !important;
+    border-color: #0f9994 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-dialog
+    .provider-button-primary:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-dialog
+    .provider-button-primary:hover,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-modal__primary-btn:hover {
+    background: #0f9994 !important;
+    border-color: #27c9bd !important;
+}
+
+/* ---------- DELETE WARNING ---------- */
+
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__warning {
+    background: #2b202b !important;
+    border-color: #75404c !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__warning-title {
+    color: #ff929b !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__warning-text,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__warning-description {
+    color: #c4d2e2 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__target {
+    background: #111f32 !important;
+    color: #ffb8bd !important;
+    border-color: #75404c !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__confirm-note {
+    background: #1b2d44 !important;
+    color: #a9bdd5 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page) .netasset-delete-modal__confirm {
+    background: #b93643 !important;
+    color: #ffffff !important;
+    border-color: #d14c59 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-delete-modal__confirm:hover {
+    background: #d04753 !important;
+    border-color: #ed6972 !important;
+}
+
+/* ---------- MODAL SCROLLBARS ---------- */
+
+html[data-theme="dark"]:has(.providers-page) .provider-form-section,
+html[data-theme="dark"]:has(.providers-page) .provider-details-section,
+html[data-theme="dark"]:has(.providers-page) .netasset-view-modal__body,
+html[data-theme="dark"]:has(.providers-page) .netasset-form-modal__body {
+    scrollbar-color: #405873 #111f32 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-form-section::-webkit-scrollbar-track,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-section::-webkit-scrollbar-track,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__body::-webkit-scrollbar-track,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-form-modal__body::-webkit-scrollbar-track {
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"]:has(.providers-page)
+    .provider-form-section::-webkit-scrollbar-thumb,
+html[data-theme="dark"]:has(.providers-page)
+    .provider-details-section::-webkit-scrollbar-thumb,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-view-modal__body::-webkit-scrollbar-thumb,
+html[data-theme="dark"]:has(.providers-page)
+    .netasset-form-modal__body::-webkit-scrollbar-thumb {
+    background: #405873 !important;
+    border-radius: 999px;
+}
+
+/* =========================================================
+   PROVIDERS — DARK MODE DETAIL VALUES
+   Fix: Provider Name, ASN, and Phone text
+   ========================================================= */
+
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    .provider-detail-item
+    > strong,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    .provider-detail-item
+    > strong.provider-asn,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    #detailsProviderName,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    #detailsProviderASN,
+html[data-theme="dark"]
+    body:has(.providers-page)
+    #providerDetailsModal
+    #detailsProviderPhone {
+    color: #f3f7fc !important;
+}
+
+/* =========================================================
+   PROVIDERS — ADD / EDIT FORM
+   Match Lifecycle dark-mode template
+   ========================================================= */
+
+html[data-theme="dark"] body .netasset-form-modal__body label,
+html[data-theme="dark"]
+    body
+    .netasset-form-modal__body
+    .netasset-form-modal__label,
+html[data-theme="dark"] body .netasset-form-modal__body .provider-field label {
+    color: #e7eef8 !important;
+}
+
+/* Input, select, textarea */
+
+html[data-theme="dark"]
+    body
+    .netasset-form-modal__body
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[data-theme="dark"] body .netasset-form-modal__body select,
+html[data-theme="dark"] body .netasset-form-modal__body textarea {
+    background-color: #1b2d44 !important;
+    color: #f3f7fc !important;
+    border: 1px solid #405873 !important;
+    color-scheme: dark;
+}
+
+/* Placeholder */
+
+html[data-theme="dark"] body .netasset-form-modal__body input::placeholder,
+html[data-theme="dark"] body .netasset-form-modal__body textarea::placeholder {
+    color: #91a7c0 !important;
+    opacity: 1;
+}
+
+/* Focus — teal */
+
+html[data-theme="dark"] body .netasset-form-modal__body input:focus,
+html[data-theme="dark"] body .netasset-form-modal__body select:focus,
+html[data-theme="dark"] body .netasset-form-modal__body textarea:focus {
+    border-color: #12b8ad !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 16%) !important;
+}
+
+/* Section headings and dividers */
+
+html[data-theme="dark"]
+    body
+    .netasset-form-modal__body
+    .provider-form-section-title,
+html[data-theme="dark"] body .netasset-form-modal__body .form-section-title {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"] body .netasset-form-modal__body hr,
+html[data-theme="dark"] body .netasset-form-modal__body .provider-form-section {
+    border-color: #344963 !important;
+}
+
+/* PROVIDERS — VIEW MODAL FOOTER DIVIDER */
+
+html[data-theme="dark"] body .netasset-view-modal__footer {
+    border-top: 1px solid #344963 !important;
+    background: #16283e !important;
+}
+
+/* FIX: Providers View Modal — remove thick white footer line */
+#viewProviderModal .modal-footer,
+#viewProviderModal .modal__footer,
+#viewProviderModal .modal-footer::before,
+#viewProviderModal .modal__footer::before {
+    border-top: 1px solid #344963 !important;
+    background-color: #162438 !important;
+    box-shadow: none !important;
+}
+
+/* Remove any separate white divider element */
+#viewProviderModal hr {
+    border: 0 !important;
+    border-top: 1px solid #344963 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+/* =========================================================
+   NETASSET — PROVIDER DETAILS MODAL
+   FIX: Footer divider terlalu putih atau tebal
+   ========================================================= */
+
+html[data-theme="dark"]
+    body.providers-shell
+    dialog#providerDetailsModal.netasset-view-modal
+    .netasset-view-modal__footer,
+html[data-theme="dark"]
+    body.providers-page
+    dialog#providerDetailsModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    border-top: 1px solid #344963 !important;
+    background: #16283e !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Hilangkan pseudo-element yang berpotensi membuat garis tambahan */
+html[data-theme="dark"]
+    dialog#providerDetailsModal
+    .netasset-view-modal__footer::before,
+html[data-theme="dark"]
+    dialog#providerDetailsModal
+    .netasset-view-modal__footer::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+}
+
+/* Pastikan body tidak menambahkan garis putih di bagian bawah */
+html[data-theme="dark"] dialog#providerDetailsModal .netasset-view-modal__body {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Pastikan footer tetap berada di atas latar modal */
+html[data-theme="dark"]
+    dialog#providerDetailsModal
+    .netasset-view-modal__footer {
+    position: relative;
+    z-index: 5;
+}
+
+/* =========================================================
+   NETASSET PROVIDERS — PREVENT CLOSED MODAL FLASH
+   Modal IDs verified against providers/index.blade.php.
+   Keep native dialogs hidden until JavaScript opens them.
+   ========================================================= */
+
+dialog#providerModal:not([open]),
+dialog#providerDetailsModal:not([open]),
+dialog#providerDeleteModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+dialog#providerModal[open],
+dialog#providerDetailsModal[open],
+dialog#providerDeleteModal[open] {
+    visibility: visible;
+}
+
+/* ============================================================
+   NETASSET — PROVIDERS TABLE DENSITY SETTINGS
+   Integrate with Settings > Compact Tables
+   Preserve column widths, horizontal spacing, theme colors,
+   action buttons, and modal styles.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .providers-page .provider-table thead tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .providers-page .provider-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .providers-page .provider-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — RESTORE ORIGINAL PROVIDERS LAYOUT */
+html[data-tables="comfortable"] .providers-page .provider-table thead tr {
+    height: 60px !important;
+}
+
+html[data-tables="comfortable"] .providers-page .provider-table thead th {
+    height: 60px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .providers-page .provider-table tbody td {
+    height: 100px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   PROVIDERS — TABLE ACTION BUTTONS
+   Exact match with Users page — Dark Mode
+   ========================================================= */
+
+.providers-page .provider-row-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+}
+
+.providers-page .provider-row-actions .provider-row-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-view] {
+    background: #17283e !important;
+    border: 1px solid #405772 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-view]:hover {
+    background: #20344c !important;
+    border-color: #58718c !important;
+    color: #ffffff !important;
+}
+
+/* EDIT */
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-edit] {
+    background: #173b37 !important;
+    border: 1px solid #286c61 !important;
+    color: #6ee7c8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-edit]:hover {
+    background: #1b4a43 !important;
+    border-color: #348b7c !important;
+    color: #a4f5dc !important;
+}
+
+/* DELETE */
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-delete] {
+    background: #3a222c !important;
+    border: 1px solid #75414b !important;
+    color: #ffb4b4 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .providers-page
+    .provider-row-actions
+    [data-provider-delete]:hover {
+    background: #512833 !important;
+    border-color: #a85864 !important;
+    color: #ffd0d0 !important;
+}
+
+/* ACTIVE & FOCUS */
+.providers-page .provider-row-actions .provider-row-action:active {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.providers-page .provider-row-actions .provider-row-action:focus-visible {
+    outline: 2px solid rgba(18, 184, 173, 0.5) !important;
+    outline-offset: 2px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+    .providers-page .provider-row-actions {
+        gap: 6px !important;
     }
 }

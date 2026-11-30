@@ -1,54 +1,52 @@
+
 @extends('layouts.app')
 
+@section('title', 'Certificate & License Expiration | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Certificate & License Expiration</span>
+@endsection
+
+@section('topbar_title')
+    Certificate & License Expiration
+@endsection
+
+@section('topbar_subtitle')
+    Monitor certificates and licenses approaching expiration.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'certificate-license-expiration']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'certificate-license-expiration']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
+
 @section('content')
+
 <div class="report-page">
 
-    {{-- REPORT HEADER --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                Reports / Certificate & License Expiration
-            </div>
-
-            <h1 class="report-title">
-                Certificate & License Expiration
-            </h1>
-
-            <p class="report-description">
-                Monitor certificates and licenses approaching expiration.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a
-                href="{{ route('reports.index') }}"
-                class="report-btn report-btn-secondary"
-            >
-                ← Back to Reports
-            </a>
-
-         <a 
-    href="{{ route('reports.export.excel', ['report' => 'certificate-license-expiration']) }}" 
-    class="report-btn report-btn-primary" 
-> 
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'certificate-license-expiration']) }}" 
-    class="report-btn report-btn-pdf" 
-> 
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
-
-    {{-- REPORT META --}}
+    {{-- =========================
+         REPORT META
+    ========================== --}}
     <div class="report-meta">
 
         <div>
@@ -74,7 +72,9 @@
     </div>
 
 
-    {{-- REPORT STATS --}}
+    {{-- =========================
+         REPORT STATS
+    ========================== --}}
     <div class="report-stats">
 
         <div class="report-stat">
@@ -123,7 +123,9 @@
     </div>
 
 
-    {{-- REPORT TABLE PANEL --}}
+    {{-- =========================
+         REPORT TABLE PANEL
+    ========================== --}}
     <div class="report-panel">
 
         <div class="report-panel-header">
@@ -222,4 +224,5 @@
     </div>
 
 </div>
+
 @endsection

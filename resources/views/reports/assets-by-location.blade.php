@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Assets by Location | NETASSET')
@@ -38,7 +39,7 @@
 
     <a
         href="{{ route('reports.assets.location.export.pdf') }}"
-        class="topbar-action-danger"
+        class="topbar-action-primary topbar-action-pdf"
     >
         Export PDF
     </a>
@@ -49,7 +50,9 @@
 
 <div class="report-page">
 
-    {{-- META --}}
+    {{-- =========================================
+         REPORT META
+    ========================================== --}}
     <div class="report-meta">
 
         <div>
@@ -75,7 +78,9 @@
     </div>
 
 
-    {{-- STATISTICS --}}
+    {{-- =========================================
+         REPORT STATISTICS
+    ========================================== --}}
     <div class="report-stats">
 
         <div class="report-stat">
@@ -132,7 +137,9 @@
     </div>
 
 
-    {{-- LOCATION DISTRIBUTION --}}
+    {{-- =========================================
+         LOCATION DISTRIBUTION
+    ========================================== --}}
     <div class="report-panel">
 
         <div class="report-panel-header">
@@ -219,7 +226,9 @@
     </div>
 
 
-    {{-- UNASSIGNED ASSETS --}}
+    {{-- =========================================
+         UNASSIGNED ASSETS
+    ========================================== --}}
     <div
         class="report-panel"
         style="margin-top: 24px;"

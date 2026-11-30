@@ -2020,62 +2020,77 @@
    ACTIONS — SAME MASTER AS EQUIPMENT / SERVER / OLT
    -------------------------------------------------------------------------- */
 
+/* ============================================================
+   ROUTER ACTION BUTTONS — MATCH SWITCHES
+   ============================================================ */
+
 .routers-page .router-actions {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
+    padding: 0;
+    flex-wrap: nowrap;
     white-space: nowrap;
+    box-sizing: border-box;
 }
 
+/* BASE BUTTON */
 .routers-page .router-action-button {
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
-    min-height: 40px;
-
-    padding: 0 12px;
-    box-sizing: border-box;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #d3dfeb;
+    flex: 0 0 76px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 15px;
+    margin: 0;
+
+    box-sizing: border-box;
+    border: 1px solid #c7d4e2;
     border-radius: 9px;
 
-    background: #f8fbfd;
-    color: #173454;
+    background: #f6f8fb;
+    color: #315a80;
 
     font-family: "Inter", sans-serif;
     font-size: 0;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
 
     cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: none;
 
     transition:
-        background 120ms ease,
-        border-color 120ms ease,
-        color 120ms ease,
-        box-shadow 120ms ease,
-        transform 120ms ease;
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
 }
 
-/* Replace old emoji symbols visually; JS/HTML stays untouched. */
-
+/* BUTTON LABEL */
 .routers-page .router-action-button::after {
     font-family: "Inter", sans-serif;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
 }
 
+/* VIEW */
 .routers-page .router-action-view {
-    background: #f7fbff;
-    border-color: #cbdceb;
-    color: #173b61;
+    background: #f6f8fb;
+    border-color: #c7d4e2;
+    color: #315a80;
 }
 
 .routers-page .router-action-view::after {
@@ -2083,16 +2098,18 @@
 }
 
 .routers-page .router-action-view:hover {
-    background: #eef6fc;
-    border-color: #a9c2d9;
-    color: #123653;
-    box-shadow: 0 2px 6px rgba(7, 27, 53, 0.06);
+    background: #edf3f8;
+    border-color: #9eb3c8;
+    color: #173f65;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+    transform: translateY(-1px);
 }
 
+/* EDIT */
 .routers-page .router-action-edit {
-    background: #effcfb;
-    border-color: #8edfd9;
-    color: #087f79;
+    background: #e9faf8;
+    border-color: #8ddbd5;
+    color: #087f7b;
 }
 
 .routers-page .router-action-edit::after {
@@ -2100,16 +2117,18 @@
 }
 
 .routers-page .router-action-edit:hover {
-    background: #e4f9f7;
-    border-color: #5fcfc8;
-    color: #056b66;
-    box-shadow: 0 2px 6px rgba(18, 184, 173, 0.1);
+    background: #d9f7f4;
+    border-color: #12b8b5;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
 }
 
+/* DELETE */
 .routers-page .router-action-delete {
-    background: #fff8f8;
-    border-color: #efbcbc;
-    color: #b62f2f;
+    background: #ffeaea;
+    border-color: #e9aaaa;
+    color: #b33b3b;
 }
 
 .routers-page .router-action-delete::after {
@@ -2117,14 +2136,16 @@
 }
 
 .routers-page .router-action-delete:hover {
-    background: #fff0f0;
-    border-color: #e39a9a;
-    color: #9f2020;
-    box-shadow: 0 2px 6px rgba(190, 55, 55, 0.08);
+    background: #ffdede;
+    border-color: #d88f8f;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
 }
 
+/* ACTIVE */
 .routers-page .router-action-button:active {
-    transform: translateY(1px);
+    transform: translateY(0);
     box-shadow: none;
 }
 
@@ -2169,14 +2190,16 @@
 
 @media (max-width: 760px) {
     .routers-page .router-actions {
-        gap: 6px;
+        gap: 8px;
     }
 
     .routers-page .router-action-button {
-        width: 20px;
-        min-width: 70px;
-        height: 46px;
-        min-height: 46px;
+        flex: 0 0 76px;
+        width: 76px;
+        min-width: 76px;
+        max-width: 76px;
+        height: 44px;
+        min-height: 44px;
     }
 }
 
@@ -3066,5 +3089,3955 @@
     .router-delete-cancel,
     .router-delete-confirm {
         flex: 1;
+    }
+}
+
+/* ============================================================
+   NETASSET — VIEW MODAL
+   FINAL MASTER LAYOUT
+   Header + Scrollable Body + Fixed Footer
+============================================================ */
+
+dialog.netasset-view-modal {
+    width: min(700px, calc(100vw - 40px));
+    max-width: 700px;
+
+    height: min(700px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #d5e0eb;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.22),
+        0 4px 16px rgba(7, 27, 53, 0.08);
+}
+
+/* CONTENT */
+
+dialog.netasset-view-modal .netasset-view-modal__content {
+    display: grid;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        72px;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* HEADER */
+
+dialog.netasset-view-modal .netasset-view-modal__header {
+    grid-row: 1;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-height: 0;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid #dbe4ed;
+
+    background: #ffffff;
+}
+
+/* BODY */
+
+dialog.netasset-view-modal .netasset-view-modal__body {
+    grid-row: 2;
+
+    min-height: 0;
+
+    height: auto;
+    max-height: none;
+
+    padding: 24px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* FOOTER */
+
+dialog.netasset-view-modal .netasset-view-modal__footer {
+    grid-row: 3;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    height: 72px;
+    min-height: 72px;
+
+    padding: 14px 24px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #dbe4ed;
+
+    background: #ffffff;
+
+    visibility: visible;
+    opacity: 1;
+}
+
+/* CLOSE BUTTON */
+
+dialog.netasset-view-modal
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+
+    min-width: 112px;
+
+    height: 42px;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #173d62;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+dialog.netasset-view-modal
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:hover {
+    background: #f5f8fb;
+    border-color: #aebfd0;
+}
+
+/* ============================================================
+   NETASSET — ROUTERS COMPLETE DARK MODE
+   Compatible with the existing theme toggle
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page {
+    --router-dark-bg: #111e30;
+    --router-dark-card: #16263b;
+    --router-dark-raised: #1b2d44;
+    --router-dark-hover: #20364f;
+    --router-dark-border: #30465f;
+    --router-dark-text: #e5edf7;
+    --router-dark-muted: #91a9c5;
+
+    color: var(--router-dark-text) !important;
+    color-scheme: dark;
+}
+
+/* Main card and toolbar */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-list-card,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-toolbar {
+    background: var(--router-dark-card) !important;
+    border-color: var(--router-dark-border) !important;
+    color: var(--router-dark-text) !important;
+}
+
+/* Search and dropdown filters */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-search-input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-filter {
+    background: #1b2d44 !important;
+    color: #e5edf7 !important;
+    border-color: #3a536e !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-search-input::placeholder {
+    color: #91a9c5 !important;
+    opacity: 1;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-search-icon {
+    color: #91a9c5 !important;
+}
+
+/* Summary cards */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-chip {
+    background: var(--router-dark-card) !important;
+    border-color: var(--router-dark-border) !important;
+    color: var(--router-dark-text) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-chip:hover,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-chip.active {
+    background: var(--router-dark-raised) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-chip.active {
+    box-shadow: inset 0 -2px 0 #12b8ad !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-label {
+    color: #a8bfd7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-summary-chip
+    strong {
+    color: #f3f7fc !important;
+}
+
+/* Table header, rows and cells */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    thead
+    th {
+    background: #1d3048 !important;
+    color: #b9cce2 !important;
+    border-color: var(--router-dark-border) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    td {
+    background: var(--router-dark-card) !important;
+    color: var(--router-dark-text) !important;
+    border-color: var(--router-dark-border) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr:hover,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr:hover
+    td {
+    background: var(--router-dark-hover) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-identity-info
+    strong,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-hostname-cell
+    strong,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-location
+    strong,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-provider,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-ip,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-code-inline {
+    color: #dce8f6 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-identity-info
+    span,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-location
+    span,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-list-footer {
+    color: var(--router-dark-muted) !important;
+}
+
+/* Router role badge */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-role-badge {
+    background: #1b344d !important;
+    color: #c5d9ed !important;
+    border-color: #3a536e !important;
+}
+
+/* View / Edit / Delete action buttons */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button {
+    background: #1b2d44 !important;
+    color: #dce8f6 !important;
+    border-color: #38536f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-view:hover,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-edit:hover {
+    background: #234057 !important;
+    border-color: #12b8b0 !important;
+    color: #65eee1 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-delete {
+    background: #3c2631 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-delete:hover {
+    background: #512d3b !important;
+    border-color: #b45a70 !important;
+    color: #ffc0ca !important;
+}
+
+/* Lifecycle and operational badges */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-active {
+    background: #123c3a !important;
+    color: #45e0c5 !important;
+    border-color: #176d68 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-maintenance {
+    background: #49391f !important;
+    color: #ffd078 !important;
+    border-color: #84632a !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-retired {
+    background: #26364a !important;
+    color: #b7c5d6 !important;
+    border-color: #43566d !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-planned {
+    background: #1c3654 !important;
+    color: #8dc7ff !important;
+    border-color: #355f88 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-up {
+    background: #123c35 !important;
+    color: #45e0c5 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-down {
+    background: #48252f !important;
+    color: #ff9aaa !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-maintenance {
+    background: #49391f !important;
+    color: #ffd078 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-unknown {
+    background: #26364a !important;
+    color: #b7c5d6 !important;
+}
+
+/* Empty state and messages */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-empty-state,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-empty-state
+    strong {
+    color: var(--router-dark-text) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-empty-state
+    span {
+    color: var(--router-dark-muted) !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-success-message {
+    background: #12352f !important;
+    color: #76e4c3 !important;
+    border-color: #246b5a !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-error-message {
+    background: #40232c !important;
+    color: #ffb6c1 !important;
+    border-color: #824452 !important;
+}
+
+/* Add/Edit form modal */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .netasset-form-modal__content,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .netasset-form-modal__body,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .router-form-section {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .netasset-form-modal__header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    label,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    .router-form-section-title {
+    color: #c4d4e7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    select,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    textarea {
+    background: #1b2d44 !important;
+    color: #e5edf7 !important;
+    border-color: #405873 !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    input::placeholder,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal
+    textarea::placeholder {
+    color: #91a9c5 !important;
+}
+
+/* View modal */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    .netasset-view-modal__header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    .netasset-view-modal__body {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    h1,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    h2,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    h3,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    strong {
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    span,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    p {
+    color: #a8bfd7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    .netasset-modal__secondary-btn {
+    background: #1b2d44 !important;
+    color: #dce8f6 !important;
+    border-color: #38536f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal
+    .netasset-modal__secondary-btn:hover {
+    background: #234057 !important;
+    border-color: #12b8b0 !important;
+    color: #65eee1 !important;
+}
+
+/* Delete confirmation modal */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-dialog {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-footer {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+    border-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-content {
+    background: #111e30 !important;
+    color: #c4d4e7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-cancel {
+    background: #1b2d44 !important;
+    color: #dce8f6 !important;
+    border-color: #38536f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .router-delete-cancel:hover {
+    background: #234057 !important;
+    border-color: #12b8b0 !important;
+    color: #65eee1 !important;
+}
+
+/* Responsive: keep dark surfaces on mobile too */
+@media (max-width: 700px) {
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            [data-bs-theme="dark"],
+            .dark-mode,
+            .dark-theme
+        )
+        dialog.netasset-form-modal,
+    :is(
+            html[data-theme="dark"],
+            body[data-theme="dark"],
+            html.dark,
+            body.dark,
+            body.dark-mode,
+            [data-bs-theme="dark"],
+            .dark-mode,
+            .dark-theme
+        )
+        dialog.netasset-view-modal {
+        background: #111e30 !important;
+        border-color: #30465f !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — ROUTERS DARK MODE ALIGNMENT
+   Fix: footer, action buttons, operational badges, table
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page {
+    --router-dark-card: #16263b;
+    --router-dark-raised: #1b2d44;
+    --router-dark-hover: #20364f;
+    --router-dark-border: #30465f;
+    --router-dark-text: #e5edf7;
+    --router-dark-muted: #91a9c5;
+}
+
+/* 1. Footer — remove the white background */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-list-footer {
+    background: #111e30 !important;
+    background-color: #111e30 !important;
+    color: #91a9c5 !important;
+    border-top-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-list-footer
+    strong {
+    color: #dce8f6 !important;
+}
+
+/* 2. Table header and row separators */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    th {
+    background: #1d3048 !important;
+    color: #b9cce2 !important;
+    border-bottom-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    td {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+    border-bottom-color: #30465f !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr:hover,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .routers-table
+    tbody
+    tr:hover
+    td {
+    background: #20364f !important;
+}
+
+/* 3. View button — blue/navy, like Servers */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-view {
+    background: #1b2d44 !important;
+    border-color: #38536f !important;
+    color: #dce8f6 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-view:hover {
+    background: #234057 !important;
+    border-color: #4c7899 !important;
+    color: #ffffff !important;
+}
+
+/* 4. Edit button — teal */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-edit {
+    background: #103b3b !important;
+    border-color: #087d78 !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-edit:hover {
+    background: #174c4b !important;
+    border-color: #12b8ad !important;
+    color: #79fff0 !important;
+}
+
+/* 5. Delete button — dark red */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-delete {
+    background: #3c2631 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-action-button.router-action-delete:hover {
+    background: #512d3b !important;
+    border-color: #b45a70 !important;
+    color: #ffc0ca !important;
+}
+
+/* 6. Operational status — UP / DOWN / MAINTENANCE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-up {
+    background: #123c35 !important;
+    color: #45e0c5 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-down {
+    background: #48252f !important;
+    color: #ff8e9b !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-maintenance {
+    background: #49391f !important;
+    color: #ffd078 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-unknown {
+    background: #26364a !important;
+    color: #b7c5d6 !important;
+}
+
+/* Keep the status dot consistent with its text color */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational::before {
+    background: currentColor !important;
+}
+
+/* 7. Lifecycle badges */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-active {
+    background: #123c3a !important;
+    color: #45e0c5 !important;
+    border: 1px solid #176d68 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-maintenance {
+    background: #49391f !important;
+    color: #ffd078 !important;
+    border: 1px solid #84632a !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-retired {
+    background: #26364a !important;
+    color: #b7c5d6 !important;
+    border: 1px solid #43566d !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-status-planned {
+    background: #1c3654 !important;
+    color: #8dc7ff !important;
+    border: 1px solid #355f88 !important;
+}
+
+/* ============================================================
+   ROUTERS — OPERATIONAL BADGE MATCH SERVERS TEMPLATE
+   ============================================================ */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    min-height: 22px !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+}
+
+/* Small status dot like the Servers page */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational::before {
+    content: "" !important;
+    display: inline-block !important;
+
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* UP — teal text and dot */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-up {
+    background: transparent !important;
+    color: #42dfc5 !important;
+}
+
+/* DOWN — red text and dot */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-down {
+    background: transparent !important;
+    color: #ff8293 !important;
+}
+
+/* MAINTENANCE — amber text and dot */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-maintenance {
+    background: transparent !important;
+    color: #ffd078 !important;
+}
+
+/* UNKNOWN — muted text and dot */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .routers-page
+    .router-operational-unknown {
+    background: transparent !important;
+    color: #a8bbd0 !important;
+}
+
+/* ============================================================
+   ROUTERS — DELETE CONFIRM BUTTON
+   Match the Switches dark-mode template
+   ============================================================ */
+
+#deleteRouterModal button[type="submit"],
+#deleteRouterModal .btn-danger,
+#deleteRouterModal .delete-confirm-btn,
+#deleteRouterModal [data-action="confirm-delete"] {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #ff9aa7 !important;
+    border: 1px solid rgba(248, 113, 113, 0.42) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+#deleteRouterModal button[type="submit"]:hover,
+#deleteRouterModal .btn-danger:hover,
+#deleteRouterModal .delete-confirm-btn:hover,
+#deleteRouterModal [data-action="confirm-delete"]:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #ffb0ba !important;
+    border-color: rgba(248, 113, 113, 0.65) !important;
+}
+
+#deleteRouterModal button[type="submit"]:focus-visible,
+#deleteRouterModal .btn-danger:focus-visible,
+#deleteRouterModal .delete-confirm-btn:focus-visible,
+#deleteRouterModal [data-action="confirm-delete"]:focus-visible {
+    outline: 2px solid #f87171 !important;
+    outline-offset: 3px !important;
+}
+
+/* ============================================================
+   ROUTER DELETE MODAL — MATCH SWITCHES DARK THEME
+   ============================================================ */
+
+dialog#routerDeleteModal.netasset-delete-modal
+    button.netasset-delete-modal__confirm {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #ff9aa7 !important;
+    border: 1px solid rgba(248, 113, 113, 0.42) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+dialog#routerDeleteModal.netasset-delete-modal
+    button.netasset-delete-modal__confirm:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #ffb0ba !important;
+    border-color: rgba(248, 113, 113, 0.65) !important;
+}
+
+dialog#routerDeleteModal.netasset-delete-modal
+    button.netasset-delete-modal__confirm:active {
+    background: rgba(239, 68, 68, 0.32) !important;
+    transform: translateY(1px);
+}
+
+dialog#routerDeleteModal.netasset-delete-modal
+    button.netasset-delete-modal__confirm:focus-visible {
+    outline: 2px solid #f87171 !important;
+    outline-offset: 3px !important;
+}
+
+/* ============================================================
+   ROUTERS — FIX VIEW MODAL SHOWING IN THE MAIN PAGE
+   Uses the shared <x-modals.view> component.
+============================================================ */
+
+/* Modal wajib tersembunyi ketika belum dibuka */
+dialog#viewRouterModal.netasset-view-modal:not([open]) {
+    display: none !important;
+}
+
+/* Ketika dibuka melalui showModal(), tampil sebagai dialog */
+dialog#viewRouterModal.netasset-view-modal[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(760px, calc(100vw - 40px));
+    max-width: 760px;
+
+    height: min(700px, calc(100dvh - 40px));
+    max-height: calc(100dvh - 40px);
+
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Background gelap di belakang modal */
+dialog#viewRouterModal.netasset-view-modal::backdrop {
+    background: rgba(3, 10, 22, 0.72);
+    backdrop-filter: blur(2px);
+}
+
+/* Layout isi modal tetap mengikuti template bersama */
+dialog#viewRouterModal.netasset-view-modal .netasset-view-modal__content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* Hanya bagian isi detail yang di-scroll */
+dialog#viewRouterModal.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Header dan footer tidak ikut tergulir */
+dialog#viewRouterModal.netasset-view-modal .netasset-view-modal__header,
+dialog#viewRouterModal.netasset-view-modal .netasset-view-modal__footer {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+    dialog#viewRouterModal.netasset-view-modal[open] {
+        width: calc(100vw - 24px);
+        height: calc(100dvh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+}
+
+/* ============================================================
+   ROUTER TABLE FOOTER — MATCH RACKS TEMPLATE
+============================================================ */
+
+.routers-page .router-list-footer {
+    min-height: 56px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    box-sizing: border-box;
+    border-top: 1px solid #30465f;
+
+    background: #111e30;
+    color: #91a9c5;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.routers-page .router-list-footer__text {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.routers-page .router-list-footer strong {
+    color: #dce8f6;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Router footer count — match Server template */
+
+.routers-page .router-list-footer {
+    min-height: 56px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    box-sizing: border-box;
+    border-top: 1px solid #30465f;
+    background: #111e30;
+
+    color: #91bce8;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.routers-page .router-list-footer__text {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    white-space: nowrap;
+}
+
+.routers-page .router-list-footer__text strong {
+    display: inline;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    color: inherit;
+    font: inherit;
+}
+
+/* FIX: Router count must use the same text color */
+
+.routers-page .router-list-footer .router-list-footer__text,
+.routers-page .router-list-footer .router-list-footer__text strong {
+    color: #91bce8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* FINAL FIX — force router count to match surrounding text */
+
+.routers-page .router-list-footer {
+    color: #91bce8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+.routers-page .router-list-footer #visibleRoutersCount,
+.routers-page .router-list-footer strong#visibleRoutersCount {
+    color: inherit !important;
+
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    font-style: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-decoration: none !important;
+}
+
+/* ============================================================
+   ROUTER VIEW MODAL — MATCH NETASSET VPN TEMPLATE
+   Status badges + dark description/notes panels
+============================================================ */
+
+/* 1. Lifecycle status: compact ACTIVE pill */
+dialog#viewRouterModal #viewRouterStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: fit-content !important;
+    min-width: 74px !important;
+    min-height: 30px !important;
+    padding: 5px 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #287d7b !important;
+    border-radius: 999px !important;
+    background: rgba(18, 184, 181, 0.12) !important;
+    color: #5ee0d5 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.35px !important;
+    text-transform: uppercase !important;
+}
+
+/* 2. Operational status: teal dot + UP */
+dialog#viewRouterModal #viewRouterOperationalStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+
+    width: fit-content !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #5ee0d5 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+}
+
+dialog#viewRouterModal #viewRouterOperationalStatus::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+
+    border-radius: 50%;
+    background: #36d9c5;
+    box-shadow: 0 0 0 3px rgba(54, 217, 197, 0.1);
+}
+
+/* 3. Description and Notes: match the dark VPN detail panels */
+dialog#viewRouterModal #viewRouterDescription,
+dialog#viewRouterModal #viewRouterNotes {
+    display: block !important;
+    width: 100% !important;
+    min-height: 50px !important;
+    margin: 0 !important;
+    padding: 13px 15px !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #344b66 !important;
+    border-radius: 8px !important;
+    background: #16263a !important;
+    color: #dce7f5 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: none !important;
+}
+
+/* Keep the original section spacing and separators */
+dialog#viewRouterModal .router-detail-section {
+    border-bottom-color: #30465f !important;
+}
+
+dialog#viewRouterModal .router-detail-section-title {
+    color: #dce7f5 !important;
+}
+
+/* ============================================================
+   ROUTER DELETE MODAL — MATCH RACK DELETE TEMPLATE
+============================================================ */
+
+dialog#routerDeleteModal.netasset-delete-modal {
+    width: min(670px, calc(100vw - 32px)) !important;
+    max-width: 670px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    border: 1px solid #304965 !important;
+    border-radius: 17px !important;
+    background: #111f32 !important;
+    color: #edf4ff !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38) !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__content {
+    background: #111f32 !important;
+    color: #edf4ff !important;
+}
+
+/* Header: match Rack */
+dialog#routerDeleteModal .netasset-delete-modal__header {
+    padding: 25px 30px !important;
+    background: #1a2e46 !important;
+    border-bottom: 1px solid #304965 !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__title {
+    color: #f1f6ff !important;
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__description {
+    margin-top: 7px !important;
+    color: #b9cce4 !important;
+    font-size: 14px !important;
+}
+
+/* Close button: remove the unwanted teal appearance */
+dialog#routerDeleteModal .netasset-modal__close,
+dialog#routerDeleteModal .netasset-delete-modal__close {
+    width: 54px !important;
+    height: 54px !important;
+    border: 1px solid #405873 !important;
+    border-radius: 12px !important;
+    background: #1b3048 !important;
+    color: #f1f6ff !important;
+    box-shadow: none !important;
+}
+
+dialog#routerDeleteModal .netasset-modal__close:hover,
+dialog#routerDeleteModal .netasset-delete-modal__close:hover {
+    background: #263e59 !important;
+    border-color: #55718f !important;
+}
+
+/* Body spacing */
+dialog#routerDeleteModal .netasset-delete-modal__body {
+    padding: 26px 28px !important;
+    background: #111f32 !important;
+}
+
+/* Warning panel */
+dialog#routerDeleteModal .netasset-delete-modal__warning {
+    padding: 24px 26px !important;
+    border: 1px solid #814653 !important;
+    border-radius: 12px !important;
+    background: #2b202b !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__warning-title {
+    margin-bottom: 14px !important;
+    color: #ff827f !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__warning-text,
+dialog#routerDeleteModal .netasset-delete-modal__warning-description {
+    color: #edf2fb !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__target {
+    margin: 14px 0 !important;
+    padding: 15px 16px !important;
+
+    border: 1px solid #814653 !important;
+    border-radius: 9px !important;
+    background: #192538 !important;
+    color: #ff938c !important;
+
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Confirmation note */
+dialog#routerDeleteModal .netasset-delete-modal__confirm-note {
+    margin-top: 20px !important;
+    padding: 17px 19px !important;
+
+    border: 1px solid #30445d !important;
+    border-radius: 9px !important;
+    background: #19283d !important;
+    color: #b9cce4 !important;
+
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+/* Footer: match Rack template */
+dialog#routerDeleteModal .netasset-delete-modal__footer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 18px 28px !important;
+    border-top: 1px solid #304965 !important;
+    background: #1a2e46 !important;
+}
+
+/* Cancel button */
+dialog#routerDeleteModal .netasset-delete-modal__cancel {
+    min-width: 132px !important;
+    min-height: 50px !important;
+    padding: 12px 20px !important;
+
+    border: 1px solid #405873 !important;
+    border-radius: 10px !important;
+    background: #1b3048 !important;
+    color: #f1f6ff !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+/* Delete button: solid red, same as Rack */
+dialog#routerDeleteModal .netasset-delete-modal__confirm {
+    min-width: 154px !important;
+    min-height: 50px !important;
+    padding: 12px 20px !important;
+
+    border: 1px solid #d93636 !important;
+    border-radius: 10px !important;
+    background: #d93636 !important;
+    color: #ffffff !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+dialog#routerDeleteModal .netasset-delete-modal__confirm:hover {
+    border-color: #e54848 !important;
+    background: #e54848 !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+    dialog#routerDeleteModal .netasset-delete-modal__header,
+    dialog#routerDeleteModal .netasset-delete-modal__body {
+        padding: 20px !important;
+    }
+
+    dialog#routerDeleteModal .netasset-delete-modal__footer {
+        padding: 16px 20px !important;
+        flex-wrap: wrap !important;
+    }
+
+    dialog#routerDeleteModal .netasset-delete-modal__cancel,
+    dialog#routerDeleteModal .netasset-delete-modal__confirm {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+}
+
+/* FINAL OVERRIDE — ROUTER DELETE BUTTON MATCH RACK */
+
+html[data-theme="dark"]
+    dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm,
+dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    border: 1px solid #d93636 !important;
+    border-color: #d93636 !important;
+    border-radius: 10px !important;
+
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm:hover,
+dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm:hover {
+    background: #e54848 !important;
+    background-color: #e54848 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #e54848 !important;
+}
+
+html[data-theme="dark"]
+    dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm:active,
+dialog#routerDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button.netasset-delete-modal__confirm:active {
+    background: #c92f2f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   ROUTERS TABLE — MATCH RACKS DARK THEME
+   Visual only: preserve current layout and column widths.
+============================================================ */
+
+html[data-theme="dark"] .routers-page .routers-table thead th,
+body[data-theme="dark"] .routers-page .routers-table thead th,
+html.dark .routers-page .routers-table thead th,
+body.dark .routers-page .routers-table thead th,
+body.dark-mode .routers-page .routers-table thead th,
+[data-bs-theme="dark"] .routers-page .routers-table thead th {
+    background: #1d334c !important;
+    color: #9fc9f7 !important;
+    border-bottom: 1px solid #30465f !important;
+}
+
+html[data-theme="dark"] .routers-page .routers-table tbody td,
+body[data-theme="dark"] .routers-page .routers-table tbody td,
+html.dark .routers-page .routers-table tbody td,
+body.dark .routers-page .routers-table tbody td,
+body.dark-mode .routers-page .routers-table tbody td,
+[data-bs-theme="dark"] .routers-page .routers-table tbody td {
+    background: #111f32 !important;
+    color: #e2ebf7 !important;
+    border-bottom: 1px solid #30445d !important;
+}
+
+html[data-theme="dark"] .routers-page .routers-table tbody tr:hover td,
+body[data-theme="dark"] .routers-page .routers-table tbody tr:hover td,
+html.dark .routers-page .routers-table tbody tr:hover td,
+body.dark .routers-page .routers-table tbody tr:hover td,
+body.dark-mode .routers-page .routers-table tbody tr:hover td,
+[data-bs-theme="dark"] .routers-page .routers-table tbody tr:hover td {
+    background: #192b41 !important;
+}
+
+/* Keep the final row aligned with the Racks table surface */
+html[data-theme="dark"] .routers-page .routers-table tbody tr:last-child td,
+body[data-theme="dark"] .routers-page .routers-table tbody tr:last-child td,
+html.dark .routers-page .routers-table tbody tr:last-child td,
+body.dark .routers-page .routers-table tbody tr:last-child td,
+body.dark-mode .routers-page .routers-table tbody tr:last-child td,
+[data-bs-theme="dark"] .routers-page .routers-table tbody tr:last-child td {
+    border-bottom-color: transparent !important;
+}
+
+/* EDIT ROUTER MODAL — improve header and section spacing */
+
+dialog#editRouterModal .netasset-modal__header,
+dialog#editRouterModal .router-modal__header {
+    padding-bottom: 24px !important;
+}
+
+dialog#editRouterModal .netasset-modal__description,
+dialog#editRouterModal .router-modal__description {
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+    line-height: 1.6 !important;
+}
+
+dialog#editRouterModal .router-form-body,
+dialog#editRouterModal .netasset-modal__body {
+    padding-top: 24px !important;
+}
+
+dialog#editRouterModal .router-form-section:first-child,
+dialog#editRouterModal .router-form-section-title:first-child {
+    margin-top: 0 !important;
+}
+
+dialog#editRouterModal .router-form-section-title {
+    margin-bottom: 18px !important;
+    line-height: 1.5 !important;
+}
+
+dialog#editRouterModal .router-form-section {
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+}
+
+dialog#editRouterModal .router-form-section:first-child {
+    padding-top: 0 !important;
+}
+
+/* ============================================================
+   ROUTER SUMMARY CARDS — MATCH RACKS DARK THEME
+============================================================ */
+
+.routers-page .router-summary-chip {
+    background: #111e30 !important;
+    background-color: #111e30 !important;
+    border-right: 1px solid #30445d !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #e2ebf7 !important;
+}
+
+/* Active summary card: subtly lighter, like the Racks template */
+.routers-page .router-summary-chip.active {
+    background: #17283d !important;
+    background-color: #17283d !important;
+    border-bottom: 3px solid #12b8b4 !important;
+}
+
+/* Keep the last card from adding an unnecessary divider */
+.routers-page .router-summary-chip:last-child {
+    border-right: 0 !important;
+}
+
+/* Summary labels */
+.routers-page .router-summary-chip .router-summary-label,
+.routers-page .router-summary-chip .summary-label {
+    color: #9fc9f7 !important;
+}
+
+/* Summary numbers */
+.routers-page .router-summary-chip strong,
+.routers-page .router-summary-chip .router-summary-value,
+.routers-page .router-summary-chip .summary-value {
+    color: #f1f6ff !important;
+}
+
+/* ============================================================
+   ROUTER SUMMARY CARDS — DARKER NETASSET THEME
+============================================================ */
+
+.routers-page .router-summary-chip {
+    background: #101c2d !important;
+    background-color: #101c2d !important;
+    border-right: 1px solid #293c53 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #e2ebf7 !important;
+}
+
+/* Active card: subtle distinction, not bright */
+.routers-page .router-summary-chip.active {
+    background: #142237 !important;
+    background-color: #142237 !important;
+    border-bottom: 3px solid #12b8b4 !important;
+}
+
+/* Remove divider from the last card */
+.routers-page .router-summary-chip:last-child {
+    border-right: 0 !important;
+}
+
+/* Keep labels readable without brightening the card */
+.routers-page .router-summary-chip .router-summary-label,
+.routers-page .router-summary-chip .summary-label {
+    color: #91afd2 !important;
+}
+
+/* Keep the numbers bright for contrast */
+.routers-page .router-summary-chip strong,
+.routers-page .router-summary-chip .router-summary-value,
+.routers-page .router-summary-chip .summary-value {
+    color: #edf4ff !important;
+}
+
+/* ============================================================
+   ROUTER SUMMARY CARDS — DEEP DARK SURFACE
+============================================================ */
+
+.routers-page .router-summary-chip,
+.routers-page .router-summary-grid > *,
+.routers-page .router-summary-cards > * {
+    background: #0b1625 !important;
+    background-color: #0b1625 !important;
+    border-right: 1px solid #26374c !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #e5edf8 !important;
+}
+
+/* Active card */
+.routers-page .router-summary-chip.active,
+.routers-page .router-summary-grid > *.active,
+.routers-page .router-summary-cards > *.active {
+    background: #101c2d !important;
+    background-color: #101c2d !important;
+    border-bottom: 3px solid #12b8b4 !important;
+}
+
+/* Last card: no extra divider */
+.routers-page .router-summary-chip:last-child,
+.routers-page .router-summary-grid > *:last-child,
+.routers-page .router-summary-cards > *:last-child {
+    border-right: 0 !important;
+}
+
+/* Labels */
+.routers-page .router-summary-chip .router-summary-label,
+.routers-page .router-summary-chip .summary-label {
+    color: #91afd2 !important;
+}
+
+/* Numbers */
+.routers-page .router-summary-chip strong,
+.routers-page .router-summary-chip .router-summary-value,
+.routers-page .router-summary-chip .summary-value {
+    color: #f1f6ff !important;
+}
+
+/* Router summary cards — same background as table rows */
+
+.routers-page .router-summary-chip,
+.routers-page .router-summary-chip.active {
+    background: #111f32 !important;
+    background-color: #111f32 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Keep the active indicator only */
+.routers-page .router-summary-chip.active {
+    border-bottom: 3px solid #12b8b4 !important;
+}
+
+/* ============================================================
+   NETASSET ROUTERS — FINAL DEEP DARK MODE
+   Samakan permukaan halaman dengan dark theme NETASSET
+   ============================================================ */
+
+html[data-theme="dark"] .routers-page .router-list-card {
+    background: #0b1625 !important;
+    background-color: #0b1625 !important;
+    border-color: #26374c !important;
+    box-shadow: none !important;
+}
+
+/* Toolbar: search and filters */
+html[data-theme="dark"] .routers-page .router-toolbar {
+    background: #0b1625 !important;
+    border-bottom-color: #26374c !important;
+}
+
+html[data-theme="dark"] .routers-page .router-search-input,
+html[data-theme="dark"] .routers-page .router-filter {
+    background: #142237 !important;
+    border-color: #30445d !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme="dark"] .routers-page .router-search-input::placeholder {
+    color: #91a4bd !important;
+}
+
+/* Summary cards: deep navy, consistent with the table */
+html[data-theme="dark"] .routers-page .router-summary-chip,
+html[data-theme="dark"] .routers-page .router-summary-chip.active {
+    background: #111f32 !important;
+    border-right-color: #26374c !important;
+    border-bottom-color: #26374c !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme="dark"] .routers-page .router-summary-chip:hover {
+    background: #17263a !important;
+}
+
+html[data-theme="dark"] .routers-page .router-summary-chip.active {
+    box-shadow: inset 0 -3px 0 #12b8b4 !important;
+    border-bottom: 0 !important;
+}
+
+html[data-theme="dark"] .routers-page .router-summary-label {
+    color: #9bb0ca !important;
+}
+
+html[data-theme="dark"] .routers-page .router-summary-chip strong {
+    color: #f1f6ff !important;
+}
+
+/* Table header */
+html[data-theme="dark"] .routers-page .routers-table thead th {
+    background: #1a2b40 !important;
+    color: #a9c9ed !important;
+    border-bottom-color: #30445d !important;
+}
+
+/* Table rows */
+html[data-theme="dark"] .routers-page .routers-table tbody td {
+    background: #111f32 !important;
+    color: #e5edf8 !important;
+    border-bottom-color: #293c53 !important;
+}
+
+html[data-theme="dark"] .routers-page .routers-table tbody tr:hover td {
+    background: #17263a !important;
+}
+
+/* Main text */
+html[data-theme="dark"] .routers-page .router-identity-info strong,
+html[data-theme="dark"] .routers-page .router-hostname-cell strong,
+html[data-theme="dark"] .routers-page .router-location strong,
+html[data-theme="dark"] .routers-page .router-provider,
+html[data-theme="dark"] .routers-page .router-ip {
+    color: #e5edf8 !important;
+}
+
+/* Secondary text */
+html[data-theme="dark"] .routers-page .router-identity-info span,
+html[data-theme="dark"] .routers-page .router-code-inline,
+html[data-theme="dark"] .routers-page .router-location span {
+    color: #91a4bd !important;
+}
+
+/* Role badge */
+html[data-theme="dark"] .routers-page .router-role-badge {
+    background: #1c3047 !important;
+    border-color: #38516d !important;
+    color: #c7dcf5 !important;
+}
+
+/* Footer */
+html[data-theme="dark"] .routers-page .router-list-footer {
+    background: #0b1625 !important;
+    border-top-color: #26374c !important;
+    color: #91a4bd !important;
+}
+
+/* ==========================================================================
+   NETASSET ROUTERS — LIGHT MODE CLEANUP
+   Append-only override: keep existing layout and preserve dark-mode styling.
+   Theme source is html[data-theme], as configured in layouts/app.blade.php.
+   ========================================================================== */
+
+html[data-theme="light"] .routers-page {
+    color: #071b35 !important;
+    --text: #071b35;
+    --text-muted: #60748e;
+    --surface: #ffffff;
+    --bg: #f5f7fa;
+    --border: #d9e1eb;
+    --accent: #12b8ad;
+    --accent-dark: #078f88;
+    --accent-soft: rgba(18, 184, 173, 0.12);
+}
+
+html[data-theme="light"] .routers-page .router-list-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #d9e1eb !important;
+    color: #071b35 !important;
+    box-shadow: 0 2px 8px rgba(7, 27, 53, 0.035) !important;
+}
+
+html[data-theme="light"] .routers-page .router-toolbar,
+html[data-theme="light"] .routers-page .router-list-footer {
+    background: #ffffff !important;
+    color: #60748e !important;
+    border-color: #d9e1eb !important;
+}
+
+html[data-theme="light"] .routers-page .router-search-input,
+html[data-theme="light"] .routers-page .router-filter {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #071b35 !important;
+    border-color: #cbd7e5 !important;
+    box-shadow: none;
+}
+
+html[data-theme="light"] .routers-page .router-search-input::placeholder {
+    color: #8798ad !important;
+}
+
+html[data-theme="light"] .routers-page .router-summary-chip,
+html[data-theme="light"] .routers-page .router-summary-chip.active,
+html[data-theme="light"] .routers-page .router-summary-grid > *,
+html[data-theme="light"] .routers-page .router-summary-cards > * {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #071b35 !important;
+    border-right-color: #d9e1eb !important;
+    border-bottom-color: #d9e1eb !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] .routers-page .router-summary-chip:hover {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .routers-page .router-summary-chip.active {
+    box-shadow: inset 0 -3px 0 #12b8ad !important;
+}
+
+html[data-theme="light"] .routers-page .router-summary-label,
+html[data-theme="light"] .routers-page .router-summary-chip .summary-label {
+    color: #60748e !important;
+}
+
+html[data-theme="light"] .routers-page .router-summary-chip strong,
+html[data-theme="light"]
+    .routers-page
+    .router-summary-chip
+    .router-summary-value,
+html[data-theme="light"] .routers-page .router-summary-chip .summary-value {
+    color: #071b35 !important;
+}
+
+html[data-theme="light"] .routers-page .routers-table {
+    background: #ffffff !important;
+    color: #071b35 !important;
+}
+
+html[data-theme="light"] .routers-page .routers-table thead th {
+    background: #f5f8fc !important;
+    background-color: #f5f8fc !important;
+    color: #526b88 !important;
+    border-bottom-color: #d9e1eb !important;
+}
+
+html[data-theme="light"] .routers-page .routers-table tbody tr,
+html[data-theme="light"] .routers-page .routers-table tbody td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #071b35 !important;
+    border-bottom-color: #e1e7ee !important;
+}
+
+html[data-theme="light"] .routers-page .routers-table tbody tr:hover td {
+    background: #fbfcfe !important;
+    background-color: #fbfcfe !important;
+}
+
+html[data-theme="light"] .routers-page .router-identity-info strong,
+html[data-theme="light"] .routers-page .router-hostname-cell strong,
+html[data-theme="light"] .routers-page .router-location strong,
+html[data-theme="light"] .routers-page .router-provider,
+html[data-theme="light"] .routers-page .router-ip,
+html[data-theme="light"] .routers-page .router-asset-code {
+    color: #071b35 !important;
+}
+
+html[data-theme="light"] .routers-page .router-identity-info span,
+html[data-theme="light"] .routers-page .router-code-inline,
+html[data-theme="light"] .routers-page .router-location span {
+    color: #60748e !important;
+}
+
+html[data-theme="light"] .routers-page .router-role-badge {
+    background: #f7f9fc !important;
+    background-color: #f7f9fc !important;
+    border-color: #cbd7e5 !important;
+    color: #385572 !important;
+}
+
+html[data-theme="light"] .routers-page .router-list-footer strong {
+    color: #071b35 !important;
+}
+
+/* Shared modal components used by router view/edit/delete dialogs */
+html[data-theme="light"] dialog#viewRouterModal,
+html[data-theme="light"] dialog#editRouterModal,
+html[data-theme="light"] dialog#routerDeleteModal {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #071b35 !important;
+    border-color: #d9e1eb !important;
+}
+
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__header,
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__body,
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__footer,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__header,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__footer,
+html[data-theme="light"] dialog#editRouterModal .router-modal__header,
+html[data-theme="light"] dialog#editRouterModal .router-modal__body,
+html[data-theme="light"] dialog#editRouterModal .router-modal__footer,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__header,
+html[data-theme="light"] dialog#routerDeleteModal .netasset-delete-modal__body,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #071b35 !important;
+    border-color: #d9e1eb !important;
+}
+
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__title,
+html[data-theme="light"]
+    dialog#viewRouterModal
+    .netasset-view-modal__description,
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__body *,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__title,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__description,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body *,
+html[data-theme="light"] dialog#editRouterModal .router-modal__title,
+html[data-theme="light"] dialog#editRouterModal .router-modal__description,
+html[data-theme="light"] dialog#editRouterModal .router-form-section-title,
+html[data-theme="light"] dialog#editRouterModal .router-form-field label {
+    color: #173b61 !important;
+}
+
+html[data-theme="light"]
+    dialog#viewRouterModal
+    .netasset-view-modal__body
+    strong,
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__body span,
+html[data-theme="light"] dialog#viewRouterModal .netasset-view-modal__body p,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body label,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body input,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body select,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body textarea,
+html[data-theme="light"] dialog#editRouterModal .router-form-field input,
+html[data-theme="light"] dialog#editRouterModal .router-form-field select,
+html[data-theme="light"] dialog#editRouterModal .router-form-field textarea {
+    color: #071b35 !important;
+}
+
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body input,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body select,
+html[data-theme="light"] dialog#editRouterModal .netasset-modal__body textarea,
+html[data-theme="light"] dialog#editRouterModal .router-form-field input,
+html[data-theme="light"] dialog#editRouterModal .router-form-field select,
+html[data-theme="light"] dialog#editRouterModal .router-form-field textarea {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #cbd7e5 !important;
+}
+
+html[data-theme="light"] dialog#routerDeleteModal .netasset-delete-modal__title,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__description,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__body
+    p {
+    color: #173b61 !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__warning {
+    background: #fff8f7 !important;
+    background-color: #fff8f7 !important;
+    border-color: #f2c4c0 !important;
+    color: #173b61 !important;
+}
+
+/* Delete action remains red in Light Mode; Cancel remains neutral */
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__cancel {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd7e5 !important;
+    color: #071b35 !important;
+    -webkit-text-fill-color: #071b35 !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    border: 1px solid #d93636 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm:hover {
+    background: #e54848 !important;
+    background-color: #e54848 !important;
+    border-color: #e54848 !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm:disabled,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm[disabled] {
+    background: #fee2e2 !important;
+    background-color: #fee2e2 !important;
+    border-color: #fecaca !important;
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   NETASSET — ROUTER VIEW MODAL
+   MATCH RACKS.CSS MASTER VIEW TEMPLATE
+   CSS-only override; list/table and form layouts remain unchanged.
+   ============================================================ */
+
+/* The shared modal shell stays owned by modal-template.css. */
+dialog#viewRouterModal.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Each router detail section follows the Rack view section rhythm. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-section {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 26px !important;
+    padding: 0 0 26px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal .router-detail-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+/* Section heading: same typography and spacing as Rack view. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-section-title {
+    margin: 0 0 18px !important;
+    color: #476887 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* Two-column details grid. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 36px !important;
+    width: 100% !important;
+}
+
+/* Reset older per-field borders/padding so fields align with Rack view. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-grid > div {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+/* Labels. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-grid > div > span {
+    display: block !important;
+    margin: 0 0 6px !important;
+    color: #7187a0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* Values. */
+dialog#viewRouterModal.netasset-view-modal .router-detail-grid > div > strong {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #102a43 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+/* Descriptions/notes use Rack's regular light content surface, not the
+   legacy dark VPN panel style in light mode. */
+html[data-theme="light"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterDescription,
+html[data-theme="light"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterNotes {
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #173d62 !important;
+    box-shadow: none !important;
+}
+
+/* Dark mode follows the Rack view palette while retaining the same layout. */
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section {
+    border-bottom-color: #2b4059 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section-title {
+    color: #8fb4dc !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    .router-detail-grid
+    > div
+    > span {
+    color: #91a9c4 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    .router-detail-grid
+    > div
+    > strong {
+    color: #e6eef8 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterDescription,
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterNotes {
+    background: #111f32 !important;
+    border: 1px solid #2b4059 !important;
+    color: #dce7f5 !important;
+}
+
+/* Mobile: keep the same responsive one-column behavior as Rack view. */
+@media (max-width: 760px) {
+    dialog#viewRouterModal.netasset-view-modal .router-detail-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — ROUTER DELETE MODAL
+   LIGHT MODE — MATCH THE RACK LIGHT TEMPLATE
+   Fix legacy dark navy overrides inside the delete confirmation.
+   ============================================================ */
+
+html[data-theme="light"] dialog#routerDeleteModal.netasset-delete-modal,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__content,
+html[data-theme="light"] dialog#routerDeleteModal .netasset-delete-modal__body,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d7e2ed !important;
+    box-shadow: 0 24px 70px rgba(15, 42, 68, 0.16) !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__header {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-bottom: 1px solid #d7e2ed !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__title {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__description,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__body
+    p,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm-note {
+    color: #315979 !important;
+}
+
+html[data-theme="light"] dialog#routerDeleteModal .netasset-modal__close,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__close {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd7e5 !important;
+    color: #173a5f !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] dialog#routerDeleteModal .netasset-modal__close:hover,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__close:hover {
+    background: #f4f8fc !important;
+    background-color: #f4f8fc !important;
+    border-color: #b7cce0 !important;
+    color: #102a43 !important;
+}
+
+/* Warning card: soft red tint, consistent with the Light Mode template. */
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__warning {
+    background: #fff8f7 !important;
+    background-color: #fff8f7 !important;
+    border: 1px solid #f2c4c0 !important;
+    color: #173a5f !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__warning-title {
+    color: #e05d5d !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__warning-text,
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__warning-description {
+    color: #315979 !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__target {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e7b6b6 !important;
+    color: #c44343 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm-note {
+    background: #f4f8fc !important;
+    background-color: #f4f8fc !important;
+    border: 1px solid #d7e2ed !important;
+    border-radius: 9px !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__cancel {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd7e5 !important;
+    color: #173a5f !important;
+    -webkit-text-fill-color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    border: 1px solid #d93636 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="light"]
+    dialog#routerDeleteModal
+    .netasset-delete-modal__confirm:hover {
+    background: #e54848 !important;
+    background-color: #e54848 !important;
+    border-color: #e54848 !important;
+}
+
+/* =========================================================
+   ROUTER FORM — LIGHT MODE SAVE CHANGES
+   Primary teal button, matching the NETASSET asset template.
+========================================================= */
+
+html[data-theme="light"] body dialog#editRouterModal button[type="submit"],
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    .netasset-form-modal__footer
+    button[type="submit"],
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    .netasset-modal__primary-btn {
+    background: #12b8ad !important;
+    background-color: #12b8ad !important;
+    border: 1px solid #12b8ad !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    button[type="submit"]:hover,
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover,
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    .netasset-modal__primary-btn:hover {
+    background: #079f97 !important;
+    background-color: #079f97 !important;
+    border-color: #079f97 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#editRouterModal
+    button[type="submit"]:disabled {
+    background: #8bd8d2 !important;
+    border-color: #8bd8d2 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: not-allowed !important;
+}
+
+/* ============================================================
+   ROUTERS — OPERATIONAL STATUS
+   Match Servers Operational Status Design
+   Light Mode + Dark Mode
+   ============================================================ */
+
+/* Base operational status */
+.routers-page .router-operational {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+/* Operational status indicator dot */
+.routers-page .router-operational::before {
+    content: "" !important;
+    display: inline-block !important;
+
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* UP */
+.routers-page .router-operational-up {
+    background: transparent !important;
+    color: #078f70 !important;
+}
+
+/* DOWN */
+.routers-page .router-operational-down {
+    background: transparent !important;
+    color: #dc2626 !important;
+}
+
+/* MAINTENANCE */
+.routers-page .router-operational-maintenance {
+    background: transparent !important;
+    color: #b7791f !important;
+}
+
+/* UNKNOWN */
+.routers-page .router-operational-unknown {
+    background: transparent !important;
+    color: #64748b !important;
+}
+
+/* Keep operational status centered in its table column */
+.routers-page .routers-table th:nth-child(7),
+.routers-page .routers-table td:nth-child(7) {
+    text-align: center !important;
+}
+
+/* ==========================================================================
+   ROUTER STATUS — FINAL VISUAL ALIGNMENT
+   Keep Lifecycle and Operational Status consistent in the table and View modal.
+   This block intentionally overrides legacy status rules above.
+   ========================================================================== */
+
+/* Lifecycle badge in the router table */
+.routers-page .routers-table .router-status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 88px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+.routers-page .routers-table .router-status-active {
+    background: #e5f7ef !important;
+    border-color: #9de0cf !important;
+    color: #07885f !important;
+}
+
+.routers-page .routers-table .router-status-maintenance {
+    background: #fff3d9 !important;
+    border-color: #f1d08a !important;
+    color: #a96808 !important;
+}
+
+.routers-page .routers-table .router-status-retired {
+    background: #eef1f4 !important;
+    border-color: #ccd6df !important;
+    color: #607184 !important;
+}
+
+.routers-page .routers-table .router-status-planned {
+    background: #edf4fb !important;
+    border-color: #c5d9ed !important;
+    color: #28618f !important;
+}
+
+/* View modal: keep the Status section as a calm, balanced two-column row. */
+dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section:has(#viewRouterStatus) {
+    margin-top: 0 !important;
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section:has(#viewRouterStatus)
+    .router-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 24px 40px !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section:has(#viewRouterStatus)
+    .router-detail-grid
+    > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+}
+
+/* Lifecycle value in the View modal uses the same pill language as the table. */
+dialog#viewRouterModal.netasset-view-modal #viewRouterStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 88px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #9de0cf !important;
+    border-radius: 999px !important;
+    background: #e5f7ef !important;
+    color: #07885f !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+/* Operational value stays as a simple colored dot + text, never a pill. */
+dialog#viewRouterModal.netasset-view-modal #viewRouterOperationalStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #078f70 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* Theme-aware status section and values */
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    .router-detail-section:has(#viewRouterStatus) {
+    border-bottom-color: #2b4059 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus {
+    background: rgba(16, 185, 129, 0.13) !important;
+    border-color: rgba(52, 211, 153, 0.42) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus {
+    color: #6ee7b7 !important;
+}
+
+/* Light mode explicit values */
+html[data-theme="light"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus {
+    background: #e5f7ef !important;
+    border-color: #9de0cf !important;
+    color: #07885f !important;
+}
+
+html[data-theme="light"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus {
+    color: #078f70 !important;
+}
+
+@media (max-width: 760px) {
+    dialog#viewRouterModal.netasset-view-modal
+        .router-detail-section:has(#viewRouterStatus)
+        .router-detail-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+}
+
+/* ======================================================================
+   ROUTER VIEW MODAL — DYNAMIC STATUS COLORS
+   The JS sets data-status on the two value elements when the modal opens.
+   This prevents Maintenance/Retired/Down from inheriting the Active/Up green.
+   ====================================================================== */
+
+/* Lifecycle: Active = green, Maintenance = amber, Retired = slate, Planned = blue. */
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="active"] {
+    background: #e5f7ef !important;
+    border-color: #9de0cf !important;
+    color: #07885f !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="maintenance"] {
+    background: #fff3d9 !important;
+    border-color: #f1d08a !important;
+    color: #a96808 !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="retired"] {
+    background: #eef1f4 !important;
+    border-color: #ccd6df !important;
+    color: #607184 !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="planned"] {
+    background: #edf4fb !important;
+    border-color: #c5d9ed !important;
+    color: #28618f !important;
+}
+
+/* Operational: UP = green, DOWN = red, Maintenance = amber. */
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="up"] {
+    color: #07885f !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="down"] {
+    color: #c53030 !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="maintenance"] {
+    color: #a96808 !important;
+}
+
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="unknown"] {
+    color: #718096 !important;
+}
+
+/* Dot always follows the operational text color. */
+dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus::before {
+    background: currentColor !important;
+}
+
+/* Dark theme equivalents retain the same status meaning with readable contrast. */
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="active"] {
+    background: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(52, 211, 153, 0.42) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="maintenance"] {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(251, 191, 36, 0.42) !important;
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="retired"] {
+    background: rgba(148, 163, 184, 0.14) !important;
+    border-color: rgba(148, 163, 184, 0.38) !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterStatus[data-status="planned"] {
+    background: rgba(59, 130, 246, 0.14) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="up"] {
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="down"] {
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="maintenance"] {
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewRouterModal.netasset-view-modal
+    #viewRouterOperationalStatus[data-status="unknown"] {
+    color: #cbd5e1 !important;
+}
+
+/* ============================================================
+   FINAL FIX — ROUTER TABLE STATUS COLUMN SPACING
+   Prevent long MAINTENANCE labels from crowding the Actions column.
+   ============================================================ */
+
+/* Rebalance all eight columns to a true 100% total. */
+.routers-page .routers-table th:nth-child(1),
+.routers-page .routers-table td:nth-child(1) {
+    width: 14% !important;
+}
+
+.routers-page .routers-table th:nth-child(2),
+.routers-page .routers-table td:nth-child(2) {
+    width: 12% !important;
+}
+
+.routers-page .routers-table th:nth-child(3),
+.routers-page .routers-table td:nth-child(3) {
+    width: 11% !important;
+}
+
+.routers-page .routers-table th:nth-child(4),
+.routers-page .routers-table td:nth-child(4) {
+    width: 13% !important;
+}
+
+.routers-page .routers-table th:nth-child(5),
+.routers-page .routers-table td:nth-child(5) {
+    width: 10% !important;
+}
+
+.routers-page .routers-table th:nth-child(6),
+.routers-page .routers-table td:nth-child(6) {
+    width: 11% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    text-align: center !important;
+}
+
+.routers-page .routers-table th:nth-child(7),
+.routers-page .routers-table td:nth-child(7) {
+    width: 9% !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    text-align: center !important;
+}
+
+.routers-page .routers-table th:nth-child(8),
+.routers-page .routers-table td:nth-child(8) {
+    width: 23% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    text-align: center !important;
+}
+
+/* Keep every lifecycle pill visually balanced, including MAINTENANCE. */
+.routers-page .routers-table .router-status-badge {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.025em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+/* Keep operational text compact so it never crowds the Actions column. */
+.routers-page .routers-table .router-operational {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    max-width: 100% !important;
+    font-size: 9px !important;
+    letter-spacing: 0.015em !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+}
+
+.routers-page .routers-table .router-operational::before {
+    width: 6px !important;
+    height: 6px !important;
+    min-width: 6px !important;
+    flex: 0 0 6px !important;
+}
+
+/* Keep the three action buttons on one line within their reserved column. */
+.routers-page .routers-table .router-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+}
+
+.routers-page .routers-table .router-action-button {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 76px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+@media (max-width: 1100px) {
+    .routers-page .routers-table {
+        min-width: 1050px !important;
     }
 }

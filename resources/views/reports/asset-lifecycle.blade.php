@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Asset Lifecycle | NETASSET')
@@ -38,7 +39,7 @@
 
     <a
         href="{{ route('reports.assets.lifecycle.export.pdf') }}"
-        class="topbar-action-danger"
+        class="topbar-action-primary topbar-action-pdf"
     >
         Export PDF
     </a>
@@ -49,7 +50,9 @@
 
 <div class="report-page">
 
-    {{-- META --}}
+    {{-- =========================================
+         REPORT META
+    ========================================== --}}
     <div class="report-meta">
 
         <div>
@@ -75,7 +78,9 @@
     </div>
 
 
-    {{-- STATISTICS --}}
+    {{-- =========================================
+         REPORT STATISTICS
+    ========================================== --}}
     <div class="report-stats">
 
         <div class="report-stat">
@@ -132,7 +137,9 @@
     </div>
 
 
-    {{-- LIFECYCLE DISTRIBUTION --}}
+    {{-- =========================================
+         LIFECYCLE DISTRIBUTION
+    ========================================== --}}
     <div class="report-panel">
 
         <div class="report-panel-header">
@@ -240,7 +247,9 @@
     </div>
 
 
-    {{-- ASSET DETAILS --}}
+    {{-- =========================================
+         ASSET LIFECYCLE DETAILS
+    ========================================== --}}
     <div class="report-panel" style="margin-top: 24px;">
 
         <div class="report-panel-header">
@@ -267,14 +276,12 @@
                 <thead>
 
                     <tr>
-
                         <th>ASSET CODE</th>
                         <th>NAME</th>
                         <th>TYPE</th>
                         <th>STATUS</th>
                         <th>LOCATION</th>
                         <th>PROVIDER</th>
-
                     </tr>
 
                 </thead>
@@ -286,6 +293,7 @@
 
                         <tr>
 
+                            {{-- ASSET CODE --}}
                             <td>
 
                                 <span class="report-code">
@@ -295,6 +303,7 @@
                             </td>
 
 
+                            {{-- NAME --}}
                             <td>
 
                                 <strong>
@@ -304,16 +313,17 @@
                             </td>
 
 
+                            {{-- TYPE --}}
                             <td>
                                 {{ $asset->asset_type ?? '—' }}
                             </td>
 
 
+                            {{-- STATUS --}}
                             <td>
 
                                 <span
-                                    class="report-status
-                                    report-status-{{ strtolower($asset->status ?? 'unknown') }}"
+                                    class="report-status report-status-{{ strtolower($asset->status ?? 'unknown') }}"
                                 >
                                     {{ ucfirst($asset->status ?? 'Unknown') }}
                                 </span>
@@ -321,11 +331,13 @@
                             </td>
 
 
+                            {{-- LOCATION --}}
                             <td>
                                 {{ $asset->location->name ?? '—' }}
                             </td>
 
 
+                            {{-- PROVIDER --}}
                             <td>
                                 {{ $asset->provider->name ?? '—' }}
                             </td>

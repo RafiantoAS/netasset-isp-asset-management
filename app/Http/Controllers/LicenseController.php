@@ -1,19 +1,87 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Activity;
+use App\Models\AppSetting;
 use App\Models\License;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class LicenseController extends Controller
 {
+    private function getDisplayStatus(
+        License $license,
+        Carbon $today,
+        int $warningDays
+    ): string {
+        // Preserve manually assigned inactive status.
+        if ($license->operational_status === 'inactive') {
+            return 'inactive';
+        }
+
+        // Licenses without an expiry date cannot be evaluated.
+        if (!$license->expiry_date) {
+            return 'active';
+        }
+
+        $expiryDate = Carbon::parse($license->expiry_date)->startOfDay();
+
+        // Expiry date has already passed.
+        if ($expiryDate->lt($today)) {
+            return 'expired';
+        }
+
+        // Expiry date falls within the configured warning period.
+        $daysRemaining = $today->diffInDays($expiryDate);
+
+        if ($daysRemaining <= $warningDays) {
+            return 'expiring_soon';
+        }
+
+        return 'active';
+    }
+
     /**
      * Display a listing of licenses.
      */
     public function index(Request $request)
     {
+        /*
+        |--------------------------------------------------------------------------
+        | EXPIRATION WARNING SETTING
+        |--------------------------------------------------------------------------
+        */
+
+        $configuredWarning = AppSetting::where(
+            'key',
+            'licenseWarning'
+        )->value('value');
+
+        $allowedWarningDays = [7, 30, 60, 90];
+
+        $warningDays = in_array(
+            (int) $configuredWarning,
+            $allowedWarningDays,
+            true
+        )
+            ? (int) $configuredWarning
+            : 30;
+
+        $today = Carbon::today();
+
+        /*
+        |--------------------------------------------------------------------------
+        | BASE LICENSE QUERY
+        |--------------------------------------------------------------------------
+        */
+
         $query = License::query();
+
+        /*
+        |--------------------------------------------------------------------------
+        | SEARCH FILTER
+        |--------------------------------------------------------------------------
+        */
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -32,42 +100,108 @@ class LicenseController extends Controller
             });
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | TYPE FILTER
+        |--------------------------------------------------------------------------
+        */
+
         if ($request->filled('type')) {
             $query->where('type', $request->type);
         }
 
-        if ($request->filled('operational_status')) {
-            $query->where(
-                'operational_status',
-                $request->operational_status
-            );
-        }
+        /*
+        |--------------------------------------------------------------------------
+        | GET LICENSES
+        |--------------------------------------------------------------------------
+        */
 
         $licenses = $query
             ->latest()
             ->get();
 
-        $totalLicenses = License::count();
+        /*
+        |--------------------------------------------------------------------------
+        | CALCULATE DISPLAY STATUS
+        |--------------------------------------------------------------------------
+        |
+        | The calculated status is temporarily attached to each model.
+        | The database operational_status value remains unchanged.
+        |
+        */
 
-        $activeLicenses = License::where(
-            'operational_status',
-            'active'
-        )->count();
+        $licenses->each(function ($license) use ($today, $warningDays) {
+            $license->setAttribute(
+                'display_operational_status',
+                $this->getDisplayStatus(
+                    $license,
+                    $today,
+                    $warningDays
+                )
+            );
+        });
 
-        $inactiveLicenses = License::where(
-            'operational_status',
-            'inactive'
-        )->count();
+        /*
+        |--------------------------------------------------------------------------
+        | STATUS FILTER
+        |--------------------------------------------------------------------------
+        */
 
-        $expiringSoonLicenses = License::where(
-            'operational_status',
-            'expiring_soon'
-        )->count();
+        if ($request->filled('operational_status')) {
+            $selectedStatus = $request->operational_status;
 
-        $expiredLicenses = License::where(
-            'operational_status',
-            'expired'
-        )->count();
+            $licenses = $licenses
+                ->filter(function ($license) use ($selectedStatus) {
+                    return $license->display_operational_status
+                        === $selectedStatus;
+                })
+                ->values();
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | LICENSE STATISTICS
+        |--------------------------------------------------------------------------
+        |
+        | Statistics are calculated from all licenses, independently
+        | of the search, type, and status filters.
+        |
+        */
+
+        $allLicenses = License::query()->get();
+
+        $statusCounts = [
+            'active' => 0,
+            'inactive' => 0,
+            'expiring_soon' => 0,
+            'expired' => 0,
+        ];
+
+        foreach ($allLicenses as $license) {
+            $status = $this->getDisplayStatus(
+                $license,
+                $today,
+                $warningDays
+            );
+
+            $statusCounts[$status]++;
+        }
+
+        $totalLicenses = $allLicenses->count();
+
+        $activeLicenses = $statusCounts['active'];
+
+        $inactiveLicenses = $statusCounts['inactive'];
+
+        $expiringSoonLicenses = $statusCounts['expiring_soon'];
+
+        $expiredLicenses = $statusCounts['expired'];
+
+        /*
+        |--------------------------------------------------------------------------
+        | LICENSE TYPES
+        |--------------------------------------------------------------------------
+        */
 
         $licenseTypes = License::query()
             ->whereNotNull('type')
@@ -75,6 +209,12 @@ class LicenseController extends Controller
             ->distinct()
             ->orderBy('type')
             ->pluck('type');
+
+        /*
+        |--------------------------------------------------------------------------
+        | RETURN VIEW
+        |--------------------------------------------------------------------------
+        */
 
         return view(
             'licenses.index',
@@ -85,7 +225,8 @@ class LicenseController extends Controller
                 'inactiveLicenses',
                 'expiringSoonLicenses',
                 'expiredLicenses',
-                'licenseTypes'
+                'licenseTypes',
+                'warningDays'
             )
         );
     }

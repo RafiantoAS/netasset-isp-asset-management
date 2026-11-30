@@ -1,54 +1,47 @@
+
 @extends('layouts.app')
 
-@section('content')
-<div class="report-page">
+@section('title', 'Network Topology Summary | NETASSET')
 
-    {{-- =========================================
-         REPORT HEADER
-    ========================================== --}}
-    <div class="report-header">
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Network Topology Summary</span>
+@endsection
 
-        <div>
-            <div class="report-eyebrow">
-                Reports / Network Topology Summary
-            </div>
+@section('topbar_title')
+    Network Topology Summary
+@endsection
 
-            <h1 class="report-title">
-                Network Topology Summary
-            </h1>
+@section('topbar_subtitle')
+    Review asset relationships and network connections.
+@endsection
 
-            <p class="report-description">
-                Review asset relationships and network connections.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
+@section('topbar_actions')
     <a
         href="{{ route('reports.index') }}"
-        class="report-btn report-btn-secondary"
+        class="topbar-action-secondary"
     >
         ← Back to Reports
     </a>
 
-   <a
-    href="{{ route('reports.export.excel', 'network-topology-summary') }}"
-    class="report-btn report-btn-primary"
->
-    Export Excel
-</a>
+    <a
+        href="{{ route('reports.export.excel', 'network-topology-summary') }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
 
-<a
-    href="{{ route('reports.export.pdf', 'network-topology-summary') }}"
-    class="report-btn report-btn-pdf"
->
-    Export PDF
-</a>
+    <a
+        href="{{ route('reports.export.pdf', 'network-topology-summary') }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
 
-</div>
-
-    </div>
-
+@section('content')
+<div class="report-page">
 
     {{-- =========================================
          REPORT META

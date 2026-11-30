@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
+use App\Models\AppSetting;
+use Carbon\Carbon;
 use App\Models\Asset;
 use App\Models\Customer;
 use App\Models\Location;
@@ -26,6 +28,105 @@ class DashboardController extends Controller
      */
     public function index()
     {
+
+            /*
+        |--------------------------------------------------------------------------
+        | REGIONAL SETTINGS
+        |--------------------------------------------------------------------------
+        */
+
+
+            /*
+        |--------------------------------------------------------------------------
+        | REGIONAL SETTINGS
+        |--------------------------------------------------------------------------
+        */
+
+        $regionalSettings = AppSetting::query()
+    ->whereIn('key', [
+        // System Information
+        'systemName',
+        'organizationName',
+        'systemDescription',
+        'environment',
+
+        // Regional Settings
+        'timezone',
+        'dateFormat',
+        'timeFormat',
+        'firstDay',
+    ])
+    ->pluck('value', 'key');
+
+        $timezone = $regionalSettings->get(
+            'timezone',
+            'Asia/Jakarta'
+        );
+
+        // System Information
+$systemName = $regionalSettings->get(
+    'systemName',
+    'NETASSET'
+);
+
+$organizationName = $regionalSettings->get(
+    'organizationName',
+    'ISP Network Organization'
+);
+
+$systemDescription = $regionalSettings->get(
+    'systemDescription',
+    'ISP Asset Management System'
+);
+
+$environment = $regionalSettings->get(
+    'environment',
+    'development'
+);
+
+        // Validate timezone and use fallback if invalid.
+        if (! in_array($timezone, timezone_identifiers_list(), true)) {
+            $timezone = 'Asia/Jakarta';
+        }
+
+        $dateFormatSetting = $regionalSettings->get(
+            'dateFormat',
+            'DD MMM YYYY'
+        );
+
+        $timeFormatSetting = $regionalSettings->get(
+            'timeFormat',
+            '24'
+        );
+
+        $firstDay = $regionalSettings->get(
+            'firstDay',
+            'monday'
+        );
+
+        $dateFormats = [
+            'DD MMM YYYY' => 'd M Y',
+            'YYYY-MM-DD' => 'Y-m-d',
+            'DD/MM/YYYY' => 'd/m/Y',
+            'MM/DD/YYYY' => 'm/d/Y',
+        ];
+
+        $phpDateFormat = $dateFormats[$dateFormatSetting]
+            ?? 'd M Y';
+
+        $phpTimeFormat = $timeFormatSetting === '12'
+            ? 'h:i A'
+            : 'H:i';
+
+        $dashboardNow = Carbon::now($timezone);
+
+        $dashboardDate = $dashboardNow->format(
+            'l, ' . $phpDateFormat
+        );
+
+        $dashboardTime = $dashboardNow->format(
+            $phpTimeFormat
+        );
         /*
         |--------------------------------------------------------------------------
         | MAIN ASSET STATISTICS
@@ -454,11 +555,6 @@ $assignedAssets = 0;
 
 $unassignedAssets = $totalAssets;
 
-$assignedPercentage = 0;
-
-$unassignedPercentage = $totalAssets > 0
-    ? 100
-    : 0;
 
         $assignedPercentage = $totalAssets > 0
             ? ($assignedAssets / $totalAssets) * 100
@@ -492,21 +588,60 @@ $unassignedPercentage = $totalAssets > 0
         | OPERATIONAL ATTENTION
         |--------------------------------------------------------------------------
         */
+/*
+|--------------------------------------------------------------------------
+| NOTIFICATION SETTINGS
+|--------------------------------------------------------------------------
+*/
 
-        $expiringLicenses = License::whereNotNull('expiry_date')
-            ->whereBetween(
-                'expiry_date',
-                [now(), now()->addDays(30)]
-            )
-            ->count();
+$notificationSettings = AppSetting::query()
+    ->whereIn('key', [
+        'licenseWarning',
+        'certificateWarning',
+    ])
+    ->pluck('value', 'key');
 
-        $expiringCertificates = Certificate::whereNotNull('valid_until')
+$licenseWarningDays = (int) $notificationSettings->get(
+    'licenseWarning',
+    30
+);
+
+$certificateWarningDays = (int) $notificationSettings->get(
+    'certificateWarning',
+    30
+);
+
+
+/*
+|--------------------------------------------------------------------------
+| OPERATIONAL ATTENTION
+|--------------------------------------------------------------------------
+*/
+
+$expiringLicenses = License::whereNotNull('expiry_date')
     ->whereBetween(
-        'valid_until',
-        [now(), now()->addDays(30)]
+        'expiry_date',
+        [
+            $dashboardNow->copy()->startOfDay(),
+            $dashboardNow->copy()
+                ->addDays($licenseWarningDays)
+                ->endOfDay(),
+        ]
     )
     ->count();
 
+$expiringCertificates = Certificate::whereNotNull('valid_until')
+    ->whereBetween(
+        'valid_until',
+        [
+            $dashboardNow->copy()->startOfDay(),
+            $dashboardNow->copy()
+                ->addDays($certificateWarningDays)
+                ->endOfDay(),
+        ]
+    )
+    ->count();
+    
         $operationalAttention = [
             [
                 'label' => 'License expiring soon',
@@ -642,7 +777,18 @@ $unassignedPercentage = $totalAssets > 0
             'totalCustomers',
             'totalLocations',
             'totalProviders',
-            'totalUsers'
+              'totalUsers',
+
+            // System Information
+'systemName',
+'organizationName',
+'systemDescription',
+'environment',
+
+// Regional Settings
+'dashboardDate',
+'dashboardTime',
+'firstDay',
         ));
     }
 }

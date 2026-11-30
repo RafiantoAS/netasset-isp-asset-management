@@ -1,55 +1,48 @@
+
 @extends('layouts.app')
+
+@section('title', 'ASN Inventory | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>ASN Inventory</span>
+@endsection
+
+@section('topbar_title')
+    ASN Inventory
+@endsection
+
+@section('topbar_subtitle')
+    Review registered autonomous system numbers and ownership.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'asn-inventory']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'asn-inventory']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
 
 @section('content')
 
 <div class="report-page">
-
-    {{-- =========================
-         REPORT HEADER
-    ========================== --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                NETWORK RESOURCES
-            </div>
-
-            <h1 class="report-title">
-                ASN Inventory
-            </h1>
-
-            <p class="report-description">
-                Review registered autonomous system numbers and ownership.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a
-                href="{{ route('reports.index') }}"
-                class="report-btn report-btn-secondary"
-            >
-                ← Back to Reports
-            </a>
-
-            <a 
-    href="{{ route('reports.export.excel', ['report' => 'asn-inventory']) }}" 
-    class="report-btn report-btn-primary" 
->
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'asn-inventory']) }}" 
-    class="topbar-action-pdf" 
->
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
 
     {{-- =========================
          REPORT META

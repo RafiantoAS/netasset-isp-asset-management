@@ -712,3 +712,221 @@
     color: #ffffff !important;
     border-color: #c82333 !important;
 }
+
+/* =========================================================
+   NETASSET — REPORT DETAIL TABLE DENSITY
+   Settings > Compact Tables
+   Only affects the Asset Inventory report table.
+========================================================= */
+
+/* COMPACT MODE: checkbox enabled */
+html[data-tables="compact"] .report-page .report-table thead th {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .report-page .report-table tbody td {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE: checkbox disabled
+   Restore original values from report-detail.css */
+html[data-tables="comfortable"] .report-page .report-table thead th {
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+}
+
+html[data-tables="comfortable"] .report-page .report-table tbody td {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   NETASSET — ASSET INVENTORY DARK MODE
+   Scope: Reports > Asset Inventory only
+   Preserve Light Mode and Table Density
+========================================================= */
+
+html[data-theme="dark"] .report-page {
+    color: var(--text);
+}
+
+/* META INFORMATION */
+html[data-theme="dark"] .report-page .report-meta {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .report-page .report-meta-label {
+    color: var(--text-muted);
+}
+
+html[data-theme="dark"] .report-page .report-meta-value {
+    color: var(--text);
+}
+
+/* STATISTICS / KPI */
+html[data-theme="dark"] .report-page .report-stats {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .report-page .report-stat {
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .report-page .report-stat-label {
+    color: var(--text-muted);
+}
+
+html[data-theme="dark"] .report-page .report-stat-value {
+    color: var(--text);
+}
+
+/* ASSET INVENTORY PANEL */
+html[data-theme="dark"] .report-page .report-panel {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="dark"] .report-page .report-panel-header {
+    background: var(--surface);
+    border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .report-page .report-panel-header h2 {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .report-page .report-panel-header p {
+    color: var(--text-muted);
+}
+
+/* TABLE HEADER */
+html[data-theme="dark"] .report-page .report-table thead th {
+    background: var(--surface-soft);
+    color: var(--text-soft);
+    border-bottom-color: var(--border);
+}
+
+/* TABLE BODY */
+html[data-theme="dark"] .report-page .report-table tbody {
+    background: var(--surface);
+}
+
+html[data-theme="dark"] .report-page .report-table tbody td {
+    background: var(--surface);
+    color: var(--text-soft);
+    border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .report-page .report-table td strong {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .report-page .report-code {
+    color: var(--text-soft);
+}
+
+/* TABLE HOVER */
+html[data-theme="dark"] .report-page .report-table tbody tr:hover,
+html[data-theme="dark"] .report-page .report-table tbody tr:hover td {
+    background: var(--surface-soft);
+}
+
+/* STATUS BADGES */
+html[data-theme="dark"] .report-page .report-status-active {
+    background: #123b32;
+    color: #6ee7b7;
+}
+
+html[data-theme="dark"] .report-page .report-status-maintenance {
+    background: #453317;
+    color: #fbbf24;
+}
+
+html[data-theme="dark"] .report-page .report-status-retired {
+    background: #293548;
+    color: #bdcbe0;
+}
+
+html[data-theme="dark"] .report-page .report-status-available {
+    background: #123b40;
+    color: #5eead4;
+}
+
+html[data-theme="dark"] .report-page .report-status-unknown {
+    background: #293548;
+    color: #bdcbe0;
+}
+
+/* EMPTY STATE */
+html[data-theme="dark"] .report-page .report-empty {
+    background: var(--surface);
+    color: var(--text-muted) !important;
+}
+
+/* TOPBAR SECONDARY ACTION — BACK TO REPORTS */
+html[data-theme="dark"] .topbar .topbar-action-secondary {
+    background: var(--surface-soft) !important;
+    color: var(--text) !important;
+    border-color: var(--border-strong) !important;
+}
+
+html[data-theme="dark"] .topbar .topbar-action-secondary:hover {
+    background: var(--bg) !important;
+    border-color: var(--accent) !important;
+    color: var(--text) !important;
+}
+
+/* EXCEL AND PDF BUTTONS KEEP THEIR EXISTING COLORS */
+html[data-theme="dark"] .topbar .topbar-action-primary {
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   NETASSET — ASSET INVENTORY DARK MODE ACTION BUTTONS
+   Target: Reports > Asset Inventory
+   Match: Location Asset Summary
+========================================================= */
+
+/* BACK TO REPORTS — WHITE */
+html[data-theme="dark"] .topbar-action-secondary {
+    background: #ffffff !important;
+    color: #173b61 !important;
+    border: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] .topbar-action-secondary:hover {
+    background: #f1f5f9 !important;
+    color: #102f51 !important;
+    border-color: #f1f5f9 !important;
+}
+
+/* EXPORT EXCEL — TURQUOISE */
+html[data-theme="dark"] .topbar-action-primary:not(.topbar-action-pdf) {
+    background: #14b8b1 !important;
+    color: #ffffff !important;
+    border: 1px solid #14b8b1 !important;
+}
+
+html[data-theme="dark"] .topbar-action-primary:not(.topbar-action-pdf):hover {
+    background: #10aaa4 !important;
+    border-color: #10aaa4 !important;
+    color: #ffffff !important;
+}
+
+/* EXPORT PDF — RED */
+html[data-theme="dark"] .topbar-action-primary.topbar-action-pdf {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border: 1px solid #dc3545 !important;
+}
+
+html[data-theme="dark"] .topbar-action-primary.topbar-action-pdf:hover {
+    background: #c82333 !important;
+    border-color: #c82333 !important;
+    color: #ffffff !important;
+}

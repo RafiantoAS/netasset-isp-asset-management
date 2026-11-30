@@ -470,1768 +470,6 @@
    ASN MODALS
 ========================================================= */
 
-dialog {
-    border: none;
-    padding: 0;
-}
-
-dialog::backdrop {
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(2px);
-}
-
-/* =========================================================
-   MODAL CONTAINER
-========================================================= */
-
-#addAsnModal,
-#editAsnModal,
-#viewAsnModal {
-    box-sizing: border-box;
-
-    width: min(720px, calc(100vw - 40px));
-    max-width: 720px;
-    max-height: calc(100vh - 40px);
-
-    margin: auto;
-    padding: 0;
-
-    border: 1px solid #d4deea;
-    border-radius: 16px;
-
-    background: #ffffff;
-
-    box-shadow:
-        0 28px 70px rgba(15, 23, 42, 0.22),
-        0 10px 30px rgba(15, 23, 42, 0.12);
-
-    overflow: hidden;
-}
-
-/* =========================================================
-   MODAL INNER
-========================================================= */
-
-#addAsnModal > *,
-#editAsnModal > *,
-#viewAsnModal > * {
-    box-sizing: border-box;
-}
-
-/* =========================================================
-   MODAL HEADER
-========================================================= */
-
-#addAsnModal .asn-modal-header,
-#editAsnModal .asn-modal-header,
-#viewAsnModal .asn-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    min-height: 126px;
-
-    padding: 28px 36px 24px;
-
-    border-bottom: 1px solid #dce4ed;
-
-    background: #ffffff;
-}
-
-.asn-modal-header > div {
-    min-width: 0;
-}
-
-.asn-modal-title {
-    margin: 0;
-
-    color: #0b2f54;
-
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-
-    line-height: 1.15;
-}
-
-.asn-modal-subtitle {
-    margin: 8px 0 0;
-
-    color: #7187a1;
-
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-
-    line-height: 1.5;
-}
-
-/* =========================================================
-   CLOSE BUTTON
-========================================================= */
-
-.asn-modal-close,
-.modal-close-btn,
-[data-close-modal] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 46px;
-
-    width: 46px;
-    height: 46px;
-
-    margin-left: 20px;
-    padding: 0;
-
-    box-sizing: border-box;
-
-    border: 1px solid #d4dfeb;
-    border-radius: 10px;
-
-    background: #ffffff;
-
-    color: #0b2f54;
-
-    font-family: "Inter", sans-serif;
-    font-size: 24px;
-    font-weight: 400;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        border-color 0.15s ease,
-        background 0.15s ease,
-        color 0.15s ease;
-}
-
-.asn-modal-close:hover,
-.modal-close-btn:hover,
-[data-close-modal]:hover {
-    border-color: #0bb8b0;
-
-    background: #f1fbfa;
-
-    color: #008f89;
-}
-
-/* =========================================================
-   MODAL BODY
-========================================================= */
-
-#addAsnModal .asn-modal-body,
-#editAsnModal .asn-modal-body,
-#viewAsnModal .asn-modal-body,
-#addAsnModal .modal-body,
-#editAsnModal .modal-body,
-#viewAsnModal .modal-body {
-    max-height: calc(100vh - 166px);
-
-    overflow-y: auto;
-
-    background: #ffffff;
-}
-
-/* =========================================================
-   FORM SECTION
-   MATCHES YOUR BLADE:
-   .form-section
-========================================================= */
-
-#addAsnModal .form-section,
-#editAsnModal .form-section {
-    padding: 30px 36px;
-
-    border-bottom: 1px solid #dfe6ee;
-
-    background: #ffffff;
-}
-
-#addAsnModal .form-section:last-child,
-#editAsnModal .form-section:last-child {
-    border-bottom: none;
-}
-
-/* =========================================================
-   FORM SECTION TITLE
-========================================================= */
-
-#addAsnModal .form-section-title,
-#editAsnModal .form-section-title {
-    margin: 0 0 24px;
-
-    color: #52749a;
-
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-
-    line-height: 1.3;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   FORM GRID
-========================================================= */
-
-#addAsnModal .form-grid,
-#editAsnModal .form-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 28px;
-    row-gap: 22px;
-
-    width: 100%;
-}
-
-/* =========================================================
-   FORM GROUP
-========================================================= */
-
-#addAsnModal .form-group,
-#editAsnModal .form-group {
-    display: flex;
-
-    flex-direction: column;
-
-    min-width: 0;
-
-    gap: 8px;
-
-    margin: 0;
-}
-
-/* =========================================================
-   LABEL
-========================================================= */
-
-#addAsnModal .form-group label,
-#editAsnModal .form-group label {
-    display: block;
-
-    margin: 0;
-
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.4;
-}
-
-/* =========================================================
-   INPUT / SELECT / TEXTAREA
-========================================================= */
-
-#addAsnModal .form-group input,
-#addAsnModal .form-group select,
-#addAsnModal .form-group textarea,
-#editAsnModal .form-group input,
-#editAsnModal .form-group select,
-#editAsnModal .form-group textarea {
-    display: block;
-
-    width: 100%;
-
-    box-sizing: border-box;
-
-    margin: 0;
-
-    border: 1px solid #cbd9e8;
-    border-radius: 9px;
-
-    outline: none;
-
-    background: #ffffff;
-
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-
-    line-height: 1.4;
-
-    transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease,
-        background 0.15s ease;
-}
-
-/* =========================================================
-   INPUT / SELECT
-========================================================= */
-
-#addAsnModal .form-group input,
-#addAsnModal .form-group select,
-#editAsnModal .form-group input,
-#editAsnModal .form-group select {
-    height: 46px;
-
-    padding: 0 14px;
-}
-
-/* =========================================================
-   TEXTAREA
-========================================================= */
-
-#addAsnModal .form-group textarea,
-#editAsnModal .form-group textarea {
-    min-height: 116px;
-
-    padding: 12px 14px;
-
-    resize: vertical;
-}
-
-/* =========================================================
-   PLACEHOLDER
-========================================================= */
-
-#addAsnModal .form-group input::placeholder,
-#addAsnModal .form-group textarea::placeholder,
-#editAsnModal .form-group input::placeholder,
-#editAsnModal .form-group textarea::placeholder {
-    color: #9aadc2;
-}
-
-/* =========================================================
-   FOCUS
-========================================================= */
-
-#addAsnModal .form-group input:focus,
-#addAsnModal .form-group select:focus,
-#addAsnModal .form-group textarea:focus,
-#editAsnModal .form-group input:focus,
-#editAsnModal .form-group select:focus,
-#editAsnModal .form-group textarea:focus {
-    border-color: #10b8b2;
-
-    box-shadow: 0 0 0 3px rgba(16, 184, 178, 0.1);
-}
-
-/* =========================================================
-   FORM ERROR
-========================================================= */
-
-#addAsnModal .form-error,
-#editAsnModal .form-error {
-    margin-top: 1px;
-
-    color: #c43d3d;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-/* =========================================================
-   FORM ACTIONS
-========================================================= */
-
-#addAsnModal .form-actions,
-#editAsnModal .form-actions {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    padding: 20px 36px;
-
-    border-top: 1px solid #dce4ed;
-
-    background: #ffffff;
-}
-
-/* =========================================================
-   MODAL BUTTONS
-========================================================= */
-
-#addAsnModal .form-actions .action-btn,
-#editAsnModal .form-actions .action-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 92px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cbd9e8;
-    border-radius: 8px;
-
-    background: #ffffff;
-
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    text-decoration: none;
-
-    cursor: pointer;
-}
-
-#addAsnModal .form-actions .action-btn:hover,
-#editAsnModal .form-actions .action-btn:hover {
-    background: #f7f9fc;
-
-    border-color: #9fb4ca;
-}
-
-/* =========================================================
-   PRIMARY BUTTON
-========================================================= */
-
-#addAsnModal .form-actions .primary-btn,
-#editAsnModal .form-actions .primary-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 118px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    box-sizing: border-box;
-
-    border: 1px solid #10b8b2;
-    border-radius: 8px;
-
-    background: #10b8b2;
-
-    color: #ffffff;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease;
-}
-
-#addAsnModal .form-actions .primary-btn:hover,
-#editAsnModal .form-actions .primary-btn:hover {
-    border-color: #099e99;
-
-    background: #099e99;
-}
-
-/* =========================================================
-   VIEW ASN MODAL
-========================================================= */
-
-#viewAsnModal {
-    width: min(620px, calc(100vw - 40px));
-
-    max-width: 620px;
-}
-
-/* =========================================================
-   VIEW SECTIONS
-========================================================= */
-
-#viewAsnModal .detail-section {
-    padding: 28px 36px;
-
-    border-bottom: 1px solid #dfe6ee;
-
-    background: #ffffff;
-}
-
-#viewAsnModal .detail-section:last-child {
-    border-bottom: none;
-}
-
-/* =========================================================
-   VIEW SECTION TITLE
-========================================================= */
-
-#viewAsnModal .detail-section-title {
-    margin: 0 0 20px;
-
-    color: #52749a;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    line-height: 1.3;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   VIEW DETAIL GRID
-========================================================= */
-
-#viewAsnModal .detail-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 32px;
-    row-gap: 22px;
-}
-
-/* =========================================================
-   DETAIL ITEM
-========================================================= */
-
-#viewAsnModal .detail-item {
-    min-width: 0;
-}
-
-/* =========================================================
-   DETAIL LABEL
-========================================================= */
-
-#viewAsnModal .detail-label {
-    margin-bottom: 7px;
-
-    color: #7890aa;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    line-height: 1.3;
-
-    letter-spacing: 0.07em;
-
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   DETAIL VALUE
-========================================================= */
-
-#viewAsnModal .detail-value {
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    line-height: 1.55;
-
-    overflow-wrap: anywhere;
-}
-
-/* =========================================================
-   TECHNICAL VALUE
-========================================================= */
-
-#viewAsnModal .technical-value {
-    color: #0b2f54;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-weight: 600;
-}
-
-/* =========================================================
-   VIEW TEXT
-========================================================= */
-
-#viewAsnModal .detail-text {
-    color: #405d7b;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.65;
-
-    white-space: pre-wrap;
-
-    overflow-wrap: anywhere;
-}
-
-/* =========================================================
-   VIEW STATUS
-========================================================= */
-
-#viewAsnModal .status-badge {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 84px;
-    height: 36px;
-
-    padding: 0 15px;
-
-    box-sizing: border-box;
-
-    border: 1px solid transparent;
-
-    border-radius: 999px;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 0.04em;
-}
-
-#viewAsnModal .status-active {
-    border-color: #9de3df;
-
-    background: #eefbfa;
-
-    color: #008f89;
-}
-
-#viewAsnModal .status-inactive {
-    border-color: #d4dfeb;
-
-    background: #f5f8fb;
-
-    color: #71859d;
-}
-
-/* =========================================================
-   VIEW ACTIONS
-========================================================= */
-
-#viewAsnModal .detail-footer {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    padding: 20px 36px;
-
-    border-top: 1px solid #dce4ed;
-
-    background: #ffffff;
-}
-
-#viewAsnModal .detail-footer .action-btn,
-#viewAsnModal .detail-footer .primary-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 92px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    box-sizing: border-box;
-
-    border-radius: 8px;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    text-decoration: none;
-
-    cursor: pointer;
-}
-
-#viewAsnModal .detail-footer .action-btn {
-    border: 1px solid #cbd9e8;
-
-    background: #ffffff;
-
-    color: #173b61;
-}
-
-#viewAsnModal .detail-footer .primary-btn {
-    border: 1px solid #10b8b2;
-
-    background: #10b8b2;
-
-    color: #ffffff;
-}
-
-/* =========================================================
-   STANDALONE CREATE / EDIT PAGE
-========================================================= */
-
-.asns-page .page-header {
-    display: flex;
-
-    align-items: flex-start;
-
-    justify-content: space-between;
-
-    margin-bottom: 26px;
-}
-
-.asns-page .page-header h1 {
-    margin: 6px 0;
-
-    color: #0b2f54;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 30px;
-    font-weight: 700;
-
-    line-height: 1.15;
-}
-
-.asns-page .page-header p {
-    margin: 0;
-
-    color: #7187a1;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.5;
-}
-
-.asns-page .breadcrumb {
-    color: #587596;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-}
-
-/* =========================================================
-   STANDALONE FORM CARD
-========================================================= */
-
-.asn-form-card {
-    width: min(920px, 100%);
-
-    box-sizing: border-box;
-
-    border: 1px solid #d5e0eb;
-
-    border-radius: 14px;
-
-    background: #ffffff;
-
-    box-shadow: 0 5px 18px rgba(20, 52, 80, 0.045);
-
-    overflow: hidden;
-}
-
-/* =========================================================
-   STANDALONE FORM SECTION
-========================================================= */
-
-.asn-form-card .form-section {
-    padding: 30px 36px;
-
-    border-bottom: 1px solid #dfe6ee;
-
-    background: #ffffff;
-}
-
-.asn-form-card .form-section:last-of-type {
-    border-bottom: none;
-}
-
-/* =========================================================
-   STANDALONE SECTION TITLE
-========================================================= */
-
-.asn-form-card .form-section-title {
-    margin-bottom: 24px;
-
-    color: #52749a;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    line-height: 1.3;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   STANDALONE GRID
-========================================================= */
-
-.asn-form-card .form-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 28px;
-    row-gap: 22px;
-}
-
-/* =========================================================
-   STANDALONE GROUP
-========================================================= */
-
-.asn-form-card .form-group {
-    display: flex;
-
-    flex-direction: column;
-
-    min-width: 0;
-
-    gap: 8px;
-
-    margin: 0;
-}
-
-/* =========================================================
-   STANDALONE LABEL
-========================================================= */
-
-.asn-form-card .form-group label {
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.4;
-}
-
-/* =========================================================
-   STANDALONE INPUTS
-========================================================= */
-
-.asn-form-card .form-group input,
-.asn-form-card .form-group select,
-.asn-form-card .form-group textarea {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cbd9e8;
-
-    border-radius: 9px;
-
-    outline: none;
-
-    background: #ffffff;
-
-    color: #173b61;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-.asn-form-card .form-group input,
-.asn-form-card .form-group select {
-    height: 46px;
-
-    padding: 0 14px;
-}
-
-.asn-form-card .form-group textarea {
-    min-height: 116px;
-
-    padding: 12px 14px;
-
-    resize: vertical;
-
-    line-height: 1.55;
-}
-
-/* =========================================================
-   STANDALONE FOCUS
-========================================================= */
-
-.asn-form-card .form-group input:focus,
-.asn-form-card .form-group select:focus,
-.asn-form-card .form-group textarea:focus {
-    border-color: #10b8b2;
-
-    box-shadow: 0 0 0 3px rgba(16, 184, 178, 0.1);
-}
-
-/* =========================================================
-   STANDALONE ACTIONS
-========================================================= */
-
-.asn-form-card .form-actions {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    padding: 20px 36px;
-
-    border-top: 1px solid #dce4ed;
-
-    background: #ffffff;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 800px) {
-    #addAsnModal,
-    #editAsnModal,
-    #viewAsnModal {
-        width: calc(100vw - 24px);
-
-        max-width: none;
-
-        max-height: calc(100vh - 24px);
-
-        border-radius: 12px;
-    }
-
-    #addAsnModal .asn-modal-header,
-    #editAsnModal .asn-modal-header,
-    #viewAsnModal .asn-modal-header {
-        min-height: auto;
-
-        padding: 22px;
-    }
-
-    .asn-modal-title {
-        font-size: 25px;
-    }
-
-    #addAsnModal .form-section,
-    #editAsnModal .form-section,
-    #viewAsnModal .detail-section {
-        padding: 24px 22px;
-    }
-
-    #addAsnModal .form-grid,
-    #editAsnModal .form-grid,
-    #viewAsnModal .detail-grid,
-    .asn-form-card .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    #addAsnModal .form-actions,
-    #editAsnModal .form-actions,
-    #viewAsnModal .detail-footer,
-    .asn-form-card .form-actions {
-        padding: 16px 22px;
-    }
-
-    .asn-form-card .form-section {
-        padding: 24px 22px;
-    }
-}
-
-@media (max-width: 520px) {
-    #addAsnModal,
-    #editAsnModal,
-    #viewAsnModal {
-        width: calc(100vw - 16px);
-
-        max-height: calc(100vh - 16px);
-
-        border-radius: 10px;
-    }
-
-    #addAsnModal .asn-modal-header,
-    #editAsnModal .asn-modal-header,
-    #viewAsnModal .asn-modal-header {
-        padding: 20px;
-    }
-
-    .asn-modal-title {
-        font-size: 23px;
-    }
-
-    #addAsnModal .form-section,
-    #editAsnModal .form-section,
-    #viewAsnModal .detail-section {
-        padding: 22px 20px;
-    }
-}
-
-/* =========================================================
-   ASN MODAL — IP POOLS / VLAN MASTER TEMPLATE
-   FINAL MODAL LAYOUT
-========================================================= */
-
-/* ---------------------------------------------------------
-   MODAL BASE
---------------------------------------------------------- */
-
-dialog.asn-modal {
-    position: fixed;
-
-    width: min(820px, calc(100vw - 40px));
-    max-width: 820px;
-
-    height: min(720px, calc(100vh - 40px));
-    max-height: calc(100vh - 40px);
-
-    margin: auto;
-    padding: 0;
-
-    border: 1px solid #d3dfec;
-    border-radius: 12px;
-
-    background: #ffffff;
-
-    box-shadow: 0 20px 60px rgba(13, 43, 72, 0.25);
-
-    overflow: hidden;
-}
-
-dialog.asn-modal::backdrop {
-    background: rgba(9, 31, 52, 0.55);
-}
-
-/* ---------------------------------------------------------
-   MODAL CARD
---------------------------------------------------------- */
-
-dialog.asn-modal .modal-card {
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    height: 100%;
-
-    min-height: 0;
-
-    overflow: hidden;
-
-    background: #ffffff;
-}
-
-/* ---------------------------------------------------------
-   MODAL HEADER
---------------------------------------------------------- */
-
-dialog.asn-modal .modal-header {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    flex: 0 0 auto;
-
-    padding: 24px 30px;
-
-    border-bottom: 1px solid #d9e3ed;
-
-    background: #ffffff;
-}
-
-dialog.asn-modal .modal-header > div:first-child {
-    min-width: 0;
-}
-
-dialog.asn-modal .modal-header h2 {
-    margin: 0;
-
-    color: #0c3358;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 28px;
-    line-height: 1.2;
-    font-weight: 600;
-}
-
-dialog.asn-modal .modal-header p {
-    margin: 7px 0 0;
-
-    color: #7891ad;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* ---------------------------------------------------------
-   CLOSE BUTTON
---------------------------------------------------------- */
-
-dialog.asn-modal .modal-close {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 52px;
-
-    width: 52px;
-    height: 52px;
-
-    padding: 0;
-
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #173d62;
-
-    font-size: 30px;
-    font-weight: 300;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        color 0.18s ease;
-}
-
-dialog.asn-modal .modal-close:hover {
-    border-color: #12b8b5;
-
-    color: #087f7b;
-
-    background: #f5fffe;
-}
-
-/* ---------------------------------------------------------
-   FORM SCROLL AREA
---------------------------------------------------------- */
-
-dialog.asn-modal .asn-form {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1 1 auto;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    background: #ffffff;
-}
-
-/* ---------------------------------------------------------
-   SCROLLBAR
---------------------------------------------------------- */
-
-dialog.asn-modal .asn-form::-webkit-scrollbar,
-dialog.asn-modal .view-content::-webkit-scrollbar {
-    width: 8px;
-}
-
-dialog.asn-modal .asn-form::-webkit-scrollbar-track,
-dialog.asn-modal .view-content::-webkit-scrollbar-track {
-    background: #f1f4f8;
-}
-
-dialog.asn-modal .asn-form::-webkit-scrollbar-thumb,
-dialog.asn-modal .view-content::-webkit-scrollbar-thumb {
-    background: #c4d0dc;
-
-    border-radius: 8px;
-}
-
-dialog.asn-modal .asn-form::-webkit-scrollbar-thumb:hover,
-dialog.asn-modal .view-content::-webkit-scrollbar-thumb:hover {
-    background: #aebdcb;
-}
-
-/* ---------------------------------------------------------
-   FORM SECTION
---------------------------------------------------------- */
-
-dialog.asn-modal .form-section {
-    flex: 0 0 auto;
-
-    padding: 26px 30px;
-
-    border-bottom: 1px solid #d9e3ed;
-
-    background: #ffffff;
-}
-
-dialog.asn-modal .form-section:last-of-type {
-    border-bottom: none;
-}
-
-/* ---------------------------------------------------------
-   SECTION TITLE
---------------------------------------------------------- */
-
-dialog.asn-modal .form-section-title {
-    margin: 0 0 24px;
-
-    color: #5b789b;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 0.8px;
-
-    line-height: 1.3;
-
-    text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------
-   FORM GRID
---------------------------------------------------------- */
-
-dialog.asn-modal .form-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 22px;
-    row-gap: 20px;
-
-    width: 100%;
-}
-
-/* ---------------------------------------------------------
-   FORM GROUP
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group {
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-
-    margin: 0 0 20px;
-}
-
-dialog.asn-modal .form-grid .form-group {
-    margin-bottom: 0;
-}
-
-dialog.asn-modal .form-group:last-child {
-    margin-bottom: 0;
-}
-
-/* ---------------------------------------------------------
-   LABEL
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group label {
-    display: block;
-
-    margin: 0 0 8px;
-
-    color: #315a80;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    line-height: 1.4;
-}
-
-/* ---------------------------------------------------------
-   INPUT / SELECT / TEXTAREA
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group input,
-dialog.asn-modal .form-group select,
-dialog.asn-modal .form-group textarea {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cddceb;
-    border-radius: 9px;
-
-    outline: none;
-
-    background: #ffffff;
-
-    color: #173c62;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    transition:
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
-}
-
-/* ---------------------------------------------------------
-   INPUT / SELECT
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group input,
-dialog.asn-modal .form-group select {
-    height: 52px;
-
-    padding: 0 15px;
-}
-
-/* ---------------------------------------------------------
-   TEXTAREA
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group textarea {
-    min-height: 120px;
-
-    padding: 14px 15px;
-
-    line-height: 1.5;
-
-    resize: vertical;
-}
-
-/* ---------------------------------------------------------
-   PLACEHOLDER
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group input::placeholder,
-dialog.asn-modal .form-group textarea::placeholder {
-    color: #91a8c1;
-}
-
-/* ---------------------------------------------------------
-   FOCUS
---------------------------------------------------------- */
-
-dialog.asn-modal .form-group input:focus,
-dialog.asn-modal .form-group select:focus,
-dialog.asn-modal .form-group textarea:focus {
-    border-color: #12b8b5;
-
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
-}
-
-/* ---------------------------------------------------------
-   ERROR
---------------------------------------------------------- */
-
-dialog.asn-modal .form-error {
-    margin-top: 7px;
-
-    color: #c43d3d;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-/* ---------------------------------------------------------
-   MODAL FOOTER
---------------------------------------------------------- */
-
-dialog.asn-modal .modal-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    flex: 0 0 auto;
-
-    padding: 18px 30px;
-
-    border-top: 1px solid #d9e3ed;
-
-    background: #ffffff;
-
-    position: relative;
-
-    z-index: 5;
-}
-
-/* ---------------------------------------------------------
-   FOOTER BUTTONS
---------------------------------------------------------- */
-
-dialog.asn-modal .modal-footer .action-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-height: 44px;
-
-    padding: 0 18px;
-
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #173d62;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    text-decoration: none;
-
-    transition:
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        color 0.18s ease;
-}
-
-dialog.asn-modal .modal-footer .action-btn:hover {
-    border-color: #12b8b5;
-
-    color: #087f7b;
-
-    background: #f5fffe;
-}
-
-dialog.asn-modal .modal-footer .primary-btn {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-height: 44px;
-
-    padding: 0 18px;
-
-    border: 1px solid #12b8ad;
-    border-radius: 9px;
-
-    background: #12b8ad;
-
-    color: #ffffff;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease;
-}
-
-dialog.asn-modal .modal-footer .primary-btn:hover {
-    background: #078f88;
-
-    border-color: #078f88;
-}
-
-/* =========================================================
-   VIEW MODAL
-========================================================= */
-
-#viewAsnModal {
-    width: min(620px, calc(100vw - 40px));
-
-    max-width: 620px;
-}
-
-/* ---------------------------------------------------------
-   VIEW CONTENT SCROLL
---------------------------------------------------------- */
-
-#viewAsnModal .view-content {
-    flex: 1 1 auto;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    background: #ffffff;
-}
-
-/* ---------------------------------------------------------
-   VIEW DETAIL SECTION
---------------------------------------------------------- */
-
-#viewAsnModal .detail-section {
-    padding: 26px 30px;
-
-    border-bottom: 1px solid #d9e3ed;
-
-    background: #ffffff;
-}
-
-#viewAsnModal .detail-section:last-child {
-    border-bottom: none;
-}
-
-/* ---------------------------------------------------------
-   VIEW SECTION TITLE
---------------------------------------------------------- */
-
-#viewAsnModal .detail-section-title {
-    margin: 0 0 22px;
-
-    color: #5b789b;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 0.8px;
-
-    line-height: 1.3;
-
-    text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------
-   VIEW GRID
---------------------------------------------------------- */
-
-#viewAsnModal .detail-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 32px;
-    row-gap: 24px;
-}
-
-/* ---------------------------------------------------------
-   VIEW ITEM
---------------------------------------------------------- */
-
-#viewAsnModal .detail-item {
-    min-width: 0;
-}
-
-/* ---------------------------------------------------------
-   VIEW LABEL
---------------------------------------------------------- */
-
-#viewAsnModal .detail-label {
-    margin-bottom: 7px;
-
-    color: #7187a1;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    letter-spacing: 0.07em;
-
-    line-height: 1.3;
-
-    text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------
-   VIEW VALUE
---------------------------------------------------------- */
-
-#viewAsnModal .detail-value {
-    color: #173c60;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    line-height: 1.6;
-
-    overflow-wrap: anywhere;
-}
-
-#viewAsnModal .technical-value {
-    color: #0b2a4a;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-weight: 600;
-}
-
-/* ---------------------------------------------------------
-   VIEW TEXT
---------------------------------------------------------- */
-
-#viewAsnModal .detail-text {
-    color: #173c60;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 14px;
-
-    line-height: 1.6;
-
-    white-space: pre-wrap;
-
-    overflow-wrap: anywhere;
-}
-
-/* ---------------------------------------------------------
-   VIEW STATUS
---------------------------------------------------------- */
-
-#viewAsnModal .status-badge {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 82px;
-    height: 30px;
-
-    padding: 0 12px;
-
-    box-sizing: border-box;
-
-    border-radius: 999px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.4px;
-}
-
-#viewAsnModal .status-active {
-    border: 1px solid #a9e5df;
-
-    background: #e9faf8;
-
-    color: #087f7b;
-}
-
-#viewAsnModal .status-inactive {
-    border: 1px solid #d3dce6;
-
-    background: #f3f6f9;
-
-    color: #647b93;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 800px) {
-    dialog.asn-modal {
-        width: calc(100vw - 32px);
-
-        height: calc(100vh - 32px);
-
-        max-height: calc(100vh - 32px);
-    }
-
-    dialog.asn-modal .modal-header {
-        padding: 22px 24px;
-    }
-
-    dialog.asn-modal .form-section {
-        padding: 24px;
-    }
-
-    dialog.asn-modal .modal-footer {
-        padding: 15px 24px;
-    }
-
-    dialog.asn-modal .form-grid,
-    #viewAsnModal .detail-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 520px) {
-    dialog.asn-modal {
-        width: calc(100vw - 20px);
-
-        height: calc(100vh - 20px);
-
-        max-height: calc(100vh - 20px);
-
-        border-radius: 11px;
-    }
-
-    dialog.asn-modal .modal-header {
-        padding: 20px;
-    }
-
-    dialog.asn-modal .form-section {
-        padding: 20px;
-    }
-
-    dialog.asn-modal .modal-footer {
-        padding: 14px 20px;
-    }
-
-    dialog.asn-modal .modal-footer {
-        flex-direction: column-reverse;
-    }
-
-    dialog.asn-modal .modal-footer button {
-        width: 100%;
-    }
-}
-
 /* ============================================================
    ASN PAGE — MATCH VMS MASTER TEMPLATE
    FINAL OVERRIDE
@@ -3987,4 +2225,1441 @@ dialog#deleteAsnModal .delete-asn-confirm-btn:hover {
     dialog#deleteAsnModal .delete-asn-confirm-btn {
         width: 100% !important;
     }
+}
+
+/* =========================================================
+   ASN MODAL — FINAL
+   ADD + EDIT
+   HEADER FIXED
+   BODY SCROLLS
+   FOOTER FIXED
+========================================================= */
+
+/* =========================================================
+   MODAL BASE
+========================================================= */
+
+dialog.asn-modal {
+    position: fixed;
+
+    width: min(860px, calc(100vw - 40px));
+    max-width: 860px;
+
+    height: min(760px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border: 1px solid #d4deea;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 28px 70px rgba(15, 23, 42, 0.22),
+        0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   ONLY OPEN DIALOG BECOMES FLEX
+========================================================= */
+
+dialog.asn-modal[open] {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+/* =========================================================
+   CLOSED DIALOG
+========================================================= */
+
+dialog.asn-modal:not([open]) {
+    display: none;
+}
+
+/* =========================================================
+   BACKDROP
+========================================================= */
+
+dialog.asn-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* =========================================================
+   MODAL CONTENT
+========================================================= */
+
+dialog.asn-modal .asn-modal-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   HEADER — FIXED
+========================================================= */
+
+dialog.asn-modal .asn-modal-header {
+    display: flex;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-height: 126px;
+
+    box-sizing: border-box;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 26px;
+
+    border-bottom: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+/* HEADER TEXT */
+
+dialog.asn-modal .asn-modal-header > div {
+    min-width: 0;
+}
+
+dialog.asn-modal .asn-modal-header h2 {
+    margin: 0 0 6px;
+
+    color: #0b2d4f;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 28px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+dialog.asn-modal .asn-modal-header p {
+    margin: 0;
+
+    color: #6c86a3;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+dialog.asn-modal .modal-close-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #173a5d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+dialog.asn-modal .modal-close-btn:hover {
+    border-color: #12b8b3;
+
+    background: #f5f8fb;
+
+    color: #078b84;
+}
+
+/* =========================================================
+   FORM — CONTAINER ONLY
+   FORM MUST NOT SCROLL
+========================================================= */
+
+dialog.asn-modal .asn-form {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    height: 0;
+
+    flex: 1 1 0%;
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   BODY — ONLY SCROLL AREA
+========================================================= */
+dialog.asn-modal .modal-body {
+    display: block;
+
+    width: 100%;
+
+    flex: 1 1 0%;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 0;
+    max-height: none;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #ffffff;
+
+    scrollbar-width: thin;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+dialog.asn-modal .modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+dialog.asn-modal .modal-body::-webkit-scrollbar-track {
+    background: #f1f4f8;
+}
+
+dialog.asn-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #c4d0dc;
+
+    border-radius: 8px;
+}
+
+dialog.asn-modal .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #aebdcb;
+}
+
+/* =========================================================
+   FORM SECTIONS
+========================================================= */
+
+dialog.asn-modal .modal-body .form-section {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+dialog.asn-modal .form-grid {
+    width: 100%;
+}
+
+/* =========================================================
+   FORM INPUTS
+========================================================= */
+
+dialog.asn-modal .form-group {
+    min-width: 0;
+}
+
+dialog.asn-modal input,
+dialog.asn-modal select,
+dialog.asn-modal textarea {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* =========================================================
+   FOOTER — FIXED
+========================================================= */
+
+dialog.asn-modal .modal-footer {
+    display: flex;
+
+    flex: 0 0 70px;
+
+    width: 100%;
+    height: 70px;
+    min-height: 70px;
+
+    box-sizing: border-box;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 13px 26px;
+
+    margin: 0;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+/* =========================================================
+   FOOTER BUTTONS
+========================================================= */
+
+dialog.asn-modal .modal-footer .btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    height: 40px;
+    min-height: 40px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+/* CANCEL */
+
+dialog.asn-modal .modal-footer .btn-secondary {
+    border: 1px solid #cbd9e8;
+
+    background: #ffffff;
+
+    color: #173b61;
+}
+
+dialog.asn-modal .modal-footer .btn-secondary:hover {
+    border-color: #b8c8d8;
+
+    background: #f5f8fb;
+}
+
+/* PRIMARY */
+
+dialog.asn-modal .modal-footer .btn-primary {
+    border: 1px solid #10b8b2;
+
+    background: #10b8b2;
+
+    color: #ffffff;
+}
+
+dialog.asn-modal .modal-footer .btn-primary:hover {
+    border-color: #0aa39f;
+
+    background: #0aa39f;
+}
+
+/* =========================================================
+   PREVENT PAGE SCROLL WHILE ASN MODAL OPEN
+========================================================= */
+
+html:has(dialog.asn-modal[open]),
+body:has(dialog.asn-modal[open]) {
+    overflow: hidden;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 760px) {
+    dialog.asn-modal {
+        width: calc(100vw - 20px);
+
+        height: calc(100vh - 20px);
+
+        max-width: none;
+        max-height: calc(100vh - 20px);
+
+        border-radius: 12px;
+    }
+
+    dialog.asn-modal .asn-modal-header {
+        min-height: 90px;
+
+        padding: 18px 20px;
+    }
+
+    dialog.asn-modal .asn-modal-header h2 {
+        font-size: 24px;
+    }
+
+    dialog.asn-modal .asn-modal-header p {
+        font-size: 13px;
+    }
+
+    dialog.asn-modal .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    dialog.asn-modal .modal-footer {
+        flex-basis: 64px;
+
+        height: 64px;
+        min-height: 64px;
+
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog.asn-modal {
+        width: calc(100vw - 12px);
+
+        height: calc(100vh - 12px);
+
+        max-height: calc(100vh - 12px);
+
+        border-radius: 10px;
+    }
+
+    dialog.asn-modal .asn-modal-header {
+        padding: 18px;
+    }
+
+    dialog.asn-modal .asn-modal-header h2 {
+        font-size: 22px;
+    }
+
+    dialog.asn-modal .modal-close-btn {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 22px;
+    }
+
+    dialog.asn-modal .modal-footer {
+        padding: 12px 16px;
+    }
+
+    dialog.asn-modal .modal-footer .btn {
+        height: 40px;
+        padding: 0 14px;
+    }
+}
+
+/* ============================================================
+   ASN — MASTER FORM CONTENT SPACING
+   Match x-modals.form layout
+============================================================ */
+
+#addAsnModal .form-section,
+#editAsnModal .form-section {
+    width: 100%;
+    margin: 0;
+    padding: 20px 0 22px;
+
+    border-bottom: 1px solid #e1e8ef;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+#addAsnModal .form-section:first-child,
+#editAsnModal .form-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+#addAsnModal .form-section:last-child,
+#editAsnModal .form-section:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* SECTION TITLE */
+
+#addAsnModal .form-section-title,
+#editAsnModal .form-section-title {
+    margin: 0 0 16px;
+
+    color: #476887;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+/* FORM GRID */
+
+#addAsnModal .form-grid,
+#editAsnModal .form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px 20px;
+
+    width: 100%;
+}
+
+/* FORM GROUP */
+
+#addAsnModal .form-group,
+#editAsnModal .form-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 7px;
+
+    margin: 0;
+}
+
+/* LABEL */
+
+#addAsnModal .form-group label,
+#editAsnModal .form-group label {
+    display: block;
+
+    margin: 0;
+
+    color: #3e5d7d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* TEXTAREA */
+
+#addAsnModal .form-group textarea,
+#editAsnModal .form-group textarea {
+    min-height: 96px;
+
+    padding: 10px 13px;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   ASN — FORM FIELD MASTER STYLE
+   Match NETASSET master modal
+============================================================ */
+
+#addAsnModal .netasset-form-modal__field,
+#editAsnModal .netasset-form-modal__field {
+    min-width: 0;
+}
+
+/* LABEL */
+
+#addAsnModal .netasset-form-modal__label,
+#editAsnModal .netasset-form-modal__label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #3e5d7d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+/* INPUT / SELECT / TEXTAREA */
+
+#addAsnModal .netasset-form-modal__input,
+#addAsnModal .netasset-form-modal__select,
+#addAsnModal .netasset-form-modal__textarea,
+#editAsnModal .netasset-form-modal__input,
+#editAsnModal .netasset-form-modal__select,
+#editAsnModal .netasset-form-modal__textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 46px;
+
+    padding: 10px 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #173452;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* TEXTAREA */
+
+#addAsnModal .netasset-form-modal__textarea,
+#editAsnModal .netasset-form-modal__textarea {
+    min-height: 96px;
+
+    resize: vertical;
+}
+
+/* FOCUS */
+
+#addAsnModal .netasset-form-modal__input:focus,
+#addAsnModal .netasset-form-modal__select:focus,
+#addAsnModal .netasset-form-modal__textarea:focus,
+#editAsnModal .netasset-form-modal__input:focus,
+#editAsnModal .netasset-form-modal__select:focus,
+#editAsnModal .netasset-form-modal__textarea:focus {
+    border-color: #12b8ad;
+
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
+}
+
+/* PLACEHOLDER */
+
+#addAsnModal .netasset-form-modal__input::placeholder,
+#addAsnModal .netasset-form-modal__textarea::placeholder,
+#editAsnModal .netasset-form-modal__input::placeholder,
+#editAsnModal .netasset-form-modal__textarea::placeholder {
+    color: #93a5b8;
+}
+
+/* =========================================================
+   ASN TEXTAREA — BORDER ONLY
+========================================================= */
+
+#addAsnModal .form-group textarea,
+#editAsnModal .form-group textarea {
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* ============================================================
+   NETASSET — ASN DARK MODE
+   Uses the application theme: html[data-theme="dark"]
+   Keep this block at the end of asns.css.
+============================================================ */
+
+html[data-theme="dark"] .asns-page .asn-table-card,
+html[data-theme="dark"] .asns-page .asn-toolbar,
+html[data-theme="dark"] .asns-page .asn-stats,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card,
+html[data-theme="dark"] .asns-page .asn-table tbody tr,
+html[data-theme="dark"] .asns-page .asn-table td,
+html[data-theme="dark"] .asns-page .table-footer {
+    background-color: #111c2d !important;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .asns-page .asn-table-card {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar,
+html[data-theme="dark"] .asns-page .asn-stats,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card,
+html[data-theme="dark"] .asns-page .asn-table th,
+html[data-theme="dark"] .asns-page .asn-table td,
+html[data-theme="dark"] .asns-page .table-footer {
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .search-input,
+html[data-theme="dark"] .asns-page .asn-toolbar .filter-select {
+    background-color: #1b2b40 !important;
+    color: #e5edf7 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .search-input::placeholder {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .search-input:focus,
+html[data-theme="dark"] .asns-page .asn-toolbar .filter-select:focus {
+    border-color: #12b8b5 !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.12) !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .filter-select option {
+    background: #111c2d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-card:hover,
+html[data-theme="dark"] .asns-page .asn-table tbody tr:hover td {
+    background-color: #172438 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-label,
+html[data-theme="dark"] .asns-page .asn-table th {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-value,
+html[data-theme="dark"] .asns-page .asn-number,
+html[data-theme="dark"] .asns-page .asn-name,
+html[data-theme="dark"] .asns-page .asn-organization,
+html[data-theme="dark"] .asns-page .asn-table td {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-description,
+html[data-theme="dark"] .asns-page .table-footer,
+html[data-theme="dark"] .asns-page .empty-state {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .status-active {
+    background: rgba(20, 184, 166, 0.12) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .asns-page .status-inactive {
+    background: #1b2b40 !important;
+    border-color: #3b4d63 !important;
+    color: #b4c2d3 !important;
+}
+
+html[data-theme="dark"] .asns-page .success-message {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(52, 211, 153, 0.3) !important;
+    color: #6ee7b7 !important;
+}
+
+/* Shared Add/Edit ASN modals */
+html[data-theme="dark"] #addAsnModal,
+html[data-theme="dark"] #editAsnModal,
+html[data-theme="dark"] #viewAsnModal,
+html[data-theme="dark"] #deleteAsnModal {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] #addAsnModal .form-section,
+html[data-theme="dark"] #editAsnModal .form-section {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] #addAsnModal .form-section-title,
+html[data-theme="dark"] #editAsnModal .form-section-title,
+html[data-theme="dark"] #addAsnModal .form-group label,
+html[data-theme="dark"] #editAsnModal .form-group label,
+html[data-theme="dark"] #addAsnModal .netasset-form-modal__label,
+html[data-theme="dark"] #editAsnModal .netasset-form-modal__label {
+    color: #c4d2e3 !important;
+}
+
+html[data-theme="dark"] #addAsnModal input,
+html[data-theme="dark"] #addAsnModal select,
+html[data-theme="dark"] #addAsnModal textarea,
+html[data-theme="dark"] #editAsnModal input,
+html[data-theme="dark"] #editAsnModal select,
+html[data-theme="dark"] #editAsnModal textarea,
+html[data-theme="dark"] #addAsnModal .netasset-form-modal__input,
+html[data-theme="dark"] #addAsnModal .netasset-form-modal__select,
+html[data-theme="dark"] #addAsnModal .netasset-form-modal__textarea,
+html[data-theme="dark"] #editAsnModal .netasset-form-modal__input,
+html[data-theme="dark"] #editAsnModal .netasset-form-modal__select,
+html[data-theme="dark"] #editAsnModal .netasset-form-modal__textarea {
+    background: #1b2b40 !important;
+    color: #e5edf7 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] #addAsnModal input::placeholder,
+html[data-theme="dark"] #addAsnModal textarea::placeholder,
+html[data-theme="dark"] #editAsnModal input::placeholder,
+html[data-theme="dark"] #editAsnModal textarea::placeholder {
+    color: #8297b0 !important;
+}
+
+html[data-theme="dark"] #addAsnModal input:focus,
+html[data-theme="dark"] #addAsnModal select:focus,
+html[data-theme="dark"] #addAsnModal textarea:focus,
+html[data-theme="dark"] #editAsnModal input:focus,
+html[data-theme="dark"] #editAsnModal select:focus,
+html[data-theme="dark"] #editAsnModal textarea:focus {
+    border-color: #12b8b5 !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.12) !important;
+}
+
+html[data-theme="dark"] #addAsnModal .modal-footer,
+html[data-theme="dark"] #editAsnModal .modal-footer {
+    background: #172438 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] #addAsnModal .modal-footer .btn-secondary,
+html[data-theme="dark"] #editAsnModal .modal-footer .btn-secondary {
+    background: #1b2b40 !important;
+    color: #dbe7f5 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] #addAsnModal .modal-footer .btn-secondary:hover,
+html[data-theme="dark"] #editAsnModal .modal-footer .btn-secondary:hover {
+    background: #263a52 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .asn-modal-header,
+html[data-theme="dark"] dialog.asn-modal .modal-footer,
+html[data-theme="dark"] dialog.asn-modal .modal-body {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .modal-body .form-section {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal label,
+html[data-theme="dark"] dialog.asn-modal .form-section-title {
+    color: #c4d2e3 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal input,
+html[data-theme="dark"] dialog.asn-modal select,
+html[data-theme="dark"] dialog.asn-modal textarea {
+    background: #1b2b40 !important;
+    color: #e5edf7 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .modal-footer .btn-secondary {
+    background: #1b2b40 !important;
+    color: #dbe7f5 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .modal-footer .btn-primary {
+    background: #10b8b2 !important;
+    color: #ffffff !important;
+    border-color: #10b8b2 !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .modal-body::-webkit-scrollbar-track {
+    background: #111c2d !important;
+}
+
+html[data-theme="dark"] dialog.asn-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #405875 !important;
+}
+
+/* ============================================================
+   ASN — FINAL DARK MODE ALIGNMENT WITH INTERFACES TEMPLATE
+   Keep this block at the very end so it overrides legacy light styles.
+   ============================================================ */
+html[data-theme="dark"] .asns-page .asn-table thead,
+html[data-theme="dark"] .asns-page .asn-table thead tr,
+html[data-theme="dark"] .asns-page .asn-table thead th {
+    background: #172438 !important;
+    color: #91a4bd !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-table tbody,
+html[data-theme="dark"] .asns-page .asn-table tbody tr,
+html[data-theme="dark"] .asns-page .asn-table tbody td {
+    background: #111c2d !important;
+    color: #dbe7f5 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-table tbody tr:hover,
+html[data-theme="dark"] .asns-page .asn-table tbody tr:hover td {
+    background: #172438 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-number,
+html[data-theme="dark"] .asns-page .asn-name,
+html[data-theme="dark"] .asns-page .asn-organization {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-description {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .action-buttons .action-btn,
+html[data-theme="dark"] .asns-page .action-buttons button.action-btn {
+    min-height: 44px;
+    background: #1b2b40 !important;
+    color: #dbe7f5 !important;
+    border: 1px solid #344a64 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .asns-page .action-buttons .action-btn:hover,
+html[data-theme="dark"] .asns-page .action-buttons button.action-btn:hover {
+    background: #263a52 !important;
+    border-color: #496583 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .asns-page .action-buttons .action-btn.action-edit,
+html[data-theme="dark"] .asns-page .action-buttons button.action-edit {
+    background: rgba(18, 184, 181, 0.12) !important;
+    color: #48d8d0 !important;
+    border-color: rgba(18, 184, 181, 0.42) !important;
+}
+
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    .action-btn.action-edit:hover,
+html[data-theme="dark"] .asns-page .action-buttons button.action-edit:hover {
+    background: rgba(18, 184, 181, 0.2) !important;
+}
+
+html[data-theme="dark"] .asns-page .action-buttons .action-btn.action-delete,
+html[data-theme="dark"] .asns-page .action-buttons button.action-delete {
+    background: rgba(220, 75, 85, 0.12) !important;
+    color: #ff9a9f !important;
+    border-color: rgba(220, 75, 85, 0.4) !important;
+}
+
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    .action-btn.action-delete:hover,
+html[data-theme="dark"] .asns-page .action-buttons button.action-delete:hover {
+    background: rgba(220, 75, 85, 0.2) !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-table-card,
+html[data-theme="dark"] .asns-page .asn-toolbar,
+html[data-theme="dark"] .asns-page .asn-stats,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card,
+html[data-theme="dark"] .asns-page .table-footer {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .search-input,
+html[data-theme="dark"] .asns-page .asn-toolbar .filter-select {
+    background: #1b2b40 !important;
+    color: #e5edf7 !important;
+    border-color: #344a64 !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-toolbar .search-input::placeholder {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-label,
+html[data-theme="dark"] .asns-page .table-footer,
+html[data-theme="dark"] .asns-page #asnResultCount {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-value {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .asns-page .status-active {
+    background: rgba(18, 184, 181, 0.12) !important;
+    color: #48d8d0 !important;
+    border-color: rgba(18, 184, 181, 0.38) !important;
+}
+
+html[data-theme="dark"] .asns-page .status-inactive {
+    background: #1b2b40 !important;
+    color: #b4c4d8 !important;
+    border-color: #344a64 !important;
+}
+
+/* =========================================
+   ASNs — Disable hover effect on statistic cards
+   ========================================= */
+
+.asns-page .asns-stat-card,
+.asns-page .stat-card,
+.asns-page .statistics-card,
+.asns-page .summary-card {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: none !important;
+    cursor: default !important;
+}
+
+/* Keep the card appearance unchanged on hover */
+.asns-page .asns-stat-card:hover,
+.asns-page .stat-card:hover,
+.asns-page .statistics-card:hover,
+.asns-page .summary-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    background: inherit !important;
+    border-color: inherit !important;
+}
+
+/* =========================================
+   ASN STAT CARDS — DISABLE HOVER EFFECT
+   ========================================= */
+
+.asns-page .asn-stats .stat-card,
+.asns-page .asn-stats .stat-card:hover {
+    background: #111c2d !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    cursor: default !important;
+}
+
+/* Keep the active filter underline */
+.asns-page .asn-stats .stat-card.active-filter::after,
+.asns-page .asn-stats .stat-card.is-active::after {
+    background: #12b8b5;
+}
+
+/* Prevent hover color changes on stat text */
+.asns-page .asn-stats .stat-card:hover .stat-label,
+.asns-page .asn-stats .stat-card:hover .stat-value {
+    filter: none !important;
+}
+
+/* ============================================================
+   FINAL FIX — ASN STAT CARDS MUST NOT CHANGE ON HOVER
+   Overrides legacy light/dark hover rules above.
+   ============================================================ */
+
+.asns-page .asn-stats .stat-card,
+.asns-page .asn-stats .stat-card:hover,
+.asns-page .asn-stats .stat-card:focus,
+.asns-page .asn-stats .stat-card:focus-visible {
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+html[data-theme="dark"] .asns-page .asn-stats .stat-card,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card:hover,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card:focus,
+html[data-theme="dark"] .asns-page .asn-stats .stat-card:focus-visible {
+    background-color: #111c2d !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+/* Keep the turquoise indicator for the selected statistic. */
+.asns-page .asn-stats .stat-card.active-filter::after,
+.asns-page .asn-stats .stat-card.is-active::after {
+    background: #12b8b5 !important;
+}
+
+/* ============================================================
+   NETASSET — ASN DELETE MODAL
+   Match the Interface Delete Modal template
+   ============================================================ */
+
+dialog#deleteAsnModal.netasset-delete-modal {
+    width: min(784px, calc(100vw - 40px)) !important;
+    max-width: 784px !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid #3a506b !important;
+    border-radius: 15px !important;
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%) !important;
+}
+
+dialog#deleteAsnModal.netasset-delete-modal[open] {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal.netasset-delete-modal,
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__content {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__header,
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__footer {
+    background: #172438 !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__header {
+    padding: 24px 34px !important;
+    border-bottom: 1px solid #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__footer {
+    padding: 15px 34px !important;
+    border-top: 1px solid #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__title {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__body {
+    padding: 28px 34px !important;
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__notice {
+    background: #30232e !important;
+    border: 1px solid #704452 !important;
+    border-radius: 10px !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteAsnModal
+    .netasset-delete-modal__notice
+    strong {
+    color: #ffadad !important;
+}
+
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__content,
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__header,
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__body,
+html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__footer {
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    dialog#deleteAsnModal.netasset-delete-modal {
+        width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        dialog#deleteAsnModal
+        .netasset-delete-modal__header,
+    html[data-theme="dark"] dialog#deleteAsnModal .netasset-delete-modal__body,
+    html[data-theme="dark"]
+        dialog#deleteAsnModal
+        .netasset-delete-modal__footer {
+        padding: 20px !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — ASN MODAL FLASH FIX
+   Hide closed dialogs until they are explicitly opened.
+   ============================================================ */
+
+dialog#addAsnModal:not([open]),
+dialog#editAsnModal:not([open]),
+dialog#viewAsnModal:not([open]),
+dialog#deleteAsnModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Keep opened ASN dialogs visible */
+dialog#addAsnModal[open],
+dialog#editAsnModal[open],
+dialog#viewAsnModal[open],
+dialog#deleteAsnModal[open] {
+    visibility: visible !important;
+}
+
+/* =========================================================
+   NETASSET — ASN TABLE DENSITY FIX
+   Compact / Comfortable
+   Preserve column widths, horizontal spacing and colors.
+   ========================================================= */
+
+/* COMPACT */
+html[data-tables="compact"] .asns-page .asn-table thead tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .asns-page .asn-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .asns-page .asn-table tbody tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .asns-page .asn-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE — restore original table dimensions */
+html[data-tables="comfortable"] .asns-page .asn-table thead tr {
+    height: 52px !important;
+}
+
+html[data-tables="comfortable"] .asns-page .asn-table th {
+    height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .asns-page .asn-table tbody tr {
+    height: 84px !important;
+}
+
+html[data-tables="comfortable"] .asns-page .asn-table td {
+    height: 84px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   ASN ACTION BUTTONS — MATCH SWITCH PAGE
+========================================================= */
+
+/* =========================================================
+   ASN ACTION BUTTONS — FINAL FIX
+   Match Switch page — Dark Mode
+========================================================= */
+
+.asns-page .asn-table th:last-child,
+.asns-page .asn-table td:last-child {
+    width: 23% !important;
+    min-width: 280px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.asns-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    margin: 0 auto !important;
+}
+
+.asns-page .action-buttons form {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.asns-page .action-buttons button.action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    appearance: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+}
+
+/* VIEW */
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.view-asn-btn {
+    background: #1b2b40 !important;
+    border: 1px solid #344a64 !important;
+    color: #dbe7f5 !important;
+}
+
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.view-asn-btn:hover {
+    background: #263a52 !important;
+    border-color: #496583 !important;
+    color: #ffffff !important;
+}
+
+/* EDIT */
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.action-edit {
+    background: rgba(18, 184, 181, 0.12) !important;
+    border: 1px solid rgba(18, 184, 181, 0.42) !important;
+    color: #48d8d0 !important;
+}
+
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.action-edit:hover {
+    background: rgba(18, 184, 181, 0.2) !important;
+    border-color: #12b8b5 !important;
+}
+
+/* DELETE */
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.action-delete {
+    background: rgba(220, 75, 85, 0.12) !important;
+    border: 1px solid rgba(220, 75, 85, 0.4) !important;
+    color: #ff9a9f !important;
+}
+
+html[data-theme="dark"]
+    .asns-page
+    .action-buttons
+    button.action-btn.action-delete:hover {
+    background: rgba(220, 75, 85, 0.2) !important;
+    border-color: #dc4b55 !important;
+}
+
+/* LIGHT MODE */
+html:not([data-theme="dark"])
+    .asns-page
+    .action-buttons
+    button.action-btn.view-asn-btn {
+    background: #f6f8fb !important;
+    border: 1px solid #c7d4e2 !important;
+    color: #315a80 !important;
+}
+
+html:not([data-theme="dark"])
+    .asns-page
+    .action-buttons
+    button.action-btn.action-edit {
+    background: #e9faf8 !important;
+    border: 1px solid #8ddbd5 !important;
+    color: #087f7b !important;
+}
+
+html:not([data-theme="dark"])
+    .asns-page
+    .action-buttons
+    button.action-btn.action-delete {
+    background: #ffeaea !important;
+    border: 1px solid #e9aaaa !important;
+    color: #b33b3b !important;
+}
+
+/* ACTIVE */
+.asns-page .action-buttons button.action-btn:active {
+    transform: translateY(0) !important;
 }

@@ -193,6 +193,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    /* =========================================================
+   SET DYNAMIC STATUS COLORS
+========================================================= */
+
+    function setStatus(id, value) {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return;
+        }
+
+        const status = (value || "").trim();
+        const statusKey = status.toLowerCase().replace(/[\s_-]+/g, "");
+
+        element.textContent = status || "—";
+        element.dataset.status = statusKey || "unknown";
+    }
+
     function openViewRouter(button) {
         if (!viewRouterModal) {
             return;
@@ -230,9 +248,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText("viewRouterProvider", button.dataset.routerProvider);
 
-        setText("viewRouterStatus", button.dataset.routerStatus);
+        // LIFECYCLE STATUS
+        setStatus("viewRouterStatus", button.dataset.routerStatus);
 
-        setText(
+        // OPERATIONAL STATUS
+        setStatus(
             "viewRouterOperationalStatus",
             button.dataset.routerOperationalStatus,
         );

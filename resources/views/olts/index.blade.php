@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
+
+
 @section('title', 'OLTs')
 
 @section('breadcrumb')
-    <span>Network Assets</span>
-    /
+    <span>Physical Assets</span>
+    <span class="breadcrumb-separator">/</span>
     <span>OLTs</span>
 @endsection
 
@@ -12,1609 +14,2824 @@
     OLTs
 @endsection
 
-@section('topbar_actions')
-    <button
-        type="button"
-        class="topbar-action-primary"
-        id="openAddOltModal"
-    >
-        + Add OLT
-    </button>
+@section('topbar_subtitle')
+    Manage Optical Line Terminals, PON interfaces, and fiber access infrastructure across NETASSET.
 @endsection
+
+
+@section('topbar_actions')
+
+    <button
+
+        type="button"
+
+        class="topbar-action-primary"
+
+        id="openAddOltModal"
+
+    >
+
+        + Add OLT
+
+    </button>
+
+@endsection
+
+
 
 @push('styles')
     @vite(['resources/css/olts.css'])
 @endpush
 
+
+
 @section('content')
+
+
 
 <div class="olts-page">
 
+
+
 <div class="table-toolbar">
+
+
 
         <div class="search-box">
 
+
+
             <input
+
                 type="search"
+
                 id="oltSearch"
+
                 placeholder="Search hostname, asset code, IP, vendor..."
+
                 autocomplete="off"
+
             >
 
+
+
         </div>
+
+
+
 
 
         <div class="filter-group">
 
+
+
             <select id="oltStatusFilter">
 
+
+
                 <option value="all">
+
                     All Lifecycle
+
                 </option>
+
+
 
                 <option value="active">
+
                     Active
+
                 </option>
+
+
 
                 <option value="maintenance">
+
                     Maintenance
+
                 </option>
 
+
+
                 <option value="retired">
+
                     Retired
+
                 </option>
+
+
 
             </select>
 
+
+
         </div>
+
+
 
     </div>
 
+
+
     {{-- =========================================================
+
          SUMMARY CARDS
+
     ========================================================== --}}
+
+
 
     <div class="olts-summary">
 
+
+
         <button
+
             type="button"
+
             class="olts-stat active"
+
             data-filter-type="all"
+
         >
+
             <span class="stat-label">
+
                 Total OLTs
+
             </span>
 
+
+
             <strong class="stat-value">
+
                 {{ $totalOlts }}
+
             </strong>
+
         </button>
 
 
+
+
+
         <button
+
             type="button"
+
             class="olts-stat"
+
             data-filter-type="active"
+
         >
+
             <span class="stat-label">
+
                 Active
+
             </span>
 
+
+
             <strong class="stat-value">
+
                 {{ $activeOlts }}
+
             </strong>
+
         </button>
 
 
+
+
+
         <button
+
             type="button"
+
             class="olts-stat"
+
             data-filter-type="maintenance"
+
         >
+
             <span class="stat-label">
+
                 Maintenance
+
             </span>
 
+
+
             <strong class="stat-value">
+
                 {{ $maintenanceOlts }}
+
             </strong>
+
         </button>
+
+
+
 
 
         <button
+
             type="button"
+
             class="olts-stat"
+
             data-filter-type="retired"
+
         >
+
             <span class="stat-label">
+
                 Retired
+
             </span>
 
+
+
             <strong class="stat-value">
+
                 {{ $retiredOlts }}
+
             </strong>
+
         </button>
+
+
 
     </div>
 
 
+
+
+
     {{-- =========================================================
+
          SEARCH & FILTER
+
     ========================================================== --}}
 
-   
+
+
+
+
+
+
 
 
     {{-- =========================================================
+
          TABLE
+
     ========================================================== --}}
+
+
 
     <div class="table-card">
 
+
+
         <div class="table-wrapper">
+
+
 
             <table>
 
+
+
                 <thead>
+
+
 
                     <tr>
 
+
+
                         <th>Asset</th>
+
+
 
                         <th>Hostname</th>
 
+
+
                         <th>Vendor / Model</th>
+
+
 
                         <th>Management IP</th>
 
+
+
                         <th>Location</th>
+
+
 
                         <th>OLT Type</th>
 
+
+
                         <th>PON</th>
+
+
 
                         <th>Lifecycle</th>
 
+
+
                         <th>Operational</th>
+
+
 
                         <th>Actions</th>
 
+
+
                     </tr>
+
+
 
                 </thead>
 
 
+
+
+
                 <tbody id="oltTableBody">
+
+
 
                     @forelse ($olts as $olt)
 
+
+
                         @php
+
                             $asset = $olt->asset;
+
                         @endphp
 
+
+
                         <tr
+
                             class="olt-row"
+
+
 
                             data-olt-id="{{ $olt->id }}"
 
+
+
                             data-search="{{ strtolower(
+
                                 ($asset->asset_code ?? '') . ' ' .
+
                                 ($asset->name ?? '') . ' ' .
+
                                 ($olt->hostname ?? '') . ' ' .
+
                                 ($olt->vendor ?? '') . ' ' .
+
                                 ($olt->model ?? '') . ' ' .
+
                                 ($olt->management_ip ?? '')
+
                             ) }}"
 
+
+
                             data-status="{{ strtolower(
+
                                 $asset->status ?? ''
+
                             ) }}"
+
                         >
+
+
 
                             {{-- Asset --}}
 
+
+
                             <td>
+
+
 
                                 <div class="asset-cell">
 
+
+
                                     <strong>
+
                                         {{ $asset->asset_code ?? '-' }}
+
                                     </strong>
 
+
+
                                     <span>
+
                                         {{ $asset->name ?? '-' }}
+
                                     </span>
+
+
 
                                 </div>
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Hostname --}}
 
+
+
                             <td>
 
+
+
                                 <span class="mono">
+
                                     {{ $olt->hostname ?? '-' }}
+
                                 </span>
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Vendor / Model --}}
 
+
+
                             <td>
+
+
 
                                 <div class="asset-cell">
 
+
+
                                     <strong>
+
                                         {{ $olt->vendor ?? '-' }}
+
                                     </strong>
 
+
+
                                     <span>
+
                                         {{ $olt->model ?? '-' }}
+
                                     </span>
+
+
 
                                 </div>
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Management IP --}}
 
+
+
                             <td>
 
+
+
                                 <span class="mono">
+
                                     {{ $olt->management_ip ?? '-' }}
+
                                 </span>
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Location --}}
 
+
+
                             <td>
+
+
 
                                 {{ $asset?->location?->name ?? '-' }}
 
+
+
                             </td>
+
+
+
 
 
                             {{-- OLT Type --}}
 
+
+
                             <td>
+
+
 
                                 {{ $olt->olt_type ?? '-' }}
 
+
+
                             </td>
+
+
+
 
 
                             {{-- PON --}}
 
+
+
                             <td>
 
+
+
                                 @if ($olt->pon_port_count)
+
                                     {{ $olt->pon_type ?? '-' }}
+
                                     ·
+
                                     {{ $olt->pon_port_count }} ports
+
                                 @else
+
                                     -
+
                                 @endif
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Lifecycle --}}
 
+
+
                             <td>
 
+
+
                                 @php
+
                                     $status = $asset->status ?? '';
+
                                 @endphp
 
+
+
                                 <span
+
                                     class="status-badge status-{{ $status }}"
+
                                 >
+
                                     {{ ucfirst($status ?: '-') }}
+
                                 </span>
 
+
+
                             </td>
+
+
+
 
 
                             {{-- Operational --}}
 
+
+
                             <td>
 
+
+
                                 @php
-                                    $operationalStatus =
-                                        $olt->operational_status ?? '';
+                                    $operationalStatus = strtolower(trim((string) ($olt->operational_status ?? '')));
+                                    $allowedOperationalStatuses = ['up', 'down', 'maintenance'];
+
+                                    if (!in_array($operationalStatus, $allowedOperationalStatuses, true)) {
+                                        $operationalStatus = 'unknown';
+                                    }
+
+                                    $operationalStatusLabel = $operationalStatus === 'unknown'
+                                        ? 'Unknown'
+                                        : ucfirst($operationalStatus);
                                 @endphp
 
-                                <span
-                                    class="status-badge operational-{{ $operationalStatus }}"
+                                <div
+                                    class="operational-indicator operational-indicator--{{ $operationalStatus }}"
+                                    role="status"
+                                    aria-label="Operational status: {{ $operationalStatusLabel }}"
                                 >
-                                    {{ ucfirst($operationalStatus ?: '-') }}
-                                </span>
+                                    <span class="operational-indicator__dot" aria-hidden="true"></span>
+                                    <span class="operational-indicator__label">{{ $operationalStatusLabel }}</span>
+                                </div>
+
+
 
                             </td>
+
+
+
 
 
                             {{-- Actions --}}
 
+
+
                             <td>
+
+
 
                                 <div class="action-buttons">
 
+
+
                                     <button
+
                                         type="button"
+
                                         class="olt-action"
+
                                         data-action="view"
+
                                         data-olt-id="{{ $olt->id }}"
+
                                         title="View"
+
                                     >
+
                                         View
+
                                     </button>
+
+
+
 
 
                                     <button
+
                                         type="button"
+
                                         class="olt-action"
+
                                         data-action="edit"
+
                                         data-olt-id="{{ $olt->id }}"
+
                                         title="Edit"
+
                                     >
+
                                         Edit
+
                                     </button>
+
+
 
 <button
+
     type="button"
-    class="olt-action danger"
+
+   class="olt-action olt-action--delete"
+
     data-action="delete"
+
     data-olt-id="{{ $olt->id }}"
+
     data-asset-code="{{ $asset->asset_code ?? 'OLT' }}"
+
     data-delete-url="{{ route('olts.destroy', $olt) }}"
+
     title="Delete"
+
 >
+
     Delete
+
 </button>
+
+
 
                                 </div>
 
+
+
                             </td>
 
+
+
                         </tr>
+
+
 
                     @empty
 
+
+
                         <tr class="empty-row">
+
+
 
                             <td colspan="10">
 
+
+
                                 <div class="empty-state">
 
+
+
                                     <strong>
+
                                         No OLTs found
+
                                     </strong>
 
+
+
                                     <span>
+
                                         Add your first OLT to get started.
+
                                     </span>
+
+
 
                                 </div>
 
+
+
                             </td>
+
+
 
                         </tr>
 
+
+
                     @endforelse
+
+
 
                 </tbody>
 
+
+
             </table>
 
+
+
         </div>
+
+
+
 
 
         {{-- Result count --}}
 
+
+
         <div class="table-footer">
 
+
+
             <span id="oltResultCount">
+
                 Showing {{ $olts->count() }} OLT(s)
+
             </span>
+
+
 
         </div>
 
+
+
     </div>
 
+
+
 </div>
+
+
+
 
 
 {{-- =========================================================
      ADD OLT MODAL
 ========================================================== --}}
 
-<dialog
+<x-modals.form
     id="addOltModal"
-    class="asset-modal"
+    eyebrow="PHYSICAL ASSET"
+    title="Add OLT"
+    description="Create a new optical line terminal asset."
+    formId="oltForm"
+    submitText="Create OLT"
 >
-
-    <div class="modal-header">
-
-        <div>
-
-            <h2>
-                Add OLT
-            </h2>
-
-            <p>
-                Create a new optical line terminal asset.
-            </p>
-
-        </div>
-
-        <button
-            type="button"
-            class="modal-close"
-            id="closeAddOltModal"
-        >
-            ×
-        </button>
-
-    </div>
+    @csrf
+    <input type="hidden" name="_method" id="oltFormMethod" value="POST">
 
 
-    <form
-        action="{{ route('olts.store') }}"
-        method="POST"
-        id="oltForm"
-    >
 
-        @csrf
 
 
         {{-- =====================================================
+
              CORE ASSET
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 Core Asset
+
             </div>
+
+
+
 
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="asset_code">
+
                         Asset Code
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="asset_code"
+
                         name="asset_code"
+
                         required
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="asset_name">
+
                         Asset Name
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="asset_name"
+
                         name="asset_name"
+
                         required
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="serial_number">
+
                         Serial Number
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="serial_number"
+
                         name="serial_number"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="status">
+
                         Lifecycle Status
+
                     </label>
 
+
+
                     <select
+
                         id="status"
+
                         name="status"
+
                         required
+
                     >
 
+
+
                         <option value="active">
+
                             Active
+
                         </option>
+
+
 
                         <option value="maintenance">
+
                             Maintenance
+
                         </option>
 
+
+
                         <option value="retired">
+
                             Retired
+
                         </option>
+
+
 
                     </select>
 
+
+
                 </div>
+
+
+
 
 
                 <div class="form-field">
 
+
+
                     <label for="location_id">
+
                         Location
+
                     </label>
 
+
+
                     <select
+
                         id="location_id"
+
                         name="location_id"
+
                     >
 
+
+
                         <option value="">
+
                             Select Location
+
                         </option>
+
+
 
                         @foreach ($locations as $location)
 
+
+
                             <option value="{{ $location->id }}">
+
                                 {{ $location->name }}
+
                             </option>
+
+
 
                         @endforeach
 
+
+
                     </select>
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="provider_id">
+
                         Provider
+
                     </label>
 
+
+
                     <select
+
                         id="provider_id"
+
                         name="provider_id"
+
                     >
 
+
+
                         <option value="">
+
                             Select Provider
+
                         </option>
+
+
 
                         @foreach ($providers as $provider)
 
+
+
                             <option value="{{ $provider->id }}">
+
                                 {{ $provider->name }}
+
                             </option>
+
+
 
                         @endforeach
 
+
+
                     </select>
+
+
 
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              OLT INFORMATION
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 OLT Information
+
             </div>
+
+
+
 
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="hostname">
+
                         Hostname
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="hostname"
+
                         name="hostname"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="vendor">
+
                         Vendor
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="vendor"
+
                         name="vendor"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="model">
+
                         Model
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="model"
+
                         name="model"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="part_number">
+
                         Part Number
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="part_number"
+
                         name="part_number"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="management_ip">
+
                         Management IP
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="management_ip"
+
                         name="management_ip"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="mac_address">
+
                         MAC Address
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="mac_address"
+
                         name="mac_address"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="olt_type">
+
                         OLT Type
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="olt_type"
+
                         name="olt_type"
+
                         placeholder="GPON / EPON / XGS-PON"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="pon_type">
+
                         PON Type
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="pon_type"
+
                         name="pon_type"
+
                         placeholder="GPON / XGS-PON"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="pon_port_count">
+
                         PON Port Count
+
                     </label>
 
+
+
                     <input
+
                         type="number"
+
                         id="pon_port_count"
+
                         name="pon_port_count"
+
                         min="1"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="uplink_port_count">
+
                         Uplink Port Count
+
                     </label>
 
+
+
                     <input
+
                         type="number"
+
                         id="uplink_port_count"
+
                         name="uplink_port_count"
+
                         min="1"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="software_version">
+
                         Software Version
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="software_version"
+
                         name="software_version"
+
                     >
 
+
+
                 </div>
+
+
+
 
 
                 <div class="form-field">
 
+
+
                     <label for="firmware_version">
+
                         Firmware Version
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="firmware_version"
+
                         name="firmware_version"
+
                     >
+
+
 
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              PHYSICAL LOCATION
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 Physical Location
+
             </div>
+
+
+
 
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="rack">
+
                         Rack
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="rack"
+
                         name="rack"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="rack_u">
+
                         Rack U
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="rack_u"
+
                         name="rack_u"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="operational_status">
+
                         Operational Status
+
                     </label>
 
+
+
                     <select
+
                         id="operational_status"
+
                         name="operational_status"
+
                     >
 
+
+
                         <option value="">
+
                             Select Status
+
                         </option>
+
+
 
                         <option value="up">
+
                             Up
+
                         </option>
+
+
 
                         <option value="down">
+
                             Down
+
                         </option>
 
+
+
                         <option value="maintenance">
+
                             Maintenance
+
                         </option>
+
+
 
                     </select>
 
+
+
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              NOTES
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 Notes
+
             </div>
+
+
+
 
 
             <div class="form-field">
 
+
+
                 <label for="notes">
+
                     Notes
+
                 </label>
 
+
+
                 <textarea
+
                     id="notes"
+
                     name="notes"
+
                     rows="4"
+
                 ></textarea>
+
+
 
             </div>
 
+
+
         </div>
+
+
+
 
 
         {{-- =====================================================
+
              FORM ACTIONS
+
         ====================================================== --}}
+
+
 
         <div class="modal-actions">
 
-            <button
-                type="button"
-                class="secondary-btn"
-                id="cancelAddOlt"
-            >
-                Cancel
-            </button>
+
 
             <button
-                type="submit"
-                class="primary-btn"
+
+                type="button"
+
+                class="secondary-btn"
+
+                id="cancelAddOlt"
+
             >
-                Create OLT
+
+                Cancel
+
             </button>
+
+
+
+            <button
+
+                type="submit"
+
+                class="primary-btn"
+
+            >
+
+                Create OLT
+
+            </button>
+
+
 
         </div>
+</x-modals.form>
 
-    </form>
-
-</dialog>
 {{-- =========================================================
      VIEW OLT MODAL
 ========================================================== --}}
 
-<dialog
+<x-modals.view
     id="viewOltModal"
-    class="asset-modal"
+    eyebrow="PHYSICAL ASSET"
+    title="OLT Details"
+    description="View optical line terminal asset information."
 >
-
-    <div class="modal-header">
-
-        <div>
-            <h2>OLT Details</h2>
-
-            <p>
-                View optical line terminal asset information.
-            </p>
-        </div>
-
-        <button
-            type="button"
-            class="modal-close"
-            id="closeViewOltModal"
-        >
-            ×
-        </button>
-
+    <div class="view-loading">
+        Loading OLT information...
     </div>
-
-
-    <div id="viewOltContent">
-
-        {{-- Content populated by JavaScript --}}
-
-        <div class="view-loading">
-            Loading OLT information...
-        </div>
-
-    </div>
-
-
-    <div class="modal-actions">
-
-        <button
-            type="button"
-            class="secondary-btn"
-            id="cancelViewOlt"
-        >
-            Close
-        </button>
-
-    </div>
-
-</dialog>
+</x-modals.view>
 
 {{-- =========================================================
      EDIT OLT MODAL
 ========================================================== --}}
 
-<dialog
+<x-modals.form
     id="editOltModal"
-    class="asset-modal"
+    eyebrow="PHYSICAL ASSET"
+    title="Edit OLT"
+    description="Update optical line terminal asset information."
+    formId="editOltForm"
+    submitText="Save Changes"
 >
-
-    <div class="modal-header">
-
-        <div>
-            <h2>Edit OLT</h2>
-
-            <p>
-                Update optical line terminal asset information.
-            </p>
-        </div>
-
-        <button
-            type="button"
-            class="modal-close"
-            id="closeEditOltModal"
-        >
-            ×
-        </button>
-
-    </div>
+    @csrf
 
 
-    <form
-        id="editOltForm"
-        method="POST"
-    >
 
-        @csrf
+        <input type="hidden" name="_method" id="editOltFormMethod" value="PUT">
 
-        @method('PUT')
+
+
 
 
         {{-- =====================================================
+
              CORE ASSET
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 Core Asset
+
             </div>
+
+
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_asset_code">
+
                         Asset Code
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_asset_code"
+
                         name="asset_code"
+
                         required
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_asset_name">
+
                         Asset Name
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_asset_name"
+
                         name="asset_name"
+
                         required
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_serial_number">
+
                         Serial Number
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_serial_number"
+
                         name="serial_number"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="edit_status">
+
                         Lifecycle Status
+
                     </label>
 
+
+
                     <select
+
                         id="edit_status"
+
                         name="status"
+
                         required
+
                     >
 
+
+
                         <option value="active">
+
                             Active
+
                         </option>
+
+
 
                         <option value="maintenance">
+
                             Maintenance
+
                         </option>
 
+
+
                         <option value="retired">
+
                             Retired
+
                         </option>
+
+
 
                     </select>
 
+
+
                 </div>
+
+
+
 
 
                 <div class="form-field">
 
+
+
                     <label for="edit_location_id">
+
                         Location
+
                     </label>
 
+
+
                     <select
+
                         id="edit_location_id"
+
                         name="location_id"
+
                     >
 
+
+
                         <option value="">
+
                             Select Location
+
                         </option>
+
+
 
                         @foreach ($locations as $location)
 
+
+
                             <option value="{{ $location->id }}">
+
                                 {{ $location->name }}
+
                             </option>
+
+
 
                         @endforeach
 
+
+
                     </select>
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="edit_provider_id">
+
                         Provider
+
                     </label>
 
+
+
                     <select
+
                         id="edit_provider_id"
+
                         name="provider_id"
+
                     >
 
+
+
                         <option value="">
+
                             Select Provider
+
                         </option>
+
+
 
                         @foreach ($providers as $provider)
 
+
+
                             <option value="{{ $provider->id }}">
+
                                 {{ $provider->name }}
+
                             </option>
+
+
 
                         @endforeach
 
+
+
                     </select>
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field full-width">
+
+
 
                     <label for="edit_description">
+
                         Description
+
                     </label>
+
+
 
                     <textarea
+
                         id="edit_description"
+
                         name="description"
+
                     ></textarea>
 
+
+
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              OLT INFORMATION
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 OLT Information
+
             </div>
+
+
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_hostname">
+
                         Hostname
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_hostname"
+
                         name="hostname"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_vendor">
+
                         Vendor
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_vendor"
+
                         name="vendor"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_model">
+
                         Model
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_model"
+
                         name="model"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_part_number">
+
                         Part Number
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_part_number"
+
                         name="part_number"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_management_ip">
+
                         Management IP
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_management_ip"
+
                         name="management_ip"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_mac_address">
+
                         MAC Address
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_mac_address"
+
                         name="mac_address"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_olt_type">
+
                         OLT Type
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_olt_type"
+
                         name="olt_type"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_pon_type">
+
                         PON Type
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_pon_type"
+
                         name="pon_type"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_pon_port_count">
+
                         PON Port Count
+
                     </label>
 
+
+
                     <input
+
                         type="number"
+
                         id="edit_pon_port_count"
+
                         name="pon_port_count"
+
                         min="1"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_uplink_port_count">
+
                         Uplink Port Count
+
                     </label>
 
+
+
                     <input
+
                         type="number"
+
                         id="edit_uplink_port_count"
+
                         name="uplink_port_count"
+
                         min="1"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_software_version">
+
                         Software Version
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_software_version"
+
                         name="software_version"
+
                     >
 
+
+
                 </div>
+
+
+
 
 
                 <div class="form-field">
 
+
+
                     <label for="edit_firmware_version">
+
                         Firmware Version
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_firmware_version"
+
                         name="firmware_version"
+
                     >
+
+
 
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              PHYSICAL LOCATION
+
         ====================================================== --}}
+
+
 
         <div class="form-section">
 
+
+
             <div class="form-section-title">
+
                 Physical Location
+
             </div>
+
+
 
             <div class="form-grid">
 
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_rack">
+
                         Rack
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_rack"
+
                         name="rack"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
+
+
 
                     <label for="edit_rack_u">
+
                         Rack U
+
                     </label>
 
+
+
                     <input
+
                         type="text"
+
                         id="edit_rack_u"
+
                         name="rack_u"
+
                     >
+
+
 
                 </div>
 
 
+
+
+
                 <div class="form-field">
 
+
+
                     <label for="edit_operational_status">
+
                         Operational Status
+
                     </label>
 
+
+
                     <select
+
                         id="edit_operational_status"
+
                         name="operational_status"
+
                     >
 
+
+
                         <option value="">
+
                             Select Status
+
                         </option>
+
+
 
                         <option value="up">
+
                             Up
+
                         </option>
+
+
 
                         <option value="down">
+
                             Down
-                        </option>
+
+                        </option>     
+
+
 
                         <option value="maintenance">
+
                             Maintenance
+
                         </option>
+
+
 
                     </select>
 
+
+
                 </div>
+
+
+
 
 
                 <div class="form-field full-width">
 
+
+
                     <label for="edit_notes">
+
                         Notes
+
                     </label>
 
+
+
                     <textarea
+
                         id="edit_notes"
+
                         name="notes"
+
                     ></textarea>
+
+
 
                 </div>
 
+
+
             </div>
+
+
 
         </div>
 
 
+
+
+
         {{-- =====================================================
+
              ACTIONS
+
         ====================================================== --}}
+
+
 
         <div class="modal-actions">
 
-            <button
-                type="button"
-                class="secondary-btn"
-                id="cancelEditOlt"
-            >
-                Cancel
-            </button>
+
 
             <button
-                type="submit"
-                class="primary-btn"
+
+                type="button"
+
+                class="secondary-btn"
+
+                id="cancelEditOlt"
+
             >
-                Update OLT
+
+                Cancel
+
             </button>
+
+
+
+            <button
+
+                type="submit"
+
+                class="primary-btn"
+
+            >
+
+                Update OLT
+
+            </button>
+
+
 
         </div>
-
-    </form>
-
-</dialog>
+</x-modals.form>
 
 {{-- =========================================================
      DELETE OLT MODAL
 ========================================================== --}}
 
-<dialog
+<x-modals.delete
     id="deleteOltModal"
-    class="delete-modal"
->
-
-    <div class="delete-modal-header">
-
-        <div>
-
-            <span class="delete-modal-eyebrow">
-                OLT MANAGEMENT
-            </span>
-
-            <h2>
-                Delete OLT
-            </h2>
-
-            <p>
-                This action cannot be undone.
-            </p>
-
-        </div>
-
-
-        <button
-            type="button"
-            class="delete-modal-close"
-            id="closeDeleteOltModal"
-            aria-label="Close"
-        >
-            ×
-        </button>
-
-    </div>
-
-
-    <div class="delete-modal-body">
-
-        <div class="delete-warning-icon">
-            !
-        </div>
-
-
-        <div class="delete-modal-message">
-
-            <h3 id="deleteOltTitle">
-                Delete OLT?
-            </h3>
-
-            <p>
-                Are you sure you want to delete this OLT?
-                The OLT record will be permanently removed.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="delete-modal-actions">
-
-        <button
-            type="button"
-            class="delete-cancel-btn"
-            id="cancelDeleteOlt"
-        >
-            Cancel
-        </button>
-
-
-        <button
-            type="button"
-            class="delete-confirm-btn"
-            id="confirmDeleteOlt"
-        >
-            Delete OLT
-        </button>
-
-    </div>
-
-</dialog>
-
+    title="Delete OLT"
+    description="This action cannot be undone."
+    target="OLT"
+    targetLabel="OLT"
+    confirmText="Delete OLT"
+    formId="deleteOltForm"
+    formMethod="DELETE"
+/>
 
 @endsection

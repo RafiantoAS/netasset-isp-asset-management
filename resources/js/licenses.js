@@ -25,9 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const addButton = document.getElementById("openAddLicenseModal");
     const editForm = document.getElementById("editLicenseForm");
 
-    const deleteLicenseName = document.getElementById("deleteLicenseName");
-
-    const deleteLicenseCode = document.getElementById("deleteLicenseCode");
+    const deleteLicenseTarget = deleteLicenseModal?.querySelector(
+        "[data-delete-target]",
+    );
 
     const deleteLicenseConfirmForm = document.getElementById(
         "deleteLicenseConfirmForm",
@@ -599,68 +599,41 @@ document.addEventListener("DOMContentLoaded", () => {
 ===================================================== */
 
     document.addEventListener("submit", (event) => {
-        const form = event.target.closest(".delete-license-form");
+        const form = event.target;
 
-        if (!form) {
+        if (!(form instanceof HTMLFormElement)) {
             return;
         }
 
-        /*
-    |--------------------------------------------------------------------------
-    | STOP ORIGINAL DELETE
-    |--------------------------------------------------------------------------
-    */
+        if (!form.matches(".delete-license-form")) {
+            return;
+        }
 
+        // Jangan hapus langsung dari tabel.
         event.preventDefault();
 
-        /*
-    |--------------------------------------------------------------------------
-    | DELETE BUTTON
-    |--------------------------------------------------------------------------
-    */
+        // Ambil tombol Delete yang ditekan.
+        const deleteButton =
+            event.submitter || form.querySelector(".action-delete");
 
-        const deleteButton = form.querySelector(".action-delete");
+        const licenseCode = deleteButton?.dataset.licenseCode || "";
+        const licenseName = deleteButton?.dataset.name || "";
 
-        /*
-    |--------------------------------------------------------------------------
-    | GET LICENSE DATA
-    |--------------------------------------------------------------------------
-    */
+        // Tampilkan kode dan nama lisensi di modal bersama.
+        if (deleteLicenseTarget) {
+            const targetText = [licenseCode, licenseName]
+                .filter((value) => value.trim() !== "")
+                .join(" — ");
 
-        const licenseCode = deleteButton?.dataset.licenseCode || "-";
-
-        const licenseName = deleteButton?.dataset.name || "this license";
-
-        /*
-    |--------------------------------------------------------------------------
-    | DISPLAY LICENSE
-    |--------------------------------------------------------------------------
-    */
-
-        if (deleteLicenseCode) {
-            deleteLicenseCode.textContent = licenseCode;
+            deleteLicenseTarget.textContent = targetText || "Selected license";
         }
 
-        if (deleteLicenseName) {
-            deleteLicenseName.textContent = licenseName;
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | SET REAL DELETE URL
-    |--------------------------------------------------------------------------
-    */
-
+        // Teruskan URL penghapusan ke form konfirmasi.
         if (deleteLicenseConfirmForm) {
             deleteLicenseConfirmForm.action = form.action;
         }
 
-        /*
-    |--------------------------------------------------------------------------
-    | OPEN MODAL
-    |--------------------------------------------------------------------------
-    */
-
+        // Buka modal konfirmasi.
         openModal(deleteLicenseModal);
     });
 

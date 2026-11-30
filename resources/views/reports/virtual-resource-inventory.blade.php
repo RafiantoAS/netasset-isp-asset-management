@@ -1,55 +1,48 @@
+
 @extends('layouts.app')
+
+@section('title', 'Virtual Resource Inventory | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Virtual Resource Inventory</span>
+@endsection
+
+@section('topbar_title')
+    Virtual Resource Inventory
+@endsection
+
+@section('topbar_subtitle')
+    Review VM, VPN, certificate, license and storage resources.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'virtual-resource-inventory']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'virtual-resource-inventory']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
 
 @section('content')
 
 <div class="report-page">
-
-    {{-- =========================
-         REPORT HEADER
-    ========================== --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                VIRTUAL
-            </div>
-
-            <h1 class="report-title">
-                Virtual Resource Inventory
-            </h1>
-
-            <p class="report-description">
-                Review VM, VPN, certificate, license and storage resources.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a
-                href="{{ route('reports.index') }}"
-                class="report-btn report-btn-secondary"
-            >
-                ← Back to Reports
-            </a>
-
-           <a 
-    href="{{ route('reports.export.excel', ['report' => 'virtual-resource-inventory']) }}" 
-    class="report-btn report-btn-primary" 
-> 
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'virtual-resource-inventory']) }}" 
-    class="topbar-action-pdf" 
-> 
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
 
     {{-- =========================
          REPORT META

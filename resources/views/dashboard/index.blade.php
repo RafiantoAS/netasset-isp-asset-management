@@ -16,7 +16,7 @@
 @endsection
 
 @section('topbar_subtitle')
-    ISP Infrastructure Dashboard
+    {{ $systemDescription ?? 'ISP Asset Management System' }}
 @endsection
 
 
@@ -28,6 +28,15 @@
 
     <div class="dashboard-topbar-date">
 
+        <div class="dashboard-topbar-date-content">
+
+            <span>
+                Environment:
+                {{ ucfirst($environment ?? 'development') }}
+            </span>
+
+        </div>
+
         <div class="dashboard-topbar-date-icon">
             ◷
         </div>
@@ -35,11 +44,11 @@
         <div class="dashboard-topbar-date-content">
 
             <strong>
-                {{ now()->format('l, d M Y') }}
+                {{ $dashboardDate ?? now()->format('l, d M Y') }}
             </strong>
 
             <span>
-                Last updated: {{ now()->format('H:i') }}
+                Last updated: {{ $dashboardTime ?? now()->format('H:i') }}
             </span>
 
         </div>

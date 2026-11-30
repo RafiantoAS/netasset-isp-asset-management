@@ -1,9 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
+    /*
+    |--------------------------------------------------------------------------
+    | PAGE
+    |--------------------------------------------------------------------------
+    */
+
     const page = document.querySelector(".asns-page");
 
     if (!page) {
         return;
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | TABLE / SEARCH / FILTER
+    |--------------------------------------------------------------------------
+    */
 
     const searchInput = document.getElementById("asnSearch");
     const statusFilter = document.getElementById("asnStatusFilter");
@@ -12,24 +24,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const statCards = document.querySelectorAll(".asn-stats .stat-card");
 
+    /*
+    |--------------------------------------------------------------------------
+    | MODALS
+    |--------------------------------------------------------------------------
+    */
+
     const addModal = document.getElementById("addAsnModal");
     const viewModal = document.getElementById("viewAsnModal");
     const editModal = document.getElementById("editAsnModal");
+    const deleteModal = document.getElementById("deleteAsnModal");
+
+    /*
+    |--------------------------------------------------------------------------
+    | BUTTONS
+    |--------------------------------------------------------------------------
+    */
 
     const addButton = document.getElementById("openAddAsnModal");
-
-    const editForm = document.getElementById("editAsnForm");
     const viewEditButton = document.getElementById("viewAsnEditBtn");
+
+    /*
+    |--------------------------------------------------------------------------
+    | FORMS
+    |--------------------------------------------------------------------------
+    */
+
+    const addForm = addModal?.querySelector("form");
+    const editForm = document.getElementById("editAsnForm");
+    const deleteForm = document.getElementById("deleteAsnForm");
+
+    /*
+    |--------------------------------------------------------------------------
+    | DELETE RESOURCE NAME
+    |--------------------------------------------------------------------------
+    */
+
+    const deleteResourceName = document.getElementById("deleteAsnResourceName");
+
+    /*
+    |--------------------------------------------------------------------------
+    | SUCCESS MESSAGE
+    |--------------------------------------------------------------------------
+    */
 
     const successMessage = document.querySelector(".success-message");
 
+    /*
+    |--------------------------------------------------------------------------
+    | SELECTED ASN
+    |--------------------------------------------------------------------------
+    */
+
+    let selectedAsnButton = null;
+
+    /*
+    |--------------------------------------------------------------------------
+    | BASIC CHECK
+    |--------------------------------------------------------------------------
+    */
+
     if (!tableBody) {
+        console.warn("ASN table body tidak ditemukan.");
         return;
     }
 
-    /* =========================================================
-       SUCCESS MESSAGE
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | SUCCESS MESSAGE
+    |--------------------------------------------------------------------------
+    */
 
     if (successMessage) {
         setTimeout(() => {
@@ -37,156 +101,473 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 4000);
     }
 
-    /* =========================================================
-       MODAL HELPERS
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | MODAL HELPERS
+    |--------------------------------------------------------------------------
+    */
 
-    function closeModal(modal) {
-        if (modal?.open) {
-            modal.close();
+    function openDialog(dialog) {
+        if (!dialog) {
+            return;
+        }
+
+        try {
+            if (typeof dialog.showModal === "function") {
+                if (!dialog.open) {
+                    dialog.showModal();
+                }
+            } else {
+                dialog.setAttribute("open", "");
+            }
+        } catch (error) {
+            console.error("Gagal membuka ASN modal:", error);
+
+            dialog.setAttribute("open", "");
+        }
+    }
+
+    function closeDialog(dialog) {
+        if (!dialog) {
+            return;
+        }
+
+        try {
+            if (typeof dialog.close === "function" && dialog.open) {
+                dialog.close();
+            } else {
+                dialog.removeAttribute("open");
+            }
+        } catch (error) {
+            console.error("Gagal menutup ASN modal:", error);
+
+            dialog.removeAttribute("open");
         }
     }
 
     function closeAllModals() {
-        closeModal(addModal);
-        closeModal(viewModal);
-        closeModal(editModal);
+        closeDialog(addModal);
+        closeDialog(viewModal);
+        closeDialog(editModal);
+        closeDialog(deleteModal);
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | MASTER CLOSE BUTTONS
+    |--------------------------------------------------------------------------
+    */
 
     document.querySelectorAll("[data-close-modal]").forEach((button) => {
         button.addEventListener("click", () => {
             const modalId = button.dataset.closeModal;
 
+            if (!modalId) {
+                return;
+            }
+
             const modal = document.getElementById(modalId);
 
-            closeModal(modal);
+            closeDialog(modal);
         });
     });
 
-    [addModal, viewModal, editModal].forEach((modal) => {
+    /*
+    |--------------------------------------------------------------------------
+    | CLOSE MODAL WHEN CLICKING OUTSIDE
+    |--------------------------------------------------------------------------
+    */
+
+    [addModal, viewModal, editModal, deleteModal].forEach((modal) => {
         modal?.addEventListener("click", (event) => {
             if (event.target === modal) {
-                closeModal(modal);
+                closeDialog(modal);
             }
         });
     });
 
-    /* =========================================================
-       ADD ASN
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | ADD ASN
+    |--------------------------------------------------------------------------
+    */
 
-    addButton?.addEventListener("click", () => {
-        closeAllModals();
-
-        addModal?.showModal();
-    });
-
-    /* =========================================================
-       VIEW ASN
-    ========================================================= */
-
-    let selectedAsnData = null;
-
-    document.querySelectorAll(".view-asn-btn").forEach((button) => {
-        button.addEventListener("click", () => {
-            selectedAsnData = button.dataset;
-
-            document.getElementById("viewAsnNumber").textContent =
-                button.dataset.asn || "-";
-
-            document.getElementById("viewAsnName").textContent =
-                button.dataset.name || "-";
-
-            document.getElementById("viewAsnOrganization").textContent =
-                button.dataset.organization || "-";
-
-            document.getElementById("viewAsnDescription").textContent =
-                button.dataset.description || "-";
-
-            document.getElementById("viewAsnNotes").textContent =
-                button.dataset.notes || "-";
-
-            const status = button.dataset.status || "";
-
-            document.getElementById("viewAsnStatus").innerHTML = `
-                    <span class="status-badge status-${status}">
-                        ${status.toUpperCase()}
-                    </span>
-                `;
-
-            closeAllModals();
-
-            viewModal?.showModal();
-        });
-    });
-
-    /* =========================================================
-       EDIT ASN
-    ========================================================= */
-
-    function openEditModal(button) {
-        if (!button || !editForm) {
+    function openAddModal() {
+        if (!addModal) {
+            console.error("Add ASN modal tidak ditemukan.");
             return;
         }
 
-        editForm.action = button.dataset.updateUrl;
+        closeAllModals();
 
-        document.getElementById("edit_asn_id").value = button.dataset.id || "";
+        /*
+        |--------------------------------------------------------------------------
+        | Reset form hanya ketika membuka Add secara normal.
+        |--------------------------------------------------------------------------
+        */
 
-        document.getElementById("edit_asn").value = button.dataset.asn || "";
+        if (addForm) {
+            addForm.reset();
+        }
 
-        document.getElementById("edit_name").value = button.dataset.name || "";
+        openDialog(addModal);
 
-        document.getElementById("edit_organization").value =
-            button.dataset.organization || "";
+        // Reset posisi scroll modal ke paling atas
+        requestAnimationFrame(() => {
+            const modalBody = addModal.querySelector(".modal-body");
 
-        document.getElementById("edit_status").value =
-            button.dataset.status || "active";
+            if (modalBody) {
+                modalBody.scrollTop = 0;
+            }
+        });
+    }
 
-        document.getElementById("edit_description").value =
-            button.dataset.description || "";
+    if (addButton) {
+        addButton.addEventListener("click", (event) => {
+            event.preventDefault();
 
-        document.getElementById("edit_notes").value =
-            button.dataset.notes || "";
+            openAddModal();
+        });
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | VIEW ASN
+    |--------------------------------------------------------------------------
+    */
+
+    document.querySelectorAll(".view-asn-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+            selectedAsnButton = button;
+
+            const asn = button.dataset.asn || "-";
+
+            const name = button.dataset.name || "-";
+
+            const organization = button.dataset.organization || "-";
+
+            const description = button.dataset.description || "-";
+
+            const notes = button.dataset.notes || "-";
+
+            const status = button.dataset.status || "-";
+
+            const id = button.dataset.id || "";
+
+            /*
+                |--------------------------------------------------------------------------
+                | ASN
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnNumber = document.getElementById("viewAsnNumber");
+
+            if (viewAsnNumber) {
+                viewAsnNumber.textContent = asn;
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | NAME
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnName = document.getElementById("viewAsnName");
+
+            if (viewAsnName) {
+                viewAsnName.textContent = name;
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | ORGANIZATION
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnOrganization = document.getElementById(
+                "viewAsnOrganization",
+            );
+
+            if (viewAsnOrganization) {
+                viewAsnOrganization.textContent = organization;
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | STATUS
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnStatus = document.getElementById("viewAsnStatus");
+
+            if (viewAsnStatus) {
+                viewAsnStatus.textContent = status.toUpperCase();
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | DESCRIPTION
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnDescription =
+                document.getElementById("viewAsnDescription");
+
+            if (viewAsnDescription) {
+                viewAsnDescription.textContent = description;
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | NOTES
+                |--------------------------------------------------------------------------
+                */
+
+            const viewAsnNotes = document.getElementById("viewAsnNotes");
+
+            if (viewAsnNotes) {
+                viewAsnNotes.textContent = notes;
+            }
+
+            /*
+                |--------------------------------------------------------------------------
+                | STORE ID FOR VIEW → EDIT
+                |--------------------------------------------------------------------------
+                */
+
+            if (viewEditButton) {
+                viewEditButton.dataset.id = id;
+            }
+
+            closeAllModals();
+
+            openDialog(viewModal);
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | EDIT ASN
+    |--------------------------------------------------------------------------
+    */
+
+    function openEditModal(button) {
+        if (!button) {
+            console.error("Edit ASN button tidak ditemukan.");
+            return;
+        }
+
+        if (!editModal) {
+            console.error("Edit ASN modal tidak ditemukan.");
+            return;
+        }
+
+        if (!editForm) {
+            console.error("Edit ASN form tidak ditemukan.");
+            return;
+        }
 
         closeAllModals();
 
-        editModal?.showModal();
+        /*
+        |--------------------------------------------------------------------------
+        | UPDATE URL
+        |--------------------------------------------------------------------------
+        */
+
+        const updateUrl = button.dataset.updateUrl || "";
+
+        if (updateUrl) {
+            editForm.action = updateUrl;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | EDIT FIELDS
+        |--------------------------------------------------------------------------
+        */
+
+        const editAsn = document.getElementById("edit_asn");
+
+        const editName = document.getElementById("edit_name");
+
+        const editOrganization = document.getElementById("edit_organization");
+
+        const editStatus = document.getElementById("edit_status");
+
+        const editDescription = document.getElementById("edit_description");
+
+        const editNotes = document.getElementById("edit_notes");
+
+        const editAsnId = document.getElementById("edit_asn_id");
+
+        /*
+        |--------------------------------------------------------------------------
+        | ASN
+        |--------------------------------------------------------------------------
+        */
+
+        if (editAsn) {
+            editAsn.value = button.dataset.asn || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | NAME
+        |--------------------------------------------------------------------------
+        */
+
+        if (editName) {
+            editName.value = button.dataset.name || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | ORGANIZATION
+        |--------------------------------------------------------------------------
+        */
+
+        if (editOrganization) {
+            editOrganization.value = button.dataset.organization || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | STATUS
+        |--------------------------------------------------------------------------
+        */
+
+        if (editStatus) {
+            editStatus.value = button.dataset.status || "active";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | DESCRIPTION
+        |--------------------------------------------------------------------------
+        */
+
+        if (editDescription) {
+            editDescription.value = button.dataset.description || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | NOTES
+        |--------------------------------------------------------------------------
+        */
+
+        if (editNotes) {
+            editNotes.value = button.dataset.notes || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | ID
+        |--------------------------------------------------------------------------
+        */
+
+        if (editAsnId) {
+            editAsnId.value = button.dataset.id || "";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | OPEN
+        |--------------------------------------------------------------------------
+        */
+
+        openDialog(editModal);
     }
 
     document.querySelectorAll(".edit-asn-btn").forEach((button) => {
-        button.addEventListener("click", () => {
+        button.addEventListener("click", (event) => {
+            event.preventDefault();
+
             openEditModal(button);
         });
     });
 
-    /* =========================================================
-       VIEW → EDIT
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | VIEW → EDIT
+    |--------------------------------------------------------------------------
+    */
 
     viewEditButton?.addEventListener("click", () => {
-        if (!selectedAsnData) {
+        if (!selectedAsnButton) {
+            console.warn("Tidak ada ASN yang sedang dipilih.");
+
             return;
         }
 
-        const editButton = document.querySelector(
-            `.edit-asn-btn[data-id="${selectedAsnData.id}"]`,
-        );
+        closeDialog(viewModal);
 
-        if (editButton) {
-            openEditModal(editButton);
-        }
+        openEditModal(selectedAsnButton);
     });
 
-    /* =========================================================
-       SEARCH + FILTER
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | DELETE ASN — MASTER DELETE MODAL
+    |--------------------------------------------------------------------------
+    */
 
-    function setActiveCard(index) {
-        statCards.forEach((card, cardIndex) => {
-            card.classList.toggle("active-filter", cardIndex === index);
+    document.querySelectorAll("[data-delete-asn]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if (!deleteModal) {
+                console.error("Delete ASN modal tidak ditemukan.");
+                return;
+            }
+
+            if (!deleteForm) {
+                console.error("Delete ASN confirmation form tidak ditemukan.");
+                return;
+            }
+
+            const sourceForm = button.closest(".delete-asn-form");
+
+            if (!sourceForm) {
+                console.error("Delete ASN source form tidak ditemukan.");
+                return;
+            }
+
+            const name = sourceForm.dataset.asnName || "this ASN";
+
+            const number = sourceForm.dataset.asnNumber || "";
+
+            const resourceText = number ? `${name} (ASN ${number})` : name;
+
+            /*
+             * Isi nama ASN ke Master Delete Modal
+             */
+            const deleteTarget = deleteModal.querySelector(
+                ".netasset-delete-modal__target",
+            );
+
+            if (deleteTarget) {
+                deleteTarget.textContent = resourceText;
+            }
+
+            /*
+             * Set action DELETE
+             */
+            deleteForm.action = sourceForm.action;
+
+            /*
+             * Buka modal
+             */
+            closeAllModals();
+            openDialog(deleteModal);
         });
-    }
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | SEARCH
+    |--------------------------------------------------------------------------
+    */
 
     function filterAsns() {
         const searchValue = (searchInput?.value || "").toLowerCase().trim();
@@ -203,36 +584,50 @@ document.addEventListener("DOMContentLoaded", () => {
             const rowSearch = row.dataset.search || "";
 
             const matchesSearch =
-                searchValue === "" || rowSearch.includes(searchValue);
+                searchValue === "" ||
+                rowSearch.toLowerCase().includes(searchValue);
 
             const matchesStatus =
                 statusValue === "" || rowStatus === statusValue;
 
             if (matchesSearch && matchesStatus) {
                 row.style.display = "";
-
                 visibleCount++;
             } else {
                 row.style.display = "none";
             }
         });
 
+        /*
+        |--------------------------------------------------------------------------
+        | EMPTY STATE
+        |--------------------------------------------------------------------------
+        */
+
+        const emptyRow = document.getElementById("emptyAsnRow");
+
+        if (emptyRow) {
+            emptyRow.style.display = visibleCount === 0 ? "" : "none";
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | RESULT COUNT
+        |--------------------------------------------------------------------------
+        */
+
         if (resultCount) {
             resultCount.textContent = `Showing ${visibleCount} ASN(s)`;
         }
     }
 
-    function setStatusFilter(status, cardIndex) {
-        if (statusFilter) {
-            statusFilter.value = status;
-        }
-
-        setActiveCard(cardIndex);
-
-        filterAsns();
-    }
-
     searchInput?.addEventListener("input", filterAsns);
+
+    /*
+    |--------------------------------------------------------------------------
+    | STATUS FILTER
+    |--------------------------------------------------------------------------
+    */
 
     statusFilter?.addEventListener("change", () => {
         const status = statusFilter.value;
@@ -248,101 +643,82 @@ document.addEventListener("DOMContentLoaded", () => {
         filterAsns();
     });
 
-    /* =========================================================
-       STAT CARDS
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | STAT CARDS
+    |--------------------------------------------------------------------------
+    */
+
+    function setActiveCard(index) {
+        statCards.forEach((card, cardIndex) => {
+            card.classList.toggle("active-filter", cardIndex === index);
+        });
+    }
 
     statCards[0]?.addEventListener("click", () => {
-        setStatusFilter("", 0);
+        if (statusFilter) {
+            statusFilter.value = "";
+        }
+
+        setActiveCard(0);
+        filterAsns();
     });
 
     statCards[1]?.addEventListener("click", () => {
-        setStatusFilter("active", 1);
+        if (statusFilter) {
+            statusFilter.value = "active";
+        }
+
+        setActiveCard(1);
+        filterAsns();
     });
 
     statCards[2]?.addEventListener("click", () => {
-        setStatusFilter("inactive", 2);
+        if (statusFilter) {
+            statusFilter.value = "inactive";
+        }
+
+        setActiveCard(2);
+        filterAsns();
     });
 
-    /* =========================================================
-       DELETE CONFIRMATION
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | REOPEN MODAL AFTER VALIDATION ERROR
+    |--------------------------------------------------------------------------
+    */
 
-    /* =========================================================
-   DELETE ASN CONFIRMATION MODAL
-========================================================= */
+    const openModal = page.dataset.openModal || "";
 
-    const deleteModal = document.getElementById("deleteAsnModal");
-    const deleteForm = document.getElementById("deleteAsnForm");
-    const deleteResourceName = document.getElementById("deleteAsnResourceName");
+    const editAsnId = page.dataset.editAsnId || "";
 
-    function closeDeleteModal() {
-        if (deleteModal?.open) {
-            deleteModal.close();
-        }
+    /*
+    |--------------------------------------------------------------------------
+    | ADD VALIDATION ERROR
+    |--------------------------------------------------------------------------
+    */
+
+    if (openModal === "add") {
+        openDialog(addModal);
     }
 
-    document.querySelectorAll(".delete-asn-form").forEach((form) => {
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
+    /*
+    |--------------------------------------------------------------------------
+    | EDIT VALIDATION ERROR
+    |--------------------------------------------------------------------------
+    */
 
-            const name = form.dataset.asnName || "this ASN";
+    if (openModal === "edit" && editAsnId) {
+        openDialog(editModal);
+    }
 
-            const number = form.dataset.asnNumber || "";
-
-            const resourceText = number ? `${name} (ASN ${number})` : name;
-
-            if (deleteResourceName) {
-                deleteResourceName.textContent = resourceText;
-            }
-
-            if (deleteForm) {
-                deleteForm.action = form.action;
-            }
-
-            closeAllModals();
-
-            deleteModal?.showModal();
-        });
-    });
-
-    /* CLOSE DELETE MODAL */
-
-    deleteModal?.addEventListener("click", (event) => {
-        if (event.target === deleteModal) {
-            closeDeleteModal();
-        }
-    });
-
-    /* =========================================================
-       INITIAL STATE
-    ========================================================= */
+    /*
+    |--------------------------------------------------------------------------
+    | INITIAL STATE
+    |--------------------------------------------------------------------------
+    */
 
     setActiveCard(0);
 
     filterAsns();
-
-    /* =========================================================
-       REOPEN MODAL AFTER VALIDATION ERROR
-    ========================================================= */
-
-    const openModal = page.dataset.openModal;
-
-    if (openModal === "add") {
-        addModal?.showModal();
-    }
-
-    if (openModal === "edit") {
-        const editId = page.dataset.editAsnId;
-
-        if (editId) {
-            const editButton = document.querySelector(
-                `.edit-asn-btn[data-id="${editId}"]`,
-            );
-
-            if (editButton) {
-                openEditModal(editButton);
-            }
-        }
-    }
 });

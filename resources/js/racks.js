@@ -1,127 +1,222 @@
 document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
+
     /* =========================================================
        ELEMENTS
     ========================================================== */
 
     const addButton = document.getElementById("openAddRackModal");
 
-    const modal = document.getElementById("rackModal");
+    const formModal = document.getElementById("rackModal");
     const viewModal = document.getElementById("rackViewModal");
     const deleteModal = document.getElementById("rackDeleteModal");
 
-    const closeButton = document.getElementById("closeRackModal");
-    const cancelButton = document.getElementById("cancelRackModal");
-
-    const closeViewButton = document.getElementById("closeRackViewModal");
-    const closeViewFooterButton = document.getElementById(
-        "closeRackViewButton",
-    );
-
-    const closeDeleteButton = document.getElementById("closeRackDeleteModal");
-    const cancelDeleteButton = document.getElementById("cancelRackDelete");
-
-    const form = document.getElementById("rackForm");
+    const rackForm = document.getElementById("rackForm");
     const deleteForm = document.getElementById("rackDeleteForm");
 
-    const modalTitle = document.getElementById("rackModalTitle");
-    const modalDescription = document.getElementById("rackModalDescription");
-    const submitButton = document.getElementById("rackSubmitButton");
+    const formTitle = formModal?.querySelector(".netasset-form-modal__title");
 
-    const methodContainer = document.getElementById("rackMethodContainer");
+    const formDescription = formModal?.querySelector(
+        ".netasset-form-modal__description",
+    );
 
-    const rackName = document.getElementById("rack_name");
-    const locationId = document.getElementById("location_id");
-    const rackType = document.getElementById("rack_type");
-    const rackRow = document.getElementById("row");
+    const formSubmitButton = formModal?.querySelector(
+        ".netasset-modal__primary-btn",
+    );
+
+    const rackNameInput = document.getElementById("rack_name");
+    const locationInput = document.getElementById("location_id");
+    const rackTypeInput = document.getElementById("rack_type");
+    const rackRowInput = document.getElementById("row");
+
+    /* =========================================================
+       MODAL HELPERS
+    ========================================================== */
+
+    function openModal(modal) {
+        if (!modal) return;
+
+        if (typeof modal.showModal === "function") {
+            if (!modal.open) {
+                modal.showModal();
+            }
+        } else {
+            modal.setAttribute("open", "");
+        }
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+
+        if (typeof modal.close === "function" && modal.open) {
+            modal.close();
+        } else {
+            modal.removeAttribute("open");
+        }
+    }
+
+    /* =========================================================
+       METHOD SPOOFING
+    ========================================================== */
+
+    function setFormMethod(method) {
+        if (!rackForm) return;
+
+        const oldMethod = rackForm.querySelector('input[name="_method"]');
+
+        if (oldMethod) {
+            oldMethod.remove();
+        }
+
+        if (method.toUpperCase() !== "POST") {
+            const methodInput = document.createElement("input");
+
+            methodInput.type = "hidden";
+            methodInput.name = "_method";
+            methodInput.value = method.toUpperCase();
+
+            rackForm.appendChild(methodInput);
+        }
+    }
+
+    /* =========================================================
+       CLEAR VALIDATION
+    ========================================================== */
+
+    function clearValidation() {
+        if (!rackForm) return;
+
+        rackForm
+            .querySelectorAll(".netasset-form-modal__field")
+            .forEach(function (field) {
+                field.classList.remove("is-invalid");
+            });
+    }
 
     /* =========================================================
        ADD RACK
     ========================================================== */
 
     if (addButton) {
-        addButton.addEventListener("click", function () {
-            openAddRackModal();
+        addButton.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            if (!rackForm || !formModal) {
+                return;
+            }
+
+            rackForm.reset();
+
+            rackForm.action = "/racks";
+
+            setFormMethod("POST");
+
+            clearValidation();
+
+            if (formTitle) {
+                formTitle.textContent = "Add Rack";
+            }
+
+            if (formDescription) {
+                formDescription.textContent =
+                    "Create a new rack record in NETASSET.";
+            }
+
+            if (formSubmitButton) {
+                formSubmitButton.textContent = "Add Rack";
+            }
+
+            openModal(formModal);
         });
     }
-
-    window.openAddRackModal = function () {
-        if (!modal || !form) {
-            return;
-        }
-
-        form.reset();
-
-        form.action = "/racks";
-
-        methodContainer.innerHTML = "";
-
-        modalTitle.textContent = "Add Rack";
-
-        modalDescription.textContent = "Create a new rack record in NETASSET.";
-
-        submitButton.textContent = "Add Rack";
-
-        modal.showModal();
-    };
 
     /* =========================================================
        EDIT RACK
     ========================================================== */
 
-    function openEditRackModal(button) {
-        if (!modal || !form) {
+    document.addEventListener("click", function (event) {
+        const editButton = event.target.closest(".rack-action-edit");
+
+        if (!editButton) {
             return;
         }
 
-        const rackId = button.dataset.rackId || "";
-        const name = button.dataset.rackName || "";
-        const location = button.dataset.locationId || "";
-        const type = button.dataset.rackType || "";
-        const row = button.dataset.row || "";
+        event.preventDefault();
 
-        rackName.value = name;
-        locationId.value = location;
-        rackType.value = type;
-        rackRow.value = row;
+        if (!rackForm || !formModal) {
+            return;
+        }
 
-        form.action = `/racks/${rackId}`;
+        const rackId = editButton.dataset.rackId || "";
+        const rackName = editButton.dataset.rackName || "";
+        const locationId = editButton.dataset.locationId || "";
+        const rackType = editButton.dataset.rackType || "";
+        const row = editButton.dataset.row || "";
 
-        methodContainer.innerHTML = `
-            <input type="hidden" name="_method" value="PUT">
-        `;
+        if (!rackId) {
+            console.error("Rack ID is missing.");
+            return;
+        }
 
-        modalTitle.textContent = "Edit Rack";
+        if (rackNameInput) {
+            rackNameInput.value = rackName;
+        }
 
-        modalDescription.textContent = "Update rack information in NETASSET.";
+        if (locationInput) {
+            locationInput.value = locationId;
+        }
 
-        submitButton.textContent = "Save Changes";
+        if (rackTypeInput) {
+            rackTypeInput.value = rackType;
+        }
 
-        modal.showModal();
-    }
+        if (rackRowInput) {
+            rackRowInput.value = row;
+        }
 
-    document.querySelectorAll(".rack-action-edit").forEach(function (button) {
-        button.addEventListener("click", function () {
-            openEditRackModal(this);
-        });
+        rackForm.action = `/racks/${encodeURIComponent(rackId)}`;
+
+        setFormMethod("PUT");
+
+        clearValidation();
+
+        if (formTitle) {
+            formTitle.textContent = "Edit Rack";
+        }
+
+        if (formDescription) {
+            formDescription.textContent =
+                "Update rack information in NETASSET.";
+        }
+
+        if (formSubmitButton) {
+            formSubmitButton.textContent = "Save Changes";
+        }
+
+        openModal(formModal);
     });
 
     /* =========================================================
-   FORM VALIDATION VISUAL
-========================================================= */
+       FORM VALIDATION
+    ========================================================== */
 
-    if (form) {
-        form.addEventListener("submit", function (event) {
-            let hasInvalidField = false;
+    if (rackForm) {
+        rackForm.addEventListener("submit", function (event) {
+            let hasError = false;
 
-            const requiredFields = form.querySelectorAll(
-                "input[required], select[required]",
+            const requiredFields = rackForm.querySelectorAll(
+                ".netasset-form-modal__input[required], " +
+                    ".netasset-form-modal__select[required], " +
+                    ".netasset-form-modal__textarea[required]",
             );
 
             requiredFields.forEach(function (field) {
-                const wrapper = field.closest(".rack-form-field");
+                const wrapper = field.closest(".netasset-form-modal__field");
 
-                if (!field.value.trim()) {
-                    hasInvalidField = true;
+                const value = String(field.value || "").trim();
+
+                if (!value) {
+                    hasError = true;
 
                     if (wrapper) {
                         wrapper.classList.add("is-invalid");
@@ -133,54 +228,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
 
-            if (hasInvalidField) {
+            if (hasError) {
                 event.preventDefault();
+
+                const firstInvalid = rackForm.querySelector(
+                    ".netasset-form-modal__field.is-invalid input, " +
+                        ".netasset-form-modal__field.is-invalid select, " +
+                        ".netasset-form-modal__field.is-invalid textarea",
+                );
+
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
             }
         });
 
-        form.querySelectorAll("input, select").forEach(function (field) {
-            field.addEventListener("input", function () {
-                const wrapper = field.closest(".rack-form-field");
+        rackForm
+            .querySelectorAll("input, select, textarea")
+            .forEach(function (field) {
+                function clearFieldError() {
+                    const wrapper = field.closest(
+                        ".netasset-form-modal__field",
+                    );
 
-                if (wrapper && field.value.trim()) {
-                    wrapper.classList.remove("is-invalid");
+                    if (wrapper && String(field.value || "").trim()) {
+                        wrapper.classList.remove("is-invalid");
+                    }
                 }
+
+                field.addEventListener("input", clearFieldError);
+
+                field.addEventListener("change", clearFieldError);
             });
-
-            field.addEventListener("change", function () {
-                const wrapper = field.closest(".rack-form-field");
-
-                if (wrapper && field.value.trim()) {
-                    wrapper.classList.remove("is-invalid");
-                }
-            });
-        });
-    }
-
-    /* =========================================================
-       CLOSE ADD / EDIT MODAL
-    ========================================================== */
-
-    function closeRackModal() {
-        if (modal) {
-            modal.close();
-        }
-    }
-
-    if (closeButton) {
-        closeButton.addEventListener("click", closeRackModal);
-    }
-
-    if (cancelButton) {
-        cancelButton.addEventListener("click", closeRackModal);
-    }
-
-    if (modal) {
-        modal.addEventListener("click", function (event) {
-            if (event.target === modal) {
-                closeRackModal();
-            }
-        });
     }
 
     /* =========================================================
@@ -188,26 +267,44 @@ document.addEventListener("DOMContentLoaded", function () {
     ========================================================== */
 
     const viewRackName = document.getElementById("viewRackName");
+
     const viewRackLocation = document.getElementById("viewRackLocation");
+
     const viewRackType = document.getElementById("viewRackType");
+
     const viewRackRow = document.getElementById("viewRackRow");
+
     const viewRackId = document.getElementById("viewRackId");
+
     const viewRackCreated = document.getElementById("viewRackCreated");
 
-    function openViewRackModal(button) {
+    document.addEventListener("click", function (event) {
+        const viewButton = event.target.closest(".rack-action-view");
+
+        if (!viewButton) {
+            return;
+        }
+
+        event.preventDefault();
+
         if (!viewModal) {
             return;
         }
 
-        const rackId = button.dataset.rackId || "—";
-        const name = button.dataset.rackName || "—";
-        const location = button.dataset.location || "—";
-        const type = button.dataset.rackType || "—";
-        const row = button.dataset.row || "—";
-        const created = button.dataset.created || "—";
+        const rackId = viewButton.dataset.rackId || "—";
+
+        const rackName = viewButton.dataset.rackName || "—";
+
+        const location = viewButton.dataset.location || "—";
+
+        const rackType = viewButton.dataset.rackType || "—";
+
+        const row = viewButton.dataset.row || "—";
+
+        const created = viewButton.dataset.created || "—";
 
         if (viewRackName) {
-            viewRackName.textContent = name;
+            viewRackName.textContent = rackName;
         }
 
         if (viewRackLocation) {
@@ -215,7 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (viewRackType) {
-            viewRackType.textContent = type;
+            viewRackType.textContent = rackType;
         }
 
         if (viewRackRow) {
@@ -230,98 +327,93 @@ document.addEventListener("DOMContentLoaded", function () {
             viewRackCreated.textContent = created;
         }
 
-        viewModal.showModal();
-    }
-
-    document.querySelectorAll(".rack-action-view").forEach(function (button) {
-        button.addEventListener("click", function () {
-            openViewRackModal(this);
-        });
+        openModal(viewModal);
     });
-
-    /* =========================================================
-       CLOSE VIEW MODAL
-    ========================================================== */
-
-    function closeViewRackModal() {
-        if (viewModal) {
-            viewModal.close();
-        }
-    }
-
-    if (closeViewButton) {
-        closeViewButton.addEventListener("click", closeViewRackModal);
-    }
-
-    if (closeViewFooterButton) {
-        closeViewFooterButton.addEventListener("click", closeViewRackModal);
-    }
-
-    if (viewModal) {
-        viewModal.addEventListener("click", function (event) {
-            if (event.target === viewModal) {
-                closeViewRackModal();
-            }
-        });
-    }
 
     /* =========================================================
        DELETE RACK
     ========================================================== */
 
-    const deleteRackName = document.getElementById("deleteRackName");
+    const deleteTarget = deleteModal?.querySelector(
+        ".netasset-delete-modal__target",
+    );
 
-    function openDeleteRackModal(button) {
-        if (!deleteModal || !deleteForm) {
+    document.addEventListener("click", function (event) {
+        const deleteButton = event.target.closest(".rack-action-delete");
+
+        if (!deleteButton) {
             return;
         }
 
-        const rackId = button.dataset.rackId || "";
-        const name = button.dataset.rackName || "Rack";
+        event.preventDefault();
 
-        if (deleteRackName) {
-            deleteRackName.textContent = name;
+        if (!deleteModal) {
+            return;
         }
 
-        deleteForm.action = `/racks/${rackId}`;
+        const rackId = deleteButton.dataset.rackId || "";
 
-        deleteModal.showModal();
-    }
+        const rackName = deleteButton.dataset.rackName || "Rack";
 
-    document.querySelectorAll(".rack-action-delete").forEach(function (button) {
-        button.addEventListener("click", function () {
-            openDeleteRackModal(this);
+        if (!rackId) {
+            console.error("Rack ID is missing.");
+            return;
+        }
+
+        if (deleteTarget) {
+            deleteTarget.textContent = rackName;
+        }
+
+        if (deleteForm) {
+            deleteForm.action = `/racks/${encodeURIComponent(rackId)}`;
+        }
+
+        openModal(deleteModal);
+    });
+
+    /* =========================================================
+       MASTER MODAL CLOSE
+    ========================================================== */
+
+    document.addEventListener("click", function (event) {
+        const closeButton = event.target.closest("[data-modal-close]");
+
+        if (!closeButton) {
+            return;
+        }
+
+        const modalId = closeButton.dataset.modalClose;
+
+        if (!modalId) {
+            return;
+        }
+
+        const modal = document.getElementById(modalId);
+
+        if (modal) {
+            event.preventDefault();
+            closeModal(modal);
+        }
+    });
+
+    /* =========================================================
+       CLICK OUTSIDE MODAL
+    ========================================================== */
+
+    [formModal, viewModal, deleteModal].forEach(function (modal) {
+        if (!modal) {
+            return;
+        }
+
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                closeModal(modal);
+            }
         });
     });
 
     /* =========================================================
-       CLOSE DELETE MODAL
-    ========================================================== */
-
-    function closeDeleteRackModal() {
-        if (deleteModal) {
-            deleteModal.close();
-        }
-    }
-
-    if (closeDeleteButton) {
-        closeDeleteButton.addEventListener("click", closeDeleteRackModal);
-    }
-
-    if (cancelDeleteButton) {
-        cancelDeleteButton.addEventListener("click", closeDeleteRackModal);
-    }
-
-    if (deleteModal) {
-        deleteModal.addEventListener("click", function (event) {
-            if (event.target === deleteModal) {
-                closeDeleteRackModal();
-            }
-        });
-    }
-
-    /* =========================================================
-       SEARCH / FILTER ELEMENTS
+       SEARCH / FILTER
     ========================================================== */
 
     const searchInput = document.getElementById("rackSearch");
@@ -357,7 +449,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const stat24UValue = document.getElementById("rackStat24UValue");
 
     /* =========================================================
-       UPDATE STAT CARDS
+       UPDATE STATISTICS
     ========================================================== */
 
     function updateStatCards() {
@@ -365,29 +457,23 @@ document.addEventListener("DOMContentLoaded", function () {
             return row.style.display !== "none";
         });
 
-        /* TOTAL */
-
         if (statTotalValue) {
             statTotalValue.textContent = visibleRows.length;
         }
 
-        /* LOCATIONS */
-
-        const visibleLocations = new Set();
+        const locations = new Set();
 
         visibleRows.forEach(function (row) {
             const location = row.dataset.location || "";
 
             if (location) {
-                visibleLocations.add(location);
+                locations.add(location);
             }
         });
 
         if (statLocationsValue) {
-            statLocationsValue.textContent = visibleLocations.size;
+            statLocationsValue.textContent = locations.size;
         }
-
-        /* 42U */
 
         const count42U = visibleRows.filter(function (row) {
             return (row.dataset.rackType || "").toLowerCase() === "42u";
@@ -396,8 +482,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (stat42UValue) {
             stat42UValue.textContent = count42U;
         }
-
-        /* 24U */
 
         const count24U = visibleRows.filter(function (row) {
             return (row.dataset.rackType || "").toLowerCase() === "24u";
@@ -409,7 +493,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =========================================================
-       SET ACTIVE CARD
+       ACTIVE STAT CARD
     ========================================================== */
 
     function setActiveCard(card) {
@@ -459,13 +543,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        /* RESULT COUNT */
-
         if (resultCount) {
             resultCount.textContent = `Showing ${visible} rack(s)`;
         }
-
-        /* UPDATE CARDS */
 
         updateStatCards();
     }
@@ -474,113 +554,118 @@ document.addEventListener("DOMContentLoaded", function () {
        SEARCH
     ========================================================== */
 
-    searchInput?.addEventListener("input", function () {
-        setActiveCard(null);
-
-        filterRacks();
-    });
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            setActiveCard(null);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        TYPE FILTER
     ========================================================== */
 
-    typeFilter?.addEventListener("change", function () {
-        setActiveCard(null);
-
-        filterRacks();
-    });
+    if (typeFilter) {
+        typeFilter.addEventListener("change", function () {
+            setActiveCard(null);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        LOCATION FILTER
     ========================================================== */
 
-    locationFilter?.addEventListener("change", function () {
-        setActiveCard(null);
-
-        filterRacks();
-    });
+    if (locationFilter) {
+        locationFilter.addEventListener("change", function () {
+            setActiveCard(null);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        TOTAL CARD
     ========================================================== */
 
-    statTotal?.addEventListener("click", function () {
-        if (searchInput) {
-            searchInput.value = "";
-        }
+    if (statTotal) {
+        statTotal.addEventListener("click", function () {
+            if (searchInput) {
+                searchInput.value = "";
+            }
 
-        if (typeFilter) {
-            typeFilter.value = "";
-        }
+            if (typeFilter) {
+                typeFilter.value = "";
+            }
 
-        if (locationFilter) {
-            locationFilter.value = "";
-        }
+            if (locationFilter) {
+                locationFilter.value = "";
+            }
 
-        setActiveCard(statTotal);
-
-        filterRacks();
-    });
+            setActiveCard(statTotal);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        42U CARD
     ========================================================== */
 
-    stat42U?.addEventListener("click", function () {
-        if (searchInput) {
-            searchInput.value = "";
-        }
+    if (stat42U) {
+        stat42U.addEventListener("click", function () {
+            if (searchInput) {
+                searchInput.value = "";
+            }
 
-        if (typeFilter) {
-            typeFilter.value = "42U";
-        }
+            if (typeFilter) {
+                typeFilter.value = "42U";
+            }
 
-        if (locationFilter) {
-            locationFilter.value = "";
-        }
+            if (locationFilter) {
+                locationFilter.value = "";
+            }
 
-        setActiveCard(stat42U);
-
-        filterRacks();
-    });
+            setActiveCard(stat42U);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        24U CARD
     ========================================================== */
 
-    stat24U?.addEventListener("click", function () {
-        if (searchInput) {
-            searchInput.value = "";
-        }
+    if (stat24U) {
+        stat24U.addEventListener("click", function () {
+            if (searchInput) {
+                searchInput.value = "";
+            }
 
-        if (typeFilter) {
-            typeFilter.value = "24U";
-        }
+            if (typeFilter) {
+                typeFilter.value = "24U";
+            }
 
-        if (locationFilter) {
-            locationFilter.value = "";
-        }
+            if (locationFilter) {
+                locationFilter.value = "";
+            }
 
-        setActiveCard(stat24U);
-
-        filterRacks();
-    });
+            setActiveCard(stat24U);
+            filterRacks();
+        });
+    }
 
     /* =========================================================
        LOCATIONS CARD
-       ---------------------------------------------------------
-       Informational card.
     ========================================================== */
 
-    statLocations?.addEventListener("click", function () {
-        setActiveCard(statLocations);
-    });
+    if (statLocations) {
+        statLocations.addEventListener("click", function () {
+            setActiveCard(statLocations);
+        });
+    }
 
     /* =========================================================
        INITIAL STATE
     ========================================================== */
 
     setActiveCard(statTotal);
-
     filterRacks();
 });

@@ -670,65 +670,65 @@
    .status-inactive
    ========================================================= */
 
+/* =========================================================
+   STATUS BADGE — MATCH CUSTOMERS PAGE
+========================================================= */
+
 .status-badge {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
+    gap: 6px;
 
-    gap: 7px;
-
-    min-width: 88px;
+    min-width: 0;
     height: 34px;
-
-    padding: 0 14px;
+    padding: 0 12px;
 
     box-sizing: border-box;
-
-    border: 1px solid #cbdceb;
+    border: 1px solid #a9e5df;
     border-radius: 999px;
 
-    background: #f8fbfe;
-    color: #527398;
+    background: #effcfb;
+    color: #087f83;
 
     font-family: "Inter", sans-serif;
     font-size: 12px;
-    line-height: 1;
     font-weight: 700;
+    line-height: 1;
     letter-spacing: 0.04em;
 
     white-space: nowrap;
 }
 
-/* =========================================================
-   STATUS DOT
-   ========================================================= */
-
 .status-dot {
+    display: inline-block;
     width: 7px;
     height: 7px;
-
     flex: 0 0 7px;
 
+    margin: 0;
     border-radius: 50%;
-
-    background: #9aa9b7;
+    background: #0b9f89;
 }
 
-/* =========================================================
-   ACTIVE STATUS
-   ========================================================= */
-
 .status-badge.status-active {
-    border-color: #9fdfdb;
-
+    border-color: #a9e5df;
     background: #effcfb;
-
-    color: #078083;
+    color: #087f83;
 }
 
 .status-badge.status-active .status-dot {
     background: #0b9f89;
+}
+
+.status-badge.status-inactive {
+    border-color: #d4dce4;
+    background: #f7f8fa;
+    color: #68798b;
+}
+
+.status-badge.status-inactive .status-dot {
+    background: #9aa9b7;
 }
 
 /* =========================================================
@@ -2489,4 +2489,2553 @@ dialog.user-modal[open] {
     .user-delete-footer .delete-confirm-btn {
         width: 100%;
     }
+}
+
+/*
+|--------------------------------------------------------------------------
+| NETASSET USERS — VIEW MODAL OVERRIDES
+|--------------------------------------------------------------------------
+| Append these rules to the END of resources/css/users.css.
+| This is an override-only patch: do not replace the existing stylesheet.
+| Scoped to #userViewModal so other modal templates/pages remain unchanged.
+*/
+
+#userViewModal {
+    width: min(860px, calc(100vw - 40px));
+    max-width: 860px;
+}
+
+#userViewModal .netasset-view-modal__content {
+    max-height: min(760px, calc(100vh - 40px));
+}
+
+#userViewModal .netasset-view-modal__body {
+    padding: 24px 26px 20px;
+    overflow-y: auto;
+}
+
+#userViewModal .netasset-view-modal__detail-grid {
+    display: block;
+    padding: 0;
+}
+
+/* User identity */
+#userViewModal .user-view-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 24px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid #d5e2ef;
+}
+
+#userViewModal .user-view-avatar {
+    display: flex;
+    flex: 0 0 58px;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    box-sizing: border-box;
+    border: 1px solid #a8dfdc;
+    border-radius: 12px;
+    background: #e8f8f7;
+    color: #08a6a4;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+#userViewModal .user-view-name {
+    margin: 0;
+    color: #173f68;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#userViewModal .user-view-email {
+    margin-top: 4px;
+    color: #6684a8;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Section and clean two-column detail layout */
+#userViewModal .user-detail-section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#userViewModal .user-section-title {
+    margin: 0 0 20px;
+    color: #173f68;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+#userViewModal .user-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+#userViewModal .user-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+#userViewModal .user-detail-item span {
+    display: block;
+    margin: 0;
+    color: #6684a8;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+#userViewModal .user-detail-item strong {
+    display: block;
+    min-width: 0;
+    color: #173f68;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#userViewModal #viewUserEmployeeId {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#userViewModal #viewUserStatus {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 16px;
+    border: 1px solid #9fdfdb;
+    border-radius: 999px;
+    background: #effcfb;
+    color: #078083;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* Match the customer detail modal's compact, tidy footer */
+#userViewModal .netasset-view-modal__footer {
+    padding: 12px 26px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    #userViewModal {
+        width: calc(100vw - 24px);
+        max-width: none;
+    }
+
+    #userViewModal .netasset-view-modal__content {
+        max-height: calc(100vh - 24px);
+    }
+
+    #userViewModal .netasset-view-modal__body {
+        padding: 20px 16px;
+    }
+
+    #userViewModal .user-view-identity {
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+    }
+
+    #userViewModal .user-view-avatar {
+        flex-basis: 50px;
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+    }
+
+    #userViewModal .user-view-name {
+        font-size: 18px;
+    }
+
+    #userViewModal .user-view-email {
+        font-size: 13px;
+    }
+
+    #userViewModal .user-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 18px;
+    }
+
+    #userViewModal .netasset-view-modal__footer {
+        padding: 12px 16px;
+    }
+}
+
+/*
+ * NETASSET USERS — FINAL VIEW MODAL ALIGNMENT
+ * Append at the VERY END of resources/css/users.css.
+ * Only targets the Users details dialog.
+ */
+dialog#userViewModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(820px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(820px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+}
+
+dialog#userViewModal .netasset-view-modal__content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+}
+
+dialog#userViewModal .netasset-view-modal__header {
+    padding: 22px 26px 20px !important;
+}
+
+dialog#userViewModal .netasset-view-modal__eyebrow {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.075em !important;
+}
+
+dialog#userViewModal .netasset-view-modal__title {
+    font-size: 27px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+}
+
+dialog#userViewModal .netasset-view-modal__description {
+    margin-top: 7px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+dialog#userViewModal .netasset-view-modal__body {
+    padding: 24px 0 26px !important;
+    overflow-y: auto !important;
+}
+
+dialog#userViewModal .netasset-view-modal__detail-grid {
+    display: block !important;
+    padding: 0 !important;
+}
+
+/* Identity block aligned to the same inner width as the customer detail sections */
+dialog#userViewModal .user-view-identity {
+    gap: 16px !important;
+    margin: 0 26px 22px !important;
+    padding: 0 0 22px !important;
+}
+
+dialog#userViewModal .user-view-avatar {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+}
+
+dialog#userViewModal .user-view-name {
+    font-size: 21px !important;
+    line-height: 1.35 !important;
+}
+
+dialog#userViewModal .user-view-email {
+    margin-top: 4px !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+}
+
+dialog#userViewModal .user-detail-section {
+    margin: 0 26px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+dialog#userViewModal .user-section-title {
+    margin: 0 0 18px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+
+dialog#userViewModal .user-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 28px !important;
+    row-gap: 20px !important;
+}
+
+dialog#userViewModal .user-detail-item {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 6px !important;
+}
+
+dialog#userViewModal .user-detail-item span {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+dialog#userViewModal .user-detail-item strong {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+dialog#userViewModal .netasset-view-modal__footer {
+    padding: 12px 26px !important;
+}
+
+@media (max-width: 640px) {
+    dialog#userViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__content {
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__title {
+        font-size: 24px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__body {
+        padding: 20px 0 22px !important;
+    }
+
+    dialog#userViewModal .user-view-identity {
+        margin: 0 20px 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    dialog#userViewModal .user-detail-section {
+        margin: 0 20px !important;
+    }
+
+    dialog#userViewModal .user-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 18px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET USERS — USER DETAILS MODAL OVERRIDE
+   Align with Customer Details modal
+   ========================================================= */
+
+dialog#userViewModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(820px, calc(100vw - 40px)) !important;
+    max-width: min(820px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+}
+
+dialog#userViewModal .netasset-view-modal__content {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    overflow: hidden !important;
+}
+
+/* Header */
+dialog#userViewModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 22px 26px 20px !important;
+}
+
+dialog#userViewModal .netasset-view-modal__eyebrow {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.075em !important;
+}
+
+dialog#userViewModal .netasset-view-modal__title {
+    font-size: 27px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+}
+
+dialog#userViewModal .netasset-view-modal__description {
+    margin-top: 7px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+/* Content area */
+dialog#userViewModal .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    padding: 22px 0 24px !important;
+    overflow-y: auto !important;
+}
+
+dialog#userViewModal .netasset-view-modal__detail-grid {
+    display: block !important;
+    padding: 0 !important;
+}
+
+/* User identity */
+dialog#userViewModal .user-view-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 26px 22px !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #d4e0ed !important;
+}
+
+dialog#userViewModal .user-view-avatar {
+    box-sizing: border-box !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+}
+
+dialog#userViewModal .user-view-name {
+    margin: 0 !important;
+    font-size: 21px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+}
+
+dialog#userViewModal .user-view-email {
+    margin-top: 4px !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+}
+
+/* User information section */
+dialog#userViewModal .user-detail-section {
+    margin: 0 26px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+dialog#userViewModal .user-section-title {
+    margin: 0 0 18px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.035em !important;
+}
+
+/* Two-column fields, without individual bordered cards */
+dialog#userViewModal .user-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 28px !important;
+    row-gap: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+dialog#userViewModal .user-detail-item {
+    display: flex !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+dialog#userViewModal .user-detail-item span {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+dialog#userViewModal .user-detail-item strong {
+    min-width: 0 !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Status badge */
+dialog#userViewModal #viewUserStatus {
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+}
+
+/* Footer */
+dialog#userViewModal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    padding: 12px 26px !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    dialog#userViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__content {
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__title {
+        font-size: 24px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__body {
+        padding: 20px 0 !important;
+    }
+
+    dialog#userViewModal .user-view-identity {
+        margin: 0 20px 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    dialog#userViewModal .user-detail-section {
+        margin: 0 20px !important;
+    }
+
+    dialog#userViewModal .user-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 18px !important;
+    }
+
+    dialog#userViewModal .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — USERS VIEW MODAL
+   FINAL OVERRIDE — MATCH CUSTOMER DETAILS TEMPLATE
+   Tempel di BARIS PALING BAWAH users.css
+   ========================================================= */
+
+/* Modal shell: samakan lebar dan bentuk dengan Customer Details */
+html body dialog#userViewModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(830px, calc(100vw - 40px)) !important;
+    max-width: min(830px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 15px !important;
+    background: #fff !important;
+    overflow: hidden !important;
+}
+
+html body dialog#userViewModal.netasset-view-modal::backdrop {
+    background: rgba(15, 30, 48, 0.54) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* Susunan utama modal */
+html body dialog#userViewModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-height: calc(100vh - 40px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+/* Header: ukuran dan padding mengikuti template */
+html body dialog#userViewModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 22px 26px 24px !important;
+    border-bottom: 1px solid #d9e3ed !important;
+    background: #fff !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__eyebrow {
+    margin: 0 0 7px !important;
+    color: #52749a !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__title {
+    margin: 0 !important;
+    color: #173b61 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__description {
+    margin: 7px 0 0 !important;
+    color: #6d88a7 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+}
+
+/* Tombol X di header */
+html body dialog#userViewModal .netasset-modal__close {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    border: 1px solid #cbdceb !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #173b61 !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+}
+
+/* Body: area isi dapat scroll, footer tetap di bawah */
+html body dialog#userViewModal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 24px 0 26px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    background: #fff !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Identitas user */
+html body dialog#userViewModal .user-view-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 26px 22px !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #d5e0eb !important;
+}
+
+html body dialog#userViewModal .user-view-avatar {
+    display: flex !important;
+    flex: 0 0 58px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 58px !important;
+    height: 58px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #a8e5e4 !important;
+    border-radius: 12px !important;
+    background: #eaf9f8 !important;
+    color: #0aa6a8 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+html body dialog#userViewModal .user-view-name {
+    margin: 0 !important;
+    color: #173f66 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+html body dialog#userViewModal .user-view-email {
+    margin: 4px 0 0 !important;
+    color: #6d88a7 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Bagian informasi user */
+html body dialog#userViewModal .user-detail-section {
+    margin: 0 26px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body dialog#userViewModal .user-section-title {
+    margin: 0 0 18px !important;
+    color: #173f66 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.025em !important;
+    text-transform: uppercase !important;
+}
+
+/* Dua kolom dengan jarak yang konsisten */
+html body dialog#userViewModal .user-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 28px !important;
+    row-gap: 20px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body dialog#userViewModal .user-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body dialog#userViewModal .user-detail-item span {
+    margin: 0 !important;
+    color: #6d88a7 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+html body dialog#userViewModal .user-detail-item strong {
+    display: block !important;
+    min-width: 0 !important;
+    color: #173f66 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Status badge */
+html body dialog#userViewModal #viewUserStatus {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+    border-radius: 999px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+/* Footer mengikuti Customer Details */
+html body dialog#userViewModal .netasset-view-modal__footer {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    min-height: 70px !important;
+    padding: 12px 26px !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid #d9e3ed !important;
+    background: #fff !important;
+}
+
+html body dialog#userViewModal .netasset-modal__secondary-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 46px !important;
+    padding: 0 20px !important;
+    border: 1px solid #cbdceb !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #173b61 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    html body dialog#userViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__content {
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__title {
+        font-size: 24px !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__body {
+        padding: 20px 0 !important;
+    }
+
+    html body dialog#userViewModal .user-view-identity {
+        gap: 13px !important;
+        margin: 0 20px 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    html body dialog#userViewModal .user-view-avatar {
+        flex-basis: 50px !important;
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    html body dialog#userViewModal .user-view-name {
+        font-size: 18px !important;
+    }
+
+    html body dialog#userViewModal .user-detail-section {
+        margin: 0 20px !important;
+    }
+
+    html body dialog#userViewModal .user-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 18px !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* =========================================================
+   USERS — FINAL SIZE & SPACING ALIGNMENT
+   Match Customer Details modal proportions
+   ========================================================= */
+
+html body dialog#userViewModal.netasset-view-modal {
+    width: min(750px, calc(100vw - 32px)) !important;
+    max-width: min(750px, calc(100vw - 32px)) !important;
+    box-sizing: border-box !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__content {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__header {
+    padding: 22px 26px 24px !important;
+}
+
+html body dialog#userViewModal .netasset-view-modal__body {
+    padding: 24px 0 28px !important;
+}
+
+/* Identitas: posisi sejajar dengan isi template */
+html body dialog#userViewModal .user-view-identity {
+    margin: 0 26px 22px !important;
+    padding-bottom: 22px !important;
+    gap: 14px !important;
+}
+
+/* Informasi User: gunakan jarak konten yang lebih rapat */
+html body dialog#userViewModal .user-detail-section {
+    margin: 0 26px !important;
+}
+
+html body dialog#userViewModal .user-section-title {
+    margin-bottom: 20px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+
+html body dialog#userViewModal .user-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 28px !important;
+    row-gap: 20px !important;
+}
+
+html body dialog#userViewModal .user-detail-item {
+    gap: 6px !important;
+}
+
+html body dialog#userViewModal .user-detail-item span {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+html body dialog#userViewModal .user-detail-item strong {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+/* Footer */
+html body dialog#userViewModal .netasset-view-modal__footer {
+    min-height: 70px !important;
+    padding: 12px 26px !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    html body dialog#userViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    html body dialog#userViewModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    html body dialog#userViewModal .user-view-identity {
+        margin-right: 20px !important;
+        margin-left: 20px !important;
+    }
+
+    html body dialog#userViewModal .user-detail-section {
+        margin-right: 20px !important;
+        margin-left: 20px !important;
+    }
+
+    html body dialog#userViewModal .user-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* =========================================================
+   USERS — VIEW MODAL STATUS BADGE
+   Match Customer Details active badge
+   ========================================================= */
+
+html
+    body
+    dialog#userViewModal.netasset-view-modal
+    .user-detail-item
+    strong:has(.status-badge),
+html
+    body
+    dialog#userViewModal.netasset-view-modal
+    .user-detail-item
+    .status-badge,
+html
+    body
+    dialog#userViewModal.netasset-view-modal
+    .user-detail-item
+    strong.status-active,
+html
+    body
+    dialog#userViewModal.netasset-view-modal
+    .user-detail-item
+    .user-status-badge {
+    color: #009c9a !important;
+    background: #e9fbf9 !important;
+    border: 1px solid #8ce5e2 !important;
+    border-radius: 999px !important;
+    padding: 9px 22px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+
+/* Handle status text if it is rendered directly inside strong */
+html body dialog#userViewModal.netasset-view-modal .user-detail-item strong {
+    color: #173f68;
+}
+
+html
+    body
+    dialog#userViewModal.netasset-view-modal
+    .user-detail-item
+    strong.status-active {
+    color: #009c9a !important;
+}
+
+/* =========================================================
+   USERS — STATUS BADGE IN VIEW DETAILS MODAL
+   Match the status badges in the Users table
+   ========================================================= */
+
+#userViewModal #viewUserStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    width: fit-content !important;
+    min-height: 34px !important;
+    box-sizing: border-box !important;
+
+    padding: 7px 12px !important;
+    border: 1px solid #91e3dc !important;
+    border-radius: 999px !important;
+
+    background: #effcfb !important;
+    color: #008f89 !important;
+
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+/* Small colored dot */
+#userViewModal #viewUserStatus::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    flex: 0 0 7px !important;
+    border-radius: 50% !important;
+    background: #00a99d !important;
+}
+
+/* Inactive state */
+#userViewModal #viewUserStatus.is-inactive {
+    color: #64748b !important;
+    background: #f5f7fa !important;
+    border-color: #d5dee8 !important;
+}
+
+#userViewModal #viewUserStatus.is-inactive::before {
+    background: #9aa9b8 !important;
+}
+
+/* =========================================================
+   NETASSET — USERS DARK MODE COLOR OVERRIDES
+   Color-only patch. Does not modify dimensions, spacing, layout,
+   modal positioning, scroll behavior, or responsive breakpoints.
+   ========================================================= */
+
+html[data-theme="dark"] body .users-page {
+    --users-bg: #0d192b;
+    --users-surface: #111f32;
+    --users-surface-raised: #17283e;
+    --users-surface-hover: #192c43;
+    --users-border: #344961;
+    --users-border-strong: #405772;
+    --users-text: #dce7f5;
+    --users-text-strong: #f1f6ff;
+    --users-muted: #9fb4cd;
+    --users-muted-strong: #b8cbe0;
+    --users-accent: #12b8ad;
+    --users-accent-soft: #173b43;
+    --users-success: #6ee7c8;
+    --users-success-bg: #173b37;
+    --users-danger: #ffaaaa;
+    --users-danger-bg: #3a222c;
+
+    background: var(--users-bg) !important;
+    color: var(--users-text) !important;
+}
+
+/* Main panel and toolbar */
+html[data-theme="dark"] body .users-page .user-content,
+html[data-theme="dark"] body .users-page .user-panel,
+html[data-theme="dark"] body .users-page .user-toolbar,
+html[data-theme="dark"] body .users-page .user-stats,
+html[data-theme="dark"] body .users-page .user-stat-card,
+html[data-theme="dark"] body .users-page .user-table-wrapper,
+html[data-theme="dark"] body .users-page .user-table,
+html[data-theme="dark"] body .users-page .user-table tbody tr,
+html[data-theme="dark"] body .users-page .user-table tbody td,
+html[data-theme="dark"] body .users-page .user-table-footer {
+    background-color: var(--users-surface) !important;
+    color: var(--users-text) !important;
+    border-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-panel {
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .users-page .user-toolbar {
+    border-bottom-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-search input,
+html[data-theme="dark"] body .users-page .user-filter select {
+    background-color: var(--users-surface-raised) !important;
+    color: var(--users-text-strong) !important;
+    border-color: var(--users-border-strong) !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body .users-page .user-search input::placeholder {
+    color: var(--users-muted) !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] body .users-page .user-search-icon {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-search input:focus,
+html[data-theme="dark"] body .users-page .user-filter select:focus {
+    border-color: var(--users-accent) !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-filter select option {
+    background: var(--users-surface-raised) !important;
+    color: var(--users-text-strong) !important;
+}
+
+/* Statistics */
+html[data-theme="dark"] body .users-page .user-stat-card {
+    border-right-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-stat-card:hover {
+    background: var(--users-surface-raised) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-stat-card .stat-label {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-stat-card .stat-value {
+    color: var(--users-text-strong) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-stat-card.active-stat::after {
+    background: var(--users-accent) !important;
+}
+
+/* Table */
+html[data-theme="dark"] body .users-page .user-table thead,
+html[data-theme="dark"] body .users-page .user-table thead tr,
+html[data-theme="dark"] body .users-page .user-table thead th {
+    background: var(--users-surface-raised) !important;
+    color: #c4d5e9 !important;
+    border-bottom-color: var(--users-border-strong) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-table tbody tr:hover td {
+    background: var(--users-surface-hover) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-name,
+html[data-theme="dark"] body .users-page .user-stat-card .stat-value,
+html[data-theme="dark"] body .users-page .user-table-footer strong {
+    color: var(--users-text-strong) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-email,
+html[data-theme="dark"] body .users-page .technical-value,
+html[data-theme="dark"] body .users-page .user-department,
+html[data-theme="dark"] body .users-page .user-table-footer,
+html[data-theme="dark"] body .users-page .empty-state {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body .users-page .user-avatar {
+    background: var(--users-accent-soft) !important;
+    color: #6ee7d8 !important;
+    border-color: #286b70 !important;
+}
+
+html[data-theme="dark"] body .users-page .user-role-badge {
+    background: var(--users-surface-raised) !important;
+    color: #c4d5e9 !important;
+    border-color: var(--users-border-strong) !important;
+}
+
+html[data-theme="dark"] body .users-page .status-badge.status-active {
+    background: var(--users-success-bg) !important;
+    border-color: #286c61 !important;
+    color: var(--users-success) !important;
+}
+
+html[data-theme="dark"]
+    body
+    .users-page
+    .status-badge.status-active
+    .status-dot {
+    background: var(--users-success) !important;
+}
+
+html[data-theme="dark"] body .users-page .status-badge.status-inactive {
+    background: #263449 !important;
+    border-color: #485b72 !important;
+    color: #c1ccda !important;
+}
+
+html[data-theme="dark"]
+    body
+    .users-page
+    .status-badge.status-inactive
+    .status-dot {
+    background: #a7b4c4 !important;
+}
+
+/* Table action buttons: color only */
+html[data-theme="dark"] body .users-page .table-actions .view-btn {
+    background: var(--users-surface-raised) !important;
+    border-color: var(--users-border-strong) !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"] body .users-page .table-actions .view-btn:hover {
+    background: #20344c !important;
+    border-color: #58718c !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body .users-page .table-actions .edit-btn {
+    background: #173b37 !important;
+    border-color: #286c61 !important;
+    color: #6ee7c8 !important;
+}
+
+html[data-theme="dark"] body .users-page .table-actions .edit-btn:hover {
+    background: #1b4a43 !important;
+    border-color: #348b7c !important;
+    color: #a4f5dc !important;
+}
+
+html[data-theme="dark"] body .users-page .table-actions .delete-btn {
+    background: var(--users-danger-bg) !important;
+    border-color: #75414b !important;
+    color: #ffb4b4 !important;
+}
+
+html[data-theme="dark"] body .users-page .table-actions .delete-btn:hover {
+    background: #512833 !important;
+    border-color: #a85864 !important;
+    color: #ffd0d0 !important;
+}
+
+/* Shared Add/Edit modal — keep all existing modal geometry intact */
+html[data-theme="dark"] body dialog.user-modal,
+html[data-theme="dark"] body dialog.user-delete-modal {
+    background: var(--users-surface) !important;
+    color: var(--users-text) !important;
+    border-color: var(--users-border) !important;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 35%) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-modal-container,
+html[data-theme="dark"] body dialog.user-modal .user-modal-header,
+html[data-theme="dark"] body dialog.user-modal .user-form-body,
+html[data-theme="dark"] body dialog.user-modal .user-view-body,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-container,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-header,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-body {
+    background: var(--users-surface) !important;
+    color: var(--users-text) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-modal-header,
+html[data-theme="dark"] body dialog.user-modal .user-modal-footer,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-header,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-footer {
+    border-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-modal-footer,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-footer {
+    background: var(--users-surface-raised) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .modal-breadcrumb,
+html[data-theme="dark"] body dialog.user-modal .user-modal-header p,
+html[data-theme="dark"] body dialog.user-modal .form-section-title,
+html[data-theme="dark"] body dialog.user-modal .form-group label,
+html[data-theme="dark"] body dialog.user-modal .user-view-email,
+html[data-theme="dark"] body dialog.user-modal .user-detail-item span,
+html[data-theme="dark"] body dialog.user-delete-modal .modal-breadcrumb,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-header p,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-email {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-modal-header h2,
+html[data-theme="dark"] body dialog.user-modal .user-view-name,
+html[data-theme="dark"] body dialog.user-modal .user-detail-item strong,
+html[data-theme="dark"] body dialog.user-modal .form-group,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-header h2,
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-name {
+    color: var(--users-text-strong) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .form-section,
+html[data-theme="dark"] body dialog.user-modal .user-view-identity {
+    border-bottom-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .form-group input,
+html[data-theme="dark"] body dialog.user-modal .form-group select {
+    background: var(--users-surface-raised) !important;
+    border-color: var(--users-border-strong) !important;
+    color: var(--users-text-strong) !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body dialog.user-modal .form-group input::placeholder {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .form-group input:focus,
+html[data-theme="dark"] body dialog.user-modal .form-group select:focus {
+    border-color: var(--users-accent) !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .form-group select option {
+    background: var(--users-surface-raised) !important;
+    color: var(--users-text-strong) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .modal-close-btn,
+html[data-theme="dark"] body dialog.user-modal .secondary-btn,
+html[data-theme="dark"] body dialog.user-delete-modal .secondary-btn {
+    background: var(--users-surface-raised) !important;
+    border-color: var(--users-border-strong) !important;
+    color: var(--users-text) !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .modal-close-btn:hover,
+html[data-theme="dark"] body dialog.user-modal .secondary-btn:hover,
+html[data-theme="dark"] body dialog.user-delete-modal .secondary-btn:hover {
+    background: #20344c !important;
+    border-color: #58718c !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .primary-btn {
+    background: #0e988f !important;
+    border-color: #12b8ad !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .primary-btn:hover {
+    background: #12b8ad !important;
+    border-color: #37d2c6 !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-view-avatar {
+    background: var(--users-accent-soft) !important;
+    border-color: #286b70 !important;
+    color: #6ee7d8 !important;
+}
+
+html[data-theme="dark"] body dialog.user-modal .user-detail-item {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Delete modal warning */
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-identity {
+    background: var(--users-surface-raised) !important;
+    border-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-avatar {
+    background: var(--users-accent-soft) !important;
+    border-color: #286b70 !important;
+    color: #6ee7d8 !important;
+}
+
+html[data-theme="dark"] body dialog.user-delete-modal .user-delete-warning {
+    background: #30232e !important;
+    border-color: #70414e !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.user-delete-modal
+    .user-delete-warning-title {
+    color: #ffb4b4 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.user-delete-modal
+    .user-delete-warning-text {
+    color: #d6b8c0 !important;
+}
+
+html[data-theme="dark"] body dialog.user-delete-modal .delete-confirm-btn {
+    background: #a93242 !important;
+    border-color: #c54d5b !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.user-delete-modal
+    .delete-confirm-btn:hover {
+    background: #c13d4d !important;
+    border-color: #e06a76 !important;
+}
+
+/* View User modal: outrank legacy hardcoded and inline-page styles.
+   Color declarations only; geometry is intentionally untouched. */
+html[data-theme="dark"] body dialog#userViewModal.netasset-view-modal {
+    background: var(--users-surface) !important;
+    border-color: var(--users-border) !important;
+    color: var(--users-text) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal .netasset-view-modal__content,
+html[data-theme="dark"] body dialog#userViewModal .netasset-view-modal__header,
+html[data-theme="dark"] body dialog#userViewModal .netasset-view-modal__body,
+html[data-theme="dark"] body dialog#userViewModal .netasset-view-modal__footer {
+    background: var(--users-surface) !important;
+    color: var(--users-text) !important;
+    border-color: var(--users-border) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal .netasset-view-modal__title,
+html[data-theme="dark"] body dialog#userViewModal .user-view-name,
+html[data-theme="dark"] body dialog#userViewModal .user-section-title,
+html[data-theme="dark"] body dialog#userViewModal .user-detail-item strong {
+    color: var(--users-text-strong) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal .user-view-email,
+html[data-theme="dark"] body dialog#userViewModal .user-detail-item span {
+    color: var(--users-muted) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal .user-view-identity,
+html[data-theme="dark"] body dialog#userViewModal .user-detail-section {
+    border-bottom-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal .user-view-avatar {
+    background: var(--users-accent-soft) !important;
+    border-color: #286b70 !important;
+    color: #6ee7d8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    .netasset-view-modal__close-footer {
+    background: var(--users-surface-raised) !important;
+    border-color: var(--users-border-strong) !important;
+    color: var(--users-text) !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    .netasset-view-modal__close-footer:hover {
+    background: #20344c !important;
+    border-color: #58718c !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus {
+    background: var(--users-success-bg) !important;
+    border-color: #286c61 !important;
+    color: var(--users-success) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus::before {
+    background: var(--users-success) !important;
+}
+
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus.is-inactive {
+    background: #263449 !important;
+    border-color: #485b72 !important;
+    color: #c1ccda !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    #viewUserStatus.is-inactive::before {
+    background: #a7b4c4 !important;
+}
+
+/* Modal backdrops */
+html[data-theme="dark"] body dialog.user-modal::backdrop,
+html[data-theme="dark"] body dialog.user-delete-modal::backdrop,
+html[data-theme="dark"] body dialog#userViewModal::backdrop {
+    background: rgb(2 8 20 / 72%) !important;
+}
+
+/* Scrollbar colors only */
+html[data-theme="dark"] body .user-modal-content,
+html[data-theme="dark"] body .user-modal-body,
+html[data-theme="dark"] body .user-modal #userForm .user-form-body,
+html[data-theme="dark"] body .user-modal .user-view-body {
+    scrollbar-color: #526982 #17283e !important;
+}
+
+html[data-theme="dark"] body .user-modal-content::-webkit-scrollbar-track,
+html[data-theme="dark"] body .user-modal-body::-webkit-scrollbar-track,
+html[data-theme="dark"]
+    body
+    .user-modal
+    #userForm
+    .user-form-body::-webkit-scrollbar-track,
+html[data-theme="dark"]
+    body
+    .user-modal
+    .user-view-body::-webkit-scrollbar-track {
+    background: #17283e !important;
+    border-left-color: var(--users-border) !important;
+}
+
+html[data-theme="dark"] body .user-modal-content::-webkit-scrollbar-thumb,
+html[data-theme="dark"] body .user-modal-body::-webkit-scrollbar-thumb,
+html[data-theme="dark"]
+    body
+    .user-modal
+    #userForm
+    .user-form-body::-webkit-scrollbar-thumb,
+html[data-theme="dark"]
+    body
+    .user-modal
+    .user-view-body::-webkit-scrollbar-thumb {
+    background: #526982 !important;
+    border-color: #17283e !important;
+}
+
+html[data-theme="dark"] body .user-modal-content::-webkit-scrollbar-thumb:hover,
+html[data-theme="dark"] body .user-modal-body::-webkit-scrollbar-thumb:hover,
+html[data-theme="dark"]
+    body
+    .user-modal
+    #userForm
+    .user-form-body::-webkit-scrollbar-thumb:hover,
+html[data-theme="dark"]
+    body
+    .user-modal
+    .user-view-body::-webkit-scrollbar-thumb:hover {
+    background: #718ba4 !important;
+}
+
+/* =========================================================
+   NETASSET — USERS CRUD MODALS
+   Dark Mode color override only
+   Keep existing layout, dimensions and modal behavior.
+   ========================================================= */
+
+html[data-theme="dark"] {
+    --modal-border: #344963;
+    --modal-divider: #344963;
+    --modal-input-border: #405873;
+    --modal-text: #e2eaf3;
+    --modal-muted: #a5b6ca;
+    --modal-accent: #12b8ad;
+    --modal-accent-ring: rgba(18, 184, 173, 0.18);
+    --modal-danger: #f07878;
+    --modal-danger-border: #784b57;
+}
+
+/* Shared surfaces: Add, Edit, View and Delete */
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-delete-modal {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+/* Header, body and footer */
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__body,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__footer,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-delete-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-delete-modal__body,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-delete-modal__footer,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__header,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__body,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+/* Modal headings and labels */
+html[data-theme="dark"] dialog.netasset-form-modal h1,
+html[data-theme="dark"] dialog.netasset-form-modal h2,
+html[data-theme="dark"] dialog.netasset-form-modal h3,
+html[data-theme="dark"] dialog.netasset-form-modal h4,
+html[data-theme="dark"] dialog.netasset-form-modal label,
+html[data-theme="dark"] dialog.netasset-delete-modal h1,
+html[data-theme="dark"] dialog.netasset-delete-modal h2,
+html[data-theme="dark"] dialog.netasset-delete-modal h3,
+html[data-theme="dark"] dialog.netasset-delete-modal h4,
+html[data-theme="dark"] dialog.netasset-view-modal h1,
+html[data-theme="dark"] dialog.netasset-view-modal h2,
+html[data-theme="dark"] dialog.netasset-view-modal h3,
+html[data-theme="dark"] dialog.netasset-view-modal h4,
+html[data-theme="dark"] dialog.netasset-view-modal label {
+    color: #e2eaf3 !important;
+}
+
+/* Supporting text */
+html[data-theme="dark"] dialog.netasset-form-modal p,
+html[data-theme="dark"] dialog.netasset-form-modal small,
+html[data-theme="dark"] dialog.netasset-delete-modal p,
+html[data-theme="dark"] dialog.netasset-delete-modal small,
+html[data-theme="dark"] dialog.netasset-view-modal p,
+html[data-theme="dark"] dialog.netasset-view-modal small {
+    color: #a5b6ca;
+}
+
+/* Inputs, selects and textareas */
+html[data-theme="dark"] dialog.netasset-form-modal input,
+html[data-theme="dark"] dialog.netasset-form-modal select,
+html[data-theme="dark"] dialog.netasset-form-modal textarea,
+html[data-theme="dark"] dialog.netasset-delete-modal input,
+html[data-theme="dark"] dialog.netasset-delete-modal select,
+html[data-theme="dark"] dialog.netasset-delete-modal textarea {
+    background-color: #101d30 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal input::placeholder,
+html[data-theme="dark"] dialog.netasset-form-modal textarea::placeholder {
+    color: #8196af !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal input:focus,
+html[data-theme="dark"] dialog.netasset-form-modal select:focus,
+html[data-theme="dark"] dialog.netasset-form-modal textarea:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.18) !important;
+    outline: none;
+}
+
+/* View User identity and detail sections */
+html[data-theme="dark"] dialog#userViewModal .user-view-identity,
+html[data-theme="dark"] dialog#userViewModal .user-detail-item,
+html[data-theme="dark"] dialog#userViewModal .netasset-view-modal__detail-grid {
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"] dialog#userViewModal .user-detail-item strong,
+html[data-theme="dark"] dialog#userViewModal .user-detail-item span,
+html[data-theme="dark"] dialog#userViewModal .user-view-identity strong {
+    color: #e2eaf3 !important;
+}
+
+/* View status badges */
+html[data-theme="dark"] dialog#userViewModal #viewUserStatus {
+    background: #103b3b !important;
+    color: #67e3d8 !important;
+    border-color: #226c68 !important;
+}
+
+html[data-theme="dark"] dialog#userViewModal #viewUserStatus.is-inactive {
+    background: #29384b !important;
+    color: #c2cedb !important;
+    border-color: #45566c !important;
+}
+
+/* Delete warning surface */
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-warning,
+html[data-theme="dark"] dialog.netasset-delete-modal .warning-box {
+    background-color: #30232d !important;
+    color: #f1c6cc !important;
+    border-color: #784b57 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning
+    *,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-warning *,
+html[data-theme="dark"] dialog.netasset-delete-modal .warning-box * {
+    color: #f1c6cc;
+}
+
+/* Secondary buttons */
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    button:not(.btn-primary):not(.btn-danger),
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    button:not(.btn-primary):not(.btn-danger),
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    button:not(.btn-primary):not(.btn-danger) {
+    background-color: #1b3048;
+    color: #e2eaf3;
+    border-color: #405873;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    button:not(.btn-primary):not(.btn-danger):hover,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    button:not(.btn-primary):not(.btn-danger):hover,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    button:not(.btn-primary):not(.btn-danger):hover {
+    background-color: #263e58;
+    border-color: #58718c;
+}
+
+/* Preserve the accent and destructive action identity */
+html[data-theme="dark"] dialog.netasset-form-modal .btn-primary,
+html[data-theme="dark"] dialog.netasset-form-modal .btn-accent {
+    background-color: #12b8ad;
+    color: #062c2a;
+    border-color: #12b8ad;
+}
+
+html[data-theme="dark"] dialog.netasset-delete-modal .btn-danger {
+    background-color: #b83e4b;
+    color: #ffffff;
+    border-color: #b83e4b;
+}
+
+/* Scrollbar colors only */
+html[data-theme="dark"] dialog.netasset-form-modal *,
+html[data-theme="dark"] dialog.netasset-delete-modal *,
+html[data-theme="dark"] dialog.netasset-view-modal * {
+    scrollbar-color: #405873 #162438;
+}
+
+/* =========================================================
+   NETASSET — USERS DETAIL MODAL
+   Dark Mode: align with Department Details template
+   Layout and Light Mode remain unchanged
+========================================================= */
+
+html[data-theme="dark"] dialog#userViewModal,
+html[data-theme="dark"] #userViewModal {
+    color: #e5edf7 !important;
+    background: #111f32 !important;
+    border: 1px solid #30455f !important;
+    color-scheme: dark;
+}
+
+/* Main modal surface */
+html[data-theme="dark"] #userViewModal .netasset-view-modal__content {
+    background: #111f32 !important;
+    color: #e5edf7 !important;
+}
+
+/* Header */
+html[data-theme="dark"] #userViewModal .netasset-view-modal__header {
+    background: #182d46 !important;
+    border-bottom: 1px solid #30455f !important;
+}
+
+html[data-theme="dark"] #userViewModal .netasset-view-modal__title,
+html[data-theme="dark"] #userViewModal .user-view-name,
+html[data-theme="dark"] #userViewModal .user-section-title {
+    color: #edf3fb !important;
+}
+
+html[data-theme="dark"] #userViewModal .netasset-view-modal__description,
+html[data-theme="dark"] #userViewModal .user-view-email {
+    color: #a9bfd8 !important;
+}
+
+/* Identity divider and detail labels */
+html[data-theme="dark"] #userViewModal .user-view-identity {
+    border-bottom-color: #30455f !important;
+}
+
+html[data-theme="dark"] #userViewModal .user-detail-section {
+    border-bottom-color: #30455f !important;
+}
+
+html[data-theme="dark"] #userViewModal .user-detail-item,
+html[data-theme="dark"] #userViewModal .user-detail-item label,
+html[data-theme="dark"] #userViewModal .user-detail-label {
+    color: #a9bfd8 !important;
+}
+
+/* Values: employee ID, department, role, etc. */
+html[data-theme="dark"] #userViewModal .user-detail-item strong,
+html[data-theme="dark"] #userViewModal .user-detail-item b,
+html[data-theme="dark"] #userViewModal .user-detail-value {
+    color: #e5edf7 !important;
+}
+
+/* Avatar */
+html[data-theme="dark"] #userViewModal .user-view-avatar {
+    background: #193b49 !important;
+    border: 1px solid #267b80 !important;
+    color: #70e0d5 !important;
+}
+
+/* Footer */
+html[data-theme="dark"] #userViewModal .netasset-view-modal__footer {
+    background: #182d46 !important;
+    border-top: 1px solid #30455f !important;
+}
+
+/* Close buttons: match Department Details */
+html[data-theme="dark"] #userViewModal .netasset-view-modal__close,
+html[data-theme="dark"] #userViewModal .netasset-view-modal__footer button {
+    background: #1b3048 !important;
+    border: 1px solid #3a526f !important;
+    color: #edf3fb !important;
+}
+
+html[data-theme="dark"] #userViewModal .netasset-view-modal__close:hover,
+html[data-theme="dark"]
+    #userViewModal
+    .netasset-view-modal__footer
+    button:hover {
+    background: #263e59 !important;
+    border-color: #52708f !important;
+}
+
+/* Status badge */
+html[data-theme="dark"] #userViewModal #viewUserStatus {
+    background: #153b3a !important;
+    color: #70e0c5 !important;
+    border: 1px solid #286b64 !important;
+}
+
+html[data-theme="dark"] #userViewModal #viewUserStatus.is-inactive {
+    background: #263449 !important;
+    color: #bdc9d8 !important;
+    border-color: #465971 !important;
+}
+
+/* Modal backdrop: keep the page behind it dark and subdued */
+html[data-theme="dark"] dialog#userViewModal::backdrop {
+    background: rgba(3, 10, 20, 0.76) !important;
+}
+
+/* FIX: User Details modal must use the solid dark template surface */
+html[data-theme="dark"] body dialog.netasset-view-modal#userViewModal,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__content {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__header,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__body,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__footer {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__eyebrow,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__description,
+html[data-theme="dark"] body dialog.netasset-view-modal .user-view-email,
+html[data-theme="dark"] body dialog.netasset-view-modal .user-detail-item span {
+    color: #a5b6ca !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-view-modal__title,
+html[data-theme="dark"] body dialog.netasset-view-modal .user-view-name,
+html[data-theme="dark"] body dialog.netasset-view-modal .user-section-title,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal
+    .user-detail-item
+    strong {
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .user-view-identity {
+    border-bottom-color: #344963 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .user-view-avatar {
+    background: #193b49 !important;
+    border-color: #286b70 !important;
+    color: #70e0d5 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-modal__close,
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal
+    .netasset-modal__secondary-btn {
+    background: #1b3048 !important;
+    border-color: #405873 !important;
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-view-modal#userViewModal::backdrop {
+    background: rgba(3, 10, 20, 0.78) !important;
+}
+
+/* =========================================================
+   USERS — Match Department Details status badge and border
+   Dark Mode only; preserve modal geometry
+========================================================= */
+
+html[data-theme="dark"] body dialog.netasset-view-modal#userViewModal {
+    border: 1px solid #30455f !important;
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.28),
+        0 4px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ACTIVE badge — match Departments template */
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    border: 1px solid #286c61 !important;
+
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+}
+
+/* Small teal indicator dot */
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+
+    border-radius: 50% !important;
+    background: #12b8ad !important;
+}
+
+/* Inactive badge */
+html[data-theme="dark"] body dialog#userViewModal #viewUserStatus.is-inactive {
+    background: #263449 !important;
+    color: #c1ccda !important;
+    border-color: #485b72 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#userViewModal
+    #viewUserStatus.is-inactive::before {
+    background: #a7b4c4 !important;
+}
+
+/* =========================================================
+   FIX USERS ADD / EDIT FORM MODAL — DARK MODE
+   Color-only override. Preserve all layout dimensions.
+========================================================= */
+
+html[data-theme="dark"] body dialog.netasset-form-modal#userFormModal {
+    --modal-border: #344963;
+    --modal-divider: #344963;
+    --modal-input-border: #3a526f;
+    --modal-text: #e2eaf3;
+    --modal-muted: #a5b6ca;
+    --modal-accent: #12b8ad;
+    --modal-accent-ring: rgba(18, 184, 173, 0.16);
+
+    background: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Content and all three modal sections */
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__content,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__body {
+    background: #111f32 !important;
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__header,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__footer {
+    background: #182d46 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+/* Header text */
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__eyebrow,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__description {
+    color: #a5bfdc !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-form-modal__title {
+    color: #edf3fb !important;
+}
+
+/* Form section headings and labels */
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .form-section,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .form-section-title {
+    color: #dce7f5 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .form-group
+    label {
+    color: #c4d5e9 !important;
+}
+
+/* Inputs and selects used by the Users form */
+html[data-theme="dark"] body dialog.netasset-form-modal#userFormModal input,
+html[data-theme="dark"] body dialog.netasset-form-modal#userFormModal select,
+html[data-theme="dark"] body dialog.netasset-form-modal#userFormModal textarea {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #3a526f !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    input::placeholder,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    textarea::placeholder {
+    color: #91a8c2 !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    select
+    option {
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    input:focus,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    select:focus,
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    textarea:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.16) !important;
+}
+
+/* Close button */
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-modal__close {
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+/* Cancel and Save buttons */
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-modal__secondary-btn {
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog.netasset-form-modal#userFormModal
+    .netasset-modal__primary-btn {
+    background: #12b8ad !important;
+    color: #062b31 !important;
+    border-color: #12b8ad !important;
+}
+
+/* =========================================================
+   USERS DELETE MODAL — match Department Delete template
+   Dark Mode only; no geometry changes
+========================================================= */
+
+html[data-theme="dark"] body dialog.netasset-delete-modal#userDeleteModal {
+    --modal-danger: #c43d3d;
+    --modal-danger-border: #e05252;
+
+    background: #111f32 !important;
+    color: #e2eaf3 !important;
+    border-color: #30455f !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Header and footer */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__header,
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__footer {
+    background: #182d46 !important;
+    color: #e2eaf3 !important;
+    border-color: #30455f !important;
+}
+
+/* Main body */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__body {
+    background: #111f32 !important;
+    color: #e2eaf3 !important;
+}
+
+/* Modal title and description */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__title {
+    color: #edf3fb !important;
+}
+
+html[data-theme="dark"]
+    body
+    #userDeleteModal
+    .netasset-delete-modal__description {
+    color: #a5bfdc !important;
+}
+
+/* Warning panel */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__warning {
+    background: #2b202b !important;
+    border-color: #854451 !important;
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    #userDeleteModal
+    .netasset-delete-modal__warning-title {
+    color: #ff9d9d !important;
+}
+
+html[data-theme="dark"]
+    body
+    #userDeleteModal
+    .netasset-delete-modal__warning-text,
+html[data-theme="dark"]
+    body
+    #userDeleteModal
+    .netasset-delete-modal__warning-description {
+    color: #e2eaf3 !important;
+}
+
+/* Selected user name: dark surface instead of white */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__target {
+    background: #111f32 !important;
+    color: #ff9d9d !important;
+    border-color: #854451 !important;
+}
+
+/* Confirmation note */
+html[data-theme="dark"]
+    body
+    #userDeleteModal
+    .netasset-delete-modal__confirm-note {
+    background: #1b3048 !important;
+    color: #b8cbe0 !important;
+    border-color: #3a526f !important;
+}
+
+/* Buttons */
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__cancel {
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body #userDeleteModal .netasset-delete-modal__confirm {
+    background: #c43d3d !important;
+    color: #ffffff !important;
+    border-color: #e05252 !important;
+}
+
+/* Close button */
+html[data-theme="dark"] body #userDeleteModal .netasset-modal__close {
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+/* Users Edit Modal — white Save Changes text in Dark Mode */
+html[data-theme="dark"] body #userFormModal .netasset-modal__primary-btn {
+    color: #ffffff !important;
+}
+
+/* FORCE white text on Save Changes — Users modal, Dark Mode */
+html[data-theme="dark"] #userFormModal button.netasset-modal__primary-btn,
+html[data-theme="dark"] #userFormModal button[type="submit"],
+html[data-theme="dark"] #userForm button[type="submit"],
+html[data-theme="dark"] #userFormModal .netasset-modal__primary-btn {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   NETASSET USERS — PREVENT CLOSED MODAL FLASH
+   Keep shared native dialog components hidden until opened.
+   Covers Add/Edit, View, and Delete user dialogs.
+   ============================================================ */
+
+dialog#userFormModal:not([open]),
+dialog#userViewModal:not([open]),
+dialog#userDeleteModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+dialog#userFormModal[open],
+dialog#userViewModal[open],
+dialog#userDeleteModal[open] {
+    visibility: visible;
+}
+
+/* Native dialog display should only be applied while the dialog is open. */
+dialog#userFormModal[open],
+dialog#userViewModal[open],
+dialog#userDeleteModal[open] {
+    display: block;
+}
+
+/* ============================================================
+   NETASSET — USERS TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal spacing, colors and modals.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .users-page .user-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .users-page .user-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — RESTORE ORIGINAL LAYOUT */
+html[data-tables="comfortable"] .users-page .user-table thead th {
+    height: 56px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .users-page .user-table tbody td {
+    height: 92px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   USERS — FINAL ACTION BUTTON OVERRIDE
+   Match Switch / Equipment styling
+   ========================================================= */
+
+.users-page .table-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+.users-page .table-actions form {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.users-page .table-actions .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.users-page .table-actions .view-btn {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.users-page .table-actions .view-btn:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.users-page .table-actions .edit-btn {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.users-page .table-actions .edit-btn:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.users-page .table-actions .delete-btn {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.users-page .table-actions .delete-btn:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.users-page .table-actions .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* FOCUS */
+.users-page .table-actions .action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
+    outline-offset: 2px !important;
+}
+
+/* DARK MODE — preserve existing dark button colors */
+html[data-theme="dark"] body .users-page .table-actions .action-btn {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
 }

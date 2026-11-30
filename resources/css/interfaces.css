@@ -1449,8 +1449,10 @@ dialog.interface-modal::backdrop {
 
 /* TOTAL DEFAULT ACTIVE */
 
+/* TOTAL CARD — NO DEFAULT ACTIVE LINE */
+
 .interfaces-page .interface-stats .stat-card:first-child::after {
-    background: #12b8b5;
+    background: transparent;
 }
 
 /* JS ACTIVE */
@@ -2691,4 +2693,1580 @@ dialog#deleteInterfaceModal::backdrop {
     background: #ffffff;
 
     box-sizing: border-box;
+}
+
+/* ============================================================
+   NETASSET — INTERFACES
+   FINAL TEMPLATE ALIGNMENT
+   Targets the current Blade classes and shared modal components.
+   ============================================================ */
+
+.interfaces-page,
+.interfaces-page * {
+    box-sizing: border-box;
+}
+
+.interfaces-page .interface-main-card {
+    border-radius: 10px;
+}
+
+.interfaces-page .interface-table th:nth-child(6),
+.interfaces-page .interface-table td:nth-child(6) {
+    width: 23%;
+}
+
+.interfaces-page .interface-table th:nth-child(1),
+.interfaces-page .interface-table td:nth-child(1) {
+    width: 22%;
+}
+
+.interfaces-page .interface-table th:nth-child(2),
+.interfaces-page .interface-table td:nth-child(2) {
+    width: 17%;
+}
+
+.interfaces-page .interface-table th:nth-child(3),
+.interfaces-page .interface-table td:nth-child(3) {
+    width: 18%;
+}
+
+.interfaces-page .interface-table th:nth-child(4),
+.interfaces-page .interface-table td:nth-child(4) {
+    width: 10%;
+}
+
+.interfaces-page .interface-table th:nth-child(5),
+.interfaces-page .interface-table td:nth-child(5) {
+    width: 10%;
+}
+
+/* The Blade uses the shared netasset modal classes, not the legacy
+   .interface-modal class names above. */
+dialog.netasset-form-modal,
+dialog.netasset-view-modal,
+dialog.netasset-delete-modal {
+    padding: 0;
+    border: 1px solid #d3dfec;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #173c62;
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+    overflow: hidden;
+}
+
+dialog.netasset-form-modal,
+dialog.netasset-delete-modal {
+    width: min(760px, calc(100vw - 40px));
+    max-width: 760px;
+    max-height: calc(100vh - 40px);
+    margin: auto;
+}
+
+dialog.netasset-view-modal {
+    width: min(820px, calc(100vw - 40px));
+    max-width: 820px;
+    height: min(820px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+    margin: auto;
+}
+
+dialog.netasset-form-modal::backdrop,
+dialog.netasset-view-modal::backdrop,
+dialog.netasset-delete-modal::backdrop {
+    background: rgba(9, 22, 39, 0.62);
+    backdrop-filter: blur(3px);
+}
+
+.netasset-form-modal__content,
+.netasset-view-modal__content,
+.netasset-delete-modal__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.netasset-form-modal__header,
+.netasset-view-modal__header,
+.netasset-delete-modal__header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    border-bottom: 1px solid #d9e3ed;
+    background: #ffffff;
+}
+
+.netasset-form-modal__eyebrow {
+    margin: 0 0 8px;
+    color: #6483a5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.netasset-form-modal__title,
+.netasset-view-modal__title,
+.netasset-delete-modal__title {
+    margin: 0;
+    color: #0c3358;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.netasset-form-modal__description,
+.netasset-view-modal__description,
+.netasset-delete-modal__description {
+    margin: 7px 0 0;
+    color: #7891ad;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.netasset-modal__close {
+    display: inline-flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173d62;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.netasset-modal__close:hover {
+    border-color: #12b8b5;
+    background: #f2fbfb;
+    color: #087f7b;
+}
+
+.netasset-form-modal__body,
+.netasset-view-modal__body,
+.netasset-delete-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 28px 18px;
+    background: #ffffff;
+}
+
+.netasset-form-modal__body .router-form-section,
+.netasset-view-modal__body .router-detail-section {
+    padding: 18px 0;
+    border-bottom: 1px solid #d9e3ed;
+}
+
+.netasset-form-modal__body .router-form-section:last-child,
+.netasset-view-modal__body .router-detail-section:last-child {
+    border-bottom: 0;
+}
+
+.router-form-section-title,
+.router-detail-section-title {
+    margin: 0 0 16px;
+    color: #315a80;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.router-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.router-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.router-form-field label {
+    color: #315a80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.router-form-field input,
+.router-form-field select,
+.router-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cddceb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #173c62;
+    font: inherit;
+    font-size: 14px;
+}
+
+.router-form-field input,
+.router-form-field select {
+    height: 44px;
+    padding: 0 12px;
+}
+
+.router-form-field textarea {
+    min-height: 76px;
+    padding: 11px 12px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.router-form-field input:focus,
+.router-form-field select:focus,
+.router-form-field textarea:focus {
+    border-color: #12b8b5;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.12);
+}
+
+.router-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.router-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.router-detail-grid > div > span {
+    color: #7891ad;
+    font-size: 13px;
+}
+
+.router-detail-grid > div > strong {
+    color: #173c60;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#view_description,
+#view_notes {
+    margin: 0;
+    padding: 13px 14px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #315a80;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.netasset-form-modal__footer,
+.netasset-view-modal__footer,
+.netasset-delete-modal__footer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 28px;
+    border-top: 1px solid #d9e3ed;
+    background: #ffffff;
+}
+
+.netasset-modal__secondary-btn,
+.netasset-modal__primary-btn,
+.netasset-delete-modal__cancel,
+.netasset-delete-modal__confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.netasset-modal__secondary-btn,
+.netasset-delete-modal__cancel {
+    border-color: #cbdbea;
+    background: #ffffff;
+    color: #315a80;
+}
+
+.netasset-modal__secondary-btn:hover,
+.netasset-delete-modal__cancel:hover {
+    border-color: #9eb3c8;
+    background: #f4f7fa;
+}
+
+.netasset-modal__primary-btn {
+    border-color: #0eaaa5;
+    background: #12b8b5;
+    color: #062d40;
+}
+
+.netasset-modal__primary-btn:hover {
+    border-color: #078f88;
+    background: #0da6a2;
+}
+
+.netasset-delete-modal__warning {
+    padding: 18px;
+    border: 1px solid #f0caca;
+    border-radius: 9px;
+    background: #fff7f7;
+}
+
+.netasset-delete-modal__warning-title {
+    margin: 0 0 8px;
+    color: #a92f2f;
+    font-size: 14px;
+}
+
+.netasset-delete-modal__warning-text,
+.netasset-delete-modal__warning-description {
+    color: #7e5252;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.netasset-delete-modal__target {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid #f0d4d4;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #922d2d;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.netasset-delete-modal__confirm {
+    border-color: #c43b3b;
+    background: #c43b3b;
+    color: #ffffff;
+}
+
+.netasset-delete-modal__confirm:hover {
+    border-color: #a92f2f;
+    background: #a92f2f;
+}
+
+/* Dark theme: match the application palette. */
+html[data-theme="dark"] .interfaces-page .interface-main-card,
+html[data-theme="dark"] .interfaces-page .interface-toolbar,
+html[data-theme="dark"] .interfaces-page .interface-stats,
+html[data-theme="dark"] .interfaces-page .stat-card,
+html[data-theme="dark"] .interfaces-page .interface-table td,
+html[data-theme="dark"] .interfaces-page .table-footer,
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-delete-modal,
+html[data-theme="dark"] .netasset-form-modal__content,
+html[data-theme="dark"] .netasset-view-modal__content,
+html[data-theme="dark"] .netasset-delete-modal__content,
+html[data-theme="dark"] .netasset-form-modal__header,
+html[data-theme="dark"] .netasset-view-modal__header,
+html[data-theme="dark"] .netasset-delete-modal__header,
+html[data-theme="dark"] .netasset-form-modal__body,
+html[data-theme="dark"] .netasset-view-modal__body,
+html[data-theme="dark"] .netasset-delete-modal__body,
+html[data-theme="dark"] .netasset-form-modal__footer,
+html[data-theme="dark"] .netasset-view-modal__footer,
+html[data-theme="dark"] .netasset-delete-modal__footer {
+    border-color: #2b3a50;
+    background: #111c2d;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-toolbar,
+html[data-theme="dark"] .interfaces-page .interface-stats,
+html[data-theme="dark"] .interfaces-page .stat-card,
+html[data-theme="dark"] .interfaces-page .interface-table td,
+html[data-theme="dark"] .interfaces-page .table-footer {
+    border-color: #2b3a50;
+}
+
+html[data-theme="dark"] .interfaces-page .search-input,
+html[data-theme="dark"] .interfaces-page .filter-select,
+html[data-theme="dark"] .router-form-field input,
+html[data-theme="dark"] .router-form-field select,
+html[data-theme="dark"] .router-form-field textarea,
+html[data-theme="dark"] #view_description,
+html[data-theme="dark"] #view_notes {
+    border-color: #35465f;
+    background: #172438;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .interfaces-page .search-input::placeholder {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-table th {
+    border-color: #2b3a50;
+    background: #172438;
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-name,
+html[data-theme="dark"] .interfaces-page .technical-value,
+html[data-theme="dark"] .interfaces-page .stat-value,
+html[data-theme="dark"] .router-detail-grid > div > strong,
+html[data-theme="dark"] .netasset-form-modal__title,
+html[data-theme="dark"] .netasset-view-modal__title,
+html[data-theme="dark"] .netasset-delete-modal__title {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .interfaces-page .stat-label,
+html[data-theme="dark"] .router-detail-grid > div > span,
+html[data-theme="dark"] .router-form-field label,
+html[data-theme="dark"] .router-form-section-title,
+html[data-theme="dark"] .router-detail-section-title {
+    color: #a9bad0;
+}
+
+html[data-theme="dark"] .netasset-form-modal__description,
+html[data-theme="dark"] .netasset-view-modal__description,
+html[data-theme="dark"] .netasset-delete-modal__description {
+    color: #91a4bd;
+}
+
+html[data-theme="dark"] .netasset-modal__close,
+html[data-theme="dark"] .netasset-modal__secondary-btn,
+html[data-theme="dark"] .netasset-delete-modal__cancel {
+    border-color: #35465f;
+    background: #1b2b40;
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] .netasset-delete-modal__warning {
+    border-color: #633c45;
+    background: #2b202b;
+}
+
+html[data-theme="dark"] .netasset-delete-modal__warning-title {
+    color: #ffb4b4;
+}
+
+html[data-theme="dark"] .netasset-delete-modal__warning-text,
+html[data-theme="dark"] .netasset-delete-modal__warning-description {
+    color: #d9b8bf;
+}
+
+html[data-theme="dark"] .netasset-delete-modal__target {
+    border-color: #633c45;
+    background: #211b27;
+    color: #ffcccc;
+}
+
+@media (max-width: 700px) {
+    .interfaces-page {
+        padding: 24px 16px 32px;
+    }
+
+    dialog.netasset-form-modal,
+    dialog.netasset-view-modal,
+    dialog.netasset-delete-modal {
+        width: calc(100vw - 20px);
+        max-width: none;
+        max-height: calc(100vh - 20px);
+    }
+
+    dialog.netasset-view-modal {
+        height: calc(100vh - 20px);
+    }
+
+    .netasset-form-modal__header,
+    .netasset-view-modal__header,
+    .netasset-delete-modal__header {
+        padding: 20px;
+    }
+
+    .netasset-form-modal__body,
+    .netasset-view-modal__body,
+    .netasset-delete-modal__body {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .netasset-form-modal__footer,
+    .netasset-view-modal__footer,
+    .netasset-delete-modal__footer {
+        padding: 14px 20px;
+    }
+
+    .router-form-grid,
+    .router-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================================
+   INTERFACES — DARK HOVER / STAT FILTER POLISH
+   Keep the table and main card static; only statistic cards respond.
+   ============================================================ */
+html[data-theme="dark"] .interfaces-page .interface-main-card {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    transition:
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card:hover {
+    background: #172438 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card.is-active,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.active-card {
+    background: #172438 !important;
+}
+
+/* Do not let a selected statistic turn into the bright light-mode card. */
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.is-active
+    .stat-label,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.active-card
+    .stat-label,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.is-active
+    .stat-value,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.active-card
+    .stat-value {
+    color: #e5edf7 !important;
+}
+
+/* Table rows should stay dark, even when the pointer is over a row. */
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr,
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr td,
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr:hover,
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr:hover td {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-table
+    tbody
+    tr:hover
+    .interface-name,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-table
+    tbody
+    tr:hover
+    .technical-value,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-table
+    tbody
+    tr:hover
+    .interface-description {
+    color: inherit;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr td {
+    border-bottom-color: #2b3a50 !important;
+}
+
+/* Status badges retain their own semantic colors, not row-hover colors. */
+html[data-theme="dark"] .interfaces-page .status-up {
+    border-color: #176c68 !important;
+    background: #123c3c !important;
+    color: #39ddd0 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .status-down {
+    border-color: #78443b !important;
+    background: #38252a !important;
+    color: #ffad91 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .status-disabled {
+    border-color: #35465f !important;
+    background: #1b2b40 !important;
+    color: #a9bad0 !important;
+}
+
+/* ============================================================
+   FINAL OVERRIDES — match NETASSET dark template
+   - Stat cards never change background on hover/selection.
+   - One turquoise active indicator only (no duplicate bottom line).
+   - Table rows get the subtle hover treatment instead.
+   ============================================================ */
+html[data-theme="dark"] .interfaces-page .interface-stats {
+    border-bottom: 0 !important;
+    background: #111c2d !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card,
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card:hover,
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card:focus,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card:focus-visible,
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card.is-active,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.active-card {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-stats .stat-card::after {
+    height: 3px !important;
+    background: transparent !important;
+}
+
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card:first-child::after,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.is-active::after,
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card.active-card::after {
+    background: #12b8b5 !important;
+}
+
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card
+    .stat-label {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-stats
+    .stat-card
+    .stat-value {
+    color: #e5edf7 !important;
+}
+
+/* Keep the table itself dark; only rows receive a restrained hover tint. */
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr,
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr td {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr:hover,
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr:hover td {
+    background: #172438 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .interface-table tbody tr td {
+    border-bottom: 1px solid #2b3a50 !important;
+}
+
+html[data-theme="dark"]
+    .interfaces-page
+    .interface-table
+    tbody
+    tr:last-child
+    td {
+    border-bottom: 0 !important;
+}
+
+/* FIX: Only the selected interface statistic gets the green underline */
+.interfaces-page .interface-stats > .stat-card::after {
+    opacity: 0 !important;
+}
+
+.interfaces-page .interface-stats > .stat-card.active::after,
+.interfaces-page .interface-stats > .stat-card.is-active::after,
+.interfaces-page .interface-stats > .stat-card[aria-pressed="true"]::after {
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   INTERFACES — DARK MODE ACTION BUTTONS
+   Match the Virtual Machines template
+   ========================================================= */
+
+html[data-theme="dark"] .interfaces-page .action-btn,
+body[data-theme="dark"] .interfaces-page .action-btn {
+    min-height: 44px;
+    border-radius: 9px;
+    font-weight: 600;
+    box-shadow: none;
+    transform: none;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+/* VIEW — dark blue */
+html[data-theme="dark"] .interfaces-page .action-view,
+body[data-theme="dark"] .interfaces-page .action-view {
+    background: #1b2b40 !important;
+    border-color: #3b536e !important;
+    color: #dce8f6 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .action-view:hover,
+body[data-theme="dark"] .interfaces-page .action-view:hover {
+    background: #22364e !important;
+    border-color: #526d8b !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* EDIT — dark teal */
+html[data-theme="dark"] .interfaces-page .action-edit,
+body[data-theme="dark"] .interfaces-page .action-edit {
+    background: #103c3d !important;
+    border-color: #087d79 !important;
+    color: #42e0d0 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .action-edit:hover,
+body[data-theme="dark"] .interfaces-page .action-edit:hover {
+    background: #164a49 !important;
+    border-color: #12b8b5 !important;
+    color: #70f2e5 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* DELETE — dark red */
+html[data-theme="dark"] .interfaces-page .action-delete,
+body[data-theme="dark"] .interfaces-page .action-delete {
+    background: #3a202b !important;
+    border-color: #7f3645 !important;
+    color: #ffb6c0 !important;
+}
+
+html[data-theme="dark"] .interfaces-page .action-delete:hover,
+body[data-theme="dark"] .interfaces-page .action-delete:hover {
+    background: #482631 !important;
+    border-color: #a44759 !important;
+    color: #ffd1d7 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Prevent light backgrounds when clicking */
+html[data-theme="dark"] .interfaces-page .action-btn:active,
+body[data-theme="dark"] .interfaces-page .action-btn:active {
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* =========================================================
+   INTERFACE VIEW MODAL — MATCH VM DETAILS TEMPLATE
+   ========================================================= */
+
+html[data-theme="dark"] dialog.interface-modal,
+body[data-theme="dark"] dialog.interface-modal {
+    background: #16253a !important;
+    color: #e5edf7 !important;
+    border: 1px solid #304761 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Header */
+html[data-theme="dark"] .interface-modal-header,
+body[data-theme="dark"] .interface-modal-header {
+    background: #16253a !important;
+    border-bottom: 1px solid #304761 !important;
+    padding: 24px 26px !important;
+}
+
+/* Content */
+html[data-theme="dark"] .interface-modal-content,
+body[data-theme="dark"] .interface-modal-content {
+    background: #16253a !important;
+    color: #e5edf7 !important;
+}
+
+/* Sections */
+html[data-theme="dark"] .modal-detail-section,
+body[data-theme="dark"] .modal-detail-section {
+    background: transparent !important;
+    border-bottom: 1px solid #304761 !important;
+    padding: 20px 26px !important;
+}
+
+/* Section headings */
+html[data-theme="dark"] .modal-detail-section h3,
+html[data-theme="dark"] .modal-detail-section h4,
+body[data-theme="dark"] .modal-detail-section h3,
+body[data-theme="dark"] .modal-detail-section h4 {
+    color: #dce6f3 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+/* Field labels */
+html[data-theme="dark"] .modal-detail-section label,
+html[data-theme="dark"] .modal-detail-section dt,
+body[data-theme="dark"] .modal-detail-section label,
+body[data-theme="dark"] .modal-detail-section dt {
+    color: #91a4bd !important;
+}
+
+/* Field values */
+html[data-theme="dark"] .modal-detail-section dd,
+html[data-theme="dark"] .modal-detail-section strong,
+html[data-theme="dark"] .modal-detail-section .detail-value,
+body[data-theme="dark"] .modal-detail-section dd,
+body[data-theme="dark"] .modal-detail-section strong,
+body[data-theme="dark"] .modal-detail-section .detail-value {
+    color: #e5edf7 !important;
+}
+
+/* Description and notes boxes */
+html[data-theme="dark"] .interface-modal textarea,
+html[data-theme="dark"] .interface-modal .detail-box,
+html[data-theme="dark"] .interface-modal .modal-detail-value-box,
+body[data-theme="dark"] .interface-modal textarea,
+body[data-theme="dark"] .interface-modal .detail-box,
+body[data-theme="dark"] .interface-modal .modal-detail-value-box {
+    background: #192a40 !important;
+    border: 1px solid #30435c !important;
+    border-radius: 9px !important;
+    color: #dce6f3 !important;
+}
+
+/* Footer */
+html[data-theme="dark"] .interface-modal-footer,
+body[data-theme="dark"] .interface-modal-footer {
+    background: #16253a !important;
+    border-top: 1px solid #304761 !important;
+    padding: 12px 26px !important;
+}
+
+/* Close button */
+html[data-theme="dark"] .interface-modal-footer button,
+html[data-theme="dark"] .interface-modal-footer .btn,
+body[data-theme="dark"] .interface-modal-footer button,
+body[data-theme="dark"] .interface-modal-footer .btn {
+    background: #1b2d43 !important;
+    border: 1px solid #344c67 !important;
+    color: #e5edf7 !important;
+    border-radius: 9px !important;
+}
+
+html[data-theme="dark"] .interface-modal-footer button:hover,
+html[data-theme="dark"] .interface-modal-footer .btn:hover,
+body[data-theme="dark"] .interface-modal-footer button:hover,
+body[data-theme="dark"] .interface-modal-footer .btn:hover {
+    background: #243a53 !important;
+    border-color: #47617e !important;
+}
+
+/* =========================================================
+   INTERFACES VIEW MODAL — MATCH VIRTUAL MACHINES TEMPLATE
+   Use the actual NETASSET modal classes
+   ========================================================= */
+
+html[data-theme="dark"] dialog.netasset-view-modal {
+    width: min(766px, calc(100vw - 40px)) !important;
+    max-width: 766px !important;
+    max-height: calc(100vh - 40px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    background: #16253a !important;
+    color: #e5edf7 !important;
+    border: 1px solid #304761 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Modal layout */
+html[data-theme="dark"] .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-height: calc(100vh - 40px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #16253a !important;
+    color: #e5edf7 !important;
+}
+
+/* Header */
+html[data-theme="dark"] .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 24px 26px !important;
+    background: #16253a !important;
+    border-bottom: 1px solid #304761 !important;
+}
+
+/* Title and subtitle */
+html[data-theme="dark"] .netasset-view-modal__title {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .netasset-view-modal__description {
+    color: #91a4bd !important;
+}
+
+/* Scrollable body */
+html[data-theme="dark"] .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 20px 26px !important;
+    background: #16253a !important;
+    color: #e5edf7 !important;
+}
+
+/* Detail sections */
+html[data-theme="dark"] .netasset-view-modal__body .router-detail-section {
+    padding: 0 0 20px !important;
+    margin: 0 0 18px !important;
+    border-bottom: 1px solid #304761 !important;
+    background: transparent !important;
+}
+
+/* Section headings */
+html[data-theme="dark"] .router-detail-section-title {
+    margin: 0 0 16px !important;
+    color: #dce6f3 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+/* Two-column information layout, like VM Details */
+html[data-theme="dark"] .router-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    row-gap: 18px !important;
+}
+
+/* Detail labels */
+html[data-theme="dark"] .router-detail-grid > div > span {
+    display: block !important;
+    margin-bottom: 7px !important;
+    color: #91a4bd !important;
+    font-size: 13px !important;
+}
+
+/* Detail values */
+html[data-theme="dark"] .router-detail-grid > div > strong {
+    color: #e5edf7 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Description and notes */
+html[data-theme="dark"] #view_description,
+html[data-theme="dark"] #view_notes {
+    display: block !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    box-sizing: border-box !important;
+    padding: 14px 15px !important;
+    border: 1px solid #30435c !important;
+    border-radius: 9px !important;
+    background: #192a40 !important;
+    color: #dce6f3 !important;
+    line-height: 1.6 !important;
+}
+
+/* Footer stays at the bottom */
+html[data-theme="dark"] .netasset-view-modal__footer {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-end !important;
+    padding: 12px 26px !important;
+    border-top: 1px solid #304761 !important;
+    background: #16253a !important;
+}
+
+/* Close button */
+html[data-theme="dark"] .netasset-view-modal__footer button,
+html[data-theme="dark"]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    min-width: 122px !important;
+    min-height: 46px !important;
+    border: 1px solid #344c67 !important;
+    border-radius: 9px !important;
+    background: #1b2d43 !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .netasset-view-modal__footer button:hover,
+html[data-theme="dark"]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:hover {
+    background: #243a53 !important;
+    border-color: #47617e !important;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    html[data-theme="dark"] dialog.netasset-view-modal {
+        width: calc(100vw - 20px) !important;
+        max-height: calc(100vh - 20px) !important;
+    }
+
+    html[data-theme="dark"] .netasset-view-modal__content {
+        max-height: calc(100vh - 20px) !important;
+    }
+
+    html[data-theme="dark"] .router-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* =========================================================
+   INTERFACES VIEW — SINGLE CLEAN SECTION DIVIDERS
+   ========================================================= */
+
+html[data-theme="dark"] dialog.netasset-view-modal .router-detail-section {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Satu garis saja di antara section */
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .router-detail-section
+    + .router-detail-section {
+    border-top: 1px solid #304761 !important;
+    padding-top: 18px !important;
+    margin-top: 0 !important;
+}
+
+/* Hilangkan garis tambahan dari elemen anak */
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .router-detail-section
+    > .router-detail-grid {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Jangan tampilkan garis ganda dari pseudo-element */
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .router-detail-section::before,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .router-detail-section::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* =========================================================
+   INTERFACES — EDIT MODAL DARK THEME FIX
+   Samakan dengan tampilan Edit VM
+   ========================================================= */
+
+html[data-theme="dark"] .interface-edit-modal,
+html[data-theme="dark"] dialog.interface-edit-modal,
+html[data-theme="dark"] #editInterfaceModal {
+    color: #e5edf7;
+    background: #16253a;
+    border: 1px solid #304761;
+}
+
+/* Area isi form */
+html[data-theme="dark"] .interface-edit-modal .modal-body,
+html[data-theme="dark"] #editInterfaceModal .modal-body,
+html[data-theme="dark"] .interface-edit-modal form,
+html[data-theme="dark"] #editInterfaceModal form {
+    color: #e5edf7;
+    background: #111e30 !important;
+}
+
+/* Hilangkan background putih dari setiap section */
+html[data-theme="dark"] .interface-edit-modal .form-section,
+html[data-theme="dark"] #editInterfaceModal .form-section,
+html[data-theme="dark"] .interface-edit-modal .form-group,
+html[data-theme="dark"] #editInterfaceModal .form-group,
+html[data-theme="dark"] .interface-edit-modal fieldset,
+html[data-theme="dark"] #editInterfaceModal fieldset {
+    color: #e5edf7;
+    background: transparent !important;
+    border-color: #304761;
+}
+
+/* Judul section dan label */
+html[data-theme="dark"] .interface-edit-modal h3,
+html[data-theme="dark"] .interface-edit-modal h4,
+html[data-theme="dark"] .interface-edit-modal label,
+html[data-theme="dark"] #editInterfaceModal h3,
+html[data-theme="dark"] #editInterfaceModal h4,
+html[data-theme="dark"] #editInterfaceModal label {
+    color: #cbd8e8 !important;
+}
+
+/* Input, select, textarea */
+html[data-theme="dark"] .interface-edit-modal input,
+html[data-theme="dark"] .interface-edit-modal select,
+html[data-theme="dark"] .interface-edit-modal textarea,
+html[data-theme="dark"] #editInterfaceModal input,
+html[data-theme="dark"] #editInterfaceModal select,
+html[data-theme="dark"] #editInterfaceModal textarea {
+    color: #e5edf7 !important;
+    background: #1b2d43 !important;
+    border: 1px solid #3a506b !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .interface-edit-modal input:focus,
+html[data-theme="dark"] .interface-edit-modal select:focus,
+html[data-theme="dark"] .interface-edit-modal textarea:focus,
+html[data-theme="dark"] #editInterfaceModal input:focus,
+html[data-theme="dark"] #editInterfaceModal select:focus,
+html[data-theme="dark"] #editInterfaceModal textarea:focus {
+    border-color: #14b8b0 !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(20 184 176 / 14%) !important;
+}
+
+/* Footer modal */
+html[data-theme="dark"] .interface-edit-modal .modal-footer,
+html[data-theme="dark"] #editInterfaceModal .modal-footer {
+    background: #16253a !important;
+    border-top: 1px solid #304761 !important;
+}
+
+/* =========================================================
+   INTERFACES — EDIT FORM DARK MODE (ACTUAL MODAL SELECTORS)
+   Overrides the existing dialog.interface-modal structure.
+   ========================================================= */
+
+html[data-theme="dark"] dialog.interface-modal,
+html[data-theme="dark"] dialog.interface-modal .interface-modal-content,
+html[data-theme="dark"] dialog.interface-modal form {
+    background: #16253a !important;
+    color: #e5edf7 !important;
+}
+
+/* Form sections must not retain the light-mode white panels */
+html[data-theme="dark"] dialog.interface-modal .modal-form-section,
+html[data-theme="dark"] dialog.interface-modal .modal-detail-section {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+    border-bottom: 1px solid #304761 !important;
+}
+
+/* Section titles */
+html[data-theme="dark"] dialog.interface-modal .modal-section-title {
+    color: #dce6f3 !important;
+}
+
+/* Labels */
+html[data-theme="dark"] dialog.interface-modal .modal-form-group label {
+    color: #cbd8e8 !important;
+}
+
+/* Inputs/selects/textareas */
+html[data-theme="dark"] dialog.interface-modal .modal-form-group input,
+html[data-theme="dark"] dialog.interface-modal .modal-form-group select,
+html[data-theme="dark"] dialog.interface-modal .modal-form-group textarea {
+    background: #1b2d43 !important;
+    color: #e5edf7 !important;
+    border: 1px solid #3a506b !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] dialog.interface-modal .modal-form-group input:focus,
+html[data-theme="dark"] dialog.interface-modal .modal-form-group select:focus,
+html[data-theme="dark"]
+    dialog.interface-modal
+    .modal-form-group
+    textarea:focus {
+    border-color: #14b8b0 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgb(20 184 176 / 14%) !important;
+}
+
+/* Modal footer */
+html[data-theme="dark"] dialog.interface-modal .interface-modal-footer {
+    background: #16253a !important;
+    border-top: 1px solid #304761 !important;
+}
+
+/* Scrollbar */
+html[data-theme="dark"] dialog.interface-modal form::-webkit-scrollbar-track {
+    background: #111e30 !important;
+}
+
+html[data-theme="dark"] dialog.interface-modal form::-webkit-scrollbar-thumb {
+    background: #405875 !important;
+}
+
+html[data-theme="dark"]
+    dialog.interface-modal
+    form::-webkit-scrollbar-thumb:hover {
+    background: #58728f !important;
+}
+
+/* ============================================================
+   INTERFACES — EDIT FORM DARK MODE (MATCH VMs TEMPLATE)
+   Target the actual markup used by interfaces/index.blade.php:
+   dialog.netasset-form-modal > .interface-modal-form-body
+   ============================================================ */
+
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__container,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__body,
+html[data-theme="dark"] dialog.netasset-form-modal .interface-modal-form,
+html[data-theme="dark"] dialog.netasset-form-modal .interface-modal-form-body,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-grid,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field {
+    background-color: #111e30 !important;
+    color: #e5edf7 !important;
+    border-color: #304761 !important;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer {
+    background-color: #16253a !important;
+    color: #e5edf7 !important;
+    border-color: #304761 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section {
+    border: 0 !important;
+    border-bottom: 1px solid #304761 !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field label {
+    color: #cbd8e8 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field input,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field select,
+html[data-theme="dark"] dialog.netasset-form-modal .router-form-field textarea {
+    background-color: #1b3048 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .router-form-field
+    input::placeholder,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .router-form-field
+    textarea::placeholder {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .router-form-field
+    input:focus,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .router-form-field
+    select:focus,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .router-form-field
+    textarea:focus {
+    border-color: #12b8b5 !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.14) !important;
+    outline: none !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .interface-modal-form-body::-webkit-scrollbar-track {
+    background: #111e30 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .interface-modal-form-body::-webkit-scrollbar-thumb {
+    background: #405873 !important;
+    border-radius: 999px;
+}
+
+/* ============================================================
+   INTERFACES — DELETE MODAL OUTER BORDER MATCH VPN TEMPLATE
+   Keep the dialog outline subtle in dark mode (no bright white edge).
+   ============================================================ */
+html[data-theme="dark"] body dialog#deleteInterfaceModal.netasset-delete-modal,
+body[data-theme="dark"] dialog#deleteInterfaceModal.netasset-delete-modal {
+    border: 1px solid #304761 !important;
+    outline: none !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteInterfaceModal.netasset-delete-modal
+    .netasset-delete-modal__content,
+body[data-theme="dark"]
+    dialog#deleteInterfaceModal.netasset-delete-modal
+    .netasset-delete-modal__content {
+    border: 0 !important;
+    outline: none !important;
+}
+
+/* ============================================================
+   INTERFACES — PREVENT CLOSED MODAL FLASH
+   ============================================================ */
+
+dialog#addInterfaceModal.netasset-form-modal:not([open]),
+dialog#editInterfaceModal.netasset-form-modal:not([open]),
+dialog#viewInterfaceModal.netasset-view-modal:not([open]),
+dialog#deleteInterfaceModal.netasset-delete-modal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Modal hanya terlihat ketika dibuka oleh JavaScript */
+dialog#addInterfaceModal.netasset-form-modal[open],
+dialog#editInterfaceModal.netasset-form-modal[open],
+dialog#viewInterfaceModal.netasset-view-modal[open],
+dialog#deleteInterfaceModal.netasset-delete-modal[open] {
+    visibility: visible !important;
+}
+
+/* ============================================================
+   NETASSET — INTERFACES TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Preserve column widths, horizontal padding and colors.
+   ============================================================ */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .interfaces-page .interface-table thead tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .interfaces-page .interface-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .interfaces-page .interface-table tbody tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .interfaces-page .interface-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — restore original dimensions */
+html[data-tables="comfortable"] .interfaces-page .interface-table thead tr {
+    height: 52px !important;
+}
+
+html[data-tables="comfortable"] .interfaces-page .interface-table th {
+    height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .interfaces-page .interface-table tbody tr {
+    height: 84px !important;
+}
+
+html[data-tables="comfortable"] .interfaces-page .interface-table td {
+    height: 84px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   INTERFACES — ACTION BUTTON OVERRIDE
+   Match Switch & Equipment
+   ========================================================= */
+
+.interfaces-page .interface-table td:last-child {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.interfaces-page .action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0;
+}
+
+.interfaces-page .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.interfaces-page .action-btn.action-view {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.interfaces-page .action-btn.action-view:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.interfaces-page .action-btn.action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.interfaces-page .action-btn.action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.interfaces-page .action-btn.action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.interfaces-page .action-btn.action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+.interfaces-page .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* Keep delete form aligned with other buttons */
+.interfaces-page .delete-interface-form {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }

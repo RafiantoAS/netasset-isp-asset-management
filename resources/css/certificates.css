@@ -2055,53 +2055,69 @@ dialog.certificate-modal,
    View / Edit / Delete
    ============================================================ */
 
+/* ============================================================
+   ACTION AREA — MATCH SWITCHES
+   ============================================================ */
+
+.certificates-page .certificate-table tbody td:last-child {
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
 .certificates-page .table-actions {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 8px !important;
+    width: 100%;
     flex-wrap: nowrap !important;
     white-space: nowrap !important;
+    margin: 0;
 }
 
-/* BASE */
+/* ACTION FORM */
+.certificates-page .table-actions form {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* BASE BUTTON */
 .certificates-page .table-actions .action-btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-
-    width: 70px !important;
-    min-width: 70px !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
     height: 44px !important;
-
-    padding: 0 12px !important;
-
+    min-height: 44px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
-
     border-radius: 9px !important;
-
     font-family: "Inter", sans-serif !important;
     font-size: 13px !important;
     font-weight: 600 !important;
-
     line-height: 1 !important;
     text-align: center !important;
-
-    cursor: pointer !important;
     white-space: nowrap !important;
-
+    cursor: pointer !important;
+    box-shadow: none !important;
     transition:
-        background 0.18s ease,
+        background-color 0.18s ease,
         border-color 0.18s ease,
         color 0.18s ease,
         box-shadow 0.18s ease,
         transform 0.18s ease !important;
 }
 
-/* ============================================================
-   VIEW — LIGHT BLUE
-   ============================================================ */
-
+/* VIEW */
 .certificates-page .table-actions .view-btn {
     border: 1px solid #c7d4e2 !important;
     background: #f6f8fb !important;
@@ -2112,57 +2128,41 @@ dialog.certificate-modal,
     border-color: #9eb3c8 !important;
     background: #edf3f8 !important;
     color: #173f65 !important;
-
     box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
     transform: translateY(-1px) !important;
 }
 
-/* ============================================================
-   EDIT — SOFT TEAL
-   ============================================================ */
-
+/* EDIT */
 .certificates-page .table-actions .edit-btn {
     border: 1px solid #8ddbd5 !important;
     background: #e9faf8 !important;
     color: #087f7b !important;
-
-    box-shadow: 0 1px 2px rgba(18, 184, 181, 0.06) !important;
 }
 
 .certificates-page .table-actions .edit-btn:hover {
     border-color: #12b8b5 !important;
     background: #d9f7f4 !important;
     color: #056d69 !important;
-
     box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
     transform: translateY(-1px) !important;
 }
 
-/* ============================================================
-   DELETE — SOFT RED
-   ============================================================ */
-
+/* DELETE */
 .certificates-page .table-actions .delete-btn {
-    border: 1px solid #e5bcbc !important;
-    background: #fff5f5 !important;
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
     color: #b33b3b !important;
-
-    box-shadow: 0 1px 2px rgba(179, 59, 59, 0.05) !important;
 }
 
 .certificates-page .table-actions .delete-btn:hover {
     border-color: #d88f8f !important;
-    background: #ffeaea !important;
+    background: #ffdede !important;
     color: #9f2f2f !important;
-
     box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
     transform: translateY(-1px) !important;
 }
 
-/* ============================================================
-   ACTIVE
-   ============================================================ */
-
+/* ACTIVE PRESS */
 .certificates-page .table-actions .action-btn:active {
     transform: translateY(0) !important;
     box-shadow: none !important;
@@ -3465,4 +3465,846 @@ dialog.certificate-delete-modal::backdrop {
     .certificate-delete-footer button {
         width: 100%;
     }
+}
+
+/* ============================================================
+   CERTIFICATES — MASTER MODAL CONTENT COMPATIBILITY
+   Modal shell, sizing, header, footer and buttons are owned by
+   resources/css/modal-template.css.
+============================================================ */
+
+/* FORM: section blocks inside the master form grid */
+.netasset-form-modal__grid > .form-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 22px 0 24px;
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.netasset-form-modal__grid > .form-section:first-of-type {
+    padding-top: 0;
+}
+
+.netasset-form-modal__grid > .form-section:last-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.netasset-form-modal .form-section-title,
+.netasset-view-modal .certificate-section-title {
+    margin: 0 0 18px;
+    color: #244a70;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.netasset-form-modal .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    width: 100%;
+}
+
+.netasset-form-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.netasset-form-modal .form-group label {
+    color: #315779;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.netasset-form-modal .form-group label span {
+    color: #c54b4b;
+}
+
+.netasset-form-modal .form-group input,
+.netasset-form-modal .form-group select,
+.netasset-form-modal .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+    background: #fff;
+    color: #173d62;
+    font:
+        400 14px/1.5 "Inter",
+        sans-serif;
+    box-sizing: border-box;
+}
+
+.netasset-form-modal .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.netasset-form-modal .form-group input:focus,
+.netasset-form-modal .form-group select:focus,
+.netasset-form-modal .form-group textarea:focus {
+    outline: none;
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.14);
+}
+
+/* VIEW: each section spans the shared two-column detail grid. */
+.netasset-view-modal__detail-grid > .certificate-detail-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 22px;
+    border-bottom: 1px solid #dbe4ed;
+}
+
+.netasset-view-modal__detail-grid
+    > .certificate-detail-section
+    + .certificate-detail-section {
+    padding-top: 20px;
+}
+
+.netasset-view-modal__detail-grid > .certificate-detail-section:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.netasset-view-modal .certificate-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+    min-width: 0;
+}
+
+.netasset-view-modal .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.netasset-view-modal .detail-label {
+    color: #6a86a5;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.netasset-view-modal .detail-value {
+    min-height: 20px;
+    color: #173d62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.netasset-view-modal .detail-value.technical-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.netasset-view-modal .certificate-detail-text {
+    min-height: 54px;
+    padding: 12px 14px;
+    border: 1px solid #d5e0eb;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334e68;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.netasset-view-modal .status-badge,
+.netasset-view-modal .lifecycle-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 30px;
+    padding: 4px 12px;
+    border: 1px solid #cbdceb;
+    border-radius: 999px;
+    background: #f8fbfd;
+    color: #587494;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+.netasset-view-modal .status-badge.status-active {
+    border-color: #a9e5df;
+    background: #e9faf8;
+    color: #087f7b;
+}
+
+.netasset-view-modal .status-badge.status-inactive,
+.netasset-view-modal .status-badge.status-disabled {
+    border-color: #d3dce6;
+    background: #f3f6f9;
+    color: #647b93;
+}
+
+.netasset-view-modal .lifecycle-badge.lifecycle-retired {
+    border-color: #d7dce2;
+    background: #f3f6f9;
+    color: #647b93;
+}
+
+.netasset-delete-modal__target {
+    font-family: "IBM Plex Mono", monospace;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .netasset-form-modal .form-grid,
+    .netasset-view-modal .certificate-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   CERTIFICATE VIEW — MATCH LICENSE DETAILS TEMPLATE
+   Scoped only to certificateViewModal
+============================================================ */
+
+/* Section heading */
+dialog#certificateViewModal.netasset-view-modal .certificate-section-title {
+    margin: 0 0 20px !important;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase;
+}
+
+/* Section spacing and divider */
+dialog#certificateViewModal.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .certificate-detail-section {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #dbe4ed !important;
+}
+
+dialog#certificateViewModal.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .certificate-detail-section
+    + .certificate-detail-section {
+    padding-top: 22px !important;
+}
+
+dialog#certificateViewModal.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .certificate-detail-section:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+/* Two-column field layout */
+dialog#certificateViewModal.netasset-view-modal .certificate-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 28px !important;
+    min-width: 0;
+}
+
+/* Field labels: compact like License Details */
+dialog#certificateViewModal.netasset-view-modal .detail-label {
+    color: #6a86a5 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase;
+}
+
+/* Normal values: bold like License Details */
+dialog#certificateViewModal.netasset-view-modal .detail-value {
+    min-height: 20px;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Technical values retain mono font but become clearer */
+dialog#certificateViewModal.netasset-view-modal .detail-value.technical-value {
+    color: #193f64 !important;
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Field spacing */
+dialog#certificateViewModal.netasset-view-modal .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px !important;
+    min-width: 0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    dialog#certificateViewModal.netasset-view-modal .certificate-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+}
+
+/* ============================================================
+   FINAL OVERRIDE — CERTIFICATE VIEW VALUES MUST BE BOLD
+   Scope: certificateViewModal only
+============================================================ */
+
+dialog#certificateViewModal.netasset-view-modal
+    .certificate-detail-grid
+    .detail-item
+    .detail-value,
+dialog#certificateViewModal.netasset-view-modal
+    .certificate-detail-grid
+    .detail-item
+    .detail-value.technical-value,
+dialog#certificateViewModal.netasset-view-modal #view_certificate_code,
+dialog#certificateViewModal.netasset-view-modal #view_serial_number,
+dialog#certificateViewModal.netasset-view-modal #view_domain,
+dialog#certificateViewModal.netasset-view-modal #view_san,
+dialog#certificateViewModal.netasset-view-modal #view_valid_from,
+dialog#certificateViewModal.netasset-view-modal #view_valid_until {
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.15px currentColor !important;
+    font-synthesis: weight !important;
+}
+
+/* Keep technical values monospace, but bold */
+dialog#certificateViewModal.netasset-view-modal #view_certificate_code,
+dialog#certificateViewModal.netasset-view-modal #view_serial_number,
+dialog#certificateViewModal.netasset-view-modal #view_domain,
+dialog#certificateViewModal.netasset-view-modal #view_san,
+dialog#certificateViewModal.netasset-view-modal #view_valid_from,
+dialog#certificateViewModal.netasset-view-modal #view_valid_until {
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+}
+
+/* ============================================================
+   NETASSET CERTIFICATES — DARK MODE
+   Uses the application's html[data-theme="dark"] theme flag.
+   Keep light mode and page layout unchanged.
+============================================================ */
+
+html[data-theme="dark"] .certificates-page .certificate-panel,
+html[data-theme="dark"] .certificates-page .certificate-filter-row,
+html[data-theme="dark"] .certificates-page .certificate-stats,
+html[data-theme="dark"] .certificates-page .certificate-stat-card,
+html[data-theme="dark"] .certificates-page .certificate-table-footer {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-panel {
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-search input,
+html[data-theme="dark"] .certificates-page .certificate-filter select {
+    background: #172438 !important;
+    color: #e5edf7 !important;
+    border-color: #34465f !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    .certificates-page
+    .certificate-search
+    input::placeholder,
+html[data-theme="dark"] .certificates-page .certificate-filter select option {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-search input:focus,
+html[data-theme="dark"] .certificates-page .certificate-filter select:focus {
+    border-color: #14b8b1 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 177, 0.15) !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-stat-card {
+    border-right-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-stat-card:hover {
+    background: #172438 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-stat-card .stat-label,
+html[data-theme="dark"] .certificates-page .certificate-table thead th {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-stat-card .stat-value,
+html[data-theme="dark"] .certificates-page .certificate-primary,
+html[data-theme="dark"] .certificates-page .certificate-secondary,
+html[data-theme="dark"] .certificates-page .certificate-table tbody td,
+html[data-theme="dark"] .certificates-page .technical-value {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-domain,
+html[data-theme="dark"] .certificates-page .empty-state,
+html[data-theme="dark"] .certificates-page .certificate-table-footer {
+    color: #91a4bd !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-table thead th {
+    background: #172438 !important;
+    border-bottom-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-table tbody tr,
+html[data-theme="dark"] .certificates-page .certificate-table tbody td {
+    background: #111c2d !important;
+    border-bottom-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] .certificates-page .certificate-table tbody tr:hover,
+html[data-theme="dark"]
+    .certificates-page
+    .certificate-table
+    tbody
+    tr:hover
+    td {
+    background: #172438 !important;
+}
+
+html[data-theme="dark"]
+    .certificates-page
+    .certificate-table
+    tbody
+    tr:last-child
+    td {
+    border-bottom-color: transparent !important;
+}
+
+html[data-theme="dark"] .certificates-page .lifecycle-badge {
+    background: #172438 !important;
+    border-color: #34465f !important;
+    color: #b8c9dc !important;
+}
+
+html[data-theme="dark"] .certificates-page .lifecycle-badge.lifecycle-active,
+html[data-theme="dark"]
+    .certificates-page
+    .lifecycle-badge.lifecycle-provisioned {
+    background: rgba(59, 130, 246, 0.12) !important;
+    border-color: #355578 !important;
+    color: #a8c9f3 !important;
+}
+
+html[data-theme="dark"] .certificates-page .lifecycle-badge.lifecycle-retired {
+    background: #202d40 !important;
+    border-color: #3a4b61 !important;
+    color: #a8b7ca !important;
+}
+
+html[data-theme="dark"] .certificates-page .status-badge.status-active {
+    background: rgba(20, 184, 166, 0.12) !important;
+    border-color: #176c6b !important;
+    color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .certificates-page .status-badge.status-inactive,
+html[data-theme="dark"] .certificates-page .status-badge.status-disabled {
+    background: #202d40 !important;
+    border-color: #3a4b61 !important;
+    color: #b3c1d2 !important;
+}
+
+html[data-theme="dark"] .certificates-page .status-badge.status-expiring_soon {
+    background: rgba(234, 179, 8, 0.12) !important;
+    border-color: #80692a !important;
+    color: #facc15 !important;
+}
+
+html[data-theme="dark"] .certificates-page .status-badge.status-expired {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: #85434b !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .certificates-page .success-message {
+    background: rgba(20, 184, 166, 0.1) !important;
+    border-color: #176c6b !important;
+    color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .certificates-page .form-error-summary {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: #85434b !important;
+    color: #fca5a5 !important;
+}
+
+/* Shared master modals used by Add/Edit, View and Delete components.
+   These dialogs are outside .certificates-page, so target them directly. */
+html[data-theme="dark"] dialog#certificateFormModal,
+html[data-theme="dark"] dialog#certificateViewModal,
+html[data-theme="dark"] dialog#certificateDeleteModal,
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-delete-modal {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal *,
+html[data-theme="dark"] dialog#certificateViewModal *,
+html[data-theme="dark"] dialog#certificateDeleteModal *,
+html[data-theme="dark"] dialog.netasset-form-modal *,
+html[data-theme="dark"] dialog.netasset-view-modal *,
+html[data-theme="dark"] dialog.netasset-delete-modal * {
+    scrollbar-color: #405875 #111c2d;
+}
+
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .netasset-form-modal__header,
+html[data-theme="dark"]
+    dialog#certificateViewModal
+    .netasset-view-modal__header,
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__header,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="dark"] dialog#certificateFormModal .certificate-modal-header,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-modal-header {
+    background: #172438 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal h1,
+html[data-theme="dark"] dialog#certificateFormModal h2,
+html[data-theme="dark"] dialog#certificateFormModal h3,
+html[data-theme="dark"] dialog#certificateViewModal h1,
+html[data-theme="dark"] dialog#certificateViewModal h2,
+html[data-theme="dark"] dialog#certificateViewModal h3,
+html[data-theme="dark"] dialog#certificateDeleteModal h1,
+html[data-theme="dark"] dialog#certificateDeleteModal h2,
+html[data-theme="dark"] dialog#certificateDeleteModal h3,
+html[data-theme="dark"] dialog.netasset-form-modal h1,
+html[data-theme="dark"] dialog.netasset-form-modal h2,
+html[data-theme="dark"] dialog.netasset-form-modal h3,
+html[data-theme="dark"] dialog.netasset-view-modal h1,
+html[data-theme="dark"] dialog.netasset-view-modal h2,
+html[data-theme="dark"] dialog.netasset-view-modal h3,
+html[data-theme="dark"] dialog.netasset-delete-modal h1,
+html[data-theme="dark"] dialog.netasset-delete-modal h2,
+html[data-theme="dark"] dialog.netasset-delete-modal h3,
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__title,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__title {
+    color: #e5edf7 !important;
+    -webkit-text-fill-color: #e5edf7 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal p,
+html[data-theme="dark"] dialog#certificateViewModal p,
+html[data-theme="dark"] dialog#certificateDeleteModal p,
+html[data-theme="dark"] dialog.netasset-form-modal p,
+html[data-theme="dark"] dialog.netasset-view-modal p,
+html[data-theme="dark"] dialog.netasset-delete-modal p,
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    dialog#certificateViewModal
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__description {
+    color: #91a4bd !important;
+    -webkit-text-fill-color: #91a4bd !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .netasset-form-modal__body,
+html[data-theme="dark"] dialog#certificateViewModal .netasset-view-modal__body,
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__body,
+html[data-theme="dark"] dialog#certificateFormModal .certificate-form-body,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-detail-body {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .form-section,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-detail-section,
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .netasset-form-modal__grid
+    > .form-section,
+html[data-theme="dark"]
+    dialog#certificateViewModal
+    .netasset-view-modal__detail-grid
+    > .certificate-detail-section {
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .form-section-title,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .form-section-title,
+html[data-theme="dark"] dialog.netasset-view-modal .certificate-section-title {
+    color: #a9bdd4 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .form-group label,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group label,
+html[data-theme="dark"] dialog#certificateViewModal .detail-label,
+html[data-theme="dark"] dialog.netasset-view-modal .detail-label {
+    color: #a9bdd4 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .form-group input,
+html[data-theme="dark"] dialog#certificateFormModal .form-group select,
+html[data-theme="dark"] dialog#certificateFormModal .form-group textarea,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group input,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group select,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group textarea {
+    background: #172438 !important;
+    border-color: #34465f !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .form-group
+    input::placeholder,
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .form-group
+    textarea::placeholder,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .form-group
+    input::placeholder,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .form-group
+    textarea::placeholder {
+    color: #7187a2 !important;
+}
+
+html[data-theme="dark"] dialog#certificateViewModal .detail-value,
+html[data-theme="dark"]
+    dialog#certificateViewModal
+    .detail-value.technical-value,
+html[data-theme="dark"] dialog.netasset-view-modal .detail-value,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .detail-value.technical-value,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-detail-text {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#certificateViewModal .certificate-detail-text,
+html[data-theme="dark"] dialog.netasset-view-modal .certificate-detail-text {
+    background: #172438 !important;
+    border-color: #34465f !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateFormModal
+    .netasset-form-modal__footer,
+html[data-theme="dark"]
+    dialog#certificateViewModal
+    .netasset-view-modal__footer,
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__footer,
+html[data-theme="dark"] dialog#certificateFormModal .certificate-modal-footer,
+html[data-theme="dark"] dialog#certificateViewModal .certificate-modal-footer,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__footer,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #172438 !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .modal-close-btn,
+html[data-theme="dark"] dialog#certificateViewModal .modal-close-btn,
+html[data-theme="dark"] dialog#certificateDeleteModal .modal-close-btn,
+html[data-theme="dark"] dialog.netasset-form-modal .modal-close-btn,
+html[data-theme="dark"] dialog.netasset-view-modal .modal-close-btn,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-close-btn {
+    background: #172438 !important;
+    border-color: #34465f !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__warning,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: #85434b !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__target,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #172438 !important;
+    border-color: #85434b !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__note,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__note {
+    background: #172438 !important;
+    border-color: #2b3a50 !important;
+    color: #b8c9dc !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .secondary-btn,
+html[data-theme="dark"] dialog#certificateViewModal .secondary-btn,
+html[data-theme="dark"] dialog#certificateDeleteModal .secondary-btn,
+html[data-theme="dark"] dialog.netasset-form-modal .secondary-btn,
+html[data-theme="dark"] dialog.netasset-view-modal .secondary-btn,
+html[data-theme="dark"] dialog.netasset-delete-modal .secondary-btn {
+    background: #172438 !important;
+    border-color: #34465f !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal .primary-btn,
+html[data-theme="dark"] dialog#certificateViewModal .primary-btn,
+html[data-theme="dark"] dialog.netasset-form-modal .primary-btn,
+html[data-theme="dark"] dialog.netasset-view-modal .primary-btn {
+    background: #14b8a6 !important;
+    border-color: #14b8a6 !important;
+    color: #062a32 !important;
+}
+
+html[data-theme="dark"]
+    dialog#certificateDeleteModal
+    .netasset-delete-modal__confirm,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirm {
+    background: #dc4545 !important;
+    border-color: #dc4545 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] dialog#certificateFormModal::backdrop,
+html[data-theme="dark"] dialog#certificateViewModal::backdrop,
+html[data-theme="dark"] dialog#certificateDeleteModal::backdrop,
+html[data-theme="dark"] dialog.netasset-form-modal::backdrop,
+html[data-theme="dark"] dialog.netasset-view-modal::backdrop,
+html[data-theme="dark"] dialog.netasset-delete-modal::backdrop {
+    background: rgba(2, 8, 18, 0.78) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* ============================================================
+   CERTIFICATES — PREVENT CLOSED MODALS FROM FLASHING ON LOAD
+   Keep shared modal component dialogs hidden until opened.
+   Existing modal styling and dark-mode rules remain unchanged.
+   ============================================================ */
+
+dialog#certificateFormModal:not([open]),
+dialog#certificateViewModal:not([open]),
+dialog#certificateDeleteModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+dialog#certificateFormModal[open],
+dialog#certificateViewModal[open],
+dialog#certificateDeleteModal[open] {
+    visibility: visible;
+}
+
+/* ============================================================
+   NETASSET — CERTIFICATES TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal padding, colors and modals.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .certificates-page .certificate-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .certificates-page .certificate-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — ORIGINAL CERTIFICATES LAYOUT */
+html[data-tables="comfortable"] .certificates-page .certificate-table thead th {
+    height: 56px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .certificates-page .certificate-table tbody td {
+    height: 92px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
 }

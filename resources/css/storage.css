@@ -1,6 +1,6 @@
 /* ============================================================
-   NETASSET — STORAGE
-   VISUAL TEMPLATE: CERTIFICATES / LICENSES
+   NETASSET — STORAGE PAGE
+   TEMPLATE-SYNCED / SINGLE SOURCE OF TRUTH
    ============================================================ */
 
 /* ============================================================
@@ -8,9 +8,16 @@
    ============================================================ */
 
 .page-content {
+    min-width: 0;
+    overflow-x: hidden;
     width: 100%;
     min-width: 0;
+    box-sizing: border-box;
     padding: 36px 30px 45px;
+}
+
+.page-content,
+.page-content * {
     box-sizing: border-box;
 }
 
@@ -18,689 +25,1281 @@
    ALERTS
    ============================================================ */
 
-.page-content .alert {
-    width: 100%;
+.page-content > .alert {
     margin: 0 0 20px;
+}
+
+.page-content > .alert-success {
     padding: 13px 16px;
-    border-radius: 9px;
-    box-sizing: border-box;
+    border: 1px solid #a8dfdc;
+    border-radius: 10px;
+    background: #effcfb;
+    color: #087b7e;
     font-family: "Inter", sans-serif;
     font-size: 13px;
     line-height: 1.5;
 }
 
-.page-content .alert-success {
-    border: 1px solid #a9e5df;
-    background: #e9faf8;
-    color: #087f7b;
+.page-content > .alert-danger {
+    padding: 14px 18px;
+    border: 1px solid #f0bebe;
+    border-radius: 10px;
+    background: #fff4f4;
+    color: #b83232;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-.page-content .alert-danger {
-    border: 1px solid #e2caca;
-    background: #fff7f7;
-    color: #9b3f3f;
-}
-
-.page-content .alert-danger strong {
+.page-content > .alert-danger strong {
     display: block;
-    margin-bottom: 8px;
-    font-weight: 700;
+    margin-bottom: 7px;
 }
 
-.page-content .alert-danger ul {
+.page-content > .alert-danger ul {
     margin: 0;
     padding-left: 20px;
 }
 
 /* ============================================================
-   MAIN STORAGE CARD
+   MAIN CARD
    ============================================================ */
 
-.storage-card {
+.page-content .storage-card {
     width: 100%;
-    min-width: 0;
     overflow: hidden;
-    border: 1px solid #d5e0eb;
-    border-radius: 10px;
+    border: 1px solid #cbdceb;
+    border-radius: 12px;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
 /* ============================================================
-   SEARCH + FILTER TOOLBAR
+   TOOLBAR
    ============================================================ */
 
-.storage-toolbar {
+.page-content .storage-toolbar {
+    width: 100%;
+    min-height: 96px;
+    padding: 20px 24px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 16px;
     align-items: center;
-    width: 100%;
-    padding: 20px 22px;
-    border-bottom: 1px solid #d9e3ed;
+    gap: 16px;
+    border-bottom: 1px solid #d5dfeb;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
-.storage-toolbar .table-search,
-.storage-toolbar .table-filter {
+.page-content .storage-toolbar .table-search,
+.page-content .storage-toolbar .table-filter {
+    width: 100%;
     min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
 }
 
-.storage-toolbar .table-search input,
-.storage-toolbar .table-filter select {
-    display: block;
+.page-content .storage-toolbar .table-search {
+    height: 52px;
+    display: flex;
+    align-items: center;
+}
+
+.page-content .storage-toolbar .table-search input,
+.page-content .storage-toolbar .table-filter select {
     width: 100%;
-    height: 48px;
-    box-sizing: border-box;
-    border: 1px solid #cddceb;
-    border-radius: 9px;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #c7d9ea;
+    border-radius: 10px;
     outline: none;
     background: #ffffff;
-    color: #173c62;
+    color: #173f66;
     font-family: "Inter", sans-serif;
     font-size: 14px;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
-.storage-toolbar .table-search input {
-    padding: 0 16px;
+.page-content .storage-toolbar .table-search input::placeholder {
+    color: #91a9c1;
 }
 
-.storage-toolbar .table-filter select {
-    padding: 0 14px;
+.page-content .storage-toolbar .table-search input:focus,
+.page-content .storage-toolbar .table-filter select:focus {
+    border-color: #16b7bd;
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.1);
+}
+
+.page-content .storage-toolbar .table-filter select {
     cursor: pointer;
-}
-
-.storage-toolbar .table-search input::placeholder {
-    color: #91a8c1;
-    opacity: 1;
-}
-
-.storage-toolbar .table-search input:focus,
-.storage-toolbar .table-filter select:focus {
-    border-color: #12b8b5;
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
 }
 
 /* ============================================================
    STORAGE STATISTICS
    ============================================================ */
 
-.storage-stats {
+.page-content .storage-stats {
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
-    width: 100%;
-    border-bottom: 1px solid #d5e0eb;
+    margin: 0;
+    overflow: hidden;
+    border-bottom: 1px solid #d5dfeb;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
-.storage-stat-card {
+.page-content .storage-stat-card {
     position: relative;
     min-width: 0;
-    min-height: 110px;
-    padding: 24px 20px;
+    min-height: 116px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     border-right: 1px solid #d5e0eb;
     background: #ffffff;
-    box-sizing: border-box;
-    cursor: pointer;
-    outline: none;
-    transition: background-color 0.18s ease;
 }
 
-.storage-stat-card:last-child {
-    border-right: none;
+.page-content .storage-stat-card:last-child {
+    border-right: 0;
 }
 
-.storage-stat-card:hover {
-    background: #fbfdff;
-}
-
-.storage-stat-card::after {
+.page-content .storage-stat-card::after {
     content: "";
     position: absolute;
+    left: 0;
     right: 0;
     bottom: 0;
-    left: 0;
     height: 3px;
     background: transparent;
-    transition: background-color 0.18s ease;
 }
 
-.storage-stat-card.active-stat::after,
-.storage-stat-card.storage-stat-total::after {
-    background: #12b8b5;
+.page-content .storage-stat-card.is-active::after {
+    background: #16b7bd;
 }
 
-.storage-stat-label {
-    margin-bottom: 12px;
-    color: #5b789b;
+.page-content .storage-stat-label {
+    overflow: hidden;
+    color: #527292;
     font-family: "Inter", sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
+    line-height: 1.2;
+    letter-spacing: 0.35px;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.storage-stat-value {
-    color: #092f54;
-    font-family: "Inter", sans-serif;
-    font-size: 31px;
-    line-height: 1;
+.page-content .storage-stat-value {
+    margin-top: 12px;
+    color: #08487b;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
     font-weight: 700;
+    line-height: 1;
 }
 
 /* ============================================================
-   TABLE WRAPPER
+   TABLE
    ============================================================ */
 
-.table-wrapper {
+.page-content .table-wrapper {
     width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    box-sizing: border-box;
     -webkit-overflow-scrolling: touch;
 }
 
-/* ============================================================
-   STORAGE TABLE
-   ============================================================ */
-
-.storage-table {
+.page-content .storage-table {
     width: 100%;
-    min-width: 1250px;
-    border-collapse: separate;
+    min-width: 1360px;
+    border-collapse: collapse;
     border-spacing: 0;
     table-layout: fixed;
-    font-family: "Inter", sans-serif;
+    background: #ffffff;
 }
 
-/* ============================================================
-   TABLE HEADER
-   ============================================================ */
+.page-content .storage-table thead {
+    background: #f7fafd;
+}
 
-.storage-table thead th {
-    height: 56px;
-    padding: 0 16px;
-    background: #f8fafc;
-    border-bottom: 1px solid #d6e0eb;
-    color: #537398;
-    font-size: 12px;
+.page-content .storage-table th {
+    height: 58px;
+    padding: 0 14px;
+    border-bottom: 1px solid #d3dfec;
+    color: #567496;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.9px;
     text-align: center;
     vertical-align: middle;
     white-space: nowrap;
-    box-sizing: border-box;
 }
 
-/* ============================================================
-   TABLE BODY
-   ============================================================ */
+.page-content .storage-table td {
+    height: 104px;
+    padding: 18px 14px;
+    border-bottom: 1px solid #dbe5ee;
+    color: #123d65;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: center;
+    vertical-align: middle;
+}
 
-.storage-table tbody tr {
+.page-content .storage-table tbody tr {
     background: #ffffff;
     transition: background 0.15s ease;
 }
 
-.storage-table tbody tr:hover {
+.page-content .storage-table tbody tr:hover {
     background: #fbfdff;
 }
 
-.storage-table tbody td {
-    height: 92px;
-    padding: 16px 16px;
-    border-bottom: 1px solid #dfe7ef;
-    color: #12375d;
-    font-size: 14px;
-    text-align: center;
-    vertical-align: middle;
-    box-sizing: border-box;
-}
-
-.storage-table tbody tr:last-child td {
-    border-bottom: none;
+.page-content .storage-table tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 /* ============================================================
    COLUMN WIDTHS
+   ID / ASSET / TYPE / CAPACITY / USED / USAGE / RAID /
+   DESCRIPTION / ACTIONS = 100%
    ============================================================ */
 
-.storage-table .storage-id-column,
-.storage-table .storage-id-cell {
+.page-content .storage-table th:nth-child(1),
+.page-content .storage-table td:nth-child(1) {
     width: 6%;
 }
 
-.storage-table .storage-asset-column,
-.storage-table .storage-asset-cell {
-    width: 19%;
+.page-content .storage-table th:nth-child(2),
+.page-content .storage-table td:nth-child(2) {
+    width: 13%;
 }
 
-.storage-table .storage-type-column,
-.storage-table .storage-type-cell {
-    width: 10%;
-}
-
-.storage-table .storage-capacity-column,
-.storage-table .storage-capacity-cell {
-    width: 10%;
-}
-
-.storage-table .storage-used-column,
-.storage-table .storage-used-cell {
+.page-content .storage-table th:nth-child(3),
+.page-content .storage-table td:nth-child(3) {
     width: 9%;
 }
 
-.storage-table .storage-usage-column,
-.storage-table .storage-usage-cell {
+.page-content .storage-table th:nth-child(4),
+.page-content .storage-table td:nth-child(4) {
+    width: 9%;
+}
+
+.page-content .storage-table th:nth-child(5),
+.page-content .storage-table td:nth-child(5) {
+    width: 9%;
+}
+
+.page-content .storage-table th:nth-child(6),
+.page-content .storage-table td:nth-child(6) {
     width: 11%;
 }
 
-.storage-table .storage-raid-column,
-.storage-table .storage-raid-cell {
-    width: 9%;
+.page-content .storage-table th:nth-child(7),
+.page-content .storage-table td:nth-child(7) {
+    width: 8%;
 }
 
-.storage-table .storage-description-column,
-.storage-table .storage-description-cell {
-    width: 14%;
+.page-content .storage-table th:nth-child(8),
+.page-content .storage-table td:nth-child(8) {
+    width: 10%;
 }
 
-.storage-table .storage-actions-column,
-.storage-table .storage-actions-cell {
-    width: 12%;
-}
-
-/* ============================================================
-   ID / MONOSPACE
-   ============================================================ */
-
-.storage-table .storage-id-cell,
-.storage-table .mono-cell {
-    color: #193f64;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-    font-size: 13px;
+.page-content .storage-table th:nth-child(9),
+.page-content .storage-table td:nth-child(9) {
+    width: 19%;
 }
 
 /* ============================================================
-   ASSET CELL
+   TABLE CONTENT
    ============================================================ */
 
-.storage-table .storage-asset-cell {
-    text-align: left;
-}
-
-.storage-table .asset-cell {
-    min-width: 0;
-}
-
-.storage-table .asset-code {
-    display: block;
-    margin-bottom: 5px;
-    color: #7891ad;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
+.page-content .mono-cell {
+    color: #234e74;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
-    line-height: 1.4;
-    word-break: break-word;
-}
-
-.storage-table .asset-name {
-    display: block;
-    color: #0c3358;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.35;
-    word-break: break-word;
-}
-
-/* ============================================================
-   STORAGE TYPE BADGE
-   ============================================================ */
-
-.storage-table .type-badge,
-.storage-table .raid-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 68px;
-    height: 34px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    border: 1px solid #cbdceb;
-    border-radius: 999px;
-    background: #f8fbfd;
-    color: #52779b;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
     white-space: nowrap;
 }
 
-.storage-table .raid-badge {
-    min-width: 70px;
-    background: #f5f9fd;
-    color: #52779b;
+.page-content .asset-cell {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
 }
 
-/* ============================================================
-   DESCRIPTION
-   ============================================================ */
-
-.storage-table .description-cell {
+.page-content .asset-code {
     display: block;
     max-width: 100%;
     overflow: hidden;
-    color: #587494;
-    font-size: 13px;
-    line-height: 1.45;
-    white-space: nowrap;
+    color: #00a6a0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.storage-table .muted-text {
-    color: #91a8bd;
+.page-content .asset-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #071f43;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.page-content .muted-text {
+    color: #8ca0b5;
+    font-size: 13px;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+
+.page-content .type-badge,
+.page-content .raid-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #bfe2e2;
+    border-radius: 10px;
+    background: #f1fbfb;
+    color: #087f7d;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.page-content .raid-badge {
+    border-color: #cbdceb;
+    background: #f7faff;
+    color: #52749a;
 }
 
 /* ============================================================
    USAGE
    ============================================================ */
 
-.storage-table .usage-cell {
+.page-content .usage-cell {
     width: 100%;
+    max-width: 145px;
     min-width: 0;
+    margin: 0 auto;
 }
 
-.storage-table .usage-label {
+.page-content .usage-label {
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 8px;
-    color: #315a80;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
+    color: #173f66;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
+    font-weight: 500;
+    line-height: 1;
 }
 
-.storage-table .usage-bar {
+.page-content .usage-bar {
     width: 100%;
-    height: 6px;
+    height: 8px;
     overflow: hidden;
     border-radius: 999px;
-    background: #e8eef4;
+    background: #dfeaf3;
 }
 
-.storage-table .usage-bar-fill {
+.page-content .usage-bar-fill {
     height: 100%;
     min-width: 0;
     border-radius: inherit;
-    background: #12b8b5;
-    transition: width 0.2s ease;
+    background: #10b7b0;
 }
 
 /* ============================================================
-   ACTION AREA
+   DESCRIPTION
    ============================================================ */
 
-.storage-table .actions-cell {
+.page-content .description-cell {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    color: #607d9f;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.page-content .actions-cell {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 100%;
     flex-wrap: nowrap;
     white-space: nowrap;
 }
 
-.storage-table .actions-cell .action-view:hover {
-    border-color: #aebdca;
-    background: #e9eef3;
-    color: #243f59;
-    box-shadow: 0 4px 10px rgba(15, 35, 55, 0.08);
-    transform: translateY(-1px);
-}
-
-.storage-table .actions-cell .action-edit {
-    border-color: #8dd8d3;
-    background: #f1fffd;
-    color: #087f7b;
-}
-
-.storage-table .actions-cell .action-edit:hover {
-    border-color: #12b8b5;
-    background: #dff9f6;
-    color: #056f6b;
-    box-shadow: 0 4px 12px rgba(18, 184, 181, 0.14);
-    transform: translateY(-1px);
-}
-
-.storage-table .actions-cell .action-delete {
-    border-color: #e3aaaa;
-    background: #fff3f3;
-    color: #b23f3f;
-}
-
-.storage-table .actions-cell .action-delete:hover {
-    border-color: #d96d6d;
-    background: #ffe6e6;
-    color: #9e2929;
-    box-shadow: 0 5px 14px rgba(178, 63, 63, 0.18);
-    transform: translateY(-1px);
-}
-
-.storage-table .actions-cell .action-btn:active {
-    transform: none;
-}
-
-.storage-table .actions-cell form {
-    display: flex;
+.page-content .action-btn {
+    width: 76px;
+    min-width: 76px;
+    height: 48px;
+    padding: 0 10px;
+    display: inline-flex;
     align-items: center;
-    margin: 0;
-    padding: 0;
+    justify-content: center;
+    border: 1px solid #cbdbea;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0a3159;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.page-content .action-view {
+    border-color: #cbdbea;
+    background: #ffffff;
+    color: #496887;
+}
+
+.page-content .action-view:hover {
+    border-color: #a9c5dc;
+    background: #f7fafd;
+}
+
+.page-content .action-edit {
+    border-color: #9edbda;
+    background: #f5fffe;
+    color: #087d80;
+}
+
+.page-content .action-edit:hover {
+    border-color: #16b7bd;
+    background: #effafa;
+}
+
+.page-content .action-delete {
+    border-color: #efbcbc;
+    background: #ffffff;
+    color: #d93434;
+}
+
+.page-content .action-delete:hover {
+    border-color: #e68c8c;
+    background: #fff5f5;
 }
 
 /* ============================================================
    EMPTY STATE
    ============================================================ */
 
-.storage-table .empty-state {
-    height: 150px;
-    padding: 0 24px !important;
-    color: #7891ad !important;
-    font-size: 14px !important;
+.page-content .empty-state {
+    height: 190px !important;
+    padding: 0 20px !important;
     text-align: center !important;
     vertical-align: middle !important;
+    color: #7893ae !important;
+    font-size: 14px !important;
 }
 
-.storage-table .empty-state-title {
-    margin-bottom: 5px;
-    color: #52769c;
+.page-content .empty-state-title {
+    margin-bottom: 6px;
+    color: #173f66;
     font-family: "Space Grotesk", sans-serif;
     font-size: 15px;
     font-weight: 600;
 }
 
-.storage-table .empty-state-text {
-    color: #91a8bd;
+.page-content .empty-state-text {
+    color: #8ca0b5;
+    font-family: "Inter", sans-serif;
     font-size: 13px;
 }
 
 /* ============================================================
-   MAIN MODAL
+   MODALS — COMMON
    ============================================================ */
 
-dialog.modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(900px, calc(100vw - 40px));
-    max-width: 900px;
-    max-height: calc(100vh - 40px);
-    margin: 0;
+#storageAddModal,
+[id^="storageEditModal"],
+#storageViewModal,
+#storageDeleteModal {
+    width: min(1000px, calc(100vw - 40px));
+    max-width: 1000px;
+    max-height: 88vh;
+    margin: auto;
     padding: 0;
     overflow: hidden;
-    border: 1px solid #d3dfec;
-    border-radius: 12px;
+    border: 0;
+    border-radius: 16px;
     background: #ffffff;
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-    box-sizing: border-box;
-    z-index: 9999;
+    color: #08254a;
+    box-shadow: 0 24px 70px rgba(8, 25, 50, 0.25);
 }
 
-dialog.modal::backdrop {
-    background: rgba(9, 31, 52, 0.55);
+#storageAddModal::backdrop,
+[id^="storageEditModal"]::backdrop,
+#storageViewModal::backdrop,
+#storageDeleteModal::backdrop {
+    background: rgba(7, 22, 43, 0.58);
     backdrop-filter: blur(2px);
 }
 
-.storage-modal-card {
+#storageAddModal .modal-card,
+[id^="storageEditModal"] .modal-card,
+#storageViewModal .modal-card,
+#storageDeleteModal .modal-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-height: calc(100vh - 40px);
-    min-height: 0;
-    overflow: hidden;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
 /* ============================================================
    MODAL HEADER
    ============================================================ */
 
-.storage-modal-card .modal-header {
+#storageAddModal .modal-header,
+[id^="storageEditModal"] .modal-header,
+#storageViewModal .modal-header,
+#storageDeleteModal .modal-header {
+    min-height: 100px;
+    padding: 22px 30px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
     flex: 0 0 auto;
-    width: 100%;
-    padding: 24px 30px;
-    border-bottom: 1px solid #d9e3ed;
+    border-bottom: 1px solid #d5dfeb;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
-.storage-modal-card .modal-header-copy {
-    flex: 1 1 auto;
+#storageAddModal .modal-header-copy,
+[id^="storageEditModal"] .modal-header-copy,
+#storageViewModal .modal-header-copy,
+#storageDeleteModal .modal-header-copy {
     min-width: 0;
 }
 
-.storage-modal-card .modal-breadcrumb {
-    margin: 0 0 8px;
-    color: #52769c;
+#storageAddModal .modal-breadcrumb,
+[id^="storageEditModal"] .modal-breadcrumb,
+#storageViewModal .modal-breadcrumb,
+#storageDeleteModal .modal-breadcrumb {
+    margin-bottom: 7px;
+    color: #587596;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#storageAddModal .modal-header h2,
+[id^="storageEditModal"] .modal-header h2,
+#storageViewModal .modal-header h2,
+#storageDeleteModal .modal-header h2 {
+    margin: 0;
+    color: #071f43;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+#storageAddModal .modal-header p,
+[id^="storageEditModal"] .modal-header p,
+#storageViewModal .modal-header p,
+#storageDeleteModal .modal-header p {
+    margin: 7px 0 0;
+    color: #617d9f;
     font-family: "Inter", sans-serif;
     font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.storage-modal-card .modal-header h2 {
-    margin: 0;
-    color: #0c3358;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-}
-
-.storage-modal-card .modal-header p {
-    margin: 7px 0 0;
-    color: #7891ad;
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-    font-weight: 400;
     line-height: 1.5;
 }
 
-.storage-modal-card .modal-close {
+.page-content + dialog .modal-close,
+.modal-close {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-    margin: 0;
-    padding: 0;
-    border: 1px solid #cbdbea;
+    border: 1px solid #cbd8e8;
     border-radius: 9px;
     background: #ffffff;
-    color: #173d62;
-    font-family: "Inter", sans-serif;
-    font-size: 28px;
-    font-weight: 300;
+    color: #08254a;
+    font-size: 25px;
+    font-weight: 400;
     line-height: 1;
     cursor: pointer;
-    box-sizing: border-box;
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease;
 }
 
-.storage-modal-card .modal-close:hover {
-    border-color: #12b8b5;
+.modal-close:hover {
+    border-color: #10b7b0;
     background: #f5fffe;
-    color: #087f7b;
+    color: #008f8b;
 }
 
 /* ============================================================
    MODAL BODY
    ============================================================ */
 
-.storage-modal-card .modal-body {
-    flex: 1 1 auto;
+#storageAddModal .modal-body,
+[id^="storageEditModal"] .modal-body,
+#storageViewModal .modal-body,
+#storageDeleteModal .modal-body {
     min-height: 0;
-    width: 100%;
+    flex: 1 1 auto;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 0 30px;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
-.storage-modal-card .modal-form {
+#storageAddModal .modal-form,
+[id^="storageEditModal"] .modal-form {
+    width: 100%;
+    padding: 28px 30px 30px;
+}
+
+#storageAddModal .form-section,
+[id^="storageEditModal"] .form-section {
+    margin: 0 0 24px;
+}
+
+#storageAddModal .form-section:last-child,
+[id^="storageEditModal"] .form-section:last-child {
+    margin-bottom: 0;
+}
+
+#storageAddModal .form-section-title,
+[id^="storageEditModal"] .form-section-title {
+    margin-bottom: 16px;
+    color: #52749a;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#storageAddModal .form-grid,
+[id^="storageEditModal"] .form-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+}
+
+#storageAddModal .form-group,
+[id^="storageEditModal"] .form-group {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    width: 100%;
-    min-height: 0;
+    gap: 7px;
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+}
+
+#storageAddModal .form-group label,
+[id^="storageEditModal"] .form-group label {
+    color: #52749a;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#storageAddModal .required,
+[id^="storageEditModal"] .required {
+    color: #d63b3b;
+    font-weight: 700;
+}
+
+#storageAddModal .form-control,
+[id^="storageEditModal"] .form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #c7d9ea;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #173f66;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+#storageAddModal select.form-control,
+[id^="storageEditModal"] select.form-control {
+    height: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
+    cursor: pointer;
+}
+
+#storageAddModal textarea.form-control,
+[id^="storageEditModal"] textarea.form-control {
+    min-height: 108px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+#storageAddModal .form-control::placeholder,
+[id^="storageEditModal"] .form-control::placeholder {
+    color: #91a9c1;
+}
+
+#storageAddModal .form-control:focus,
+[id^="storageEditModal"] .form-control:focus {
+    border-color: #10b7b0;
+    box-shadow: 0 0 0 3px rgba(16, 183, 176, 0.1);
+}
+
+#storageAddModal .form-control:disabled,
+[id^="storageEditModal"] .form-control:disabled {
+    background: #f4f7fa;
+    color: #8090a3;
+    cursor: not-allowed;
 }
 
 /* ============================================================
-   FORM SECTION
+   VIEW MODAL
    ============================================================ */
 
-.storage-modal-card .form-section {
+#storageViewModal .detail-grid {
     width: 100%;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+#storageViewModal .detail-section {
+    width: 100%;
+}
+
+#storageViewModal .detail-section-title {
+    margin-bottom: 16px;
+    color: #52749a;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#storageViewModal .detail-grid-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 34px;
+}
+
+#storageViewModal .detail-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#storageViewModal .detail-item-full {
+    grid-column: 1 / -1;
+}
+
+#storageViewModal .detail-label {
+    color: #52749a;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+#storageViewModal .detail-value {
+    color: #173f66;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   MODAL FOOTERS / BUTTONS
+   ============================================================ */
+
+#storageAddModal .modal-footer,
+[id^="storageEditModal"] .modal-footer,
+#storageViewModal .modal-footer,
+#storageDeleteModal .modal-footer {
+    width: 100%;
+    min-height: 76px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+    border-top: 1px solid #d5dfeb;
+    background: #ffffff;
+}
+
+#storageAddModal .modal-footer form,
+[id^="storageEditModal"] .modal-footer form,
+#storageDeleteModal .modal-footer form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#storageAddModal .modal-footer .btn,
+[id^="storageEditModal"] .modal-footer .btn,
+#storageViewModal .modal-footer .btn,
+#storageDeleteModal .modal-footer .btn {
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 9px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#storageAddModal .btn-secondary,
+[id^="storageEditModal"] .btn-secondary,
+#storageViewModal .btn-secondary,
+#storageDeleteModal .btn-secondary {
+    border: 1px solid #cbd8e8;
+    background: #ffffff;
+    color: #193a5e;
+}
+
+#storageAddModal .btn-secondary:hover,
+[id^="storageEditModal"] .btn-secondary:hover,
+#storageViewModal .btn-secondary:hover,
+#storageDeleteModal .btn-secondary:hover {
+    background: #f5f8fb;
+}
+
+#storageAddModal .btn-primary,
+[id^="storageEditModal"] .btn-primary {
+    border: 1px solid #10b7b0;
+    background: #10b7b0;
+    color: #ffffff;
+}
+
+#storageAddModal .btn-primary:hover,
+[id^="storageEditModal"] .btn-primary:hover {
+    border-color: #0ca9a3;
+    background: #0ca9a3;
+}
+
+#storageDeleteModal .btn-danger {
+    border: 1px solid #e3aaaa;
+    background: #fff5f5;
+    color: #c13a3a;
+}
+
+#storageDeleteModal .btn-danger:hover {
+    border-color: #d98e8e;
+    background: #fdeaea;
+}
+
+/* ============================================================
+   DELETE MODAL
+   ============================================================ */
+
+#storageDeleteModal {
+    width: min(680px, calc(100vw - 40px));
+    max-width: 680px;
+    max-height: 560px;
+}
+
+#storageDeleteModal .delete-section {
+    padding: 28px 30px 30px;
+}
+
+#storageDeleteModal .delete-section-title {
+    margin-bottom: 16px;
+    color: #52749a;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#storageDeleteModal .delete-resource-box {
+    padding: 18px 20px;
+    border: 1px solid #d5dfeb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+#storageDeleteModal .delete-resource-label {
+    margin-bottom: 7px;
+    color: #7893ae;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+#storageDeleteModal .delete-resource-code {
+    margin-bottom: 5px;
+    color: #00a6a0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+#storageDeleteModal .delete-resource-name {
+    color: #071f43;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#storageDeleteModal .delete-warning {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #f0bebe;
+    border-radius: 9px;
+    background: #fff4f4;
+    color: #a33a3a;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#storageDeleteModal .delete-warning strong {
+    color: #c13a3a;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1180px) {
+    .page-content .storage-stats {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .page-content .storage-stat-card {
+        border-bottom: 1px solid #d5dfeb;
+    }
+
+    .page-content .storage-stat-card:nth-child(5n) {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-content {
+        padding: 28px 20px 36px;
+    }
+
+    .page-content .storage-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content .storage-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .page-content .storage-stat-card:nth-child(5n) {
+        border-right: 1px solid #d5e0eb;
+    }
+
+    .page-content .storage-stat-card:nth-child(3n) {
+        border-right: 0;
+    }
+
+    #storageAddModal .form-grid,
+    [id^="storageEditModal"] .form-grid,
+    #storageViewModal .detail-grid-inner {
+        grid-template-columns: 1fr;
+    }
+
+    #storageViewModal .detail-item-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-content {
+        padding: 20px 14px 28px;
+    }
+
+    .page-content .storage-toolbar {
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .page-content .storage-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content .storage-stat-card,
+    .page-content .storage-stat-card:nth-child(n) {
+        min-height: 92px;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid #d5dfeb;
+    }
+
+    .page-content .storage-stat-card:last-child {
+        border-bottom: 0;
+    }
+
+    .page-content .storage-stat-value {
+        font-size: 28px;
+    }
+
+    #storageAddModal,
+    [id^="storageEditModal"],
+    #storageViewModal,
+    #storageDeleteModal {
+        width: calc(100vw - 20px);
+        max-width: none;
+        max-height: calc(100vh - 20px);
+        border-radius: 12px;
+    }
+
+    #storageAddModal .modal-header,
+    [id^="storageEditModal"] .modal-header,
+    #storageViewModal .modal-header,
+    #storageDeleteModal .modal-header {
+        min-height: 82px;
+        padding: 18px;
+    }
+
+    #storageAddModal .modal-header h2,
+    [id^="storageEditModal"] .modal-header h2,
+    #storageViewModal .modal-header h2,
+    #storageDeleteModal .modal-header h2 {
+        font-size: 22px;
+    }
+
+    #storageAddModal .modal-form,
+    [id^="storageEditModal"] .modal-form {
+        padding: 22px 18px 24px;
+    }
+
+    #storageAddModal .modal-footer,
+    [id^="storageEditModal"] .modal-footer,
+    #storageViewModal .modal-footer,
+    #storageDeleteModal .modal-footer {
+        padding: 12px 18px;
+    }
+
+    #storageAddModal .modal-footer .btn,
+    [id^="storageEditModal"] .modal-footer .btn,
+    #storageViewModal .modal-footer .btn,
+    #storageDeleteModal .modal-footer .btn {
+        flex: 1 1 0;
+    }
+
+    #storageAddModal .modal-footer form,
+    [id^="storageEditModal"] .modal-footer form,
+    #storageDeleteModal .modal-footer form {
+        width: 100%;
+    }
+
+    #storageViewModal .detail-grid {
+        padding: 22px 18px;
+    }
+
+    #storageDeleteModal .delete-section {
+        padding: 22px 18px 24px;
+    }
+
+    #storageDeleteModal .delete-resource-box {
+        padding: 16px;
+    }
+}
+
+/* ============================================================
+   NETASSET STORAGE MODALS — TEMPLATE-COMPATIBLE CONTENT
+   Content-only styling. Shared modal shell remains unchanged.
+   ============================================================ */
+
+/* VIEW: use the same two-column detail layout as Certificates */
+dialog.netasset-view-modal .storage-detail-content {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+dialog.netasset-view-modal .storage-detail-section {
+    width: 100%;
+    margin: 0;
+    padding: 26px 30px;
+    border-bottom: 1px solid #d9e3ed;
+    box-sizing: border-box;
+}
+
+dialog.netasset-view-modal .storage-detail-section:first-child {
+    padding-top: 26px;
+}
+
+dialog.netasset-view-modal .storage-detail-section:last-child {
+    border-bottom: 0;
+}
+
+dialog.netasset-view-modal .certificate-section-title {
+    margin: 0 0 22px;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+dialog.netasset-view-modal .certificate-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 24px;
+    row-gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+dialog.netasset-view-modal .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+}
+
+dialog.netasset-view-modal .detail-label {
+    display: block;
+    margin: 0;
+    color: #647b93;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+dialog.netasset-view-modal .detail-value {
+    display: block;
+    margin: 0;
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+dialog.netasset-view-modal .detail-value.technical-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+dialog.netasset-view-modal .detail-item-full {
+    grid-column: 1 / -1;
+}
+
+dialog.netasset-view-modal #view_description {
+    white-space: pre-wrap;
+}
+
+/* VIEW: capacity usage indicator */
+dialog.netasset-view-modal .storage-view-usage {
+    margin-top: 24px;
+}
+
+dialog.netasset-view-modal .storage-view-usage__label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: #647b93;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+dialog.netasset-view-modal .storage-view-usage__label strong {
+    color: #173c62;
+    font-weight: 700;
+}
+
+dialog.netasset-view-modal .storage-view-usage__track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8eef5;
+}
+
+dialog.netasset-view-modal .storage-view-usage__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #16a6a0;
+    transition: width 0.2s ease;
+}
+
+/* FORM: the shared component owns the dialog/header/footer.
+   These rules style only the form content inserted into its slot. */
+dialog.netasset-form-modal .form-section {
+    width: 100%;
+    margin: 0;
     padding: 26px 0;
     border-bottom: 1px solid #d9e3ed;
     box-sizing: border-box;
 }
 
-.storage-modal-card .form-section:first-child {
-    padding-top: 26px;
+dialog.netasset-form-modal .form-section:first-child {
+    padding-top: 0;
 }
 
-.storage-modal-card .form-section:last-child {
-    border-bottom: none;
+dialog.netasset-form-modal .form-section:last-child {
+    border-bottom: 0;
 }
 
-.storage-modal-card .form-section-title {
-    margin: 0 0 20px;
-    color: #52769c;
+dialog.netasset-form-modal .form-section-title {
+    margin: 0 0 22px;
+    color: #5b789b;
     font-family: "Inter", sans-serif;
     font-size: 13px;
     font-weight: 700;
@@ -708,48 +1307,639 @@ dialog.modal::backdrop {
     letter-spacing: 0.8px;
 }
 
-/* ============================================================
-   FORM GRID / GROUP / LABEL
-   ============================================================ */
-
-.storage-modal-card .form-grid {
+dialog.netasset-form-modal .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 26px;
+    column-gap: 24px;
     row-gap: 20px;
     width: 100%;
     box-sizing: border-box;
 }
 
-.storage-modal-card .form-group {
+dialog.netasset-form-modal .form-group {
     min-width: 0;
 }
 
-.storage-modal-card .form-group label {
+dialog.netasset-form-modal .form-group label {
     display: block;
     margin: 0 0 8px;
     color: #315a80;
     font-family: "Inter", sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
 }
 
-.storage-modal-card .form-group label .required,
-.storage-modal-card .form-group label span.required {
+dialog.netasset-form-modal .form-group label span {
     color: #b33b3b;
 }
 
-/* ============================================================
-   FORM CONTROLS
-   ============================================================ */
-
-.storage-modal-card .form-group input,
-.storage-modal-card .form-group select,
-.storage-modal-card .form-group textarea {
+dialog.netasset-form-modal .form-group input,
+dialog.netasset-form-modal .form-group select,
+dialog.netasset-form-modal .form-group textarea {
     display: block;
     width: 100%;
+    min-height: 44px;
     margin: 0;
+    padding: 11px 13px;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+dialog.netasset-form-modal .form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+dialog.netasset-form-modal .form-group input:focus,
+dialog.netasset-form-modal .form-group select:focus,
+dialog.netasset-form-modal .form-group textarea:focus {
+    border-color: #16b7bd;
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.1);
+}
+
+dialog.netasset-form-modal .form-group-full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+    dialog.netasset-view-modal .storage-detail-section {
+        padding: 22px 18px;
+    }
+
+    dialog.netasset-view-modal .certificate-detail-grid,
+    dialog.netasset-form-modal .form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 16px;
+    }
+
+    dialog.netasset-view-modal .detail-item-full,
+    dialog.netasset-form-modal .form-group-full {
+        grid-column: auto;
+    }
+}
+
+/* ============================================================
+   NETASSET STORAGE — VIEW MODAL TEMPLATE OVERRIDE
+   Match the shared License Details modal
+   Keep this block at the VERY END of storage.css
+============================================================ */
+
+/* 1. Match the shared modal dimensions */
+dialog#storageViewModal.netasset-view-modal {
+    width: min(700px, calc(100vw - 40px)) !important;
+    max-width: 700px !important;
+    height: min(760px, calc(100vh - 40px)) !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. Keep header and footer fixed; scroll only the body */
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 22px 24px !important;
+    border-bottom: 1px solid #dbe4ed !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 0 24px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    padding: 12px 24px !important;
+    border-top: 1px solid #dbe4ed !important;
+    background: #ffffff !important;
+}
+
+/* 3. Match License Details section spacing and dividers */
+dialog#storageViewModal.netasset-view-modal .storage-detail-section {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 26px 4px !important;
+    border-bottom: 1px solid #dbe4ed !important;
+    box-sizing: border-box !important;
+}
+
+dialog#storageViewModal.netasset-view-modal
+    .storage-detail-section:first-child {
+    padding-top: 10px !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .storage-detail-section:last-child {
+    border-bottom: 0 !important;
+}
+
+/* 4. Section headings */
+dialog#storageViewModal.netasset-view-modal .certificate-section-title {
+    margin: 0 0 20px !important;
+    color: #5b789b !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+}
+
+/* 5. Two-column detail grid */
+dialog#storageViewModal.netasset-view-modal .certificate-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    row-gap: 20px !important;
+    width: 100% !important;
+}
+
+/* 6. Labels */
+dialog#storageViewModal.netasset-view-modal .detail-label {
+    display: block !important;
+    margin: 0 !important;
+    color: #647b93 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.2px !important;
+}
+
+/* 7. Detail values — bold like License Details */
+dialog#storageViewModal.netasset-view-modal .detail-value {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: none !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .detail-value.technical-value {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* 8. Full-width fields, such as description */
+dialog#storageViewModal.netasset-view-modal .detail-item-full {
+    grid-column: 1 / -1 !important;
+}
+
+dialog#storageViewModal.netasset-view-modal #view_description {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* 9. Capacity usage indicator */
+dialog#storageViewModal.netasset-view-modal .storage-view-usage {
+    margin-top: 20px !important;
+}
+
+/* 10. Mobile layout */
+@media (max-width: 760px) {
+    dialog#storageViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
+        height: min(760px, calc(100vh - 24px)) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#storageViewModal.netasset-view-modal .netasset-view-modal__header {
+        padding: 18px !important;
+    }
+
+    dialog#storageViewModal.netasset-view-modal .netasset-view-modal__body {
+        padding: 0 18px !important;
+    }
+
+    dialog#storageViewModal.netasset-view-modal .netasset-view-modal__footer {
+        padding: 12px 18px !important;
+    }
+
+    dialog#storageViewModal.netasset-view-modal .certificate-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 16px !important;
+    }
+
+    dialog#storageViewModal.netasset-view-modal .detail-item-full {
+        grid-column: auto !important;
+    }
+}
+
+/* ============================================================
+   STORAGE VIEW — SCROLL FIX
+   Scoped to Storage only. Do not modify shared modal component.
+============================================================ */
+
+dialog#storageViewModal.netasset-view-modal {
+    overflow: hidden;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__header,
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__footer {
+    flex-shrink: 0;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+dialog#storageViewModal.netasset-view-modal #storageViewContent {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+dialog#storageViewModal.netasset-view-modal .storage-detail-section {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+/* ============================================================
+   STORAGE ONLY — VIEW MODAL SCROLL LAYOUT
+============================================================ */
+
+dialog#storageViewModal.netasset-view-modal {
+    height: min(760px, calc(100vh - 40px)) !important;
+    max-height: calc(100vh - 40px) !important;
+    display: none;
+    overflow: hidden !important;
+}
+
+dialog#storageViewModal.netasset-view-modal[open] {
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__header {
+    position: relative !important;
+    flex: none !important;
+    min-height: 0 !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__body {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 24px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .storage-detail-content {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+dialog#storageViewModal.netasset-view-modal .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 72px !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 760px) {
+    dialog#storageViewModal.netasset-view-modal .netasset-view-modal__body {
+        padding: 0 18px !important;
+    }
+}
+
+/* ============================================================
+   STORAGE PAGE — LICENSES TEMPLATE ALIGNMENT
+   Scoped to Storage page only
+============================================================ */
+
+/* Main card */
+.page-content .storage-card {
+    border: 1px solid #cbdceb;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Toolbar */
+.page-content .storage-toolbar {
+    min-height: 0;
+    padding: 20px 22px;
+    gap: 16px;
+    border-bottom: 1px solid #d9e3ed;
+}
+
+.page-content .storage-toolbar .table-search input,
+.page-content .storage-toolbar .table-filter select {
+    height: 48px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+/* Keep all 9 Storage categories */
+.page-content .storage-stats {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    border-bottom: 1px solid #d5e0eb;
+}
+
+/* Stat cards */
+.page-content .storage-stat-card {
+    min-height: 116px;
+    padding: 24px 18px;
+    border-right: 1px solid #d5e0eb;
+    border-bottom: 0;
+}
+
+.page-content .storage-stat-label {
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.page-content .storage-stat-value {
+    margin-top: 12px;
+    color: #092f54;
+    font-family: "Inter", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Table */
+.page-content .storage-table {
+    min-width: 1250px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.page-content .storage-table th {
+    height: 58px;
+    padding: 0 12px;
+    background: #f7fafd;
+    color: #537398;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+}
+
+.page-content .storage-table td {
+    height: 104px;
+    padding: 18px 12px;
+    border-bottom: 1px solid #d5e0eb;
+}
+
+.page-content .storage-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Action buttons */
+.page-content .storage-table .action-btn {
+    width: 72px;
+    min-width: 72px;
+    height: 48px;
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+    .page-content .storage-stats {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .page-content .storage-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .page-content .storage-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content .storage-stat-card {
+        min-height: 92px;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+}
+
+/* ============================================================
+   STORAGE FORM — ALIGN WITH LICENSE FORM TEMPLATE
+   Scoped override: Add/Edit Storage only
+   Place at the VERY END of storage.css
+   ============================================================ */
+
+/* Modal dimensions and outer shell */
+dialog.netasset-form-modal {
+    width: min(940px, calc(100vw - 40px)) !important;
+    max-width: 940px !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    color: #08254a;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Modal content: header, scrollable body, footer */
+dialog.netasset-form-modal .netasset-view-modal__content,
+dialog.netasset-form-modal .netasset-form-modal__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100vh - 40px);
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Header typography and spacing */
+dialog.netasset-form-modal .netasset-view-modal__header,
+dialog.netasset-form-modal .netasset-form-modal__header {
+    flex: 0 0 auto;
+    padding: 22px 26px !important;
+    border-bottom: 1px solid #dbe4ed;
+    background: #ffffff;
+}
+
+dialog.netasset-form-modal .netasset-view-modal__eyebrow,
+dialog.netasset-form-modal .netasset-form-modal__eyebrow {
+    margin: 0 0 7px;
+    color: #587596;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+dialog.netasset-form-modal .netasset-view-modal__title,
+dialog.netasset-form-modal .netasset-form-modal__title {
+    margin: 0;
+    color: #071f43;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+dialog.netasset-form-modal .netasset-view-modal__description,
+dialog.netasset-form-modal .netasset-form-modal__description {
+    margin: 7px 0 0;
+    color: #617d9f;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Scroll only the form body */
+dialog.netasset-form-modal .netasset-view-modal__body,
+dialog.netasset-form-modal .netasset-form-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 26px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    background: #ffffff;
+}
+
+/* Form sections */
+dialog.netasset-form-modal .form-section {
+    padding: 24px 0 !important;
+    margin: 0;
+    border-bottom: 1px solid #d9e3ed;
+}
+
+dialog.netasset-form-modal .form-section:first-child {
+    padding-top: 0 !important;
+}
+
+dialog.netasset-form-modal .form-section:last-child {
+    border-bottom: 0;
+}
+
+dialog.netasset-form-modal .form-section-title {
+    margin: 0 0 20px !important;
+    color: #5b789b;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Two-column layout */
+dialog.netasset-form-modal .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+dialog.netasset-form-modal .form-group {
+    min-width: 0;
+}
+
+/* Labels: match License form */
+dialog.netasset-form-modal .form-group label {
+    display: block;
+    margin: 0 0 8px;
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Inputs and selects */
+dialog.netasset-form-modal .form-group input,
+dialog.netasset-form-modal .form-group select,
+dialog.netasset-form-modal .form-group textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 14px;
     border: 1px solid #cddceb;
     border-radius: 9px;
     outline: none;
@@ -762,1213 +1952,1008 @@ dialog.modal::backdrop {
     box-sizing: border-box;
 }
 
-.storage-modal-card .form-group input,
-.storage-modal-card .form-group select {
-    height: 48px;
-    padding: 0 15px;
+dialog.netasset-form-modal .form-group select {
+    padding-top: 0;
+    padding-bottom: 0;
+    cursor: pointer;
 }
 
-.storage-modal-card .form-group textarea {
-    min-height: 120px;
-    padding: 13px 15px;
+dialog.netasset-form-modal .form-group textarea {
+    min-height: 104px;
     resize: vertical;
-    line-height: 1.5;
 }
 
-.storage-modal-card .form-group input::placeholder,
-.storage-modal-card .form-group textarea::placeholder {
-    color: #91a8c1;
-    opacity: 1;
+dialog.netasset-form-modal .form-group input::placeholder,
+dialog.netasset-form-modal .form-group textarea::placeholder {
+    color: #91a9c1;
 }
 
-.storage-modal-card .form-group input:focus,
-.storage-modal-card .form-group select:focus,
-.storage-modal-card .form-group textarea:focus {
-    border-color: #12b8b5;
-    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.1);
+dialog.netasset-form-modal .form-group input:focus,
+dialog.netasset-form-modal .form-group select:focus,
+dialog.netasset-form-modal .form-group textarea:focus {
+    border-color: #16b7bd;
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.1);
 }
 
-/* ============================================================
-   MODAL FOOTER
-   ============================================================ */
+/* Full-width fields such as Description */
+dialog.netasset-form-modal .form-group-full {
+    grid-column: 1 / -1;
+}
 
-.storage-modal-card .modal-footer {
+/* Fixed footer */
+dialog.netasset-form-modal .netasset-view-modal__footer,
+dialog.netasset-form-modal .netasset-form-modal__footer {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    flex: 0 0 auto;
-    width: 100%;
-    padding: 18px 30px;
-    border-top: 1px solid #d9e3ed;
+    min-height: 76px;
+    padding: 12px 26px !important;
+    border-top: 1px solid #dbe4ed;
     background: #ffffff;
-    box-sizing: border-box;
 }
 
-.storage-modal-card .modal-footer .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 88px;
-    height: 44px;
+/* Buttons */
+dialog.netasset-form-modal .netasset-modal__secondary-btn,
+dialog.netasset-form-modal .netasset-modal__primary-btn {
+    min-width: 112px;
+    min-height: 44px;
     padding: 0 18px;
     border-radius: 9px;
     font-family: "Inter", sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1;
     cursor: pointer;
-    box-sizing: border-box;
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease;
 }
 
-.storage-modal-card .modal-footer .btn-secondary {
-    border: 1px solid #cbdbea;
+dialog.netasset-form-modal .netasset-modal__secondary-btn {
+    border: 1px solid #cbd8e8;
     background: #ffffff;
-    color: #173d62;
+    color: #193a5e;
 }
 
-.storage-modal-card .modal-footer .btn-secondary:hover {
-    border-color: #12b8b5;
-    background: #f5fffe;
-    color: #087f7b;
-}
-
-.storage-modal-card .modal-footer .btn-primary {
-    min-width: 110px;
-    border: 1px solid #12b8ad;
-    background: #12b8ad;
+dialog.netasset-form-modal .netasset-modal__primary-btn {
+    border: 1px solid #10b7b0;
+    background: #10b7b0;
     color: #ffffff;
-    font-weight: 700;
-    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
 }
 
-.storage-modal-card .modal-footer .btn-primary:hover {
-    border-color: #078f88;
-    background: #078f88;
-    box-shadow: 0 3px 8px rgba(7, 27, 53, 0.12);
-}
+/* Responsive */
+@media (max-width: 760px) {
+    dialog.netasset-form-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
+        max-height: calc(100vh - 24px) !important;
+        border-radius: 12px !important;
+    }
 
-/* ============================================================
-   VIEW DETAIL
-   ============================================================ */
+    dialog.netasset-form-modal .netasset-view-modal__header,
+    dialog.netasset-form-modal .netasset-form-modal__header {
+        padding: 18px !important;
+    }
 
-.storage-modal-card .detail-grid {
-    width: 100%;
-    box-sizing: border-box;
-}
+    dialog.netasset-form-modal .netasset-view-modal__body,
+    dialog.netasset-form-modal .netasset-form-modal__body {
+        padding: 0 18px !important;
+    }
 
-.storage-modal-card .detail-section {
-    width: 100%;
-    padding: 26px 0;
-    border-bottom: 1px solid #d9e3ed;
-    box-sizing: border-box;
-}
+    dialog.netasset-form-modal .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 16px;
+    }
 
-.storage-modal-card .detail-section:first-child {
-    padding-top: 26px;
-}
+    dialog.netasset-form-modal .form-group-full {
+        grid-column: auto;
+    }
 
-.storage-modal-card .detail-section:last-child {
-    border-bottom: none;
-    padding-bottom: 30px;
-}
-
-.storage-modal-card .detail-section-title {
-    margin: 0 0 20px;
-    color: #52769c;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.8px;
-}
-
-.storage-modal-card .detail-grid-inner {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 26px;
-    row-gap: 20px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.storage-modal-card .detail-item {
-    min-width: 0;
-}
-
-.storage-modal-card .detail-item-full {
-    grid-column: 1 / -1;
-}
-
-.storage-modal-card .detail-label {
-    display: block;
-    margin: 0 0 7px;
-    color: #7891ad;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.storage-modal-card .detail-value {
-    display: block;
-    color: #173c60;
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.6;
-    word-break: break-word;
-}
-
-.storage-modal-card .detail-value.mono-cell {
-    color: #193f64;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-    font-size: 13px;
+    dialog.netasset-form-modal .netasset-view-modal__footer,
+    dialog.netasset-form-modal .netasset-form-modal__footer {
+        padding: 12px 18px !important;
+    }
 }
 
 /* ============================================================
-   SCROLLBARS
+   STORAGE FORM — TYPOGRAPHY MATCH WITH CERTIFICATE TEMPLATE
+   Append at the VERY END of storage.css
    ============================================================ */
 
-.storage-modal-card .modal-body::-webkit-scrollbar {
-    width: 9px;
+/* Main modal title */
+dialog.netasset-form-modal .netasset-view-modal__title,
+dialog.netasset-form-modal .netasset-form-modal__title {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #071f43 !important;
+    letter-spacing: -0.35px !important;
 }
 
-.storage-modal-card .modal-body::-webkit-scrollbar-track {
-    background: #f5f8fb;
+/* Modal subtitle */
+dialog.netasset-form-modal .netasset-view-modal__description,
+dialog.netasset-form-modal .netasset-form-modal__description {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #617d9f !important;
 }
 
-.storage-modal-card .modal-body::-webkit-scrollbar-thumb {
-    background: #b9c9d9;
-    border-radius: 999px;
-    border: 2px solid #f5f8fb;
+/* Section headings */
+dialog.netasset-form-modal .form-section-title {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.8px !important;
+    color: #5b789b !important;
 }
 
-.storage-modal-card .modal-body::-webkit-scrollbar-thumb:hover {
-    background: #8fa6bc;
+/* Field labels */
+dialog.netasset-form-modal .form-group label {
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: #173c62 !important;
 }
 
-.storage-modal-card .modal-body {
-    scrollbar-width: auto;
-    scrollbar-color: #b7c9da #f3f7fa;
+/* Required asterisk */
+dialog.netasset-form-modal .form-group label span,
+dialog.netasset-form-modal .form-group label .required {
+    color: #d63b3b !important;
+    font-weight: 700 !important;
+}
+
+/* Input text and select text */
+dialog.netasset-form-modal .form-group input,
+dialog.netasset-form-modal .form-group select,
+dialog.netasset-form-modal .form-group textarea {
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #173c62 !important;
+}
+
+/* Placeholder text */
+dialog.netasset-form-modal .form-group input::placeholder,
+dialog.netasset-form-modal .form-group textarea::placeholder {
+    color: #91a9c1 !important;
+    font-weight: 400 !important;
+}
+
+/* Modal buttons */
+dialog.netasset-form-modal .netasset-modal__secondary-btn,
+dialog.netasset-form-modal .netasset-modal__primary-btn {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
 }
 
 /* ============================================================
-   DELETE MODAL
-   ============================================================ */
+   STORAGE DELETE MODAL — MATCH CERTIFICATE TEMPLATE
+   Storage only; append at end of storage.css
+============================================================ */
 
-.storage-delete-modal-card {
-    max-width: 680px;
-}
-
-.storage-delete-modal-card .modal-body {
-    padding: 0 30px;
-}
-
-.storage-delete-modal-card .delete-section {
-    width: 100%;
-    padding: 28px 0;
+dialog#storageDeleteModal {
+    width: min(676px, calc(100vw - 32px)) !important;
+    max-width: 676px !important;
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 15px !important;
     box-sizing: border-box;
+    overflow: hidden;
 }
 
-.storage-delete-modal-card .delete-section-title {
-    margin: 0 0 18px;
-    color: #52769c;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.8px;
+/* Header */
+dialog#storageDeleteModal .netasset-modal__header,
+dialog#storageDeleteModal .netasset-delete-modal__header {
+    padding: 24px 36px !important;
+    border-bottom: 1px solid #dbe4ed;
 }
 
-.storage-delete-modal-card .delete-resource-box {
-    width: 100%;
-    padding: 20px 22px;
-    border: 1px solid #e5bcbc;
-    border-radius: 10px;
+dialog#storageDeleteModal h2 {
+    margin: 0;
+    color: #173d63 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+dialog#storageDeleteModal .netasset-modal__description,
+dialog#storageDeleteModal .netasset-delete-modal__description {
+    margin-top: 8px;
+    font-family: "Inter", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #617d9f !important;
+}
+
+/* Modal content spacing */
+dialog#storageDeleteModal .netasset-modal__body,
+dialog#storageDeleteModal .netasset-delete-modal__body {
+    padding: 32px 36px !important;
+}
+
+/* Warning panel */
+dialog#storageDeleteModal .delete-warning,
+dialog#storageDeleteModal .netasset-delete-warning {
+    padding: 24px 26px !important;
+    border: 1px solid #f0b9b9;
+    border-radius: 11px;
     background: #fff7f7;
     box-sizing: border-box;
 }
 
-.storage-delete-modal-card .delete-resource-label {
-    margin-bottom: 8px;
-    color: #a06b6b;
+dialog#storageDeleteModal .delete-warning-title,
+dialog#storageDeleteModal .netasset-delete-warning__title {
+    margin: 0 0 14px;
+    color: #b83232;
     font-family: "Inter", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-}
-
-.storage-delete-modal-card .delete-resource-code {
-    margin-bottom: 5px;
-    color: #8f3030;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-    word-break: break-word;
-}
-
-.storage-delete-modal-card .delete-resource-name {
-    color: #173c60;
-    font-family: "Inter", sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.5;
-    word-break: break-word;
-}
-
-.storage-delete-modal-card .delete-warning {
-    margin-top: 14px;
-    padding: 13px 16px;
-    border: 1px solid #d9e3ed;
-    border-radius: 9px;
-    background: #f8fafc;
-    color: #647b93;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    line-height: 1.5;
-    box-sizing: border-box;
-}
-
-.storage-delete-modal-card .delete-warning strong {
-    color: #315a80;
+    font-size: 16px;
     font-weight: 700;
 }
 
-.storage-delete-modal-card .modal-footer .delete-form {
+dialog#storageDeleteModal .delete-warning p,
+dialog#storageDeleteModal .netasset-delete-warning p {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Footer */
+dialog#storageDeleteModal .netasset-modal__footer,
+dialog#storageDeleteModal .netasset-delete-modal__footer {
     display: flex;
-    align-items: center;
     justify-content: flex-end;
-    gap: 10px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 36px 16px !important;
+    border-top: 1px solid #dbe4ed;
 }
 
-.storage-delete-modal-card .modal-footer .btn-danger {
-    min-width: 160px;
-    border: 1px solid #d88f8f;
-    background: #b33b3b;
-    color: #ffffff;
+dialog#storageDeleteModal .netasset-modal__secondary-btn,
+dialog#storageDeleteModal .netasset-modal__danger-btn {
+    min-width: 122px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 9px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
     font-weight: 700;
 }
 
-.storage-delete-modal-card .modal-footer .btn-danger:hover {
-    border-color: #9f2f2f;
-    background: #9f2f2f;
-    box-shadow: 0 4px 12px rgba(179, 59, 59, 0.18);
-}
-
-/* ============================================================
-   RESPONSIVE — 1200px
-   ============================================================ */
-
-@media (max-width: 1200px) {
-    .page-content {
-        padding-left: 24px;
-        padding-right: 24px;
-    }
-
-    .storage-stats {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .storage-stat-card {
-        border-bottom: 1px solid #d5e0eb;
-    }
-
-    .storage-stat-card:nth-child(5),
-    .storage-stat-card:nth-child(9) {
-        border-right: none;
-    }
-
-    .storage-table {
-        min-width: 1250px;
-    }
-
-    .storage-table thead th,
-    .storage-table tbody td {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .storage-table .actions-cell {
-        gap: 7px;
-    }
-
-    .storage-table .actions-cell .action-btn {
-        min-width: 64px;
-        height: 44px;
-        padding: 0 11px;
-        font-size: 13px;
-    }
-}
-
-/* ============================================================
-   RESPONSIVE — 1000px
-   ============================================================ */
-
-@media (max-width: 1000px) {
-    .storage-toolbar {
-        grid-template-columns: minmax(0, 1fr) 220px;
-    }
-
-    .storage-stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .storage-stat-card {
-        border-bottom: 1px solid #d5e0eb;
-    }
-
-    .storage-stat-card:nth-child(3n) {
-        border-right: none;
-    }
-
-    .storage-modal-card .detail-grid-inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* ============================================================
-   RESPONSIVE — 700px
-   ============================================================ */
-
+/* Responsive */
 @media (max-width: 700px) {
-    .page-content {
-        padding: 24px 18px 40px;
+    dialog#storageDeleteModal {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
     }
 
-    .storage-toolbar {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 16px;
+    dialog#storageDeleteModal .netasset-modal__header,
+    dialog#storageDeleteModal .netasset-delete-modal__header,
+    dialog#storageDeleteModal .netasset-modal__body,
+    dialog#storageDeleteModal .netasset-delete-modal__body {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
     }
 
-    .storage-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .storage-stat-card,
-    .storage-stat-card:nth-child(1),
-    .storage-stat-card:nth-child(2),
-    .storage-stat-card:nth-child(3),
-    .storage-stat-card:nth-child(4),
-    .storage-stat-card:nth-child(5),
-    .storage-stat-card:nth-child(6),
-    .storage-stat-card:nth-child(7),
-    .storage-stat-card:nth-child(8),
-    .storage-stat-card:nth-child(9) {
-        min-height: 88px;
-        border-right: none;
-        border-bottom: 1px solid #d5e0eb;
-        border-radius: 0;
-    }
-
-    .storage-stat-card:first-child {
-        border-radius: 10px 10px 0 0;
-    }
-
-    .storage-stat-card:last-child {
-        border-bottom: none;
-        border-radius: 0 0 10px 10px;
-    }
-
-    .storage-stat-card {
-        padding: 20px 22px;
-    }
-
-    .storage-table {
-        min-width: 1250px;
-    }
-
-    dialog.modal {
-        width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
-        border-radius: 10px;
-    }
-
-    .storage-modal-card {
-        max-height: calc(100vh - 20px);
-    }
-
-    .storage-modal-card .modal-header {
-        padding: 20px;
-    }
-
-    .storage-modal-card .modal-header h2 {
-        font-size: 23px;
-    }
-
-    .storage-modal-card .modal-body {
-        padding: 0 20px;
-    }
-
-    .storage-modal-card .form-grid,
-    .storage-modal-card .detail-grid-inner {
-        grid-template-columns: 1fr;
-    }
-
-    .storage-modal-card .detail-item-full {
-        grid-column: auto;
-    }
-
-    .storage-modal-card .modal-footer {
-        padding: 16px 20px;
-    }
-
-    .storage-delete-modal-card .modal-body {
-        padding: 0 20px;
-    }
-
-    .storage-delete-modal-card .delete-section {
-        padding: 24px 0;
+    dialog#storageDeleteModal .netasset-modal__footer,
+    dialog#storageDeleteModal .netasset-delete-modal__footer {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
     }
 }
 
 /* ============================================================
-   RESPONSIVE — 480px
+   NETASSET — STORAGE DARK MODE OVERRIDES
+   Uses the global theme switch: html[data-theme="dark"]
+   Keep this block at the end so it overrides legacy light colors.
    ============================================================ */
 
-@media (max-width: 480px) {
-    .page-content {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
+html[data-theme="dark"] .page-content > .alert-success {
+    background: #102f35 !important;
+    border-color: #245b60 !important;
+    color: #8ce5dc !important;
+}
+html[data-theme="dark"] .page-content > .alert-danger {
+    background: #351f2a !important;
+    border-color: #71404a !important;
+    color: #ffb8bd !important;
+}
+html[data-theme="dark"] .page-content .storage-card {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+html[data-theme="dark"] .page-content .storage-toolbar,
+html[data-theme="dark"] .page-content .storage-stats,
+html[data-theme="dark"] .page-content .storage-stat-card,
+html[data-theme="dark"] .page-content .storage-table,
+html[data-theme="dark"] .page-content .storage-table tbody tr {
+    background: #111c2d !important;
+}
+html[data-theme="dark"] .page-content .storage-toolbar,
+html[data-theme="dark"] .page-content .storage-stats,
+html[data-theme="dark"] .page-content .storage-stat-card,
+html[data-theme="dark"] .page-content .storage-table th,
+html[data-theme="dark"] .page-content .storage-table td {
+    border-color: #2b3a50 !important;
+}
+html[data-theme="dark"] .page-content .storage-toolbar .table-search input,
+html[data-theme="dark"] .page-content .storage-toolbar .table-filter select {
+    background: #172438 !important;
+    color: #e5edf7 !important;
+    border-color: #354861 !important;
+    color-scheme: dark;
+}
+html[data-theme="dark"]
+    .page-content
+    .storage-toolbar
+    .table-search
+    input::placeholder {
+    color: #91a4bd !important;
+}
+html[data-theme="dark"]
+    .page-content
+    .storage-toolbar
+    .table-search
+    input:focus,
+html[data-theme="dark"]
+    .page-content
+    .storage-toolbar
+    .table-filter
+    select:focus {
+    border-color: #16b7bd !important;
+    box-shadow: 0 0 0 3px rgba(22, 183, 189, 0.16) !important;
+}
+html[data-theme="dark"] .page-content .storage-stat-label,
+html[data-theme="dark"] .page-content .storage-table th {
+    color: #91a4bd !important;
+}
+html[data-theme="dark"] .page-content .storage-stat-value,
+html[data-theme="dark"] .page-content .storage-table td,
+html[data-theme="dark"] .page-content .asset-name,
+html[data-theme="dark"] .page-content .usage-label,
+html[data-theme="dark"] .page-content .empty-state-title {
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] .page-content .mono-cell {
+    color: #c4d3e5 !important;
+}
+html[data-theme="dark"] .page-content .asset-code {
+    color: #54d5ce !important;
+}
+html[data-theme="dark"] .page-content .muted-text,
+html[data-theme="dark"] .page-content .description-cell,
+html[data-theme="dark"] .page-content .empty-state,
+html[data-theme="dark"] .page-content .empty-state-text {
+    color: #91a4bd !important;
+}
+html[data-theme="dark"] .page-content .storage-table tbody tr:hover {
+    background: #172438 !important;
+}
+html[data-theme="dark"] .page-content .type-badge {
+    background: #123438 !important;
+    border-color: #245b60 !important;
+    color: #83e3dc !important;
+}
+html[data-theme="dark"] .page-content .raid-badge {
+    background: #1b2c42 !important;
+    border-color: #354861 !important;
+    color: #c1d5ec !important;
+}
+html[data-theme="dark"] .page-content .usage-bar {
+    background: #293b50 !important;
+}
+html[data-theme="dark"] .page-content .action-btn {
+    background: #172438 !important;
+    border-color: #354861 !important;
+    color: #d8e5f4 !important;
+}
+html[data-theme="dark"] .page-content .action-view:hover {
+    background: #20324a !important;
+    border-color: #4a6684 !important;
+}
+html[data-theme="dark"] .page-content .action-edit {
+    background: #123438 !important;
+    border-color: #246b6b !important;
+    color: #82e3dc !important;
+}
+html[data-theme="dark"] .page-content .action-edit:hover {
+    background: #174247 !important;
+    border-color: #16b7bd !important;
+}
+html[data-theme="dark"] .page-content .action-delete {
+    background: #35212a !important;
+    border-color: #70404a !important;
+    color: #ffb5bd !important;
+}
+html[data-theme="dark"] .page-content .action-delete:hover {
+    background: #452630 !important;
+    border-color: #a65360 !important;
+}
 
-    .storage-stat-card {
-        padding: 20px 22px;
-    }
+/* Shared Add/Edit/View/Delete dialogs and their legacy class variants */
+html[data-theme="dark"] dialog#storageAddModal,
+html[data-theme="dark"] dialog[id^="storageEditModal"],
+html[data-theme="dark"] dialog#storageViewModal,
+html[data-theme="dark"] dialog#storageDeleteModal,
+html[data-theme="dark"] dialog.netasset-form-modal,
+html[data-theme="dark"] dialog.netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-delete-modal {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+    border-color: #2b3a50 !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48) !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-card,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-card,
+html[data-theme="dark"] dialog#storageViewModal .modal-card,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-card,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__card,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__card,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__card {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-header,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-header,
+html[data-theme="dark"] dialog#storageViewModal .modal-header,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__header,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__header,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__header,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__header,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__header {
+    background: #162438 !important;
+    border-color: #2b3a50 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-body,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-body,
+html[data-theme="dark"] dialog#storageViewModal .modal-body,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-body,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__body,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__body,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__body,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__body,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__body,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background: #111c2d !important;
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-footer,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-footer,
+html[data-theme="dark"] dialog#storageViewModal .modal-footer,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-footer,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__footer,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__footer,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__footer,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__footer,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #162438 !important;
+    border-color: #2b3a50 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-header h2,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-header h2,
+html[data-theme="dark"] dialog#storageViewModal .modal-header h2,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header h2,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-view-modal__title,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-form-modal__title,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__title,
+html[data-theme="dark"] dialog.netasset-delete-modal h2 {
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .modal-header p,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .modal-header p,
+html[data-theme="dark"] dialog#storageViewModal .modal-header p,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header p,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__description,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__description {
+    color: #a8bdd4 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .form-section-title,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .form-section-title,
+html[data-theme="dark"] dialog.netasset-form-modal .form-section-title {
+    color: #a8bdd4 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .form-group label,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .form-group label,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group label {
+    color: #c4d3e5 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .form-control,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .form-control,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group input,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group select,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group textarea {
+    background: #172438 !important;
+    color: #e5edf7 !important;
+    border-color: #354861 !important;
+    color-scheme: dark;
+}
+html[data-theme="dark"] dialog#storageAddModal .form-control::placeholder,
+html[data-theme="dark"]
+    dialog[id^="storageEditModal"]
+    .form-control::placeholder,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .form-group
+    input::placeholder,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .form-group
+    textarea::placeholder {
+    color: #91a4bd !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .form-control:disabled,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .form-control:disabled,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group input:disabled,
+html[data-theme="dark"] dialog.netasset-form-modal .form-group select:disabled,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .form-group
+    textarea:disabled {
+    background: #202f43 !important;
+    color: #8296ae !important;
+}
+html[data-theme="dark"] dialog#storageViewModal .detail-label,
+html[data-theme="dark"] dialog#storageViewModal .certificate-section-title,
+html[data-theme="dark"] dialog#storageViewModal .detail-item .detail-label {
+    color: #a8bdd4 !important;
+}
+html[data-theme="dark"] dialog#storageViewModal .detail-value,
+html[data-theme="dark"] dialog#storageViewModal .storage-detail-content,
+html[data-theme="dark"] dialog#storageViewModal .certificate-detail-grid {
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog#storageDeleteModal .delete-warning,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-delete-warning,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-warning,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-delete-warning {
+    background: #35212a !important;
+    border-color: #70404a !important;
+    color: #f3d8dc !important;
+}
+html[data-theme="dark"] dialog#storageDeleteModal .delete-warning-title,
+html[data-theme="dark"] dialog#storageDeleteModal .delete-warning strong,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-warning-title,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-delete-warning__title {
+    color: #ffb5bd !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .btn-secondary,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .btn-secondary,
+html[data-theme="dark"] dialog#storageViewModal .btn-secondary,
+html[data-theme="dark"] dialog#storageDeleteModal .btn-secondary,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__secondary-btn {
+    background: #1b2c42 !important;
+    border-color: #354861 !important;
+    color: #dce8f5 !important;
+}
+html[data-theme="dark"] dialog#storageAddModal .btn-secondary:hover,
+html[data-theme="dark"] dialog[id^="storageEditModal"] .btn-secondary:hover,
+html[data-theme="dark"] dialog#storageViewModal .btn-secondary:hover,
+html[data-theme="dark"] dialog#storageDeleteModal .btn-secondary:hover,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__secondary-btn:hover {
+    background: #263951 !important;
+}
+html[data-theme="dark"] dialog#storageDeleteModal .btn-danger,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__danger-btn {
+    background: #452630 !important;
+    border-color: #8d4b58 !important;
+    color: #ffb5bd !important;
+}
+html[data-theme="dark"] dialog .modal-close,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__close,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-modal__close,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__close {
+    background: #1b2c42 !important;
+    border-color: #354861 !important;
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog .modal-close:hover,
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__close:hover,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-modal__close:hover,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__close:hover {
+    background: #263951 !important;
+    border-color: #16b7bd !important;
+    color: #70e0d9 !important;
+}
+html[data-theme="dark"] dialog#storageDeleteModal .delete-resource-box,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-resource-box {
+    background: #172438 !important;
+    border-color: #354861 !important;
+    color: #e5edf7 !important;
+}
+html[data-theme="dark"] dialog#storageDeleteModal .delete-resource-label,
+html[data-theme="dark"] dialog.netasset-delete-modal .delete-resource-label {
+    color: #91a4bd !important;
+}
 
-    .storage-stat-value {
-        font-size: 31px;
-    }
-
-    .storage-table .actions-cell {
-        gap: 6px;
-    }
-
-    .storage-table .actions-cell .action-btn {
-        min-width: 62px;
-        height: 42px;
-        padding: 0 9px;
-        font-size: 12px;
-    }
-
-    dialog.modal {
-        width: calc(100vw - 20px);
-    }
-
-    .storage-modal-card .modal-header {
-        gap: 14px;
-        padding: 18px;
-    }
-
-    .storage-modal-card .modal-close {
-        flex-basis: 42px;
-        width: 42px;
-        height: 42px;
-        font-size: 24px;
-    }
-
-    .storage-modal-card .modal-body,
-    .storage-delete-modal-card .modal-body {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    .storage-modal-card .modal-footer {
-        flex-direction: column-reverse;
-        align-items: stretch;
-        padding: 16px 18px;
-    }
-
-    .storage-modal-card .modal-footer .btn {
-        width: 100%;
-    }
-
-    .storage-delete-modal-card .modal-footer .delete-form {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
-    .storage-delete-modal-card .modal-footer .delete-form .btn {
-        width: 100%;
-    }
+/* Prevent inherited light surfaces inside storage dialogs */
+html[data-theme="dark"] dialog#storageAddModal *,
+html[data-theme="dark"] dialog[id^="storageEditModal"] *,
+html[data-theme="dark"] dialog#storageViewModal *,
+html[data-theme="dark"] dialog#storageDeleteModal *,
+html[data-theme="dark"] dialog.netasset-form-modal *,
+html[data-theme="dark"] dialog.netasset-view-modal *,
+html[data-theme="dark"] dialog.netasset-delete-modal * {
+    scrollbar-color: #405a77 #162438;
 }
 
 /* ============================================================
-   TABLE LAYOUT FIX — STORAGE
-   Keep every column stable and prevent action buttons from
-   overflowing into the description / outside the table.
+   STORAGE — DARK MODE TABLE HEADER FIX
+   Fix the remaining light/white strip in the table header.
+   Keep this override at the very end of storage.css.
    ============================================================ */
-
-.storage-table {
-    width: 100%;
-    min-width: 1450px;
-    table-layout: fixed;
+html[data-theme="dark"] .page-content .storage-card .table-wrapper,
+html[data-theme="dark"] .page-content .storage-card .storage-table,
+html[data-theme="dark"] .page-content .storage-card .storage-table thead,
+html[data-theme="dark"] .page-content .storage-card .storage-table thead tr,
+html[data-theme="dark"] .page-content .storage-card .storage-table thead th,
+html[data-theme="dark"] .page-content .storage-card table.data-table thead,
+html[data-theme="dark"] .page-content .storage-card table.data-table thead tr,
+html[data-theme="dark"] .page-content .storage-card table.data-table thead th {
+    background-color: #111c2d !important;
+    background-image: none !important;
+    color: #a8bdd4 !important;
+    border-color: #2b3a50 !important;
+    box-shadow: none !important;
 }
 
-.storage-table thead th,
-.storage-table tbody td {
-    overflow: hidden;
+html[data-theme="dark"] .page-content .storage-card .storage-table thead th,
+html[data-theme="dark"] .page-content .storage-card table.data-table thead th {
+    border-bottom: 1px solid #2b3a50 !important;
 }
 
-/* Fixed column proportions — total = 100% */
-.storage-table th:nth-child(1),
-.storage-table td:nth-child(1) {
-    width: 6%;
-}
-
-.storage-table th:nth-child(2),
-.storage-table td:nth-child(2) {
-    width: 13%;
-}
-
-.storage-table th:nth-child(3),
-.storage-table td:nth-child(3) {
-    width: 10%;
-}
-
-.storage-table th:nth-child(4),
-.storage-table td:nth-child(4) {
-    width: 10%;
-}
-
-.storage-table th:nth-child(5),
-.storage-table td:nth-child(5) {
-    width: 9%;
-}
-
-.storage-table th:nth-child(6),
-.storage-table td:nth-child(6) {
-    width: 11%;
-}
-
-.storage-table th:nth-child(7),
-.storage-table td:nth-child(7) {
-    width: 9%;
-}
-
-.storage-table th:nth-child(8),
-.storage-table td:nth-child(8) {
-    width: 9%;
-}
-
-.storage-table th:nth-child(9),
-.storage-table td:nth-child(9) {
-    width: 19%;
-}
-
-/* Asset: keep code and name inside their own column */
-.storage-table .storage-asset-cell {
-    text-align: left;
-    overflow: hidden;
-}
-
-.storage-table .asset-cell {
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.storage-table .asset-code,
-.storage-table .asset-name {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.storage-table .asset-code {
-    white-space: nowrap;
-    word-break: normal;
-}
-
-.storage-table .asset-name {
-    white-space: normal;
-    word-break: break-word;
-}
-
-/* Description must never push into Actions */
-.storage-table .storage-description-cell {
-    overflow: hidden;
-}
-
-.storage-table .description-cell {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-/* Usage bar stays inside its column */
-.storage-table .storage-usage-cell {
-    overflow: hidden;
-}
-
-.storage-table .usage-cell {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.storage-table .usage-bar {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* Actions get enough room for View / Edit / Delete */
-.storage-table .storage-actions-cell {
-    overflow: visible;
-    white-space: nowrap;
-}
-
-.storage-table .actions-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-}
-
-.storage-table .actions-cell form {
-    flex: 0 0 auto;
-    min-width: 0;
-}
-
-.storage-table .actions-cell .action-btn {
-    flex: 0 0 68px;
-    width: 68px;
-    min-width: 68px;
-    max-width: 68px;
-    height: 44px;
-    padding: 0 8px;
-}
-
-/* Slightly tighter table on medium screens, while retaining the
-   horizontal scroll rather than allowing columns to collapse. */
-@media (max-width: 1400px) {
-    .storage-table {
-        min-width: 1400px;
-    }
-
-    .storage-table thead th,
-    .storage-table tbody td {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .storage-table .actions-cell {
-        gap: 6px;
-    }
-
-    .storage-table .actions-cell .action-btn {
-        flex-basis: 66px;
-        width: 66px;
-        min-width: 66px;
-        max-width: 66px;
-        padding-left: 6px;
-        padding-right: 6px;
-    }
+html[data-theme="dark"] .page-content .storage-card .storage-table tbody,
+html[data-theme="dark"] .page-content .storage-card .storage-table tbody tr,
+html[data-theme="dark"] .page-content .storage-card .storage-table tbody td {
+    border-color: #2b3a50 !important;
 }
 
 /* ============================================================
-   FINAL TABLE FIT + ASSET STACK FIX
+   STORAGE — VIEW DETAILS MODAL FOOTER DARK MODE FIX
+   Remove the remaining white footer surface in Storage Details.
+   Keep this override at the very end of storage.css.
+   ============================================================ */
+html[data-theme="dark"]
+    dialog#storageViewModal.netasset-view-modal
+    .netasset-view-modal__content,
+html[data-theme="dark"]
+    dialog#storageViewModal.netasset-view-modal
+    .netasset-view-modal__footer,
+html[data-theme="dark"] dialog#storageViewModal .modal-footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-modal__footer {
+    background: #162438 !important;
+    background-image: none !important;
+    border-top-color: #2b3a50 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#storageViewModal.netasset-view-modal
+    .netasset-view-modal__footer,
+html[data-theme="dark"] dialog#storageViewModal .modal-footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__footer,
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-modal__footer {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#storageViewModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button,
+html[data-theme="dark"] dialog#storageViewModal .modal-footer button,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer
+    button,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-modal__footer
+    button {
+    background: #1b2c42 !important;
+    border: 1px solid #354861 !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"]
+    dialog#storageViewModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover,
+html[data-theme="dark"] dialog#storageViewModal .modal-footer button:hover,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-modal__footer
+    button:hover {
+    background: #263951 !important;
+    border-color: #16b7bd !important;
+    color: #70e0d9 !important;
+}
+
+/* ============================================================
+   STORAGE — DELETE MODAL HEADER TEXT CONTRAST FIX
+   Ensure Delete Storage title and subtitle are readable in dark mode.
+   ============================================================ */
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-modal__header,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-header,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__header {
+    background: #162438 !important;
+    background-color: #162438 !important;
+    border-bottom-color: #2b3a50 !important;
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header h1,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header h2,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header h3,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-modal__header h1,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-modal__header h2,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-modal__header h3,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-header h1,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-header h2,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-header h3,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__header h1,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__header h2,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__header
+    h3 {
+    color: #e5edf7 !important;
+    -webkit-text-fill-color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header p,
+html[data-theme="dark"] dialog#storageDeleteModal .modal-header .modal-subtitle,
+html[data-theme="dark"] dialog#storageDeleteModal .netasset-modal__header p,
+html[data-theme="dark"]
+    dialog#storageDeleteModal
+    .netasset-modal__header
+    .netasset-modal__subtitle,
+html[data-theme="dark"] dialog.netasset-delete-modal .modal-header p,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .modal-header
+    .modal-subtitle,
+html[data-theme="dark"] dialog.netasset-delete-modal .netasset-modal__header p,
+html[data-theme="dark"]
+    dialog.netasset-delete-modal
+    .netasset-modal__header
+    .netasset-modal__subtitle {
+    color: #91a4bd !important;
+    -webkit-text-fill-color: #91a4bd !important;
+}
+
+/* =========================================================
+   STORAGE — FIX DELETE MODAL TITLE CONTRAST
+   ========================================================= */
+
+html[data-theme="dark"] #storageDeleteModal h1,
+html[data-theme="dark"] #storageDeleteModal h2,
+html[data-theme="dark"] #storageDeleteModal h3,
+html[data-theme="dark"] #storageDeleteModal .modal-title,
+html[data-theme="dark"] #storageDeleteModal .modal-header h2,
+html[data-theme="dark"] #storageDeleteModal .modal-header h3,
+html[data-theme="dark"] #storageDeleteModal [class*="title"] {
+    color: #e5edf7 !important;
+    -webkit-text-fill-color: #e5edf7 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] #storageDeleteModal .modal-header p,
+html[data-theme="dark"] #storageDeleteModal .modal-header .modal-description {
+    color: #91a4bd !important;
+    -webkit-text-fill-color: #91a4bd !important;
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   NETASSET STORAGE — PREVENT CLOSED MODAL FLASH
+   Keep native dialog elements hidden until explicitly opened.
+   Covers Add, per-record Edit, View, and Delete modals.
    ============================================================ */
 
-/* Keep the table inside the Storage card — no internal horizontal scrollbar. */
-.storage-card .table-wrapper {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    overflow-y: hidden;
+dialog#storageAddModal:not([open]),
+dialog[id^="storageEditModal"]:not([open]),
+dialog#storageViewModal:not([open]),
+dialog#storageDeleteModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
 }
 
-.storage-card .storage-table {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    table-layout: fixed;
+/* Preserve the existing modal layout when opened. */
+dialog#storageAddModal[open],
+dialog[id^="storageEditModal"][open],
+dialog#storageViewModal[open],
+dialog#storageDeleteModal[open] {
+    visibility: visible;
 }
 
-/* Prevent every cell from pushing the table wider. */
-.storage-card .storage-table th,
-.storage-card .storage-table td {
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-    box-sizing: border-box;
+/* ============================================================
+   NETASSET — STORAGE TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only adjust vertical table spacing.
+   Preserve column widths, horizontal padding, colors and modals.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .page-content .storage-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
 }
 
-/* ------------------------------------------------------------
-   ASSET — code on top, asset name underneath
-   ------------------------------------------------------------ */
-.storage-card .storage-table .storage-asset-cell {
-    text-align: left;
+html[data-tables="compact"] .page-content .storage-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
 }
 
-.storage-card .storage-table .asset-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
+/* COMFORTABLE MODE — ORIGINAL STORAGE LAYOUT */
+html[data-tables="comfortable"] .page-content .storage-table th {
+    height: 58px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
 }
 
-.storage-card .storage-table .asset-code,
-.storage-card .storage-table .asset-name {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+html[data-tables="comfortable"] .page-content .storage-table td {
+    height: 104px !important;
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
 }
 
-.storage-card .storage-table .asset-code {
-    margin-bottom: 5px;
-    line-height: 1.25;
-}
+/* ============================================================
+   STORAGE ACTION BUTTONS — MATCH SWITCHES PAGE
+   Scoped to Storage table only
+   ============================================================ */
 
-.storage-card .storage-table .asset-name {
-    line-height: 1.3;
-}
-
-/* ------------------------------------------------------------
-   DESCRIPTION — never intrude into ACTIONS
-   ------------------------------------------------------------ */
-.storage-card .storage-table .storage-description-cell {
-    overflow: hidden;
-}
-
-.storage-card .storage-table .description-cell {
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* ------------------------------------------------------------
-   USAGE — keep progress bar inside its column
-   ------------------------------------------------------------ */
-.storage-card .storage-table .storage-usage-cell,
-.storage-card .storage-table .usage-cell {
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-}
-
-.storage-card .storage-table .usage-bar {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* ------------------------------------------------------------
-   ACTIONS — compact enough to stay inside the table
-   ------------------------------------------------------------ */
-.storage-card .storage-table .storage-actions-cell {
-    overflow: hidden;
+.page-content .storage-table td.storage-actions-cell {
+    text-align: center;
+    vertical-align: middle;
     padding-left: 8px;
     padding-right: 8px;
 }
 
-.storage-card .storage-table .actions-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
+.page-content .storage-table .actions-cell {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    flex-wrap: nowrap;
-}
-
-.storage-card .storage-table .actions-cell .action-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-    max-width: 70px;
-    height: 42px;
-    padding: 0 8px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.storage-card .storage-table .actions-cell form {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 70px;
-}
-
-.storage-card .storage-table .actions-cell form .action-btn {
-    width: 100%;
-}
-
-/* ============================================================
-   RESPONSIVE TABLE FIT
-   ============================================================ */
-
-@media (max-width: 1200px) {
-    .storage-card .storage-table .storage-actions-cell {
-        padding-left: 6px;
-        padding-right: 6px;
-    }
-
-    .storage-card .storage-table .actions-cell {
-        gap: 4px;
-    }
-
-    .storage-card .storage-table .actions-cell .action-btn {
-        height: 40px;
-        padding: 0 6px;
-        font-size: 11px;
-    }
-}
-
-@media (max-width: 700px) {
-    .storage-card .table-wrapper {
-        overflow-x: hidden;
-    }
-
-    .storage-card .storage-table {
-        font-size: 12px;
-    }
-
-    .storage-card .storage-table thead th {
-        padding-left: 7px;
-        padding-right: 7px;
-        font-size: 10px;
-    }
-
-    .storage-card .storage-table tbody td {
-        padding-left: 7px;
-        padding-right: 7px;
-    }
-
-    .storage-card .storage-table .actions-cell .action-btn {
-        height: 36px;
-        padding: 0 4px;
-        font-size: 10px;
-    }
-}
-
-/* =========================================================
-   STORAGE — ACTIVE FILTER CARD INDICATOR
-   Green line must follow the selected filter
-   ========================================================= */
-
-/* Remove any permanently active green line */
-.storage-stat-card::after,
-.storage-stat-card.storage-stat-total::after,
-.storage-stat-card.active-stat::after {
-    background: transparent !important;
-    opacity: 0 !important;
-}
-
-/* Selected / active card */
-.storage-stat-card.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-
-    height: 3px;
-
-    background: #12b8b5 !important;
-
-    opacity: 1 !important;
-
-    display: block;
-}
-
-/* =========================================================
-   NETASSET — STORAGE DELETE MODAL
-   Compact confirmation modal
-   ========================================================= */
-
-/* Delete modal card */
-.storage-delete-modal-card {
-    width: min(720px, calc(100vw - 40px));
-    max-width: 720px;
-}
-
-/* =========================================================
-   DELETE HEADER
-   ========================================================= */
-
-.storage-delete-modal-card .modal-header {
-    padding: 30px 36px 24px;
-}
-
-.storage-delete-modal-card .modal-header-copy {
-    min-width: 0;
-}
-
-.storage-delete-modal-card .modal-header h2 {
-    margin: 6px 0 6px;
-}
-
-.storage-delete-modal-card .modal-header p {
-    margin: 0;
-    max-width: 560px;
-}
-
-/* =========================================================
-   DELETE BODY
-   ========================================================= */
-
-.storage-delete-modal-card .modal-body {
-    padding: 26px 36px 10px;
-}
-
-/* =========================================================
-   DELETE SECTION
-   ========================================================= */
-
-.storage-delete-modal-card .delete-section {
-    width: 100%;
-}
-
-.storage-delete-modal-card .delete-section-title {
-    margin-bottom: 16px;
-}
-
-/* =========================================================
-   RESOURCE BOX
-   ========================================================= */
-
-.storage-delete-modal-card .delete-resource-box {
-    width: 100%;
-    box-sizing: border-box;
-
-    padding: 22px 24px;
-
-    border: 1px solid #efb8b8;
-    border-radius: 10px;
-
-    background: #fff8f8;
-}
-
-/* STORAGE LABEL */
-.storage-delete-modal-card .delete-resource-label {
-    margin-bottom: 10px;
-
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-
-    color: #a66a6a;
-}
-
-/* STORAGE CODE */
-.storage-delete-modal-card .delete-resource-code {
-    margin-bottom: 7px;
-
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 14px;
-    font-weight: 600;
-
-    color: #9f3030;
-}
-
-/* STORAGE NAME */
-.storage-delete-modal-card .delete-resource-name {
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.45;
-
-    color: #173b62;
-
-    overflow-wrap: anywhere;
-}
-
-/* =========================================================
-   DELETE WARNING
-   ========================================================= */
-
-.storage-delete-modal-card .delete-warning {
-    width: 100%;
-    box-sizing: border-box;
-
-    margin-top: 16px;
-    padding: 13px 16px;
-
-    border: 1px solid #d7e2ee;
-    border-radius: 8px;
-
-    background: #f8fafc;
-
-    font-size: 13px;
-    line-height: 1.55;
-
-    color: #617c9c;
-}
-
-.storage-delete-modal-card .delete-warning strong {
-    color: #3f638a;
-}
-
-/* =========================================================
-   DELETE FOOTER
-   ========================================================= */
-
-.storage-delete-modal-card .modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    padding: 22px 36px 28px;
-}
-
-/* Delete form itself */
-.storage-delete-modal-card .delete-form {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
     margin: 0;
 }
 
-/* Buttons */
-.storage-delete-modal-card .delete-form .btn {
-    min-width: 110px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    border-radius: 8px;
-
-    font-size: 13px;
-    font-weight: 600;
+.page-content .storage-table .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
 }
 
-/* Cancel */
-.storage-delete-modal-card .delete-form .btn-secondary {
-    min-width: 90px;
+/* VIEW */
+.page-content .storage-table .action-view {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
 }
 
-/* Delete */
-.storage-delete-modal-card .delete-form .btn-danger {
-    min-width: 150px;
+.page-content .storage-table .action-view:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
 }
 
-/* =========================================================
-   CLOSE BUTTON
-   ========================================================= */
-
-.storage-delete-modal-card .modal-close {
-    flex: 0 0 auto;
-
-    width: 48px;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
+/* EDIT */
+.page-content .storage-table .action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 760px) {
-    .storage-delete-modal-card {
-        width: calc(100vw - 28px);
-        max-width: none;
-    }
-
-    .storage-delete-modal-card .modal-header {
-        padding: 24px 24px 20px;
-    }
-
-    .storage-delete-modal-card .modal-body {
-        padding: 22px 24px 8px;
-    }
-
-    .storage-delete-modal-card .modal-footer {
-        padding: 18px 24px 24px;
-    }
-
-    .storage-delete-modal-card .delete-resource-box {
-        padding: 18px 20px;
-    }
+.page-content .storage-table .action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
 }
 
-@media (max-width: 520px) {
-    .storage-delete-modal-card .modal-header {
-        padding: 20px;
-    }
-
-    .storage-delete-modal-card .modal-body {
-        padding: 20px 20px 4px;
-    }
-
-    .storage-delete-modal-card .modal-footer {
-        padding: 16px 20px 20px;
-    }
-
-    .storage-delete-modal-card .delete-form {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
-    .storage-delete-modal-card .delete-form .btn,
-    .storage-delete-modal-card .delete-form .btn-secondary,
-    .storage-delete-modal-card .delete-form .btn-danger {
-        width: 100%;
-        min-width: 0;
-    }
+/* DELETE */
+.page-content .storage-table .action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
 }
 
-/* =========================================================
-   DELETE MODAL — ACTUAL DIALOG WIDTH
-   ========================================================= */
-
-dialog.modal:has(.storage-delete-modal-card) {
-    width: min(720px, calc(100vw - 40px));
-    max-width: 720px;
+.page-content .storage-table .action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
 }
 
-/* =========================================================
-   STORAGE ACTION BUTTONS — NO LIFT ON HOVER
-   ========================================================= */
-
-.storage-card .storage-table .actions-cell .action-btn {
-    transform: none !important;
-}
-
-.storage-card .storage-table .actions-cell .action-btn:hover,
-.storage-card .storage-table .actions-cell .action-view:hover,
-.storage-card .storage-table .actions-cell .action-edit:hover,
-.storage-card .storage-table .actions-cell .action-delete:hover {
-    transform: none !important;
+.page-content .storage-table .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
 }

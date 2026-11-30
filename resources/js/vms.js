@@ -134,20 +134,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 */
 
                 if (status) {
-                    const statusValue = data.status || "";
+                    const statusValue = (data.status || "")
+                        .toLowerCase()
+                        .trim();
 
-                    status.innerHTML = "";
+                    status.textContent = statusValue
+                        ? statusValue.toUpperCase()
+                        : "-";
+
+                    status.classList.remove(
+                        "status-badge",
+                        "status-running",
+                        "status-stopped",
+                        "status-suspended",
+                        "status-disabled",
+                    );
 
                     if (statusValue) {
-                        const badge = document.createElement("span");
-
-                        badge.className = `status-badge status-${statusValue}`;
-
-                        badge.textContent = statusValue.toUpperCase();
-
-                        status.appendChild(badge);
-                    } else {
-                        status.textContent = "-";
+                        status.classList.add(
+                            "status-badge",
+                            `status-${statusValue}`,
+                        );
                     }
                 }
 

@@ -1,586 +1,440 @@
 /* =========================================================
    NETASSET — DEPARTMENTS
-   Page-specific JavaScript
+   Modal, CRUD interactions, search, and filters
 ========================================================= */
 
+/* =========================================================
+   NETASSET — DEPARTMENTS
+   CRUD interactions, shared modals, search, and filters
+   ========================================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
-    /* =====================================================
-       ELEMENTS
-    ===================================================== */
+    "use strict";
 
-    const addButton = document.getElementById("addDepartmentButton");
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) =>
+        Array.from(root.querySelectorAll(selector));
+    const byId = (id) => document.getElementById(id);
 
-    /* =====================================================
-       ADD MODAL
-    ===================================================== */
+    // =====================================================
+    // PAGE ELEMENTS
+    // =====================================================
 
-    const departmentModal = document.getElementById("departmentModal");
+    const addButton = byId("addDepartmentButton");
+    const searchInput = byId("departmentSearch");
+    const statusFilter = byId("departmentStatusFilter");
+    const visibleCount = byId("visibleDepartmentsCount");
 
-    const departmentModalOverlay = document.getElementById(
-        "departmentModalOverlay",
+    const addModal = byId("departmentModal");
+    const viewModal = byId("viewDepartmentModal");
+    const editModal = byId("editDepartmentModal");
+    const deleteModal = byId("deleteDepartmentModal");
+
+    const createForm = byId("departmentForm");
+    const editForm = byId("editDepartmentForm");
+    const deleteForm = byId("deleteDepartmentForm");
+
+    const collectionUrl = "/departments";
+
+    const modals = [addModal, viewModal, editModal, deleteModal].filter(
+        Boolean,
     );
 
-    const closeDepartmentModalButton = document.getElementById(
-        "closeDepartmentModal",
-    );
-
-    const cancelDepartmentModalButton = document.getElementById(
-        "cancelDepartmentModal",
-    );
-
-    /* =====================================================
-       VIEW MODAL
-    ===================================================== */
-
-    const viewDepartmentModal = document.getElementById("viewDepartmentModal");
-
-    const viewDepartmentModalOverlay = document.getElementById(
-        "viewDepartmentModalOverlay",
-    );
-
-    const closeViewDepartmentModalButton = document.getElementById(
-        "closeViewDepartmentModal",
-    );
-
-    const closeViewDepartmentButton = document.getElementById(
-        "closeViewDepartmentButton",
-    );
-
-    /* =====================================================
-       EDIT MODAL
-    ===================================================== */
-
-    const editDepartmentModal = document.getElementById("editDepartmentModal");
-
-    const editDepartmentModalOverlay = document.getElementById(
-        "editDepartmentModalOverlay",
-    );
-
-    const closeEditDepartmentModalButton = document.getElementById(
-        "closeEditDepartmentModal",
-    );
-
-    const cancelEditDepartmentButton = document.getElementById(
-        "cancelEditDepartment",
-    );
-
-    const editDepartmentForm = document.getElementById("editDepartmentForm");
-
-    /* =====================================================
-       DELETE MODAL
-    ===================================================== */
-
-    const deleteDepartmentModal = document.getElementById(
-        "deleteDepartmentModal",
-    );
-
-    const deleteDepartmentModalOverlay = document.getElementById(
-        "deleteDepartmentModalOverlay",
-    );
-
-    const closeDeleteDepartmentModalButton = document.getElementById(
-        "closeDeleteDepartmentModal",
-    );
-
-    const cancelDeleteDepartmentButton = document.getElementById(
-        "cancelDeleteDepartment",
-    );
-
-    const deleteDepartmentForm = document.getElementById(
-        "deleteDepartmentForm",
-    );
-
-    const deleteDepartmentAvatar = document.getElementById(
-        "deleteDepartmentAvatar",
-    );
-
-    const deleteDepartmentName = document.getElementById(
-        "deleteDepartmentName",
-    );
-
-    const deleteDepartmentCode = document.getElementById(
-        "deleteDepartmentCode",
-    );
-
-    /* =====================================================
-       SEARCH / FILTER
-    ===================================================== */
-
-    const searchInput = document.getElementById("departmentSearch");
-
-    const statusFilter = document.getElementById("departmentStatusFilter");
-
-    /* =====================================================
-       TABLE ROWS
-    ===================================================== */
-
-    const departmentRows = Array.from(
-        document.querySelectorAll(".department-row"),
-    );
-
-    /* =====================================================
-       SUMMARY / STAT CARD FILTERS
-       Blade menggunakan:
-       .department-stat-card[data-filter]
-    ===================================================== */
-
-    const summaryButtons = Array.from(
-        document.querySelectorAll(".department-stat-card[data-filter]"),
-    );
-
-    const visibleDepartmentsCount = document.getElementById(
-        "visibleDepartmentsCount",
-    );
-
-    /* =====================================================
-       VIEW DEPARTMENT ELEMENTS
-    ===================================================== */
-
-    const viewDepartmentIcon = document.getElementById("viewDepartmentIcon");
-
-    const viewDepartmentName = document.getElementById("viewDepartmentName");
-
-    const viewDepartmentCode = document.getElementById("viewDepartmentCode");
-
-    const viewDepartmentCodeDetail = document.getElementById(
-        "viewDepartmentCodeDetail",
-    );
-
-    const viewDepartmentStatus = document.getElementById(
-        "viewDepartmentStatus",
-    );
-
-    const viewDepartmentDescription = document.getElementById(
-        "viewDepartmentDescription",
-    );
-
-    /* =====================================================
-       EDIT DEPARTMENT ELEMENTS
-    ===================================================== */
-
-    const editDepartmentCode = document.getElementById("edit_department_code");
-
-    const editDepartmentName = document.getElementById("edit_department_name");
-
-    const editDepartmentDescription = document.getElementById(
-        "edit_department_description",
-    );
-
-    const editDepartmentStatus = document.getElementById(
-        "edit_department_status",
-    );
-
-    /* =====================================================
-       MODAL HELPERS
-    ===================================================== */
+    // =====================================================
+    // MODAL HELPERS
+    // Shared templates render native <dialog> elements.
+    // =====================================================
 
     function openModal(modal) {
         if (!modal) {
+            console.error(
+                "Department modal not found. Check the modal ID in Blade.",
+            );
             return;
         }
 
-        modal.classList.add("is-open");
+        modals.forEach((item) => {
+            if (item !== modal && item.open) {
+                item.close();
+            }
+        });
 
-        modal.setAttribute("aria-hidden", "false");
-
-        document.body.classList.add("department-modal-open");
+        if (modal instanceof HTMLDialogElement) {
+            if (!modal.open) {
+                modal.showModal();
+            }
+        } else {
+            // Fallback if the modal is not a native <dialog>.
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+        }
     }
 
     function closeModal(modal) {
-        if (!modal) {
+        if (!modal) return;
+
+        if (modal instanceof HTMLDialogElement) {
+            if (modal.open) {
+                modal.close();
+            }
+        } else {
+            modal.classList.remove("is-open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+    }
+
+    function closeAllModals() {
+        modals.forEach(closeModal);
+    }
+
+    function setText(id, value) {
+        const element = byId(id);
+
+        if (element) {
+            element.textContent = value ?? "—";
+        }
+    }
+
+    // =====================================================
+    // FORM INITIALIZATION
+    // =====================================================
+
+    if (createForm) {
+        createForm.action = collectionUrl;
+        createForm.method = "POST";
+    }
+
+    if (editForm) {
+        editForm.method = "POST";
+    }
+
+    if (deleteForm) {
+        deleteForm.method = "POST";
+    }
+
+    // =====================================================
+    // ADD DEPARTMENT
+    // =====================================================
+
+    addButton?.addEventListener("click", () => {
+        if (!createForm) {
+            console.error("Form #departmentForm was not found.");
             return;
         }
 
-        modal.classList.remove("is-open");
+        createForm.reset();
+        createForm.action = collectionUrl;
 
-        modal.setAttribute("aria-hidden", "true");
+        openModal(addModal);
+    });
 
-        const anyModalOpen = document.querySelector(
-            ".department-modal.is-open",
-        );
-
-        if (!anyModalOpen) {
-            document.body.classList.remove("department-modal-open");
-        }
-    }
-
-    /* =====================================================
-       ADD DEPARTMENT MODAL
-    ===================================================== */
-
-    function openAddDepartmentModal() {
-        openModal(departmentModal);
-    }
-
-    function closeAddDepartmentModal() {
-        closeModal(departmentModal);
-    }
-
-    addButton?.addEventListener("click", openAddDepartmentModal);
-
-    closeDepartmentModalButton?.addEventListener(
-        "click",
-        closeAddDepartmentModal,
-    );
-
-    cancelDepartmentModalButton?.addEventListener(
-        "click",
-        closeAddDepartmentModal,
-    );
-
-    departmentModalOverlay?.addEventListener("click", closeAddDepartmentModal);
-
-    /* =====================================================
-       VIEW DEPARTMENT
-    ===================================================== */
+    // =====================================================
+    // VIEW DEPARTMENT
+    // =====================================================
 
     function openViewDepartment(button) {
-        if (!button) {
-            return;
-        }
+        const data = button.dataset;
 
-        const code = button.dataset.departmentCode || "—";
+        const name = data.departmentName || "—";
+        const code = data.departmentCode || "—";
+        const description = data.departmentDescription || "—";
+        const status = String(
+            data.departmentStatus || "inactive",
+        ).toLowerCase();
 
-        const name = button.dataset.departmentName || "—";
+        setText(
+            "viewDepartmentIcon",
+            name.trim().charAt(0).toUpperCase() || "D",
+        );
 
-        const description = button.dataset.departmentDescription || "—";
+        setText("viewDepartmentName", name);
+        setText("viewDepartmentCode", code);
+        setText("viewDepartmentCodeDetail", code);
+        setText("viewDepartmentDescription", description || "—");
 
-        const status = button.dataset.departmentStatus || "—";
+        const statusElement = byId("viewDepartmentStatus");
 
-        /* IDENTITY */
-
-        if (viewDepartmentIcon) {
-            viewDepartmentIcon.textContent =
-                name.trim().charAt(0).toUpperCase() || "D";
-        }
-
-        if (viewDepartmentName) {
-            viewDepartmentName.textContent = name;
-        }
-
-        if (viewDepartmentCode) {
-            viewDepartmentCode.textContent = code;
-        }
-
-        /* DETAILS */
-
-        if (viewDepartmentCodeDetail) {
-            viewDepartmentCodeDetail.textContent = code;
-        }
-
-        if (viewDepartmentStatus) {
-            viewDepartmentStatus.textContent =
+        if (statusElement) {
+            statusElement.textContent =
                 status === "active" ? "Active" : "Inactive";
+
+            statusElement.classList.toggle("is-active", status === "active");
+
+            statusElement.classList.toggle("is-inactive", status !== "active");
         }
 
-        if (viewDepartmentDescription) {
-            viewDepartmentDescription.textContent = description || "—";
-        }
-
-        openModal(viewDepartmentModal);
+        openModal(viewModal);
     }
 
-    document.querySelectorAll("[data-department-view]").forEach((button) => {
-        button.addEventListener("click", () => {
-            openViewDepartment(button);
-        });
-    });
-
-    /* =====================================================
-       CLOSE VIEW MODAL
-    ===================================================== */
-
-    function closeViewDepartmentModal() {
-        closeModal(viewDepartmentModal);
-    }
-
-    closeViewDepartmentModalButton?.addEventListener(
-        "click",
-        closeViewDepartmentModal,
-    );
-
-    closeViewDepartmentButton?.addEventListener(
-        "click",
-        closeViewDepartmentModal,
-    );
-
-    viewDepartmentModalOverlay?.addEventListener(
-        "click",
-        closeViewDepartmentModal,
-    );
-
-    /* =====================================================
-       EDIT DEPARTMENT
-    ===================================================== */
+    // =====================================================
+    // EDIT DEPARTMENT
+    // =====================================================
 
     function openEditDepartment(button) {
-        if (!button) {
+        const data = button.dataset;
+        const id = data.departmentId;
+
+        if (!editForm || !id) {
+            console.error("Edit form or department ID is missing.");
             return;
         }
 
-        const id = button.dataset.departmentId || "";
+        const codeField = byId("edit_department_code");
+        const nameField = byId("edit_department_name");
+        const descriptionField = byId("edit_department_description");
+        const statusField = byId("edit_department_status");
 
-        const code = button.dataset.departmentCode || "";
-
-        const name = button.dataset.departmentName || "";
-
-        const description = button.dataset.departmentDescription || "";
-
-        const status = button.dataset.departmentStatus || "active";
-
-        /* FORM VALUES */
-
-        if (editDepartmentCode) {
-            editDepartmentCode.value = code;
+        if (codeField) {
+            codeField.value = data.departmentCode || "";
         }
 
-        if (editDepartmentName) {
-            editDepartmentName.value = name;
+        if (nameField) {
+            nameField.value = data.departmentName || "";
         }
 
-        if (editDepartmentDescription) {
-            editDepartmentDescription.value = description;
+        if (descriptionField) {
+            descriptionField.value = data.departmentDescription || "";
         }
 
-        if (editDepartmentStatus) {
-            editDepartmentStatus.value = status;
+        if (statusField) {
+            statusField.value = String(
+                data.departmentStatus || "active",
+            ).toLowerCase();
         }
 
-        /* LARAVEL UPDATE ACTION */
+        editForm.action = `${collectionUrl}/${encodeURIComponent(id)}`;
 
-        if (editDepartmentForm && id) {
-            editDepartmentForm.action = `/departments/${encodeURIComponent(id)}`;
-        }
-
-        /* OPEN */
-
-        openModal(editDepartmentModal);
-
-        /* AUTO FOCUS */
-
-        window.setTimeout(() => {
-            editDepartmentName?.focus();
-        }, 50);
+        openModal(editModal);
     }
 
-    document.querySelectorAll("[data-department-edit]").forEach((button) => {
-        button.addEventListener("click", () => {
-            openEditDepartment(button);
-        });
-    });
-
-    /* =====================================================
-       CLOSE EDIT MODAL
-    ===================================================== */
-
-    function closeEditDepartmentModal() {
-        closeModal(editDepartmentModal);
-    }
-
-    closeEditDepartmentModalButton?.addEventListener(
-        "click",
-        closeEditDepartmentModal,
-    );
-
-    cancelEditDepartmentButton?.addEventListener(
-        "click",
-        closeEditDepartmentModal,
-    );
-
-    editDepartmentModalOverlay?.addEventListener(
-        "click",
-        closeEditDepartmentModal,
-    );
-
-    /* =====================================================
-       DELETE DEPARTMENT
-    ===================================================== */
+    // =====================================================
+    // DELETE DEPARTMENT
+    // =====================================================
 
     function openDeleteDepartment(button) {
-        if (!button || !deleteDepartmentModal) {
+        const data = button.dataset;
+        const id = data.departmentId;
+
+        if (!deleteModal || !deleteForm || !id) {
+            console.error(
+                "Delete modal, delete form, or department ID is missing.",
+            );
             return;
         }
 
-        const id = button.dataset.departmentId || "";
+        const name = data.departmentName || "—";
+        const code = data.departmentCode || "—";
 
-        const name = button.dataset.departmentName || "—";
+        // The shared delete component uses data-delete-target.
+        const target = $("[data-delete-target]", deleteModal);
 
-        const code = button.dataset.departmentCode || "—";
-
-        /* =================================================
-           IDENTITY
-        ================================================= */
-
-        if (deleteDepartmentAvatar) {
-            deleteDepartmentAvatar.textContent =
-                name.trim().charAt(0).toUpperCase() || "D";
+        if (target) {
+            target.textContent = `${name} (${code})`;
         }
 
-        if (deleteDepartmentName) {
-            deleteDepartmentName.textContent = name;
-        }
+        deleteForm.action = `${collectionUrl}/${encodeURIComponent(id)}`;
 
-        if (deleteDepartmentCode) {
-            deleteDepartmentCode.textContent = code;
-        }
-
-        /* =================================================
-           DELETE FORM ACTION
-        ================================================= */
-
-        if (deleteDepartmentForm && id) {
-            deleteDepartmentForm.action = `/departments/${encodeURIComponent(id)}`;
-        }
-
-        /* =================================================
-           OPEN DELETE MODAL
-        ================================================= */
-
-        openModal(deleteDepartmentModal);
+        openModal(deleteModal);
     }
 
-    /* =====================================================
-       DELETE BUTTONS
-    ===================================================== */
+    // =====================================================
+    // ACTION BUTTONS + SHARED MODAL CLOSE BUTTONS
+    // =====================================================
 
-    document.querySelectorAll("[data-department-delete]").forEach((button) => {
-        button.addEventListener("click", () => {
-            openDeleteDepartment(button);
+    document.addEventListener("click", (event) => {
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        const closeButton = target.closest("[data-modal-close]");
+
+        if (closeButton) {
+            event.preventDefault();
+
+            const modalId = closeButton.getAttribute("data-modal-close");
+
+            const modal = modalId
+                ? byId(modalId)
+                : closeButton.closest("dialog");
+
+            closeModal(modal);
+            return;
+        }
+
+        const viewButton = target.closest("[data-department-view]");
+        const editButton = target.closest("[data-department-edit]");
+        const deleteButton = target.closest("[data-department-delete]");
+
+        if (viewButton) {
+            event.preventDefault();
+            openViewDepartment(viewButton);
+            return;
+        }
+
+        if (editButton) {
+            event.preventDefault();
+            openEditDepartment(editButton);
+            return;
+        }
+
+        if (deleteButton) {
+            event.preventDefault();
+            openDeleteDepartment(deleteButton);
+        }
+    });
+
+    // Clicking the backdrop closes the native dialog.
+    modals.forEach((modal) => {
+        if (!(modal instanceof HTMLDialogElement)) return;
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal(modal);
+            }
         });
     });
 
-    /* =====================================================
-       CLOSE DELETE MODAL
-    ===================================================== */
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeAllModals();
+        }
+    });
 
-    function closeDeleteDepartmentModal() {
-        closeModal(deleteDepartmentModal);
-    }
+    // =====================================================
+    // SEARCH, STATUS FILTER, AND SUMMARY CARDS
+    // =====================================================
 
-    closeDeleteDepartmentModalButton?.addEventListener(
-        "click",
-        closeDeleteDepartmentModal,
-    );
+    // =====================================================
+    // SEARCH, STATUS FILTER, AND SUMMARY CARDS
+    // One shared status filter for dropdown and cards
+    // =====================================================
 
-    cancelDeleteDepartmentButton?.addEventListener(
-        "click",
-        closeDeleteDepartmentModal,
-    );
-
-    deleteDepartmentModalOverlay?.addEventListener(
-        "click",
-        closeDeleteDepartmentModal,
-    );
-
-    /* =====================================================
-       SEARCH + FILTER
-    ===================================================== */
-
-    let activeSummaryFilter = "all";
+    const summaryCards = $$(".department-stat-card[data-filter]");
 
     function normalize(value) {
-        return String(value || "")
+        return String(value ?? "")
             .trim()
             .toLowerCase();
     }
 
+    function getSelectedStatus() {
+        return normalize(statusFilter?.value || "all");
+    }
+
+    function syncSummaryCards() {
+        const selectedStatus = getSelectedStatus();
+
+        summaryCards.forEach((card) => {
+            const cardFilter = normalize(card.dataset.filter || "all");
+
+            card.classList.toggle("active-stat", cardFilter === selectedStatus);
+
+            card.setAttribute(
+                "aria-pressed",
+                cardFilter === selectedStatus ? "true" : "false",
+            );
+        });
+    }
+
     function updateRows() {
-        const searchQuery = normalize(searchInput?.value);
+        const query = normalize(searchInput?.value);
+        const selectedStatus = getSelectedStatus();
+        const rows = $$(".department-row");
 
-        const selectedStatus = normalize(statusFilter?.value);
+        let count = 0;
 
-        let visibleCount = 0;
-
-        departmentRows.forEach((row) => {
+        rows.forEach((row) => {
             const rowSearch = normalize(row.dataset.search);
-
             const rowStatus = normalize(row.dataset.status);
 
-            const matchesSearch =
-                !searchQuery || rowSearch.includes(searchQuery);
+            const matchesSearch = !query || rowSearch.includes(query);
 
             const matchesStatus =
                 selectedStatus === "all" || rowStatus === selectedStatus;
 
-            const matchesSummary =
-                activeSummaryFilter === "all" ||
-                rowStatus === activeSummaryFilter;
+            const visible = matchesSearch && matchesStatus;
 
-            const shouldShow = matchesSearch && matchesStatus && matchesSummary;
+            row.style.display = visible ? "" : "none";
 
-            row.style.display = shouldShow ? "" : "none";
-
-            if (shouldShow) {
-                visibleCount += 1;
+            if (visible) {
+                count++;
             }
         });
 
-        if (visibleDepartmentsCount) {
-            visibleDepartmentsCount.textContent = visibleCount;
+        if (visibleCount) {
+            visibleCount.textContent = String(count);
         }
     }
 
-    searchInput?.addEventListener("input", updateRows);
+    function applyDepartmentFilter(status) {
+        const normalizedStatus = normalize(status || "all");
+        const validStatuses = ["all", "active", "inactive"];
 
-    statusFilter?.addEventListener("change", () => {
-        activeSummaryFilter = "all";
+        const selectedStatus = validStatuses.includes(normalizedStatus)
+            ? normalizedStatus
+            : "all";
 
-        summaryButtons.forEach((button) => {
-            button.classList.toggle(
-                "active-stat",
-                button.dataset.filter === "all",
-            );
-        });
-
-        updateRows();
-    });
-
-    /* =====================================================
-       SUMMARY / STAT CARD FILTER
-    ===================================================== */
-
-    summaryButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const filterType = button.dataset.filter || "all";
-
-            activeSummaryFilter = filterType;
-
-            summaryButtons.forEach((summaryButton) => {
-                summaryButton.classList.toggle(
-                    "active-stat",
-                    summaryButton === button,
-                );
-            });
-
-            if (statusFilter) {
-                statusFilter.value = "all";
-            }
-
-            updateRows();
-        });
-    });
-
-    /* =====================================================
-       ESCAPE KEY
-    ===================================================== */
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") {
-            return;
+        // Keep the dropdown and selected card synchronized.
+        if (statusFilter) {
+            statusFilter.value = selectedStatus;
         }
 
-        closeModal(departmentModal);
+        syncSummaryCards();
+        updateRows();
+    }
 
-        closeModal(viewDepartmentModal);
+    // Search works together with the selected status.
+    searchInput?.addEventListener("input", updateRows);
 
-        closeModal(editDepartmentModal);
-
-        closeModal(deleteDepartmentModal);
+    // Changing the dropdown updates the active card and table.
+    statusFilter?.addEventListener("change", () => {
+        applyDepartmentFilter(statusFilter.value);
     });
 
-    /* =====================================================
-       INITIAL RENDER
-    ===================================================== */
+    // Clicking a card updates the dropdown and table.
+    summaryCards.forEach((card) => {
+        const activateCard = () => {
+            applyDepartmentFilter(card.dataset.filter || "all");
+        };
+
+        card.addEventListener("click", activateCard);
+
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                activateCard();
+            }
+        });
+    });
+
+    // =====================================================
+    // INITIAL FILTER STATE
+    // =====================================================
+
+    applyDepartmentFilter(statusFilter?.value || "all");
+
+    // =====================================================
+    // INITIAL PAGE STATE
+    // =====================================================
+    // =====================================================
+    // INITIAL PAGE STATE — KEEP ALL MODALS CLOSED
+    // =====================================================
+
+    modals.forEach((modal) => {
+        if (modal instanceof HTMLDialogElement) {
+            if (modal.open) {
+                modal.close();
+            }
+
+            // Prevent a modal from opening by default.
+            modal.removeAttribute("open");
+        } else {
+            modal.classList.remove("is-open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+    });
+
+    document.body.classList.remove("department-modal-open");
 
     updateRows();
 });

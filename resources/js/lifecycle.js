@@ -1,28 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
-    /*
-    |--------------------------------------------------------------------------
-    | ELEMENTS
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       ELEMENTS
+    ========================================================= */
 
     const addModal = document.getElementById("addStatusModal");
     const editModal = document.getElementById("editStatusModal");
     const deleteModal = document.getElementById("deleteStatusModal");
 
     const openAddButton = document.getElementById("openAddStatus");
-    const closeAddButton = document.getElementById("closeAddStatus");
-    const cancelAddButton = document.getElementById("cancelAddStatus");
-
-    const closeEditButton = document.getElementById("closeEditStatus");
-    const cancelEditButton = document.getElementById("cancelEditStatus");
-
-    const closeDeleteButton = document.getElementById("closeDeleteStatus");
-    const cancelDeleteButton = document.getElementById("cancelDeleteStatus");
-
     const refreshButton = document.getElementById("refreshStatuses");
 
+    const addForm = document.getElementById("addStatusForm");
     const editForm = document.getElementById("editStatusForm");
     const deleteForm = document.getElementById("deleteStatusForm");
+
+    const addName = document.getElementById("addStatusName");
+    const addGroup = document.getElementById("addStatusGroup");
+    const addSortOrder = document.getElementById("addStatusSortOrder");
+    const addColor = document.getElementById("addStatusColor");
+    const addActive = document.getElementById("addStatusActive");
 
     const editId = document.getElementById("editStatusId");
     const editCode = document.getElementById("editStatusCode");
@@ -32,41 +28,104 @@ document.addEventListener("DOMContentLoaded", () => {
     const editColor = document.getElementById("editStatusColor");
     const editActive = document.getElementById("editStatusActive");
 
-    const deleteStatusName = document.getElementById("deleteStatusName");
+    const deleteStatusName = deleteModal?.querySelector(
+        ".netasset-delete-modal__target",
+    );
 
     const searchInput = document.getElementById("statusSearch");
     const groupFilter = document.getElementById("groupFilter");
     const activeFilter = document.getElementById("activeFilter");
 
-    /*
-    |--------------------------------------------------------------------------
-    | ADD STATUS
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       HELPERS
+    ========================================================= */
+
+    function openModal(modal) {
+        if (modal && !modal.open) {
+            modal.showModal();
+        }
+    }
+
+    function closeModal(modal) {
+        if (modal?.open) {
+            modal.close();
+        }
+    }
+
+    function setFormMethod(form, method) {
+        if (!form) return;
+
+        // Laravel method spoofing: actual HTML method remains POST.
+        form.method = "POST";
+
+        let methodInput = form.querySelector('input[name="_method"]');
+
+        if (method === "POST") {
+            methodInput?.remove();
+            return;
+        }
+
+        if (!methodInput) {
+            methodInput = document.createElement("input");
+            methodInput.type = "hidden";
+            methodInput.name = "_method";
+            form.appendChild(methodInput);
+        }
+
+        methodInput.value = method;
+    }
+
+    function getStoreUrl() {
+        return (
+            openAddButton?.dataset.storeUrl ||
+            addForm?.dataset.storeUrl ||
+            "/lifecycle"
+        );
+    }
+
+    function getStatusUrl(id, button = null) {
+        return (
+            button?.dataset.statusUrl || `/lifecycle/${encodeURIComponent(id)}`
+        );
+    }
+
+    function normalizeActive(value) {
+        return (
+            value === true || value === 1 || value === "1" || value === "true"
+        );
+    }
+
+    /* =========================================================
+       ADD STATUS
+    ========================================================= */
 
     if (openAddButton && addModal) {
         openAddButton.addEventListener("click", () => {
-            addModal.showModal();
+            if (addForm) {
+                addForm.reset();
+                addForm.action = getStoreUrl();
+                setFormMethod(addForm, "POST");
+            }
+
+            if (addSortOrder) {
+                addSortOrder.value = "1";
+            }
+
+            if (addColor) {
+                addColor.value = "#14B8A6";
+            }
+
+            if (addActive) {
+                addActive.checked = true;
+            }
+
+            openModal(addModal);
         });
     }
 
-    if (closeAddButton && addModal) {
-        closeAddButton.addEventListener("click", () => {
-            addModal.close();
-        });
-    }
-
-    if (cancelAddButton && addModal) {
-        cancelAddButton.addEventListener("click", () => {
-            addModal.close();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | EDIT STATUS
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       EDIT STATUS
+    ========================================================= */
 
     window.openEditStatus = function (
         id,
@@ -75,9 +134,10 @@ document.addEventListener("DOMContentLoaded", () => {
         color,
         sortOrder,
         isActive,
+        button = null,
     ) {
-        if (!editModal) {
-            console.error("Edit modal tidak ditemukan.");
+        if (!editModal || !editForm) {
+            console.error("Edit modal atau form tidak ditemukan.");
             return;
         }
 
@@ -90,374 +150,274 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (editName) {
-            editName.value = name;
+            editName.value = name ?? "";
         }
 
         if (editGroup) {
-            editGroup.value = group;
+            editGroup.value = String(group ?? "").toLowerCase();
         }
 
         if (editSortOrder) {
-            editSortOrder.value = sortOrder;
+            editSortOrder.value = sortOrder ?? 1;
         }
 
         if (editColor) {
-            editColor.value = color;
+            editColor.value = color || "#14B8A6";
         }
 
         if (editActive) {
-            editActive.checked =
-                isActive === true || isActive === 1 || isActive === "1";
+            editActive.checked = normalizeActive(isActive);
         }
 
-        if (editForm) {
-            editForm.action = `/lifecycle/${id}`;
-        }
+        editForm.action = getStatusUrl(id, button);
+        setFormMethod(editForm, "PUT");
 
-        editModal.showModal();
-
-        /*
-        |--------------------------------------------------------------------------
-        | FOCUS STATUS NAME
-        |--------------------------------------------------------------------------
-        */
+        openModal(editModal);
 
         if (editName) {
-            editName.focus();
+            requestAnimationFrame(() => {
+                editName.focus();
 
-            const length = editName.value.length;
+                const length = editName.value.length;
 
-            try {
-                editName.setSelectionRange(length, length);
-            } catch (error) {
-                // Abaikan jika browser tidak mendukung
-            }
+                try {
+                    editName.setSelectionRange(length, length);
+                } catch {
+                    // Abaikan jika input tidak mendukung selection range.
+                }
+            });
         }
     };
 
-    /*
-    |--------------------------------------------------------------------------
-    | CLOSE EDIT MODAL
-    |--------------------------------------------------------------------------
-    */
-
-    if (closeEditButton && editModal) {
-        closeEditButton.addEventListener("click", () => {
-            editModal.close();
+    // Support tombol Edit yang memakai data attributes.
+    document
+        .querySelectorAll('[data-status-action="edit"]')
+        .forEach((button) => {
+            button.addEventListener("click", () => {
+                window.openEditStatus(
+                    button.dataset.statusId,
+                    button.dataset.statusName,
+                    button.dataset.statusGroup,
+                    button.dataset.statusColor,
+                    button.dataset.statusSortOrder,
+                    button.dataset.statusActive,
+                    button,
+                );
+            });
         });
-    }
 
-    if (cancelEditButton && editModal) {
-        cancelEditButton.addEventListener("click", () => {
-            editModal.close();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE STATUS
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       DELETE STATUS
+    ========================================================= */
 
     function openDeleteStatus(button) {
         if (!deleteModal || !deleteForm) {
-            console.error("Delete modal atau delete form tidak ditemukan.");
+            console.error("Delete modal atau form tidak ditemukan.");
             return;
         }
 
+        const id = button.dataset.statusId;
         const statusName = button.dataset.statusName || "this status";
-        const statusUrl = button.dataset.statusUrl || "";
-
-        /*
-        |--------------------------------------------------------------------------
-        | SET STATUS NAME
-        |--------------------------------------------------------------------------
-        */
+        const statusUrl = getStatusUrl(id, button);
 
         if (deleteStatusName) {
             deleteStatusName.textContent = statusName;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | SET DELETE FORM ACTION
-        |--------------------------------------------------------------------------
-        */
+        deleteForm.action = statusUrl;
+        setFormMethod(deleteForm, "DELETE");
 
-        if (statusUrl) {
-            deleteForm.action = statusUrl;
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | OPEN MODAL
-        |--------------------------------------------------------------------------
-        */
-
-        deleteModal.showModal();
+        openModal(deleteModal);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE BUTTON EVENT
-    |--------------------------------------------------------------------------
-    */
+    document
+        .querySelectorAll('[data-status-action="delete"]')
+        .forEach((button) => {
+            button.addEventListener("click", () => {
+                openDeleteStatus(button);
+            });
+        });
 
-    const deleteButtons = document.querySelectorAll(
-        '[data-status-action="delete"]',
-    );
+    /* =========================================================
+       SHARED MODAL CLOSE BUTTONS
+    ========================================================= */
 
-    deleteButtons.forEach((button) => {
+    document.querySelectorAll("[data-modal-close]").forEach((button) => {
         button.addEventListener("click", () => {
-            openDeleteStatus(button);
+            // Shared template may use a modal ID in data-modal-close.
+            const modalId = button.dataset.modalClose;
+            const modal = modalId
+                ? document.getElementById(modalId)
+                : button.closest("dialog");
+
+            closeModal(modal);
         });
     });
 
-    /*
-    |--------------------------------------------------------------------------
-    | CLOSE DELETE MODAL
-    |--------------------------------------------------------------------------
-    */
+    // Compatibility with old close/cancel buttons if any remain.
+    const legacyCloseButtons = [
+        ["closeAddStatus", addModal],
+        ["cancelAddStatus", addModal],
+        ["closeEditStatus", editModal],
+        ["cancelEditStatus", editModal],
+        ["closeDeleteStatus", deleteModal],
+        ["cancelDeleteStatus", deleteModal],
+    ];
 
-    if (closeDeleteButton && deleteModal) {
-        closeDeleteButton.addEventListener("click", () => {
-            deleteModal.close();
-        });
-    }
+    legacyCloseButtons.forEach(([id, modal]) => {
+        const button = document.getElementById(id);
 
-    if (cancelDeleteButton && deleteModal) {
-        cancelDeleteButton.addEventListener("click", () => {
-            deleteModal.close();
-        });
-    }
+        if (button && modal) {
+            button.addEventListener("click", () => closeModal(modal));
+        }
+    });
 
-    /*
-    |--------------------------------------------------------------------------
-    | CLOSE MODALS BY BACKDROP
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       CLOSE WHEN CLICKING THE BACKDROP
+    ========================================================= */
 
-    if (addModal) {
-        addModal.addEventListener("click", (event) => {
-            if (event.target === addModal) {
-                addModal.close();
+    [addModal, editModal, deleteModal].forEach((modal) => {
+        if (!modal) return;
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal(modal);
             }
         });
-    }
+    });
 
-    if (editModal) {
-        editModal.addEventListener("click", (event) => {
-            if (event.target === editModal) {
-                editModal.close();
-            }
-        });
-    }
-
-    if (deleteModal) {
-        deleteModal.addEventListener("click", (event) => {
-            if (event.target === deleteModal) {
-                deleteModal.close();
-            }
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | REFRESH
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       REFRESH / RESET VIEW
+    ========================================================= */
 
     if (refreshButton) {
         refreshButton.addEventListener("click", () => {
-            window.location.reload();
+            window.location.href = window.location.pathname;
         });
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER
-    |--------------------------------------------------------------------------
-    |
-    | Laravel Controller:
-    |
-    | search
-    | group
-    | active
-    |
-    */
+    /* =========================================================
+       FILTERS
+       Query parameters: search, group, active
+    ========================================================= */
 
-    function applyFilters() {
-        const url = new URL(window.location.href);
+    /* =========================================================
+   FILTERS + SUMMARY CARDS — NO PAGE RELOAD
+========================================================= */
 
-        const search = searchInput?.value.trim() || "";
+    const statusRows = Array.from(
+        document.querySelectorAll("#statusTableBody tr[data-status-group]"),
+    );
+
+    const summaryCards = document.querySelectorAll(
+        ".lifecycle-stat-card[data-filter]",
+    );
+
+    const resultCount = document.getElementById("statusResultCount");
+    const showingCount = document.getElementById("showingStatusCount");
+
+    const emptyRow = document.querySelector(
+        "#statusTableBody tr:not([data-status-group])",
+    );
+
+    function applyLocalFilters() {
+        const search = (searchInput?.value || "").trim().toLowerCase();
 
         const group = groupFilter?.value || "all";
-
         const active = activeFilter?.value || "all";
 
-        /*
-        |--------------------------------------------------------------------------
-        | SEARCH
-        |--------------------------------------------------------------------------
-        */
+        let visibleCount = 0;
 
-        if (search) {
-            url.searchParams.set("search", search);
-        } else {
-            url.searchParams.delete("search");
+        statusRows.forEach((row) => {
+            const rowGroup = row.dataset.statusGroup || "";
+            const rowActive = row.dataset.statusActive || "";
+
+            const matchesSearch = row.textContent
+                .toLowerCase()
+                .includes(search);
+
+            const matchesGroup = group === "all" || rowGroup === group;
+
+            const matchesActive = active === "all" || rowActive === active;
+
+            const visible = matchesSearch && matchesGroup && matchesActive;
+
+            row.hidden = !visible;
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        if (emptyRow) {
+            emptyRow.hidden = statusRows.length > 0 || visibleCount > 0;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | GROUP
-        |--------------------------------------------------------------------------
-        */
-
-        if (group && group !== "all") {
-            url.searchParams.set("group", group);
-        } else {
-            url.searchParams.delete("group");
+        if (resultCount) {
+            resultCount.textContent = `${visibleCount} statuses`;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | ACTIVE
-        |--------------------------------------------------------------------------
-        */
-
-        if (active && active !== "all") {
-            url.searchParams.set("active", active);
-        } else {
-            url.searchParams.delete("active");
+        if (showingCount) {
+            showingCount.textContent = visibleCount;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | REDIRECT
-        |--------------------------------------------------------------------------
-        */
-
-        window.location.href = url.toString();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | GROUP FILTER
-    |--------------------------------------------------------------------------
-    */
-
-    if (groupFilter) {
-        groupFilter.addEventListener("change", () => {
-            applyFilters();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | ACTIVE FILTER
-    |--------------------------------------------------------------------------
-    */
-
-    if (activeFilter) {
-        activeFilter.addEventListener("change", () => {
-            applyFilters();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | SEARCH
-    |--------------------------------------------------------------------------
-    */
-
-    let searchTimer = null;
-
-    if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            clearTimeout(searchTimer);
-
-            searchTimer = setTimeout(() => {
-                applyFilters();
-            }, 400);
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | RESTORE FILTER VALUES FROM URL
-    |--------------------------------------------------------------------------
-    */
-
-    const params = new URLSearchParams(window.location.search);
-
-    if (searchInput) {
-        searchInput.value = params.get("search") || "";
-    }
-
-    if (groupFilter) {
-        groupFilter.value = params.get("group") || "all";
-    }
-
-    if (activeFilter) {
-        activeFilter.value = params.get("active") || "all";
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | CARD FILTER
-    |--------------------------------------------------------------------------
-    */
-
-    const filterCards = document.querySelectorAll("[data-filter]");
-
-    filterCards.forEach((card) => {
-        card.addEventListener("click", () => {
+        summaryCards.forEach((card) => {
             const filter = card.dataset.filter;
 
-            const url = new URL(window.location.href);
+            const selected =
+                (filter === "all" && group === "all" && active === "all") ||
+                (filter === "lifecycle" && group === "lifecycle") ||
+                (filter === "operational" && group === "operational") ||
+                (filter === "active" && active === "active");
 
-            /*
-            |--------------------------------------------------------------------------
-            | RESET FILTER
-            |--------------------------------------------------------------------------
-            */
+            card.classList.toggle("is-selected", selected);
+            card.setAttribute("aria-pressed", String(selected));
+        });
+    }
 
-            url.searchParams.delete("search");
-            url.searchParams.delete("group");
-            url.searchParams.delete("active");
+    /* Search: filter immediately without navigating */
+    if (searchInput) {
+        searchInput.addEventListener("input", applyLocalFilters);
+    }
 
-            /*
-            |--------------------------------------------------------------------------
-            | TOTAL
-            |--------------------------------------------------------------------------
-            */
+    /* Dropdowns: update the table immediately */
+    if (groupFilter) {
+        groupFilter.addEventListener("change", applyLocalFilters);
+    }
 
-            if (filter === "all") {
-                // Tidak perlu parameter
-            } else if (filter === "lifecycle") {
-                /*
-            |--------------------------------------------------------------------------
-            | LIFECYCLE
-            |--------------------------------------------------------------------------
-            */
-                url.searchParams.set("group", "lifecycle");
-            } else if (filter === "operational") {
-                /*
-            |--------------------------------------------------------------------------
-            | OPERATIONAL
-            |--------------------------------------------------------------------------
-            */
-                url.searchParams.set("group", "operational");
-            } else if (filter === "active") {
-                /*
-            |--------------------------------------------------------------------------
-            | ACTIVE
-            |--------------------------------------------------------------------------
-            */
-                url.searchParams.set("active", "active");
+    if (activeFilter) {
+        activeFilter.addEventListener("change", applyLocalFilters);
+    }
+
+    /* Summary cards: filter locally without reloading */
+    summaryCards.forEach((card) => {
+        card.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const filter = card.dataset.filter;
+
+            if (searchInput) {
+                searchInput.value = "";
             }
 
-            window.location.href = url.toString();
+            if (filter === "all") {
+                if (groupFilter) groupFilter.value = "all";
+                if (activeFilter) activeFilter.value = "all";
+            } else if (filter === "lifecycle") {
+                if (groupFilter) groupFilter.value = "lifecycle";
+                if (activeFilter) activeFilter.value = "all";
+            } else if (filter === "operational") {
+                if (groupFilter) groupFilter.value = "operational";
+                if (activeFilter) activeFilter.value = "all";
+            } else if (filter === "active") {
+                if (groupFilter) groupFilter.value = "all";
+                if (activeFilter) activeFilter.value = "active";
+            }
+
+            applyLocalFilters();
         });
     });
+
+    /* Apply filters to the initial server-rendered rows */
+    applyLocalFilters();
 });

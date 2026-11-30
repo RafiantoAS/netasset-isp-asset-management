@@ -522,66 +522,59 @@ document.addEventListener("DOMContentLoaded", function () {
    DELETE IP POOL MODAL
 ============================================================ */
 
+/* ============================================================
+   DELETE IP POOL — MASTER DELETE MODAL
+============================================================ */
+
 const deleteIpPoolModal = document.getElementById("deleteIpPoolModal");
-const deleteIpPoolName = document.getElementById("deleteIpPoolName");
+
+const deleteIpPoolTarget = deleteIpPoolModal?.querySelector(
+    ".netasset-delete-modal__target",
+);
+
 const confirmDeleteIpPoolForm = document.getElementById(
     "confirmDeleteIpPoolForm",
 );
-
-const closeDeleteIpPoolModal = document.getElementById(
-    "closeDeleteIpPoolModal",
-);
-
-const cancelDeleteIpPool = document.getElementById("cancelDeleteIpPool");
-
 /* ============================================================
    OPEN DELETE MODAL
 ============================================================ */
 
 document.querySelectorAll("[data-delete-ip-pool]").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
         const form = button.closest(".delete-ip-pool-form");
 
         if (!form) {
+            console.error("Delete IP Pool form tidak ditemukan.");
             return;
         }
 
+        if (!deleteIpPoolModal) {
+            console.error("Delete modal tidak ditemukan.");
+            return;
+        }
+
+        if (!confirmDeleteIpPoolForm) {
+            console.error("Delete confirmation form tidak ditemukan.");
+            return;
+        }
+
+        /* ----------------------------------------------------
+           IP POOL NAME
+        ---------------------------------------------------- */
         const poolName = form.dataset.ipPoolName || "this IP pool";
 
-        deleteIpPoolName.textContent = poolName;
+        if (deleteIpPoolTarget) {
+            deleteIpPoolTarget.textContent = poolName;
+        }
 
         confirmDeleteIpPoolForm.action = form.action;
 
-        deleteIpPoolModal.showModal();
-    });
-});
+        /* ----------------------------------------------------
+           OPEN MASTER MODAL
+        ---------------------------------------------------- */
 
-/* ============================================================
-   CLOSE DELETE MODAL
-============================================================ */
-
-function closeDeleteIpPoolDialog() {
-    if (deleteIpPoolModal) {
-        deleteIpPoolModal.close();
-    }
-}
-
-if (closeDeleteIpPoolModal) {
-    closeDeleteIpPoolModal.addEventListener("click", closeDeleteIpPoolDialog);
-}
-
-if (cancelDeleteIpPool) {
-    cancelDeleteIpPool.addEventListener("click", closeDeleteIpPoolDialog);
-}
-
-/* ============================================================
-   CLOSE WHEN CLICKING BACKDROP
-============================================================ */
-
-if (deleteIpPoolModal) {
-    deleteIpPoolModal.addEventListener("click", (event) => {
-        if (event.target === deleteIpPoolModal) {
-            deleteIpPoolModal.close();
+        if (!deleteIpPoolModal.open) {
+            deleteIpPoolModal.showModal();
         }
     });
-}
+});

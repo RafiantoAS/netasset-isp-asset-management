@@ -325,64 +325,112 @@
    Match NETASSET Template
    ============================================================ */
 
-.rack-actions {
+/* ============================================================
+   RACK ACTION BUTTONS — MATCH SWITCHES
+   ============================================================ */
+
+.racks-page .rack-actions {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-
+    gap: 8px;
     width: 100%;
-
+    flex-wrap: nowrap;
     white-space: nowrap;
 }
 
-/* Base button */
-
-.rack-action {
+/* BASE BUTTON */
+.racks-page .rack-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
+    flex: 0 0 76px;
+    width: 76px;
     min-width: 76px;
-    height: 40px;
+    max-width: 76px;
 
-    padding: 0 14px;
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 15px;
+    margin: 0;
 
     box-sizing: border-box;
+    border: 1px solid #c7d4e2;
+    border-radius: 9px;
 
-    border-radius: 8px;
+    background: #f6f8fb;
+    color: #315a80;
 
     font-family: "Inter", sans-serif;
     font-size: 13px;
     font-weight: 600;
-
     line-height: 1;
 
+    text-align: center;
+    white-space: nowrap;
     cursor: pointer;
+
+    box-shadow: none;
 
     transition:
         background-color 0.18s ease,
         border-color 0.18s ease,
         color 0.18s ease,
-        transform 0.1s ease;
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
 }
 
-/* ============================================================
-   VIEW
-   ============================================================ */
-
-.rack-action-view {
-    background: #eef4ff;
-    border: 1px solid #cbdcf2;
-
-    color: #315b7f;
+/* VIEW */
+.racks-page .rack-action-view {
+    background: #f6f8fb;
+    border-color: #c7d4e2;
+    color: #315a80;
 }
 
-.rack-action-view:hover {
-    background: #e3edfc;
-    border-color: #b7cce6;
+.racks-page .rack-action-view:hover {
+    background: #edf3f8;
+    border-color: #9eb3c8;
+    color: #173f65;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+    transform: translateY(-1px);
+}
 
-    color: #214d72;
+/* EDIT */
+.racks-page .rack-action-edit {
+    background: #e9faf8;
+    border-color: #8ddbd5;
+    color: #087f7b;
+}
+
+.racks-page .rack-action-edit:hover {
+    background: #d9f7f4;
+    border-color: #12b8b5;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.racks-page .rack-action-delete {
+    background: #ffeaea;
+    border-color: #e9aaaa;
+    color: #b33b3b;
+}
+
+.racks-page .rack-action-delete:hover {
+    background: #ffdede;
+    border-color: #d88f8f;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.racks-page .rack-action:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 /* ============================================================
@@ -659,418 +707,40 @@
 }
 
 /* ============================================================
-   RACK MODAL
-   ============================================================ */
+   MODAL CONTENT ONLY
+   Modal shell/layout is owned by modal-template.css.
+============================================================ */
 
-dialog.rack-modal {
-    position: fixed;
+/* ---------- FORM CONTENT ---------- */
 
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    width: min(790px, calc(100vw - 48px));
-    max-width: 790px;
-
-    max-height: calc(100vh - 48px);
-
-    margin: 0;
-    padding: 0;
-
-    border: 1px solid #d5e1ec;
-    border-radius: 15px;
-
-    background: #ffffff;
-
-    box-shadow: 0 28px 80px rgba(8, 31, 52, 0.25);
-
-    overflow: hidden;
-
-    box-sizing: border-box;
-
-    z-index: 9999;
+#rackMethodContainer {
+    display: none;
 }
 
-dialog.rack-modal::backdrop {
-    background: rgba(9, 28, 48, 0.58);
-    backdrop-filter: blur(3px);
-}
-
-dialog.rack-modal:focus {
-    outline: none;
-}
-
-/* ============================================================
-   MODAL CONTAINER
-   ============================================================ */
-
-.rack-modal-container {
-    display: flex;
-
-    flex-direction: column;
-
-    width: 100%;
-
-    max-height: calc(100vh - 48px);
-
-    background: #ffffff;
-
-    overflow: hidden;
-}
-
-/* ============================================================
-   MODAL HEADER
-   ============================================================ */
-
-.rack-modal-header {
-    display: flex;
-
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 30px;
-
-    padding: 30px 32px 27px;
-
-    border-bottom: 1px solid #d9e4ee;
-
-    background: #ffffff;
-
-    box-sizing: border-box;
-
-    flex: 0 0 auto;
-}
-
-.rack-modal-eyebrow {
-    margin-bottom: 8px;
-
-    color: #557594;
-
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 0.04em;
-}
-
-.rack-modal-header h2 {
-    margin: 0;
-
-    color: #112e4b;
-
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 25px;
-    font-weight: 600;
-
-    line-height: 1.2;
-}
-
-.rack-modal-header p {
-    margin: 9px 0 0;
-
-    color: #7890a7;
-
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-
-    line-height: 1.5;
-}
-
-/* ============================================================
-   MODAL CLOSE BUTTON
-   ============================================================ */
-
-.rack-modal-close {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 46px;
-    height: 46px;
-
-    flex: 0 0 46px;
-
-    border: 1px solid #cfdde9;
-    border-radius: 10px;
-
-    background: #ffffff;
-
-    color: #42627f;
-
-    font-family: Arial, sans-serif;
-    font-size: 26px;
-    font-weight: 300;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
-}
-
-.rack-modal-close:hover {
-    background: #f5f9fc;
-
-    border-color: #b8ccdc;
-
-    color: #173a5f;
-}
-
-/* ============================================================
-   MODAL FORM
-   ============================================================ */
-
-.rack-modal form {
-    display: flex;
-
-    flex-direction: column;
-
-    min-height: 0;
-
-    width: 100%;
-
-    margin: 0;
-
-    overflow: hidden;
-}
-
-/* ============================================================
-   FORM BODY
-   ============================================================ */
-
-.rack-form-body {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 22px;
-
-    padding: 28px 32px 30px;
-
-    box-sizing: border-box;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    flex: 1 1 auto;
-}
-
-.rack-form-body::-webkit-scrollbar {
-    width: 7px;
-}
-
-.rack-form-body::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.rack-form-body::-webkit-scrollbar-thumb {
-    background: #c1d0de;
-    border-radius: 10px;
-}
-
-.rack-form-body::-webkit-scrollbar-thumb:hover {
-    background: #9fb3c6;
-}
-
-/* ============================================================
-   FORM FIELD
-   ============================================================ */
-
-.rack-form-field {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 8px;
-
-    width: 100%;
-}
-
-.rack-form-field label {
-    display: block;
-
-    color: #365a79;
-
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.3;
-}
-
-.rack-form-field label span {
-    margin-left: 2px;
-
+.netasset-form-modal__label span {
     color: #df5b5b;
+    margin-left: 2px;
 }
 
-.rack-form-field input,
-.rack-form-field select {
-    width: 100%;
-    height: 48px;
-
-    padding: 0 14px;
-
-    box-sizing: border-box;
-
-    border: 1px solid #cfdde9;
-    border-radius: 8px;
-
-    background: #ffffff;
-
-    color: #173a5f;
-
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-
-    outline: none;
-
-    transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-.rack-form-field input::placeholder {
-    color: #91a5b9;
-}
-
-.rack-form-field select {
-    padding-right: 40px;
-
-    cursor: pointer;
-}
-
-.rack-form-field input:focus,
-.rack-form-field select:focus {
-    border-color: #18b7b3;
-
-    box-shadow: 0 0 0 3px rgba(24, 183, 179, 0.1);
-}
-
-/* ============================================================
-   INVALID FIELD
-   ============================================================ */
-
-/* ============================================================
-   INVALID FIELD
-   ============================================================ */
-
-.rack-form-field.is-invalid input,
-.rack-form-field.is-invalid select {
+.netasset-form-modal__field.is-invalid .netasset-form-modal__input,
+.netasset-form-modal__field.is-invalid .netasset-form-modal__select {
     border-color: #e3a1a1;
 }
 
-.rack-form-field.is-invalid input:focus,
-.rack-form-field.is-invalid select:focus {
+.netasset-form-modal__field.is-invalid .netasset-form-modal__input:focus,
+.netasset-form-modal__field.is-invalid .netasset-form-modal__select:focus {
     border-color: #df8f8f;
     box-shadow: 0 0 0 3px rgba(223, 143, 143, 0.1);
 }
 
-/* ============================================================
-   MODAL FOOTER
-   ============================================================ */
-
-.rack-modal-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-
-    padding: 18px 32px;
-
-    border-top: 1px solid #d9e4ee;
-
-    background: #fbfdff;
-
-    box-sizing: border-box;
-
-    flex: 0 0 auto;
-}
-
-/* ============================================================
-   MODAL BUTTONS
-   ============================================================ */
-
-.secondary-btn,
-.primary-btn {
-    min-width: 92px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    border-radius: 8px;
-
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.1s ease;
-}
-
-.secondary-btn {
-    border: 1px solid #d0deea;
-
-    background: #ffffff;
-
-    color: #4e6d89;
-}
-
-.secondary-btn:hover {
-    background: #f5f9fc;
-    border-color: #b9cddd;
-}
-
-.primary-btn {
-    border: 1px solid #15aaa7;
-
-    background: #16b7b3;
-
-    color: #ffffff;
-}
-
-.primary-btn:hover {
-    background: #11a5a2;
-    border-color: #109b98;
-}
-
-.primary-btn:active,
-.secondary-btn:active {
-    transform: translateY(1px);
-}
-
-/* ============================================================
-   VIEW RACK
-   ============================================================ */
-
-.rack-view-body {
-    display: grid;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 0;
-
-    padding: 28px 36px;
-}
+/* ---------- VIEW CONTENT ---------- */
 
 .rack-view-item {
     display: flex;
-
     flex-direction: column;
-
     gap: 7px;
 
+    min-width: 0;
     padding: 18px 0;
 
     border-bottom: 1px solid #e0e8f0;
@@ -1085,177 +755,35 @@ dialog.rack-modal:focus {
 }
 
 .rack-view-item span {
-    color: #7891ad;
+    display: block;
+
+    color: #647b93;
 
     font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 500;
 
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
 .rack-view-item strong {
-    color: #173f65;
-
-    font-family: "Inter", sans-serif;
-    font-size: 15px;
-}
-
-/* ============================================================
-   DELETE
-   ============================================================ */
-
-.rack-delete-body {
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 18px;
-
-    padding: 30px 36px;
-}
-
-.rack-delete-icon {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-
-    flex: 0 0 44px;
-
-    border-radius: 50%;
-
-    background: #fff2f2;
-
-    border: 1px solid #efcaca;
-
-    color: #b33b3b;
-
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.rack-delete-body strong {
     display: block;
 
-    margin-bottom: 7px;
-
-    color: #173f65;
-
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-}
-
-.rack-delete-body p {
     margin: 0;
 
-    color: #718aa6;
-
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-
-    line-height: 1.6;
-}
-
-.rack-delete-confirm-btn {
-    padding: 11px 18px;
-
-    border: 1px solid #d88f8f;
-    border-radius: 8px;
-
-    background: #b33b3b;
-
-    color: #ffffff;
+    color: #173d62;
 
     font-family: "Inter", sans-serif;
     font-size: 13px;
+    line-height: 1.5;
     font-weight: 600;
 
-    cursor: pointer;
-
-    transition:
-        background 0.18s ease,
-        border-color 0.18s ease;
+    overflow-wrap: anywhere;
 }
-
-.rack-delete-confirm-btn:hover {
-    background: #9f2f2f;
-    border-color: #9f2f2f;
-}
-
-/* ============================================================
-   RESPONSIVE — 1100px
-   ============================================================ */
-
-@media (max-width: 1100px) {
-    .racks-page {
-        padding: 28px 24px 38px;
-    }
-
-    .rack-toolbar {
-        grid-template-columns:
-            minmax(0, 1fr)
-            180px
-            180px;
-    }
-
-    .rack-table {
-        min-width: 950px;
-    }
-}
-
-/* ============================================================
-   RESPONSIVE — 800px
-   ============================================================ */
-
-@media (max-width: 800px) {
-    .racks-page {
-        padding: 24px 18px 32px;
-    }
-
-    .rack-toolbar {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .rack-search-wrap {
-        grid-column: 1 / -1;
-    }
-
-    .rack-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .rack-stat:nth-child(2) {
-        border-right: none;
-    }
-
-    .rack-stat:nth-child(-n + 2) {
-        border-bottom: 1px solid #d7e2ed;
-    }
-
-    dialog.rack-modal {
-        width: calc(100vw - 32px);
-        max-height: calc(100vh - 32px);
-    }
-
-    .rack-modal-container {
-        max-height: calc(100vh - 32px);
-    }
-}
-
-/* ============================================================
-   RESPONSIVE — 760px
-   ============================================================ */
 
 @media (max-width: 760px) {
-    .rack-view-body {
-        grid-template-columns: 1fr;
-    }
-
     .rack-view-item:nth-child(odd),
     .rack-view-item:nth-child(even) {
         padding-left: 0;
@@ -1264,72 +792,1720 @@ dialog.rack-modal:focus {
 }
 
 /* ============================================================
-   RESPONSIVE — 600px
+   RACK VIEW — MASTER VISUAL
+   Matches Router / OLT View pattern
    ============================================================ */
 
-@media (max-width: 600px) {
+dialog.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   SECTION
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .rack-view-section {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 0 26px !important;
+    padding: 0 0 26px !important;
+
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    > .rack-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+/* ------------------------------------------------------------
+   SECTION TITLE
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal .rack-view-section-title {
+    margin: 0 0 18px !important;
+
+    color: #476887 !important;
+
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* ------------------------------------------------------------
+   TWO COLUMN GRID
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal .rack-view-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 20px 36px !important;
+
+    width: 100% !important;
+}
+
+/* ------------------------------------------------------------
+   ITEM
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal .rack-view-item {
+    display: block !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+}
+
+/* ------------------------------------------------------------
+   LABEL
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal .rack-view-item > span {
+    display: block !important;
+
+    margin: 0 0 6px !important;
+
+    color: #7187a0 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* ------------------------------------------------------------
+   VALUE
+   ------------------------------------------------------------ */
+
+dialog.netasset-view-modal .rack-view-item > strong {
+    display: block !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    color: #102a43 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+
+    word-break: break-word !important;
+}
+
+/* ------------------------------------------------------------
+   MOBILE
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    dialog.netasset-view-modal .rack-view-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+}
+
+/* ============================================================
+   RACK FORM — MASTER EDIT / CREATE VISUAL
+   Matches Router Edit template
+   ============================================================ */
+
+dialog.netasset-form-modal .netasset-form-modal__grid {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* ------------------------------------------------------------
+   SECTION
+   ------------------------------------------------------------ */
+
+dialog.netasset-form-modal .rack-form-section {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 26px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+dialog.netasset-form-modal .rack-form-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* ------------------------------------------------------------
+   SECTION TITLE
+   ------------------------------------------------------------ */
+
+dialog.netasset-form-modal .rack-form-section-title {
+    margin: 0 0 18px;
+
+    color: #31577a;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------
+   TWO COLUMN FORM GRID
+   ------------------------------------------------------------ */
+
+dialog.netasset-form-modal .rack-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 16px;
+
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   FORM FIELD
+   ------------------------------------------------------------ */
+
+dialog.netasset-form-modal .rack-form-grid .netasset-form-modal__field {
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   MOBILE
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    dialog.netasset-form-modal .rack-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+/* ============================================================
+   NETASSET — RACKS DARK MODE
+   Match the standard NETASSET dark theme
+   ============================================================ */
+
+html[data-theme="dark"] .racks-page {
+    color: #e6eef8;
+}
+
+/* Main inventory card */
+html[data-theme="dark"] .racks-page .rack-main-card {
+    background: #111f32 !important;
+    border: 1px solid #2b4059 !important;
+    box-shadow: none !important;
+}
+
+/* Toolbar */
+html[data-theme="dark"] .racks-page .rack-toolbar {
+    background: #17283e !important;
+    border-bottom: 1px solid #2b4059 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-search-input,
+html[data-theme="dark"] .racks-page .rack-filter-select {
+    background: #1b2e45 !important;
+    color: #e6eef8 !important;
+    border: 1px solid #38516e !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .racks-page .rack-search-input::placeholder {
+    color: #8eaac8 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-search-icon {
+    color: #8fb4dc !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-search-input:focus,
+html[data-theme="dark"] .racks-page .rack-filter-select:focus {
+    border-color: #16b8b0 !important;
+    box-shadow: 0 0 0 3px rgba(22, 184, 176, 0.13) !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-filter-select option {
+    background: #17283e;
+    color: #e6eef8;
+}
+
+/* Statistics */
+html[data-theme="dark"] .racks-page .rack-stats {
+    background: #111f32 !important;
+    border-bottom: 1px solid #2b4059 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-stat {
+    background: #111f32 !important;
+    border-right: 1px solid #2b4059 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-stat:hover {
+    background: #192b41 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-stat.active {
+    background: #17283e !important;
+    box-shadow: inset 0 -3px 0 #16c7bb !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-stat .stat-label {
+    color: #8fb4dc !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-stat .stat-value {
+    color: #f1f6fd !important;
+}
+
+/* Table */
+html[data-theme="dark"] .racks-page .rack-table {
+    background: #111f32 !important;
+    color: #e6eef8 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-table thead,
+html[data-theme="dark"] .racks-page .rack-table thead tr {
+    background: #1b2e45 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-table th {
+    background: #1b2e45 !important;
+    color: #8fb4dc !important;
+    border-bottom: 1px solid #2b4059 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-table td {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+    border-bottom: 1px solid #2b4059 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-table tbody tr:hover td {
+    background: #192b41 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Rack identity */
+html[data-theme="dark"] .racks-page .rack-identity-text strong {
+    color: #f1f6fd !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-identity-text span,
+html[data-theme="dark"] .racks-page .rack-location span {
+    color: #91a9c4 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-location strong {
+    color: #e6eef8 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-row-value {
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-date {
+    color: #91a9c4 !important;
+}
+
+/* Rack type badge */
+html[data-theme="dark"] .racks-page .rack-type-badge {
+    background: #1b344b !important;
+    border-color: #385775 !important;
+    color: #b8d6f4 !important;
+}
+
+/* Action buttons — dark theme */
+html[data-theme="dark"] .racks-page .rack-action {
+    box-shadow: none !important;
+}
+
+/* View */
+html[data-theme="dark"] .racks-page .rack-action-view {
+    background: #1b2e45 !important;
+    border: 1px solid #385775 !important;
+    color: #e1edfb !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-action-view:hover {
+    background: #263e58 !important;
+    border-color: #527596 !important;
+    color: #ffffff !important;
+}
+
+/* Edit */
+html[data-theme="dark"] .racks-page .rack-action-edit {
+    background: rgba(13, 148, 136, 0.16) !important;
+    border: 1px solid rgba(20, 184, 166, 0.48) !important;
+    color: #45e0d0 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-action-edit:hover {
+    background: rgba(13, 148, 136, 0.27) !important;
+    border-color: #14b8a6 !important;
+    color: #7af0e4 !important;
+}
+
+/* Delete */
+html[data-theme="dark"] .racks-page .rack-action-delete {
+    background: rgba(220, 65, 80, 0.16) !important;
+    border: 1px solid rgba(248, 113, 113, 0.42) !important;
+    color: #ff9aa7 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-action-delete:hover {
+    background: rgba(220, 65, 80, 0.26) !important;
+    border-color: #f87171 !important;
+    color: #ffb4bd !important;
+}
+
+/* Table footer */
+html[data-theme="dark"] .racks-page .rack-table-footer {
+    background: #111f32 !important;
+    border-top: 1px solid #2b4059 !important;
+    color: #91a9c4 !important;
+}
+
+/* Empty state */
+html[data-theme="dark"] .racks-page .rack-empty strong {
+    color: #e6eef8 !important;
+}
+
+html[data-theme="dark"] .racks-page .rack-empty span {
+    color: #91a9c4 !important;
+}
+
+/* ============================================================
+   RACK VIEW MODAL — DARK CONTENT
+   Modal shell remains controlled by modal-template.css
+   ============================================================ */
+
+html[data-theme="dark"] dialog.netasset-view-modal .rack-view-section {
+    border-color: #2b4059 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-view-modal .rack-view-section-title {
+    color: #8fb4dc !important;
+}
+
+html[data-theme="dark"] dialog.netasset-view-modal .rack-view-item > span {
+    color: #91a9c4 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-view-modal .rack-view-item > strong {
+    color: #e6eef8 !important;
+}
+
+/* ============================================================
+   RACK FORM MODAL — DARK CONTENT
+   ============================================================ */
+
+html[data-theme="dark"] dialog.netasset-form-modal .rack-form-section {
+    border-color: #2b4059 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-form-modal .rack-form-section-title {
+    color: #8fb4dc !important;
+}
+
+/* Required field marker */
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-form-modal__label
+    span {
+    color: #ff8c99 !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .racks-page .rack-toolbar {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .racks-page .rack-filter-wrap {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 760px) {
     .racks-page {
-        padding: 18px 12px 26px;
+        padding: 20px 14px 30px !important;
     }
 
-    .rack-toolbar {
-        grid-template-columns: 1fr;
-
-        gap: 12px;
-
-        padding: 18px;
+    .racks-page .rack-stat {
+        padding: 20px 16px !important;
     }
 
-    .rack-search-wrap {
-        grid-column: auto;
+    .racks-page .rack-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================================
+   RACK VIEW MODAL — KEEP CLOSED UNTIL OPENED
+   Scoped to the Rack Details modal only.
+============================================================ */
+
+dialog#rackViewModal.netasset-view-modal:not([open]) {
+    display: none !important;
+}
+
+/* ============================================================
+   RACK FORM — IMPROVE SECTION TITLE SPACING
+============================================================ */
+
+dialog#rackModal .rack-form-section-title,
+dialog#rackModal .rack-form-section .rack-form-section-title {
+    margin-top: 4px !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+html[data-theme="dark"] dialog#rackModal .rack-form-section-title,
+html[data-theme="dark"]
+    dialog#rackModal
+    .rack-form-section
+    .rack-form-section-title {
+    border-bottom-color: #2b4059 !important;
+}
+
+/* Edit Rack — spacing above Basic Information */
+#rackModal .rack-form-section-title {
+    margin-top: 30px !important;
+}
+
+/* Rack Form — spacing inside Basic Information section */
+#rackModal .rack-form-section {
+    padding-top: 24px !important;
+}
+
+/* ============================================================
+   NETASSET — RACK DELETE MODAL
+   Match the Delete Customer confirmation template.
+   Scoped exclusively to #rackDeleteModal.
+============================================================ */
+
+/* Modal shell */
+html[data-theme="dark"] body dialog#rackDeleteModal {
+    background: #111f32 !important;
+    color: #edf4ff !important;
+    border: 1px solid #354b65 !important;
+    border-radius: 16px !important;
+    color-scheme: dark !important;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 40%) !important;
+    overflow: hidden !important;
+}
+
+/* Header */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(.customer-modal-header, .netasset-delete-modal__header) {
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border-bottom: 1px solid #354b65 !important;
+    padding: 24px 28px !important;
+    box-sizing: border-box !important;
+}
+
+/* Title */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-modal-header h1,
+        .customer-modal-header h2,
+        .netasset-delete-modal__title
+    ) {
+    color: #f1f6ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.025em !important;
+    margin: 0 0 6px !important;
+}
+
+/* Header description */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(.customer-modal-header p, .netasset-delete-modal__description) {
+    color: #a9bfd8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+/* Close button */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .modal-close-btn,
+        .customer-modal-header button,
+        [data-modal-close="rackDeleteModal"]
+    ) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 11px !important;
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    font-size: 22px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .modal-close-btn,
+        .customer-modal-header button,
+        [data-modal-close="rackDeleteModal"]
+    ):hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+}
+
+/* Main content */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-body,
+        .netasset-delete-modal__body,
+        .customer-delete-container
+    ) {
+    background: #111f32 !important;
+    color: #edf4ff !important;
+    border-color: #354b65 !important;
+    padding: 24px 28px !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* Warning panel */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(.customer-delete-message, .netasset-delete-modal__warning) {
+    background: #2b202b !important;
+    color: #edf4ff !important;
+    border: 1px solid #814653 !important;
+    border-radius: 11px !important;
+    padding: 22px 24px !important;
+    box-shadow: none !important;
+}
+
+/* Warning title */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-message h3,
+        .customer-delete-message h4,
+        .netasset-delete-modal__warning-title
+    ) {
+    color: #ff928f !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    margin: 0 0 14px !important;
+}
+
+/* Warning description */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-message p,
+        .customer-delete-message span,
+        .netasset-delete-modal__warning p
+    ) {
+    color: #edf4ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+/* Rack name inside warning */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__target,
+        .customer-delete-message .customer-delete-name,
+        .customer-delete-message strong
+    ) {
+    display: block !important;
+    background: #111f32 !important;
+    color: #ffb4b2 !important;
+    border: 1px solid #814653 !important;
+    border-radius: 8px !important;
+    padding: 14px 16px !important;
+    margin: 12px 0 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    box-shadow: none !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Confirmation notice below the warning */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-confirmation,
+        .netasset-delete-modal__notice,
+        .customer-delete-note,
+        .customer-delete-container > p:last-child,
+        .customer-delete-body > p:last-child,
+        .netasset-delete-modal__body > p:last-child
+    ) {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    margin: 16px 0 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Footer */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(.customer-modal-footer, .netasset-delete-modal__footer) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border-top: 1px solid #354b65 !important;
+    padding: 16px 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* Cancel button */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(.netasset-delete-modal__cancel, .customer-modal-footer .secondary-btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: 122px !important;
+    min-width: 122px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 18px !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__cancel,
+        .customer-modal-footer .secondary-btn
+    ):hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+}
+
+/* Delete Rack button — solid red, matching Delete Customer */
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 142px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 22px !important;
+    border: 1px solid #d64242 !important;
+    border-radius: 9px !important;
+    background: #cf3838 !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ):hover {
+    background: #b92e35 !important;
+    border-color: #e35b5b !important;
+    color: #ffffff !important;
+}
+
+/* Keep the Rack modal backdrop consistent */
+html[data-theme="dark"] body dialog#rackDeleteModal::backdrop {
+    background: rgb(3 10 20 / 72%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* ============================================================
+   RACK MODALS — LIGHT MODE SHELL + CONTENT OVERRIDE
+   Keep this block last so legacy dark modal declarations cannot
+   leak into Light Mode. Dark Mode remains unchanged.
+   ============================================================ */
+html[data-theme="light"] body dialog.netasset-view-modal,
+html[data-theme="light"] body dialog.netasset-form-modal,
+html[data-theme="light"] body dialog#rackDeleteModal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #d7e2ed !important;
+    box-shadow: 0 24px 70px rgb(15 42 68 / 22%) !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-view-modal
+    :is(
+        .netasset-view-modal__header,
+        .netasset-view-modal__body,
+        .netasset-view-modal__content,
+        .netasset-view-modal__detail-grid,
+        .netasset-view-modal__footer
+    ),
+html[data-theme="light"]
+    body
+    dialog.netasset-form-modal
+    :is(
+        .netasset-form-modal__header,
+        .netasset-form-modal__body,
+        .netasset-form-modal__content,
+        .netasset-form-modal__grid,
+        .netasset-form-modal__footer
+    ),
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-modal-header,
+        .customer-delete-body,
+        .customer-delete-container,
+        .netasset-delete-modal__header,
+        .netasset-delete-modal__body,
+        .netasset-delete-modal__footer,
+        .customer-modal-footer
+    ) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d7e2ed !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-view-modal
+    :is(
+        .rack-view-section-title,
+        .rack-view-item > strong,
+        .netasset-view-modal__title,
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        span,
+        strong,
+        label
+    ),
+html[data-theme="light"]
+    body
+    dialog.netasset-form-modal
+    :is(
+        .rack-form-section-title,
+        .netasset-form-modal__title,
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        span,
+        strong,
+        label
+    ),
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-modal-header h1,
+        .customer-modal-header h2,
+        .netasset-delete-modal__title,
+        .customer-modal-header p,
+        .netasset-delete-modal__description,
+        .customer-delete-body p,
+        .customer-delete-container p,
+        .netasset-delete-modal__body p
+    ) {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"] body dialog.netasset-view-modal .rack-view-section,
+html[data-theme="light"] body dialog.netasset-form-modal .rack-form-section {
+    border-color: #e0e8f0 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-view-modal
+    .rack-view-section-title,
+html[data-theme="light"]
+    body
+    dialog.netasset-form-modal
+    .rack-form-section-title {
+    color: #476887 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-view-modal
+    .rack-view-item
+    > span {
+    color: #647b93 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-view-modal
+    .rack-view-item
+    > strong {
+    color: #173d62 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-form-modal
+    .netasset-form-modal__label {
+    color: #31577a !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog.netasset-form-modal
+    :is(
+        .netasset-form-modal__input,
+        .netasset-form-modal__select,
+        input,
+        select,
+        textarea
+    ) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d2deea !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(.customer-delete-message, .netasset-delete-modal__warning) {
+    background: #fff8f7 !important;
+    background-color: #fff8f7 !important;
+    color: #425b73 !important;
+    border-color: #efc4c1 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-message h3,
+        .customer-delete-message h4,
+        .netasset-delete-modal__warning-title
+    ) {
+    color: #c43d3d !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__target,
+        .customer-delete-message .customer-delete-name,
+        .customer-delete-message strong
+    ) {
+    background: #f5f8fb !important;
+    background-color: #f5f8fb !important;
+    color: #b93838 !important;
+    border-color: #e2c3c3 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .customer-delete-confirmation,
+        .netasset-delete-modal__notice,
+        .customer-delete-note,
+        .customer-delete-container > p:last-child,
+        .customer-delete-body > p:last-child,
+        .netasset-delete-modal__body > p:last-child
+    ) {
+    background: #f5f8fb !important;
+    background-color: #f5f8fb !important;
+    color: #526b84 !important;
+    border-color: #d7e2ed !important;
+}
+
+html[data-theme="light"] body dialog.netasset-view-modal::backdrop,
+html[data-theme="light"] body dialog.netasset-form-modal::backdrop,
+html[data-theme="light"] body dialog#rackDeleteModal::backdrop {
+    background: rgb(15 23 42 / 48%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* ============================================================
+   RACK DELETE MODAL — LIGHT MODE ACTION BUTTONS
+   Match the Edit Rack footer geometry; use danger red for delete.
+   Keep disabled state distinguishable without washing out the label.
+   ============================================================ */
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(.netasset-delete-modal__footer, .customer-modal-footer) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    padding: 16px 24px !important;
+    background: #ffffff !important;
+    border-top: 1px solid #d7e2ed !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(.netasset-delete-modal__cancel, .customer-modal-footer .secondary-btn) {
+    min-height: 48px !important;
+    min-width: 116px !important;
+    padding: 0 22px !important;
+    border: 1px solid #cbdced !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #173a5f !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__cancel,
+        .customer-modal-footer .secondary-btn
+    ):hover {
+    background: #f4f8fc !important;
+    border-color: #a9c4df !important;
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ) {
+    min-height: 48px !important;
+    min-width: 142px !important;
+    padding: 0 22px !important;
+    border: 1px solid #c92f3b !important;
+    border-radius: 9px !important;
+    background: #d93645 !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ):not(:disabled):hover {
+    background: #b92332 !important;
+    border-color: #a91e2c !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ):focus-visible {
+    outline: 3px solid rgb(217 54 69 / 24%) !important;
+    outline-offset: 2px !important;
+}
+
+/* Preserve disabled behavior, but keep the disabled danger button legible. */
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    :is(
+        .netasset-delete-modal__confirm,
+        .customer-modal-footer .delete-confirm-btn
+    ):disabled {
+    background: #fbe4e6 !important;
+    border-color: #efb3b9 !important;
+    color: #a92735 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+}
+
+/* ============================================================
+   RACK FORM — LIGHT MODE SUBMIT BUTTON
+   Match the white Save Changes button in the Rack reference.
+============================================================ */
+
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button[type="submit"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover {
+    background: #f5f9fd !important;
+    background-color: #f5f9fd !important;
+    color: #173a5f !important;
+    border-color: #aebfd2 !important;
+}
+
+/* ============================================================
+   RACK — LIGHT MODE SAVE CHANGES BUTTON
+   Scope: Rack form modal only
+============================================================ */
+
+@media (prefers-color-scheme: light) {
+    html[data-theme="light"] body dialog#rackModal .netasset-modal__primary-btn,
+    html[data-theme="light"]
+        body
+        dialog#rackModal
+        .netasset-form-modal__footer
+        button[type="submit"] {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #173a5f !important;
+        border: 1px solid #cbdbea !important;
+        border-radius: 9px !important;
+        box-shadow: none !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
     }
 
-    .rack-stats {
-        grid-template-columns: 1fr;
+    html[data-theme="light"]
+        body
+        dialog#rackModal
+        .netasset-modal__primary-btn:hover,
+    html[data-theme="light"]
+        body
+        dialog#rackModal
+        .netasset-form-modal__footer
+        button[type="submit"]:hover {
+        background: #f5f9fd !important;
+        background-color: #f5f9fd !important;
+        color: #173a5f !important;
+        border-color: #aebfd2 !important;
+    }
+}
+
+/* =========================================================
+   RACK DELETE MODAL — MATCH OLT DELETE MODAL
+   Light mode + dark mode safe
+========================================================= */
+
+dialog#rackDeleteModal.netasset-delete-modal {
+    width: min(675px, calc(100vw - 32px)) !important;
+    max-width: 675px !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 32px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d3dfec !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    padding: 24px 34px !important;
+    border-bottom: 1px solid #d4e0ec !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__title {
+    margin: 0 0 6px !important;
+    color: #173d62 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 27px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__description {
+    margin: 0 !important;
+    color: #647b93 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__close {
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    height: 50px !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: #173d62 !important;
+    font-size: 25px !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__body {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    padding: 30px 34px !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__warning {
+    padding: 24px 26px !important;
+    border: 1px solid #ffc5c5 !important;
+    border-radius: 11px !important;
+    background: #fff7f7 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__warning-title {
+    margin: 0 0 14px !important;
+    color: #c92121 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    text-transform: uppercase !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__warning-text,
+dialog#rackDeleteModal .netasset-delete-modal__warning-description {
+    color: #607b99 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__target {
+    display: block !important;
+    width: 100% !important;
+    margin: 16px 0 0 !important;
+    padding: 15px 16px !important;
+    border: 1px solid #ffc5c5 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #b42323 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__confirm-note {
+    margin-top: 20px !important;
+    padding: 16px 18px !important;
+    border: 1px solid #d3e0ef !important;
+    border-radius: 9px !important;
+    background: #f5f8fc !important;
+    color: #607b99 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-delete-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    min-height: 80px !important;
+    padding: 16px 34px !important;
+    border-top: 1px solid #d4e0ec !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+dialog#rackDeleteModal .netasset-modal__secondary-btn {
+    min-width: 122px !important;
+    min-height: 47px !important;
+    padding: 0 20px !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #173d62 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+dialog#rackDeleteModal .netasset-modal__danger-btn,
+dialog#rackDeleteModal .netasset-modal__delete-btn {
+    min-width: 144px !important;
+    min-height: 47px !important;
+    padding: 0 20px !important;
+    border: 1px solid #df3038 !important;
+    border-radius: 9px !important;
+    background: #e8323b !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+dialog#rackDeleteModal .netasset-modal__danger-btn:hover,
+dialog#rackDeleteModal .netasset-modal__delete-btn:hover {
+    background: #cf252e !important;
+    border-color: #cf252e !important;
+}
+
+/* Dark mode */
+html[data-theme="dark"] dialog#rackDeleteModal.netasset-delete-modal,
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__content,
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__header,
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__body,
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__footer {
+    background: #111f32 !important;
+    color: #e6eef8 !important;
+    border-color: #2b4059 !important;
+}
+
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__title {
+    color: #e6eef8 !important;
+}
+
+html[data-theme="dark"]
+    dialog#rackDeleteModal
+    .netasset-delete-modal__description,
+html[data-theme="dark"]
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning-text,
+html[data-theme="dark"]
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning-description,
+html[data-theme="dark"]
+    dialog#rackDeleteModal
+    .netasset-delete-modal__confirm-note {
+    color: #b5c7dc !important;
+}
+
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__warning {
+    background: #2b202b !important;
+    border-color: #814653 !important;
+}
+
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__target {
+    background: #192538 !important;
+    border-color: #814653 !important;
+    color: #ff938c !important;
+}
+
+html[data-theme="dark"]
+    dialog#rackDeleteModal
+    .netasset-delete-modal__confirm-note {
+    background: #17283e !important;
+}
+
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-delete-modal__close,
+html[data-theme="dark"] dialog#rackDeleteModal .netasset-modal__secondary-btn {
+    background: #17283e !important;
+    border-color: #38516e !important;
+    color: #e6eef8 !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    dialog#rackDeleteModal.netasset-delete-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
+        max-height: calc(100vh - 24px) !important;
     }
 
-    .rack-stat {
-        min-height: 92px;
-
-        border-right: none;
-        border-bottom: 1px solid #d7e2ed;
+    dialog#rackDeleteModal .netasset-delete-modal__header {
+        padding: 20px !important;
     }
 
-    .rack-stat:last-child {
-        border-bottom: none;
+    dialog#rackDeleteModal .netasset-delete-modal__body {
+        padding: 20px !important;
     }
 
-    dialog.rack-modal {
-        width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
+    dialog#rackDeleteModal .netasset-delete-modal__footer {
+        padding: 14px 20px !important;
+        flex-wrap: wrap !important;
+    }
+}
 
-        border-radius: 12px;
+/* =========================================================
+   FINAL OVERRIDE — RACK DELETE = OLT DELETE TEMPLATE
+   Place at the VERY END of the Rack CSS file.
+========================================================= */
+
+html[data-theme="light"] body dialog#rackDeleteModal.netasset-delete-modal {
+    width: min(620px, calc(100vw - 32px)) !important;
+    max-width: 620px !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 32px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d3dfec !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__content {
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__header {
+    padding: 24px 32px !important;
+    border-bottom: 1px solid #d7e1ec !important;
+    background: #ffffff !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__title {
+    margin: 0 0 6px !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 27px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    color: #173d62 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__description {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #607895 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__close {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border: 1px solid #cbd8e6 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #173452 !important;
+    font-size: 25px !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__body {
+    padding: 28px 32px !important;
+    background: #ffffff !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning {
+    padding: 22px 26px !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 11px !important;
+    background: #fff7f7 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning-title {
+    margin: 0 0 12px !important;
+    color: #c92121 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning-text,
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__warning-description {
+    color: #607895 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__target {
+    display: block !important;
+    width: 100% !important;
+    margin: 14px 0 0 !important;
+    padding: 14px 16px !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #b42323 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__confirm-note {
+    margin: 20px 0 0 !important;
+    padding: 16px 18px !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 9px !important;
+    background: #f6f9fc !important;
+    color: #607895 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 16px 32px !important;
+    border-top: 1px solid #d7e1ec !important;
+    background: #ffffff !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__cancel {
+    min-width: 126px !important;
+    height: 48px !important;
+    padding: 0 20px !important;
+    border: 1px solid #cbd8e6 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #173452 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackDeleteModal
+    .netasset-delete-modal__confirm {
+    min-width: 148px !important;
+    height: 48px !important;
+    padding: 0 20px !important;
+    border: 1px solid #e53935 !important;
+    border-radius: 9px !important;
+    background: #e53935 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+/* Keep dark mode separate */
+html[data-theme="dark"] body dialog#rackDeleteModal.netasset-delete-modal {
+    width: min(620px, calc(100vw - 32px)) !important;
+    max-width: 620px !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    html[data-theme="light"]
+        body
+        dialog#rackDeleteModal
+        .netasset-delete-modal__header,
+    html[data-theme="light"]
+        body
+        dialog#rackDeleteModal
+        .netasset-delete-modal__body {
+        padding: 20px !important;
     }
 
-    .rack-modal-container {
-        max-height: calc(100vh - 20px);
-    }
-
-    .rack-modal-header {
-        padding: 22px 20px;
-    }
-
-    .rack-modal-header h2 {
-        font-size: 22px;
-    }
-
-    .rack-modal-close {
-        width: 42px;
-        height: 42px;
-
-        flex-basis: 42px;
-    }
-
-    .rack-form-body {
-        padding: 24px 20px;
-    }
-
-    .rack-modal-footer {
-        padding: 16px 20px;
+    html[data-theme="light"]
+        body
+        dialog#rackDeleteModal
+        .netasset-delete-modal__footer {
+        padding: 14px 20px !important;
+        flex-wrap: wrap !important;
     }
 }

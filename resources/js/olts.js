@@ -5,115 +5,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | ADD OLT MODAL
-    |--------------------------------------------------------------------------
-    */
-
-    const addOltModal = document.getElementById("addOltModal");
-    const openAddOltModal = document.getElementById("openAddOltModal");
-    const closeAddOltModal = document.getElementById("closeAddOltModal");
-    const cancelAddOlt = document.getElementById("cancelAddOlt");
-
-    /*
-    |--------------------------------------------------------------------------
-    | OPEN ADD OLT MODAL
-    |--------------------------------------------------------------------------
-    */
-
-    if (openAddOltModal && addOltModal) {
-        openAddOltModal.addEventListener("click", () => {
-            addOltModal.showModal();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | CLOSE ADD OLT MODAL
-    |--------------------------------------------------------------------------
-    */
-
-    if (closeAddOltModal && addOltModal) {
-        closeAddOltModal.addEventListener("click", () => {
-            addOltModal.close();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | CANCEL ADD OLT
-    |--------------------------------------------------------------------------
-    */
-
-    if (cancelAddOlt && addOltModal) {
-        cancelAddOlt.addEventListener("click", () => {
-            addOltModal.close();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | ADD OLT BACKDROP
-    |--------------------------------------------------------------------------
-    */
-
-    if (addOltModal) {
-        addOltModal.addEventListener("click", (event) => {
-            const rect = addOltModal.getBoundingClientRect();
-
-            const clickedInside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom;
-
-            if (!clickedInside) {
-                addOltModal.close();
-            }
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | VIEW OLT MODAL
-    |--------------------------------------------------------------------------
-    */
-
-    const viewOltModal = document.getElementById("viewOltModal");
-    const closeViewOltModal = document.getElementById("closeViewOltModal");
-
-    const cancelViewOlt = document.getElementById("cancelViewOlt");
-
-    const viewOltContent = document.getElementById("viewOltContent");
-
-    /*
-    |--------------------------------------------------------------------------
-    | VIEW OLT BUTTONS
-    |--------------------------------------------------------------------------
-    */
-
-    const viewButtons = oltPage.querySelectorAll('[data-action="view"]');
-
-    /*
-    |--------------------------------------------------------------------------
-    | FORMAT VALUE
-    |--------------------------------------------------------------------------
-    */
+    /* =========================================================
+       HELPERS
+       ========================================================= */
 
     function valueOrDash(value) {
         if (value === null || value === undefined || value === "") {
-            return "-";
+            return "—";
         }
 
         return value;
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | ESCAPE HTML
-    |--------------------------------------------------------------------------
-    */
 
     function escapeHtml(value) {
         if (value === null || value === undefined) {
@@ -128,435 +30,354 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/'/g, "&#039;");
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | STATUS BADGE
-    |--------------------------------------------------------------------------
-    */
-
-    function statusBadge(status) {
+    function lifecycleBadge(status) {
         const value = valueOrDash(status);
 
-        if (value === "-") {
-            return "-";
+        if (value === "—") {
+            return "—";
         }
 
         const className = String(status).toLowerCase();
 
         return `
             <span class="status-badge status-${escapeHtml(className)}">
-                ${escapeHtml(String(status).charAt(0).toUpperCase() + String(status).slice(1))}
+                ${escapeHtml(
+                    String(status).charAt(0).toUpperCase() +
+                        String(status).slice(1),
+                )}
             </span>
         `;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | OPERATIONAL BADGE
-    |--------------------------------------------------------------------------
-    */
-
-    function operationalBadge(status) {
+    function operationalValue(status) {
         const value = valueOrDash(status);
 
-        if (value === "-") {
-            return "-";
+        if (value === "—") {
+            return `
+            <div class="olt-view-operational olt-view-operational--unknown">
+                <span class="olt-view-operational__text">—</span>
+            </div>
+        `;
         }
 
-        const className = String(status).toLowerCase();
+        const normalizedStatus = String(status).trim().toLowerCase();
+
+        const statusClass =
+            normalizedStatus === "up"
+                ? "up"
+                : normalizedStatus === "down"
+                  ? "down"
+                  : normalizedStatus === "maintenance"
+                    ? "maintenance"
+                    : normalizedStatus === "degraded"
+                      ? "degraded"
+                      : "unknown";
+
+        const displayStatus =
+            normalizedStatus.charAt(0).toUpperCase() +
+            normalizedStatus.slice(1);
 
         return `
-            <span class="status-badge operational-${escapeHtml(className)}">
-                ${escapeHtml(String(status).charAt(0).toUpperCase() + String(status).slice(1))}
+        <div class="olt-view-operational olt-view-operational--${statusClass}">
+            <span class="olt-view-operational__text">
+                ${escapeHtml(displayStatus)}
             </span>
-        `;
+        </div>
+    `;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | RENDER VIEW
-    |--------------------------------------------------------------------------
-    */
+    function openModal(modal) {
+        if (modal && !modal.open) {
+            modal.showModal();
+        }
+    }
+
+    function closeModal(modal) {
+        if (modal?.open) {
+            modal.close();
+        }
+    }
+
+    /* =========================================================
+       ADD OLT — MASTER FORM MODAL
+       ========================================================= */
+
+    const addOltModal = document.getElementById("addOltModal");
+    const openAddOltModal = document.getElementById("openAddOltModal");
+    const oltForm = document.getElementById("oltForm");
+    const oltFormMethod = document.getElementById("oltFormMethod");
+
+    if (openAddOltModal && addOltModal) {
+        openAddOltModal.addEventListener("click", () => {
+            if (oltForm) {
+                oltForm.reset();
+                oltForm.action = "/olts";
+            }
+
+            if (oltFormMethod) {
+                oltFormMethod.value = "POST";
+            }
+
+            openModal(addOltModal);
+        });
+    }
+
+    /* =========================================================
+       VIEW OLT — MASTER VIEW MODAL
+       ========================================================= */
+
+    const viewOltModal = document.getElementById("viewOltModal");
+    const viewOltContent = viewOltModal?.querySelector(
+        ".netasset-view-modal__detail-grid",
+    );
+
+    const viewButtons = oltPage.querySelectorAll('[data-action="view"]');
 
     function renderOltView(olt) {
         const asset = olt.asset || {};
+        const location = asset.location?.name || "—";
+        const provider = asset.provider?.name || "—";
 
-        const location = asset.location?.name || "-";
-
-        const provider = asset.provider?.name || "-";
+        if (!viewOltContent) {
+            return;
+        }
 
         viewOltContent.innerHTML = `
-
-            <!-- CORE ASSET -->
-
-            <div class="view-section">
-
-                <div class="view-section-title">
-                    Core Asset
+            <section class="olt-view-section">
+                <div class="olt-view-section-title">
+                    Asset Information
                 </div>
 
-                <div class="view-grid">
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Asset Code
-                        </div>
-
-                        <div class="view-field-value mono">
+                <div class="olt-view-grid">
+                    <div class="olt-view-item">
+                        <span>Asset Code</span>
+                        <strong class="olt-view-mono">
                             ${escapeHtml(valueOrDash(asset.asset_code))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Asset Name
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Asset Name</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(asset.name))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Serial Number
-                        </div>
-
-                        <div class="view-field-value mono">
+                    <div class="olt-view-item">
+                        <span>Serial Number</span>
+                        <strong class="olt-view-mono">
                             ${escapeHtml(valueOrDash(asset.serial_number))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Lifecycle Status
-                        </div>
-
-                        <div class="view-field-value">
-                            ${statusBadge(asset.status)}
-                        </div>
-
+                    <div class="olt-view-item">
+                        <span>Lifecycle</span>
+                        <strong>
+                            ${lifecycleBadge(asset.status)}
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Location
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Location</span>
+                        <strong>
                             ${escapeHtml(location)}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Provider
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Provider</span>
+                        <strong>
                             ${escapeHtml(provider)}
-                        </div>
-
+                        </strong>
                     </div>
-
-
-                    <div class="view-field full-width">
-
-                        <div class="view-field-label">
-                            Description
-                        </div>
-
-                        <div class="view-field-value">
-                            ${escapeHtml(valueOrDash(asset.description))}
-                        </div>
-
-                    </div>
-
                 </div>
+            </section>
 
-            </div>
-
-
-            <!-- OLT INFORMATION -->
-
-            <div class="view-section">
-
-                <div class="view-section-title">
+            <section class="olt-view-section">
+                <div class="olt-view-section-title">
                     OLT Information
                 </div>
 
-                <div class="view-grid">
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Hostname
-                        </div>
-
-                        <div class="view-field-value mono">
+                <div class="olt-view-grid">
+                    <div class="olt-view-item">
+                        <span>Hostname</span>
+                        <strong class="olt-view-mono">
                             ${escapeHtml(valueOrDash(olt.hostname))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Vendor
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Vendor</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.vendor))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Model
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Model</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.model))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Part Number
-                        </div>
-
-                        <div class="view-field-value mono">
+                    <div class="olt-view-item">
+                        <span>Part Number</span>
+                        <strong class="olt-view-mono">
                             ${escapeHtml(valueOrDash(olt.part_number))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Management IP
-                        </div>
-
-                        <div class="view-field-value mono">
-                            ${escapeHtml(valueOrDash(olt.management_ip))}
-                        </div>
-
-                    </div>
-
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            MAC Address
-                        </div>
-
-                        <div class="view-field-value mono">
-                            ${escapeHtml(valueOrDash(olt.mac_address))}
-                        </div>
-
-                    </div>
-
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            OLT Type
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>OLT Type</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.olt_type))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            PON Type
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>PON Type</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.pon_type))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            PON Port Count
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>PON Port Count</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.pon_port_count))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Uplink Port Count
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Uplink Port Count</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.uplink_port_count))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Software Version
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Software Version</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.software_version))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Firmware Version
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Firmware Version</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.firmware_version))}
-                        </div>
-
+                        </strong>
                     </div>
+                </div>
+            </section>
 
+            <section class="olt-view-section">
+                <div class="olt-view-section-title">
+                    Network
                 </div>
 
-            </div>
+                <div class="olt-view-grid">
+                    <div class="olt-view-item">
+                        <span>Management IP</span>
+                        <strong class="olt-view-mono">
+                            ${escapeHtml(valueOrDash(olt.management_ip))}
+                        </strong>
+                    </div>
 
+                    <div class="olt-view-item">
+                        <span>MAC Address</span>
+                        <strong class="olt-view-mono">
+                            ${escapeHtml(valueOrDash(olt.mac_address))}
+                        </strong>
+                    </div>
+                </div>
+            </section>
 
-            <!-- PHYSICAL LOCATION -->
-
-            <div class="view-section">
-
-                <div class="view-section-title">
+            <section class="olt-view-section">
+                <div class="olt-view-section-title">
                     Physical Location
                 </div>
 
-                <div class="view-grid">
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Rack
-                        </div>
-
-                        <div class="view-field-value">
+                <div class="olt-view-grid">
+                    <div class="olt-view-item">
+                        <span>Rack</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.rack))}
-                        </div>
-
+                        </strong>
                     </div>
 
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Rack U
-                        </div>
-
-                        <div class="view-field-value">
+                    <div class="olt-view-item">
+                        <span>Rack U</span>
+                        <strong>
                             ${escapeHtml(valueOrDash(olt.rack_u))}
-                        </div>
-
+                        </strong>
                     </div>
-
-
-                    <div class="view-field">
-
-                        <div class="view-field-label">
-                            Operational Status
-                        </div>
-
-                        <div class="view-field-value">
-                            ${operationalBadge(olt.operational_status)}
-                        </div>
-
-                    </div>
-
                 </div>
+            </section>
 
-            </div>
+            
+<section class="olt-view-section">
+
+    <div class="olt-view-section-title">
+        Operational
+    </div>
+
+    <div class="olt-view-grid">
+
+        <div class="olt-view-item olt-view-operational-item">
+
+            <span class="olt-view-field-label">
+                Operational Status
+            </span>
+
+            ${operationalValue(olt.operational_status)}
+
+        </div>
+
+    </div>
+
+</section>
 
 
-            <!-- NOTES -->
+<section class="olt-view-section">
 
-            <div class="view-section">
+    <div class="olt-view-section-title">
+        Additional Information
+    </div>
 
-                <div class="view-section-title">
-                    Notes
-                </div>
+    <div class="olt-view-text">
 
-                <div class="view-grid">
+        <div class="olt-view-text-item">
 
-                    <div class="view-field full-width">
+            <span class="olt-view-label">
+                Description
+            </span>
 
-                        <div class="view-field-value">
-                            ${escapeHtml(valueOrDash(olt.notes))}
-                        </div>
+            <p>${escapeHtml(valueOrDash(asset.description))}</p>
 
-                    </div>
+        </div>
 
-                </div>
+        <div class="olt-view-text-item">
 
-            </div>
+            <span class="olt-view-label">
+                Notes
+            </span>
+
+            <p>${escapeHtml(valueOrDash(olt.notes))}</p>
+
+        </div>
+
+    </div>
+
+</section>
+
         `;
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | OPEN VIEW OLT
-    |--------------------------------------------------------------------------
-    */
 
     async function openViewOlt(oltId) {
         if (!viewOltModal || !viewOltContent) {
             return;
         }
-
-        viewOltContent.innerHTML = `
-            <div class="view-loading">
-                Loading OLT information...
-            </div>
-        `;
-
-        viewOltModal.showModal();
 
         try {
             const response = await fetch(`/olts/${oltId}`, {
@@ -571,23 +392,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const olt = await response.json();
 
+            // Render data terlebih dahulu
             renderOltView(olt);
+
+            // Baru buka modal setelah data siap
+            openModal(viewOltModal);
         } catch (error) {
             console.error("Failed to load OLT:", error);
-
-            viewOltContent.innerHTML = `
-                <div class="view-loading">
-                    Failed to load OLT information.
-                </div>
-            `;
         }
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | VIEW BUTTON CLICK
-    |--------------------------------------------------------------------------
-    */
 
     viewButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -601,79 +414,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /*
-    |--------------------------------------------------------------------------
-    | CLOSE VIEW OLT
-    |--------------------------------------------------------------------------
-    */
-
-    if (closeViewOltModal && viewOltModal) {
-        closeViewOltModal.addEventListener("click", () => {
-            viewOltModal.close();
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | CANCEL / CLOSE VIEW OLT
-    |--------------------------------------------------------------------------
-    */
-
-    if (cancelViewOlt && viewOltModal) {
-        cancelViewOlt.addEventListener("click", () => {
-            viewOltModal.close();
-        });
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| EDIT OLT MODAL
-|--------------------------------------------------------------------------
-*/
+    /* =========================================================
+       EDIT OLT — MASTER FORM MODAL
+       ========================================================= */
 
     const editOltModal = document.getElementById("editOltModal");
-
     const editOltForm = document.getElementById("editOltForm");
-
-    const closeEditOltModal = document.getElementById("closeEditOltModal");
-
-    const cancelEditOlt = document.getElementById("cancelEditOlt");
-
-    /*
-    |--------------------------------------------------------------------------
-    | VIEW OLT BACKDROP
-    |--------------------------------------------------------------------------
-    */
-
-    if (viewOltModal) {
-        viewOltModal.addEventListener("click", (event) => {
-            const rect = viewOltModal.getBoundingClientRect();
-
-            const clickedInside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom;
-
-            if (!clickedInside) {
-                viewOltModal.close();
-            }
-        });
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| EDIT BUTTONS
-|--------------------------------------------------------------------------
-*/
+    const editOltFormMethod = document.getElementById("editOltFormMethod");
 
     const editButtons = oltPage.querySelectorAll('[data-action="edit"]');
-
-    /*
-|--------------------------------------------------------------------------
-| SET EDIT FIELD
-|--------------------------------------------------------------------------
-*/
 
     function setEditValue(id, value) {
         const element = document.getElementById(id);
@@ -684,12 +433,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         element.value = value ?? "";
     }
-
-    /*
-|--------------------------------------------------------------------------
-| OPEN EDIT OLT
-|--------------------------------------------------------------------------
-*/
 
     async function openEditOlt(oltId) {
         if (!editOltModal || !editOltForm) {
@@ -708,100 +451,46 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const olt = await response.json();
-
             const asset = olt.asset || {};
 
-            /*
-        |--------------------------------------------------------------------------
-        | CORE ASSET
-        |--------------------------------------------------------------------------
-        */
-
             setEditValue("edit_asset_code", asset.asset_code);
-
             setEditValue("edit_asset_name", asset.name);
-
             setEditValue("edit_serial_number", asset.serial_number);
-
             setEditValue("edit_status", asset.status);
-
             setEditValue("edit_location_id", asset.location_id);
-
             setEditValue("edit_provider_id", asset.provider_id);
-
             setEditValue("edit_description", asset.description);
 
-            /*
-        |--------------------------------------------------------------------------
-        | OLT INFORMATION
-        |--------------------------------------------------------------------------
-        */
-
             setEditValue("edit_hostname", olt.hostname);
-
             setEditValue("edit_vendor", olt.vendor);
-
             setEditValue("edit_model", olt.model);
-
             setEditValue("edit_part_number", olt.part_number);
-
             setEditValue("edit_management_ip", olt.management_ip);
-
             setEditValue("edit_mac_address", olt.mac_address);
-
             setEditValue("edit_olt_type", olt.olt_type);
-
             setEditValue("edit_pon_type", olt.pon_type);
-
             setEditValue("edit_pon_port_count", olt.pon_port_count);
-
             setEditValue("edit_uplink_port_count", olt.uplink_port_count);
-
             setEditValue("edit_software_version", olt.software_version);
-
             setEditValue("edit_firmware_version", olt.firmware_version);
 
-            /*
-        |--------------------------------------------------------------------------
-        | PHYSICAL LOCATION
-        |--------------------------------------------------------------------------
-        */
-
             setEditValue("edit_rack", olt.rack);
-
             setEditValue("edit_rack_u", olt.rack_u);
-
             setEditValue("edit_operational_status", olt.operational_status);
-
             setEditValue("edit_notes", olt.notes);
-
-            /*
-        |--------------------------------------------------------------------------
-        | FORM ACTION
-        |--------------------------------------------------------------------------
-        */
 
             editOltForm.action = `/olts/${oltId}`;
 
-            /*
-        |--------------------------------------------------------------------------
-        | OPEN MODAL
-        |--------------------------------------------------------------------------
-        */
+            if (editOltFormMethod) {
+                editOltFormMethod.value = "PUT";
+            }
 
-            editOltModal.showModal();
+            openModal(editOltModal);
         } catch (error) {
             console.error("Failed to load OLT for editing:", error);
-
             alert("Failed to load OLT information.");
         }
     }
-
-    /*
-|--------------------------------------------------------------------------
-| EDIT BUTTON CLICK
-|--------------------------------------------------------------------------
-*/
 
     editButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -815,83 +504,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /*
-|--------------------------------------------------------------------------
-| CLOSE EDIT MODAL
-|--------------------------------------------------------------------------
-*/
-
-    if (closeEditOltModal && editOltModal) {
-        closeEditOltModal.addEventListener("click", () => {
-            editOltModal.close();
-        });
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| CANCEL EDIT
-|--------------------------------------------------------------------------
-*/
-
-    if (cancelEditOlt && editOltModal) {
-        cancelEditOlt.addEventListener("click", () => {
-            editOltModal.close();
-        });
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| EDIT MODAL BACKDROP
-|--------------------------------------------------------------------------
-*/
-    if (editOltModal) {
-        editOltModal.addEventListener("click", (event) => {
-            const rect = editOltModal.getBoundingClientRect();
-
-            const clickedInside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom;
-
-            if (!clickedInside) {
-                editOltModal.close();
-            }
-        });
-    }
-    /*
-|--------------------------------------------------------------------------
-| OLT SEARCH & FILTER
-|--------------------------------------------------------------------------
-*/
+    /* =========================================================
+       SEARCH / FILTER
+       ========================================================= */
 
     const oltSearch = document.getElementById("oltSearch");
     const oltStatusFilter = document.getElementById("oltStatusFilter");
-
     const oltRows = Array.from(oltPage.querySelectorAll(".olt-row"));
-
     const oltResultCount = document.getElementById("oltResultCount");
-
     const oltSummaryCards = oltPage.querySelectorAll(".olts-stat");
 
     let currentOltFilter = "all";
 
-    /*
-|--------------------------------------------------------------------------
-| FILTER OLT
-|--------------------------------------------------------------------------
-*/
-
     function filterOlts() {
         const searchValue = (oltSearch?.value || "").trim().toLowerCase();
-
         const selectedStatus = (oltStatusFilter?.value || "all").toLowerCase();
 
         let visibleCount = 0;
 
         oltRows.forEach((row) => {
             const searchText = (row.dataset.search || "").toLowerCase();
-
             const status = (row.dataset.status || "").toLowerCase();
 
             const matchesSearch =
@@ -917,21 +549,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /*
-|--------------------------------------------------------------------------
-| SEARCH
-|--------------------------------------------------------------------------
-*/
-
     if (oltSearch) {
         oltSearch.addEventListener("input", filterOlts);
     }
-
-    /*
-|--------------------------------------------------------------------------
-| LIFECYCLE FILTER
-|--------------------------------------------------------------------------
-*/
 
     if (oltStatusFilter) {
         oltStatusFilter.addEventListener("change", () => {
@@ -947,12 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
             filterOlts();
         });
     }
-
-    /*
-|--------------------------------------------------------------------------
-| SUMMARY CARDS
-|--------------------------------------------------------------------------
-*/
 
     oltSummaryCards.forEach((card) => {
         card.addEventListener("click", () => {
@@ -972,180 +586,57 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /*
-|--------------------------------------------------------------------------
-| INITIAL FILTER
-|--------------------------------------------------------------------------
-*/
-
     filterOlts();
 
-    /*
-|--------------------------------------------------------------------------
-| DELETE OLT MODAL
-|--------------------------------------------------------------------------
-*/
+    /* =========================================================
+       DELETE OLT — MASTER DELETE MODAL
+       ========================================================= */
 
     const deleteOltModal = document.getElementById("deleteOltModal");
+    const deleteOltForm = document.getElementById("deleteOltForm");
+    const deleteOltTarget = deleteOltModal?.querySelector(
+        ".netasset-delete-modal__target",
+    );
 
-    const closeDeleteOltModal = document.getElementById("closeDeleteOltModal");
+    const deleteOltButtons = oltPage.querySelectorAll('[data-action="delete"]');
 
-    const cancelDeleteOlt = document.getElementById("cancelDeleteOlt");
-
-    const confirmDeleteOlt = document.getElementById("confirmDeleteOlt");
-
-    const deleteOltTitle = document.getElementById("deleteOltTitle");
-
-    let pendingDeleteUrl = null;
-
-    /*
-|--------------------------------------------------------------------------
-| OPEN DELETE MODAL
-|--------------------------------------------------------------------------
-*/
-
-    function openDeleteOltModal(button) {
-        if (!deleteOltModal) {
+    function openDeleteOlt(button) {
+        if (!deleteOltModal || !deleteOltForm) {
             return;
         }
 
         const deleteUrl = button.dataset.deleteUrl;
 
-        const row = button.closest(".olt-row");
-
-        const assetCode =
-            row?.querySelector(".asset-cell strong")?.textContent.trim() ||
-            "this OLT";
-
-        pendingDeleteUrl = deleteUrl;
-
-        if (deleteOltTitle) {
-            deleteOltTitle.textContent = `Delete ${assetCode}?`;
-        }
-
-        deleteOltModal.showModal();
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| CLOSE DELETE MODAL
-|--------------------------------------------------------------------------
-*/
-
-    function closeDeleteOlt() {
-        if (!deleteOltModal) {
+        if (!deleteUrl) {
             return;
         }
 
-        deleteOltModal.close();
+        const row = button.closest(".olt-row");
 
-        pendingDeleteUrl = null;
+        const assetCode =
+            button.dataset.oltCode ||
+            row?.querySelector(".asset-cell strong")?.textContent.trim() ||
+            "this OLT";
+
+        const assetName =
+            button.dataset.oltName ||
+            row?.querySelector(".asset-cell span")?.textContent.trim() ||
+            "";
+
+        deleteOltForm.action = deleteUrl;
+
+        if (deleteOltTarget) {
+            deleteOltTarget.textContent = assetName
+                ? `${assetCode} — ${assetName}`
+                : assetCode;
+        }
+
+        openModal(deleteOltModal);
     }
-
-    /*
-|--------------------------------------------------------------------------
-| DELETE BUTTONS
-|--------------------------------------------------------------------------
-*/
-
-    const deleteOltButtons = oltPage.querySelectorAll('[data-action="delete"]');
 
     deleteOltButtons.forEach((button) => {
         button.addEventListener("click", () => {
-            openDeleteOltModal(button);
+            openDeleteOlt(button);
         });
     });
-
-    /*
-|--------------------------------------------------------------------------
-| CLOSE BUTTON
-|--------------------------------------------------------------------------
-*/
-
-    if (closeDeleteOltModal) {
-        closeDeleteOltModal.addEventListener("click", closeDeleteOlt);
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| CANCEL BUTTON
-|--------------------------------------------------------------------------
-*/
-
-    if (cancelDeleteOlt) {
-        cancelDeleteOlt.addEventListener("click", closeDeleteOlt);
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| DELETE CONFIRMATION
-|--------------------------------------------------------------------------
-*/
-
-    if (confirmDeleteOlt) {
-        confirmDeleteOlt.addEventListener("click", async () => {
-            if (!pendingDeleteUrl) {
-                return;
-            }
-
-            try {
-                const token = document.querySelector(
-                    'input[name="_token"]',
-                )?.value;
-
-                const response = await fetch(pendingDeleteUrl, {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded",
-
-                        Accept: "application/json",
-
-                        "X-Requested-With": "XMLHttpRequest",
-                    },
-
-                    body: new URLSearchParams({
-                        _token: token || "",
-                        _method: "DELETE",
-                    }),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-
-                deleteOltModal.close();
-
-                pendingDeleteUrl = null;
-
-                window.location.reload();
-            } catch (error) {
-                console.error("Failed to delete OLT:", error);
-
-                alert("Failed to delete OLT. Please try again.");
-            }
-        });
-    }
-
-    /*
-|--------------------------------------------------------------------------
-| DELETE MODAL BACKDROP
-|--------------------------------------------------------------------------
-*/
-
-    if (deleteOltModal) {
-        deleteOltModal.addEventListener("click", (event) => {
-            const rect = deleteOltModal.getBoundingClientRect();
-
-            const clickedInside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom;
-
-            if (!clickedInside) {
-                closeDeleteOlt();
-            }
-        });
-    }
 });

@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Vlan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use App\Models\AppSetting;
 
 class VlanController extends Controller
 {
@@ -145,55 +146,66 @@ Activity::create([
     /**
      * VLAN validation rules.
      */
-    private function validationRules(?int $vlanId = null): array
-    {
-        $uniqueRule = 'unique:vlans,vlan_id';
+    /**
+ * VLAN validation rules.
+ */
+private function validationRules(?int $vlanId = null): array
+{
+    $minimumVlan = (int) (
+        AppSetting::where('key', 'minimumVlan')->value('value') ?? 1
+    );
 
-        if ($vlanId !== null) {
-            $uniqueRule .= ',' . $vlanId;
-        }
+    $maximumVlan = (int) (
+        AppSetting::where('key', 'maximumVlan')->value('value') ?? 4094
+    );
 
-        return [
-            'vlan_id' => [
-                'required',
-                'integer',
-                'min:1',
-                'max:4094',
-                $uniqueRule,
-            ],
+    $uniqueRule = 'unique:vlans,vlan_id';
 
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'description' => [
-                'nullable',
-                'string',
-            ],
-
-            'network' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'gateway' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'status' => [
-                'required',
-                'in:active,inactive',
-            ],
-
-            'notes' => [
-                'nullable',
-                'string',
-            ],
-        ];
+    if ($vlanId !== null) {
+        $uniqueRule .= ',' . $vlanId;
     }
+
+    return [
+        'vlan_id' => [
+            'required',
+            'integer',
+            'min:' . $minimumVlan,
+            'max:' . $maximumVlan,
+            $uniqueRule,
+        ],
+
+        'name' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'description' => [
+            'nullable',
+            'string',
+        ],
+
+        'network' => [
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        'gateway' => [
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        'status' => [
+            'required',
+            'in:active,inactive',
+        ],
+
+        'notes' => [
+            'nullable',
+            'string',
+        ],
+    ];
+}
 }

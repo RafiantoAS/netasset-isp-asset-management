@@ -24,20 +24,33 @@ document.addEventListener("DOMContentLoaded", () => {
        DOM — ADD / EDIT MODAL
     ===================================================== */
 
+    /* =====================================================
+   DOM — ADD / EDIT MODAL
+===================================================== */
+
     const userFormModal = document.getElementById("userFormModal");
+
+    const userForm = document.getElementById("userForm");
+
+    const userMethod = document.getElementById("userMethod");
 
     const addUserButton = document.getElementById("addUserButton");
 
     const closeUserModal = document.getElementById("closeUserModal");
+
     const cancelUserModal = document.getElementById("cancelUserModal");
 
-    const userForm = document.getElementById("userForm");
-    const userMethod = document.getElementById("userMethod");
+    const userFormTitle = userFormModal
+        ? userFormModal.querySelector(".netasset-form-modal__title")
+        : null;
 
-    const userFormTitle = document.getElementById("userFormTitle");
-    const userFormDescription = document.getElementById("userFormDescription");
+    const userFormDescription = userFormModal
+        ? userFormModal.querySelector(".netasset-form-modal__description")
+        : null;
 
-    const userSubmitButton = document.getElementById("userSubmitButton");
+    const userSubmitButton = userFormModal
+        ? userFormModal.querySelector('button[type="submit"][form="userForm"]')
+        : null;
 
     /* =====================================================
        FORM FIELDS
@@ -99,7 +112,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const deleteUserAvatar = document.getElementById("deleteUserAvatar");
 
-    const deleteUserName = document.getElementById("deleteUserName");
+    const deleteUserName = userDeleteModal
+        ? userDeleteModal.querySelector(".netasset-delete-modal__target")
+        : null;
 
     const deleteUserEmail = document.getElementById("deleteUserEmail");
 
@@ -272,18 +287,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const status = card.dataset.status || "";
 
             if (userStatusFilter) {
-                userStatusFilter.value = status || "all";
+                userStatusFilter.value = status;
             }
 
             applyUserFilters();
         });
 
         /* Keyboard accessibility */
-
         card.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-
                 card.click();
             }
         });
@@ -518,7 +531,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const name = button.dataset.userName || "-";
+        const name =
+            button.dataset.userName ||
+            button.getAttribute("data-user-name") ||
+            "-";
 
         const email = button.dataset.userEmail || "-";
 
@@ -563,7 +579,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (viewUserStatus) {
-            viewUserStatus.textContent = status.toUpperCase();
+            const normalizedStatus = String(status || "")
+                .trim()
+                .toLowerCase();
+
+            viewUserStatus.textContent = normalizedStatus.toUpperCase();
+
+            viewUserStatus.classList.toggle(
+                "is-inactive",
+                normalizedStatus === "inactive",
+            );
         }
 
         openDialog(userViewModal);

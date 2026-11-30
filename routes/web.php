@@ -31,6 +31,8 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StorageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
+use App\Http\Controllers\AssetTypeController;
+use App\Http\Controllers\AssetTypeFieldController;
 
 
 /*
@@ -48,7 +50,17 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
+Route::get('/asset-type-fields', [AssetTypeFieldController::class, 'index'])
+    ->name('asset-type-fields.index');
 
+Route::post('/asset-type-fields', [AssetTypeFieldController::class, 'store'])
+    ->name('asset-type-fields.store');
+
+Route::put('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'update'])
+    ->name('asset-type-fields.update');
+
+Route::delete('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'destroy'])
+    ->name('asset-type-fields.destroy');
 /*
 |--------------------------------------------------------------------------
 | PROTECTED NETASSET ROUTES
@@ -73,6 +85,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('users', UserController::class);
 
     Route::resource('departments', DepartmentController::class);
+
+
 
 
     /*
@@ -164,11 +178,73 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/settings/master-data', function () {
-        return view('settings.master-data.index');
-    })->name('settings.master-data');
+Route::get('/settings/master-data', [
+    SettingsController::class,
+    'index',
+])->name('settings.master-data');
+
+    Route::get('/settings', [SettingsController::class, 'index'])
+    ->name('settings.index');
+
+Route::post('/settings/general', [
+    SettingsController::class,
+    'updateGeneral',
+])->name('settings.general.update');
+
+Route::post('/settings/notifications', [
+    SettingsController::class,
+    'updateNotifications',
+])->name('settings.notifications.update');
+
+Route::get(
+    '/settings/system-information',
+    [SettingsController::class, 'systemInformation']
+)->name('settings.system-information');
+
+// ASSET TYPE MANAGEMENT
+Route::get('/asset-types', [AssetTypeController::class, 'index'])
+    ->name('asset-types.index');
+
+Route::post('/asset-types', [AssetTypeController::class, 'store'])
+    ->name('asset-types.store');
+
+Route::put('/asset-types/{assetType}', [AssetTypeController::class, 'update'])
+    ->name('asset-types.update');
+
+Route::delete('/asset-types/{assetType}', [AssetTypeController::class, 'destroy'])
+    ->name('asset-types.destroy');
 
 
+/*
+|--------------------------------------------------------------------------
+| INTEGRATIONS
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/settings/integrations/{integration}',
+    [SettingsController::class, 'showIntegration']
+)->name('settings.integrations.show');
+
+Route::put(
+    '/settings/integrations/{integration}',
+    [SettingsController::class, 'updateIntegration']
+)->name('settings.integrations.update');
+
+Route::post('/settings/asset-configuration', [
+    SettingsController::class,
+    'updateAssetConfiguration',
+])->name('settings.asset-configuration.update');
+
+Route::post('/settings/network-configuration', [
+    SettingsController::class,
+    'updateNetworkConfiguration',
+])->name('settings.network-configuration.update');
+
+Route::post('/settings/location-configuration', [
+    SettingsController::class,
+    'updateLocationConfiguration',
+])->name('settings.location-configuration.update');
     /*
     |--------------------------------------------------------------------------
     | REPORTS
@@ -230,9 +306,20 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/settings', [SettingsController::class, 'index'])
-        ->name('settings.index');
+    Route::get(
+    '/settings/audit-retention',
+    [SettingsController::class, 'showAuditRetention']
+)->name('settings.audit-retention.show');
 
+Route::put(
+    '/settings/audit-retention',
+    [SettingsController::class, 'updateAuditRetention']
+)->name('settings.audit-retention.update');
+
+Route::get(
+    '/settings/system-health',
+    [SettingsController::class, 'systemHealth']
+)->name('settings.system-health');
 
     /*
     |--------------------------------------------------------------------------
@@ -247,6 +334,8 @@ Route::middleware('auth')->group(function () {
             'update',
             'destroy',
         ]);
+
+        
 
 });
 

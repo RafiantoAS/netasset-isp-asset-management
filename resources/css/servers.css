@@ -1,90 +1,138 @@
 /* =========================================================
+
    NETASSET — SERVERS PAGE — CLEANED
+
    Page layout rules consolidated; CRUD/modal styles preserved.
+
    ========================================================= */
 
 /* =========================================================
+
    NETASSET SERVER PAGE - FINAL LAYOUT FIX
+
    ========================================================= */
 
 .servers-page {
     width: 100%;
+
     box-sizing: border-box;
+
     padding: 34px 40px 48px;
 }
 
 /* =========================================================
+
    PAGE HEADER
+
    ========================================================= */
 
 .servers-page-header {
     width: 100%;
+
     display: flex;
+
     align-items: flex-start;
+
     justify-content: space-between;
+
     gap: 32px;
+
     margin: 0 0 28px;
+
     padding: 0;
+
     box-sizing: border-box;
 }
 
 .servers-page-header-content {
     min-width: 0;
+
     flex: 1;
 }
 
 .servers-breadcrumb {
     display: flex;
+
     align-items: center;
+
     gap: 8px;
+
     margin-bottom: 12px;
+
     font-size: 13px;
+
     line-height: 1.4;
+
     color: #64748b;
 }
 
 .servers-breadcrumb strong {
     color: #0f172a;
+
     font-weight: 600;
 }
 
 .servers-page-title {
     margin: 0;
+
     font-size: 36px;
+
     line-height: 1.1;
+
     font-weight: 700;
+
     letter-spacing: -0.025em;
+
     color: #0f172a;
 }
 
 .servers-page-subtitle {
     margin: 10px 0 0;
+
     max-width: 850px;
+
     font-size: 15px;
+
     line-height: 1.6;
+
     color: #64748b;
 }
 
 .servers-page-action {
     flex: 0 0 auto;
+
     padding-top: 8px;
 }
 
 .servers-add-button {
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     min-height: 44px;
+
     padding: 0 18px;
+
     border: 0;
+
     border-radius: 8px;
+
     background: #12b8b0;
+
     color: #ffffff;
+
     font-size: 14px;
+
     font-weight: 600;
+
     cursor: pointer;
+
     white-space: nowrap;
+
     box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+
     transition:
         background 0.15s ease,
         transform 0.15s ease,
@@ -93,6 +141,7 @@
 
 .servers-add-button:hover {
     background: #0fa59e;
+
     box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
@@ -101,50 +150,78 @@
 }
 
 /* =========================================================
+
    INVENTORY CONTAINER
+
    ========================================================= */
 
 .servers-inventory {
     width: 100%;
+
     min-width: 0;
+
     box-sizing: border-box;
+
     overflow: hidden;
+
     background: #ffffff;
+
     border: 1px solid #d8e2ee;
+
     border-radius: 10px;
 }
 
 /* =========================================================
+
    TOOLBAR
+
    ========================================================= */
 
 .servers-toolbar {
     display: flex;
+
     align-items: center;
+
     gap: 12px;
+
     width: 100%;
+
     padding: 14px 16px;
+
     box-sizing: border-box;
+
     border-bottom: 1px solid #d8e2ee;
+
     background: #ffffff;
 }
 
 .servers-search {
     position: relative;
+
     flex: 1 1 auto;
+
     min-width: 0;
 }
 
 .servers-search input {
     width: 100%;
+
     height: 48px;
+
     box-sizing: border-box;
+
     padding: 0 16px 0 44px;
+
     border: 1px solid #ccd9e7;
+
     border-radius: 8px;
+
     outline: none;
+
     background: #ffffff;
+
     color: #0f172a;
+
     font-size: 14px;
 }
 
@@ -154,57 +231,87 @@
 
 .servers-search input:focus {
     border-color: #12b8b0;
+
     box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.1);
 }
 
 .servers-search-icon {
     position: absolute;
+
     left: 16px;
+
     top: 50%;
+
     transform: translateY(-50%);
+
     color: #64748b;
+
     font-size: 18px;
+
     pointer-events: none;
 }
 
 .servers-status-filter {
     flex: 0 0 190px;
+
     width: 190px;
+
     height: 48px;
+
     padding: 0 38px 0 14px;
+
     border: 1px solid #ccd9e7;
+
     border-radius: 8px;
+
     background: #ffffff;
+
     color: #0f172a;
+
     font-size: 14px;
+
     outline: none;
 }
 
 .servers-status-filter:focus {
     border-color: #12b8b0;
+
     box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.1);
 }
 
 /* =========================================================
+
    STATISTICS
+
    ========================================================= */
 
 .servers-statistics {
     display: grid;
+
     grid-template-columns: repeat(4, minmax(0, 1fr));
+
     width: 100%;
+
     border-bottom: 1px solid #d8e2ee;
 }
 
 .servers-stat {
     position: relative;
+
     min-width: 0;
+
     min-height: 104px;
+
     padding: 22px 24px;
+
     box-sizing: border-box;
+
     background: #ffffff;
+
     border-right: 1px solid #d8e2ee;
+
     cursor: pointer;
+
     transition: background 0.15s ease;
 }
 
@@ -218,45 +325,67 @@
 
 .servers-stat.active::after {
     content: "";
+
     position: absolute;
+
     left: 0;
+
     right: 0;
+
     bottom: -1px;
+
     height: 3px;
+
     background: #12b8b0;
 }
 
 .servers-stat-label {
     margin-bottom: 8px;
+
     color: #64748b;
+
     font-size: 11px;
+
     line-height: 1.4;
+
     font-weight: 600;
+
     text-transform: uppercase;
+
     letter-spacing: 0.12em;
 }
 
 .servers-stat-value {
     color: #0f172a;
+
     font-size: 28px;
+
     line-height: 1;
+
     font-weight: 700;
 }
 
 /* =========================================================
+
    TABLE
+
    ========================================================= */
 
 .servers-table-wrapper {
     width: 100%;
+
     overflow-x: auto;
+
     overflow-y: hidden;
 }
 
 .servers-table {
     width: 100%;
+
     min-width: 1050px;
+
     border-collapse: collapse;
+
     table-layout: fixed;
 }
 
@@ -266,24 +395,39 @@
 
 .servers-table th {
     height: 52px;
+
     padding: 0 18px;
+
     border-bottom: 1px solid #d8e2ee;
+
     color: #64748b;
+
     font-size: 11px;
+
     line-height: 1;
+
     font-weight: 600;
+
     text-align: center;
+
     text-transform: uppercase;
+
     letter-spacing: 0.12em;
+
     white-space: nowrap;
 }
 
 .servers-table td {
     padding: 18px;
+
     border-bottom: 1px solid #e2e8f0;
+
     color: #0f172a;
+
     font-size: 14px;
+
     text-align: center;
+
     vertical-align: middle;
 }
 
@@ -300,112 +444,161 @@
 }
 
 /* =========================================================
+
    SERVER IDENTITY
+
    ========================================================= */
 
 .server-identity {
     display: flex;
+
     align-items: center;
+
     gap: 12px;
+
     min-width: 210px;
 }
 
 .server-icon {
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     flex: 0 0 42px;
+
     width: 42px;
+
     height: 42px;
+
     border-radius: 9px;
+
     background: #e7f8f7;
+
     color: #12a9a2;
+
     font-size: 11px;
+
     font-weight: 700;
 }
 
 .server-name {
     color: #0f172a;
+
     font-size: 14px;
+
     line-height: 1.4;
+
     font-weight: 700;
+
     white-space: nowrap;
 }
 
 .server-subname {
     margin-top: 4px;
+
     color: #64748b;
+
     font-size: 12px;
+
     line-height: 1.4;
 }
 
 .server-hardware {
     display: flex;
+
     align-items: baseline;
+
     gap: 8px;
+
     white-space: nowrap;
 }
 
 .server-hardware-vendor {
     color: #0f172a;
+
     font-weight: 700;
 }
 
 .server-hardware-model {
     color: #64748b;
+
     font-size: 12px;
 }
 
 .server-mono {
     color: #334155;
+
     font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
     font-size: 12px;
+
     white-space: nowrap;
 }
 
 /* =========================================================
+
    STATUS
+
    ========================================================= */
 
 .server-status,
 .server-operational {
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     border-radius: 999px;
+
     white-space: nowrap;
+
     font-weight: 600;
 }
 
 .server-status {
     min-height: 28px;
+
     padding: 0 11px;
+
     border: 1px solid #cbd5e1;
+
     color: #475569;
+
     background: #f8fafc;
+
     font-size: 11px;
 }
 
 .server-status.active {
     border-color: #b7eadc;
+
     background: #e7f8f1;
+
     color: #087f68;
 }
 
 .server-status.maintenance {
     border-color: #f1d9a6;
+
     background: #fff7df;
+
     color: #a16207;
 }
 
 .server-status.retired {
     border-color: #dbe2ea;
+
     background: #f1f5f9;
+
     color: #64748b;
 }
 
 .server-operational {
     font-size: 10px;
+
     letter-spacing: 0.08em;
 }
 
@@ -418,30 +611,48 @@
 }
 
 /* =========================================================
+
    ACTIONS
+
    ========================================================= */
 
 .server-actions {
     display: flex;
+
     align-items: center;
+
     justify-content: flex-end;
+
     gap: 7px;
+
     white-space: nowrap;
 }
 
 .server-action {
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     width: 38px;
+
     height: 38px;
+
     padding: 0;
+
     border: 1px solid #d6e1ec;
+
     border-radius: 8px;
+
     background: #ffffff;
+
     color: #54708d;
+
     cursor: pointer;
+
     font-size: 14px;
+
     transition:
         border-color 0.15s ease,
         background 0.15s ease,
@@ -450,79 +661,118 @@
 
 .server-action:hover {
     border-color: #12b8b0;
+
     background: #f0fbfa;
+
     color: #087f79;
 }
 
 .server-action.delete:hover {
     border-color: #efb4b4;
+
     background: #fff5f5;
+
     color: #dc2626;
 }
 
 /* =========================================================
+
    EMPTY STATE
+
    ========================================================= */
 
 .servers-empty {
     min-height: 300px;
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
+
     padding: 60px 24px;
+
     text-align: center;
 }
 
 .servers-empty-icon {
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     width: 56px;
+
     height: 56px;
+
     margin-bottom: 18px;
+
     border-radius: 12px;
+
     background: #e7f8f7;
+
     color: #12a9a2;
+
     font-size: 12px;
+
     font-weight: 700;
 }
 
 .servers-empty-title {
     margin: 0;
+
     color: #0f172a;
+
     font-size: 17px;
+
     font-weight: 700;
 }
 
 .servers-empty-text {
     margin: 8px 0 0;
+
     color: #94a3b8;
+
     font-size: 14px;
 }
 
 /* =========================================================
+
    FOOTER
+
    ========================================================= */
 
 .servers-footer {
     display: flex;
+
     align-items: center;
+
     justify-content: flex-end;
+
     min-height: 48px;
+
     padding: 0 18px;
+
     box-sizing: border-box;
+
     border-top: 1px solid #e2e8f0;
+
     background: #ffffff;
 }
 
 .servers-result-count {
     color: #64748b;
+
     font-size: 12px;
 }
 
 /* =========================================================
+
    TABLE — BALANCED COLUMN DISTRIBUTION
+
    ========================================================= */
 
 .servers-table th:nth-child(1),
@@ -569,11 +819,13 @@
 
 .servers-table td:nth-child(1) .server-identity {
     width: 100%;
+
     justify-content: center;
 }
 
 .servers-table td:nth-child(2) .server-hardware {
     width: 100%;
+
     justify-content: center;
 }
 
@@ -589,6 +841,7 @@
 .servers-table td:nth-child(1) .server-name,
 .servers-table td:nth-child(2) .server-hardware-model {
     overflow: hidden;
+
     text-overflow: ellipsis;
 }
 
@@ -599,7 +852,9 @@
 }
 
 /* =========================================================
+
    RESPONSIVE
+
    ========================================================= */
 
 @media (max-width: 1000px) {
@@ -623,6 +878,7 @@
 
     .servers-page-header {
         flex-direction: column;
+
         align-items: stretch;
     }
 
@@ -636,11 +892,13 @@
 
     .servers-toolbar {
         flex-direction: column;
+
         align-items: stretch;
     }
 
     .servers-status-filter {
         width: 100%;
+
         flex-basis: auto;
     }
 
@@ -659,31 +917,42 @@
 }
 
 /* =========================================================
+
    MODALS — PRESERVED FROM ORIGINAL
+
    ========================================================= */
 
 /* =========================================================
+
    ADD SERVER MODAL
+
    ========================================================= */
 
 /* =========================================================
+
    ADD SERVER MODAL
+
    ========================================================= */
 
 dialog.server-modal {
     position: fixed;
+
     inset: 0;
+
     margin: auto;
 
     width: min(900px, calc(100vw - 48px));
+
     max-width: 900px;
 
     height: min(820px, calc(100vh - 48px));
+
     max-height: calc(100vh - 48px);
 
     padding: 0;
 
     border: 1px solid #dbe4ee;
+
     border-radius: 16px;
 
     background: #ffffff;
@@ -697,29 +966,39 @@ dialog.server-modal {
 
 dialog.server-modal::backdrop {
     background: rgba(15, 23, 42, 0.52);
+
     backdrop-filter: blur(2px);
 }
 
 /* =========================================================
+
    MODAL CONTENT
+
    ========================================================= */
 
 .server-modal-content {
     display: flex;
+
     flex-direction: column;
 
     width: 100%;
+
     height: 100%;
+
     min-height: 0;
 }
 
 /* =========================================================
+
    MODAL HEADER
+
    ========================================================= */
 
 .server-modal-header {
     display: flex;
+
     align-items: flex-start;
+
     justify-content: space-between;
 
     gap: 24px;
@@ -737,9 +1016,11 @@ dialog.server-modal::backdrop {
     margin-bottom: 6px;
 
     font-size: 11px;
+
     font-weight: 700;
 
     letter-spacing: 0.12em;
+
     text-transform: uppercase;
 
     color: #58779b;
@@ -749,7 +1030,9 @@ dialog.server-modal::backdrop {
     margin: 0;
 
     font-size: 24px;
+
     line-height: 1.2;
+
     font-weight: 700;
 
     color: #102a43;
@@ -759,28 +1042,35 @@ dialog.server-modal::backdrop {
     margin: 6px 0 0;
 
     font-size: 13px;
+
     line-height: 1.5;
 
     color: #6b84a1;
 }
 
 /* =========================================================
+
    CLOSE BUTTON
+
    ========================================================= */
 
 .server-modal-close {
     width: 38px;
+
     height: 38px;
 
     flex-shrink: 0;
 
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
 
     padding: 0;
 
     border: 1px solid #d5e0ec;
+
     border-radius: 9px;
 
     background: #ffffff;
@@ -788,6 +1078,7 @@ dialog.server-modal::backdrop {
     color: #16324f;
 
     font-size: 22px;
+
     line-height: 1;
 
     cursor: pointer;
@@ -795,11 +1086,14 @@ dialog.server-modal::backdrop {
 
 .server-modal-close:hover {
     background: #f5f8fb;
+
     border-color: #c5d4e3;
 }
 
 /* =========================================================
+
    FORM
+
    ========================================================= */
 
 .server-form {
@@ -808,13 +1102,16 @@ dialog.server-modal::backdrop {
     min-height: 0;
 
     overflow-y: auto;
+
     overflow-x: hidden;
 
     padding: 0 28px 24px;
 }
 
 /* =========================================================
+
    FORM SECTIONS
+
    ========================================================= */
 
 .server-form-section {
@@ -831,16 +1128,20 @@ dialog.server-modal::backdrop {
     margin-bottom: 18px;
 
     font-size: 12px;
+
     font-weight: 700;
 
     letter-spacing: 0.1em;
+
     text-transform: uppercase;
 
     color: #58779b;
 }
 
 /* =========================================================
+
    FORM GRID
+
    ========================================================= */
 
 .server-form-grid {
@@ -862,7 +1163,9 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    FORM LABEL
+
    ========================================================= */
 
 .server-form-field label {
@@ -871,6 +1174,7 @@ dialog.server-modal::backdrop {
     margin-bottom: 7px;
 
     font-size: 12px;
+
     font-weight: 600;
 
     color: #385675;
@@ -881,16 +1185,20 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    INPUTS
+
    ========================================================= */
 
 .server-form-field input,
 .server-form-field select,
 .server-form-field textarea {
     width: 100%;
+
     box-sizing: border-box;
 
     border: 1px solid #cfdae7;
+
     border-radius: 8px;
 
     background: #ffffff;
@@ -898,6 +1206,7 @@ dialog.server-modal::backdrop {
     color: #16324f;
 
     font-family: inherit;
+
     font-size: 14px;
 
     outline: none;
@@ -936,12 +1245,16 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    FORM FOOTER
+
    ========================================================= */
 
 .server-form-footer {
     display: flex;
+
     align-items: center;
+
     justify-content: flex-end;
 
     gap: 10px;
@@ -958,7 +1271,9 @@ dialog.server-modal::backdrop {
     border-radius: 8px;
 
     font-family: inherit;
+
     font-size: 13px;
+
     font-weight: 600;
 
     cursor: pointer;
@@ -989,13 +1304,17 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    RESPONSIVE
+
    ========================================================= */
 
 @media (max-width: 700px) {
     dialog.server-modal {
         width: calc(100vw - 24px);
+
         height: calc(100vh - 24px);
+
         max-height: calc(100vh - 24px);
 
         border-radius: 12px;
@@ -1019,6 +1338,7 @@ dialog.server-modal::backdrop {
 
     .server-form-footer {
         flex-direction: column-reverse;
+
         align-items: stretch;
     }
 
@@ -1029,13 +1349,17 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    MODAL RESPONSIVE
+
    ========================================================= */
 
 @media (max-width: 700px) {
     .server-modal {
         width: calc(100vw - 24px);
+
         max-height: 94vh;
+
         border-radius: 12px;
     }
 
@@ -1061,6 +1385,7 @@ dialog.server-modal::backdrop {
 
     .server-form-footer {
         flex-direction: column-reverse;
+
         align-items: stretch;
     }
 
@@ -1071,61 +1396,86 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    SERVER VIEW MODAL
+
    ========================================================= */
 
 .server-view-modal {
     width: min(900px, calc(100vw - 40px));
+
     max-width: 900px;
+
     max-height: 90vh;
+
     padding: 0;
+
     border: none;
+
     border-radius: 18px;
+
     overflow: hidden;
 }
 
 .server-view-modal::backdrop {
     background: rgba(15, 23, 42, 0.58);
+
     backdrop-filter: blur(3px);
 }
 
 .server-view-modal .server-modal-content {
     width: 100%;
+
     max-height: 90vh;
+
     display: flex;
+
     flex-direction: column;
+
     background: #ffffff;
 }
 
 .server-view-body {
     flex: 1;
+
     overflow-y: auto;
+
     padding: 28px 32px;
 }
 
 .server-view-section {
     padding: 0 0 26px;
+
     margin-bottom: 26px;
+
     border-bottom: 1px solid #e2e8f0;
 }
 
 .server-view-section:last-child {
     margin-bottom: 0;
+
     border-bottom: none;
 }
 
 .server-view-section-title {
     margin-bottom: 18px;
+
     color: #476887;
+
     font-size: 12px;
+
     font-weight: 700;
+
     letter-spacing: 0.12em;
+
     text-transform: uppercase;
 }
 
 .server-view-grid {
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 20px 36px;
 }
 
@@ -1136,54 +1486,82 @@ dialog.server-modal::backdrop {
 .server-view-item span,
 .server-view-text span {
     display: block;
+
     margin-bottom: 6px;
+
     color: #7187a0;
+
     font-size: 12px;
+
     font-weight: 600;
+
     text-transform: uppercase;
+
     letter-spacing: 0.05em;
 }
 
 .server-view-item strong {
     display: block;
+
     color: #102a43;
+
     font-size: 14px;
+
     font-weight: 600;
+
     line-height: 1.5;
+
     word-break: break-word;
 }
 
 .server-view-text {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     gap: 24px;
 }
 
 .server-view-text p {
     margin: 0;
+
     min-height: 50px;
+
     padding: 12px 14px;
+
     border: 1px solid #d9e3ee;
+
     border-radius: 8px;
+
     background: #f8fafc;
+
     color: #334e68;
+
     font-size: 14px;
+
     line-height: 1.6;
+
     white-space: pre-wrap;
 }
 
 .server-view-footer {
     display: flex;
+
     justify-content: flex-end;
+
     align-items: center;
+
     padding: 16px 32px;
+
     border-top: 1px solid #e2e8f0;
+
     background: #ffffff;
 }
 
 @media (max-width: 700px) {
     .server-view-modal {
         width: calc(100vw - 20px);
+
         max-height: 94vh;
     }
 
@@ -1203,45 +1581,70 @@ dialog.server-modal::backdrop {
 
 /* =========================================================
 
+
+
 /* ============================================================
+
    FINAL VMS MASTER TEMPLATE OVERRIDE — SERVERS LIST PAGE
+
    VMS CSS is the immutable master. Modal styles above remain intact.
+
    ============================================================ */
 
 /* PAGE */
+
 .servers-page {
     width: 100%;
+
     padding: 36px 30px 45px !important;
+
     box-sizing: border-box;
 }
 
 /* ONE CONTINUOUS INVENTORY CARD */
+
 .servers-inventory {
     width: 100%;
+
     min-width: 0;
+
     overflow: hidden;
+
     box-sizing: border-box;
+
     border: 1px solid #d5e0eb !important;
+
     border-radius: 10px !important;
+
     background: #ffffff;
 }
 
 /* TOOLBAR */
+
 .servers-toolbar {
     display: grid !important;
+
     grid-template-columns: minmax(0, 1fr) 250px !important;
+
     gap: 16px !important;
+
     align-items: center;
+
     padding: 20px 22px !important;
+
     border-bottom: 1px solid #d5e0eb !important;
+
     box-sizing: border-box;
 }
 
 .servers-search input,
 .servers-status-filter {
     height: 48px !important;
+
     box-sizing: border-box;
+
     border: 1px solid #cddceb !important;
+
     border-radius: 9px !important;
 }
 
@@ -1251,77 +1654,113 @@ dialog.server-modal::backdrop {
 
 .servers-status-filter {
     width: 100% !important;
+
     flex: none !important;
+
     padding: 0 38px 0 16px !important;
 }
 
 /* STATS — exact VMS geometry */
+
 .servers-statistics {
     display: grid !important;
+
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
     width: 100%;
+
     border-bottom: 1px solid #d5e0eb !important;
 }
 
 .servers-stat {
     min-width: 0;
+
     min-height: 110px !important;
+
     height: 110px;
+
     padding: 24px 26px !important;
+
     box-sizing: border-box;
+
     border-right: 1px solid #d5e0eb !important;
 }
 
 .servers-stat-label {
     margin-bottom: 12px !important;
+
     font-size: 12px !important;
+
     line-height: 1.3 !important;
+
     font-weight: 700 !important;
+
     letter-spacing: 0.8px !important;
 }
 
 .servers-stat-value {
     font-size: 31px !important;
+
     line-height: 1 !important;
+
     font-weight: 700 !important;
 }
 
 /* VMS-style active underline */
+
 .servers-stat.active::after {
     height: 3px !important;
+
     bottom: -1px !important;
 }
 
 /* TABLE */
+
 .servers-table-wrapper {
     width: 100%;
+
     overflow-x: hidden !important;
+
     overflow-y: hidden;
+
     box-sizing: border-box;
 }
 
 .servers-table {
     width: 100% !important;
+
     min-width: 0 !important;
+
     table-layout: fixed !important;
+
     border-collapse: collapse;
 }
 
 .servers-table th {
     height: 56px !important;
+
     padding: 0 22px !important;
+
     box-sizing: border-box;
+
     border-bottom: 1px solid #d5e0eb !important;
+
     font-size: 12px !important;
+
     font-weight: 700 !important;
+
     letter-spacing: 0.8px !important;
 }
 
 .servers-table td {
     height: 92px !important;
+
     padding: 16px 22px !important;
+
     box-sizing: border-box;
+
     border-bottom: 1px solid #e0e7ef !important;
+
     font-size: 14px !important;
 }
 
@@ -1330,48 +1769,65 @@ dialog.server-modal::backdrop {
 }
 
 /* BALANCED 8-COLUMN SERVER TABLE */
+
 .servers-table th:nth-child(1),
 .servers-table td:nth-child(1) {
     width: 8%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(2),
 .servers-table td:nth-child(2) {
     width: 7%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(3),
 .servers-table td:nth-child(3) {
     width: 5%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(4),
 .servers-table td:nth-child(4) {
     width: 5%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(5),
 .servers-table td:nth-child(5) {
     width: 5%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(6),
 .servers-table td:nth-child(6) {
     width: 5%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(7),
 .servers-table td:nth-child(7) {
     width: 5%;
+
     text-align: center;
 }
+
 .servers-table th:nth-child(8),
 .servers-table td:nth-child(8) {
     width: 11%;
+
     text-align: center;
 }
 
 /* Preserve readable server content inside fixed columns */
+
 .servers-table td:nth-child(1),
 .servers-table td:nth-child(2),
 .servers-table td:nth-child(4),
@@ -1381,6 +1837,7 @@ dialog.server-modal::backdrop {
 
 .server-identity {
     min-width: 0 !important;
+
     width: 100%;
 }
 
@@ -1388,6 +1845,7 @@ dialog.server-modal::backdrop {
 .server-hardware-model,
 .server-subname {
     overflow: hidden;
+
     text-overflow: ellipsis;
 }
 
@@ -1397,101 +1855,147 @@ dialog.server-modal::backdrop {
 
 .server-hardware {
     min-width: 0;
+
     justify-content: center;
+
     overflow: hidden;
 }
 
 .server-hardware-vendor,
 .server-hardware-model {
     overflow: hidden;
+
     text-overflow: ellipsis;
+
     white-space: nowrap;
 }
 
 /* STATUS — VMS size */
+
 .server-status {
     min-width: 88px !important;
+
     height: 34px !important;
+
     min-height: 34px !important;
+
     padding: 0 14px !important;
+
     box-sizing: border-box;
+
     border-radius: 999px !important;
+
     font-size: 12px !important;
 }
 
 /* ACTIONS — VMS soft-button size */
+
 .server-actions {
     display: flex !important;
+
     align-items: center;
+
     justify-content: center !important;
+
     gap: 8px !important;
+
     flex-wrap: nowrap;
+
     white-space: nowrap;
 }
 
 .server-action,
 .servers-table .action-btn.danger {
     flex: 0 0 76px;
+
     width: 76px !important;
+
     min-width: 76px !important;
+
     height: 44px !important;
+
     min-height: 44px !important;
+
     padding: 0 14px !important;
+
     box-sizing: border-box;
+
     border: 1px solid #cbdbea !important;
+
     border-radius: 9px !important;
+
     background: #ffffff !important;
+
     color: #173d62 !important;
+
     font-family: "Inter", sans-serif;
+
     font-size: 13px !important;
+
     font-weight: 600 !important;
 }
 
 /* Convert the existing icon-only buttons into VMS-style labels
+
    without changing the Blade/JS structure. */
+
 .servers-table .server-action {
     font-size: 0 !important;
 }
 
 .servers-table .server-action::after {
     font-size: 13px;
+
     font-weight: 600;
 }
 
 .servers-table .server-action:nth-child(1)::after {
     content: "View";
 }
+
 .servers-table .server-action:nth-child(2)::after {
     content: "Edit";
 }
+
 .servers-table .action-btn.danger::after {
     content: "Delete";
 }
 
 .servers-table .server-action:not(.delete):hover {
     border-color: #8ddbd5 !important;
+
     background: #e9faf8 !important;
+
     color: #087f7b !important;
 }
 
 .servers-table .action-btn.danger {
     border-color: #e8baba !important;
+
     background: #fff7f7 !important;
+
     color: #b33a3a !important;
 }
 
 .servers-table .action-btn.danger:hover {
     border-color: #d99a9a !important;
+
     background: #ffeded !important;
+
     color: #a52f2f !important;
 }
 
 /* FOOTER — exact VMS height */
+
 .servers-footer {
     min-height: 62px !important;
+
     height: 62px !important;
+
     padding: 0 22px !important;
+
     box-sizing: border-box;
+
     border-top: 0 !important;
 }
 
@@ -1500,6 +2004,7 @@ dialog.server-modal::backdrop {
 }
 
 /* DESKTOP: no horizontal scrollbar */
+
 @media (min-width: 1001px) {
     .servers-table-wrapper {
         overflow-x: hidden !important;
@@ -1507,34 +2012,51 @@ dialog.server-modal::backdrop {
 }
 
 /* ============================================================
+
    NETASSET — SERVER LIST — FINAL VISUAL STANDARD
+
    CSS ONLY — HTML / Blade / JS selectors preserved.
+
    Visual reference: Equipment / VMS master.
+
    ============================================================ */
 
 /* Inventory card */
+
 .servers-inventory {
     border: 1px solid #d5e0eb !important;
+
     border-radius: 10px !important;
+
     background: #fff !important;
 }
 
 /* Toolbar */
+
 .servers-toolbar {
     display: grid !important;
+
     grid-template-columns: minmax(0, 1fr) 250px !important;
+
     gap: 16px !important;
+
     align-items: center;
+
     padding: 20px 22px !important;
+
     border-bottom: 1px solid #d5e0eb !important;
+
     background: #fff !important;
 }
 
 .servers-search input,
 .servers-status-filter {
     height: 48px !important;
+
     border: 1px solid #cddceb !important;
+
     border-radius: 9px !important;
+
     background: #fff !important;
 }
 
@@ -1544,53 +2066,73 @@ dialog.server-modal::backdrop {
 
 .servers-status-filter {
     width: 100% !important;
+
     padding: 0 38px 0 16px !important;
 }
 
 /* Statistics */
+
 .servers-statistics {
     display: grid !important;
+
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
     border-bottom: 1px solid #d5e0eb !important;
 }
 
 .servers-stat {
     min-height: 110px !important;
+
     height: 110px !important;
+
     padding: 24px 26px !important;
+
     border-right: 1px solid #d5e0eb !important;
+
     background: #fff !important;
 }
 
 .servers-stat-label {
     margin-bottom: 12px !important;
+
     color: #58779b !important;
+
     font-size: 12px !important;
+
     font-weight: 700 !important;
+
     letter-spacing: 0.8px !important;
 }
 
 .servers-stat-value {
     color: #102a43 !important;
+
     font-size: 31px !important;
+
     font-weight: 700 !important;
 }
 
 .servers-stat.active::after {
     height: 3px !important;
+
     bottom: -1px !important;
+
     background: #12b8b4 !important;
 }
 
 /* Table geometry */
+
 .servers-table-wrapper {
     overflow-x: hidden !important;
 }
 
 .servers-table {
     width: 100% !important;
+
     min-width: 0 !important;
+
     table-layout: fixed !important;
+
     border-collapse: collapse !important;
 }
 
@@ -1600,22 +2142,35 @@ dialog.server-modal::backdrop {
 
 .servers-table th {
     height: 56px !important;
+
     padding: 0 18px !important;
+
     border-bottom: 1px solid #d5e0eb !important;
+
     color: #58779b !important;
+
     font-size: 12px !important;
+
     font-weight: 700 !important;
+
     letter-spacing: 0.8px !important;
+
     text-align: center !important;
 }
 
 .servers-table td {
     height: 100px !important;
+
     padding: 16px 18px !important;
+
     border-bottom: 1px solid #e0e7ef !important;
+
     color: #16324f !important;
+
     font-size: 14px !important;
+
     text-align: center !important;
+
     vertical-align: middle !important;
 }
 
@@ -1624,46 +2179,60 @@ dialog.server-modal::backdrop {
 }
 
 /* Eight columns — sized to leave enough room for 3 action buttons */
+
 .servers-table th:nth-child(1),
 .servers-table td:nth-child(1) {
     width: 11% !important;
 }
+
 .servers-table th:nth-child(2),
 .servers-table td:nth-child(2) {
     width: 13% !important;
 }
+
 .servers-table th:nth-child(3),
 .servers-table td:nth-child(3) {
     width: 10% !important;
 }
+
 .servers-table th:nth-child(4),
 .servers-table td:nth-child(4) {
     width: 8% !important;
 }
+
 .servers-table th:nth-child(5),
 .servers-table td:nth-child(5) {
     width: 9% !important;
 }
+
 .servers-table th:nth-child(6),
 .servers-table td:nth-child(6) {
     width: 8% !important;
 }
+
 .servers-table th:nth-child(7),
 .servers-table td:nth-child(7) {
     width: 7% !important;
 }
+
 .servers-table th:nth-child(8),
 .servers-table td:nth-child(8) {
     width: 18% !important;
 }
 
 /* Asset cell — clean Equipment-like stacked content */
+
 .server-identity {
     display: flex !important;
+
     align-items: center !important;
+
     justify-content: center !important;
+
     gap: 0 !important;
+
     width: 100% !important;
+
     min-width: 0 !important;
 }
 
@@ -1673,118 +2242,177 @@ dialog.server-modal::backdrop {
 
 .server-name {
     color: #102a43 !important;
+
     font-size: 14px !important;
+
     font-weight: 700 !important;
+
     white-space: nowrap;
+
     overflow: hidden;
+
     text-overflow: ellipsis;
 }
 
 .server-subname {
     margin-top: 4px !important;
+
     color: #7187a0 !important;
+
     font-size: 11px !important;
+
     line-height: 1.4 !important;
 }
 
 /* Vendor / model stacked like Equipment */
+
 .server-hardware {
     display: flex !important;
+
     flex-direction: column !important;
+
     align-items: center !important;
+
     justify-content: center !important;
+
     gap: 3px !important;
+
     width: 100% !important;
+
     min-width: 0 !important;
 }
 
 .server-hardware-vendor {
     color: #16324f !important;
+
     font-size: 14px !important;
+
     font-weight: 700 !important;
 }
 
 .server-hardware-model {
     color: #7187a0 !important;
+
     font-size: 12px !important;
 }
 
 .server-hardware + .server-subname {
     margin-top: 5px !important;
+
     color: #7187a0 !important;
+
     font-size: 11px !important;
 }
 
 .server-mono {
     color: #334e68 !important;
+
     font-family:
         "IBM Plex Mono", "SFMono-Regular", Consolas, monospace !important;
+
     font-size: 12px !important;
 }
 
 /* Status */
+
 .server-status {
     min-width: 88px !important;
+
     height: 34px !important;
+
     min-height: 34px !important;
+
     padding: 0 14px !important;
+
     border-radius: 999px !important;
+
     box-sizing: border-box;
+
     font-size: 11px !important;
 }
 
 .server-status.active {
     border-color: #9edfdc !important;
+
     background: #e9faf8 !important;
+
     color: #087f7b !important;
 }
 
 .server-status.maintenance {
     border-color: #f0d08e !important;
+
     background: #fff6df !important;
+
     color: #a16207 !important;
 }
 
 .server-status.retired {
     border-color: #cbd5e1 !important;
+
     background: #f4f6f8 !important;
+
     color: #64748b !important;
 }
 
 .server-operational {
     font-size: 11px !important;
+
     font-weight: 700 !important;
+
     letter-spacing: 0.05em !important;
 }
 
 /* Actions — exact soft-button treatment */
+
 .server-actions {
     display: flex !important;
+
     align-items: center !important;
+
     justify-content: center !important;
+
     gap: 8px !important;
+
     flex-wrap: nowrap !important;
+
     white-space: nowrap !important;
 }
 
 .server-action,
 .servers-table .action-btn.danger {
     display: inline-flex !important;
+
     align-items: center !important;
+
     justify-content: center !important;
+
     flex: 0 0 76px !important;
+
     width: 76px !important;
+
     min-width: 76px !important;
+
     height: 44px !important;
+
     min-height: 44px !important;
+
     padding: 0 15px !important;
+
     box-sizing: border-box !important;
+
     border-radius: 9px !important;
+
     font-family: "Inter", sans-serif !important;
+
     font-size: 13px !important;
+
     font-weight: 600 !important;
+
     line-height: 1 !important;
+
     cursor: pointer !important;
+
     transition:
         background-color 0.18s ease,
         border-color 0.18s ease,
@@ -1794,15 +2422,20 @@ dialog.server-modal::backdrop {
 }
 
 /* Existing HTML contains icons; visually replace them with template labels. */
+
 .servers-table .server-action {
     font-size: 0 !important;
+
     border: 1px solid #c7d4e2 !important;
+
     background: #f6f8fb !important;
+
     color: #315a80 !important;
 }
 
 .servers-table .server-action::after {
     font-size: 13px;
+
     font-weight: 600;
 }
 
@@ -1816,68 +2449,95 @@ dialog.server-modal::backdrop {
 
 .servers-table .server-action[data-action="view"]:hover {
     border-color: #9eb3c8 !important;
+
     background: #edf3f8 !important;
+
     color: #173f65 !important;
+
     box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+
     transform: translateY(-1px);
 }
 
 .servers-table .server-action[data-action="edit"] {
     border-color: #8ddbd5 !important;
+
     background: #e9faf8 !important;
+
     color: #087f7b !important;
 }
 
 .servers-table .server-action[data-action="edit"]:hover {
     border-color: #12b8b5 !important;
+
     background: #d9f7f4 !important;
+
     color: #056d69 !important;
+
     box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+
     transform: translateY(-1px);
 }
 
 .servers-table .action-btn.danger {
     border: 1px solid #e5bcbc !important;
+
     background: #fff5f5 !important;
+
     color: #b33b3b !important;
+
     font-size: 0 !important;
 }
 
 .servers-table .action-btn.danger::after {
     content: "Delete";
+
     font-size: 13px;
+
     font-weight: 600;
 }
 
 .servers-table .action-btn.danger:hover {
     border-color: #d88f8f !important;
+
     background: #ffeaea !important;
+
     color: #9f2f2f !important;
+
     box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+
     transform: translateY(-1px);
 }
 
 .server-action:active,
 .servers-table .action-btn.danger:active {
     transform: translateY(0) !important;
+
     box-shadow: none !important;
 }
 
 /* Footer */
+
 .servers-footer {
     min-height: 62px !important;
+
     height: 62px !important;
+
     padding: 0 22px !important;
+
     border-top: 0 !important;
+
     background: #fff !important;
 }
 
 .servers-result-count {
     color: #64748b !important;
+
     font-size: 12px !important;
 }
 
 /* Keep modal / form responsive behavior intact */
+
 @media (max-width: 760px) {
     .servers-toolbar {
         grid-template-columns: 1fr !important;
@@ -1899,23 +2559,30 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    SERVER DELETE BUTTON
+
    ========================================================= */
 
 .server-action-delete {
     min-width: 76px;
+
     height: 54px;
 
     padding: 0 18px;
 
     border: 1px solid #f0a3a3;
+
     border-radius: 10px;
 
     background: #fff7f7;
+
     color: #b42318;
 
     font-family: inherit;
+
     font-size: 14px;
+
     font-weight: 600;
 
     cursor: pointer;
@@ -1929,7 +2596,9 @@ dialog.server-modal::backdrop {
 
 .server-action-delete:hover {
     background: #fff1f1;
+
     border-color: #e87c7c;
+
     color: #a61b1b;
 }
 
@@ -1938,11 +2607,14 @@ dialog.server-modal::backdrop {
 }
 
 /* =========================================================
+
    DELETE SERVER MODAL
+
    ========================================================= */
 
 .server-delete-modal {
     position: fixed;
+
     inset: 0;
 
     z-index: 9999;
@@ -1950,6 +2622,7 @@ dialog.server-modal::backdrop {
     display: none;
 
     align-items: center;
+
     justify-content: center;
 
     padding: 24px;
@@ -1963,6 +2636,7 @@ dialog.server-modal::backdrop {
 
 .server-delete-overlay {
     position: absolute;
+
     inset: 0;
 
     background: rgba(7, 20, 38, 0.58);
@@ -1997,23 +2671,28 @@ dialog.server-modal::backdrop {
 @keyframes serverDeleteModalIn {
     from {
         opacity: 0;
+
         transform: translateY(8px) scale(0.98);
     }
 
     to {
         opacity: 1;
+
         transform: translateY(0) scale(1);
     }
 }
 
 /* =========================================================
+
    DELETE HEADER
+
    ========================================================= */
 
 .server-delete-header {
     display: flex;
 
     align-items: flex-start;
+
     justify-content: space-between;
 
     padding: 26px 28px 22px;
@@ -2027,9 +2706,11 @@ dialog.server-modal::backdrop {
     color: #5c7898;
 
     font-size: 11px;
+
     font-weight: 700;
 
     letter-spacing: 0.12em;
+
     text-transform: uppercase;
 }
 
@@ -2039,7 +2720,9 @@ dialog.server-modal::backdrop {
     color: #071a35;
 
     font-size: 25px;
+
     font-weight: 700;
+
     line-height: 1.2;
 }
 
@@ -2055,10 +2738,13 @@ dialog.server-modal::backdrop {
 
 .server-delete-close {
     width: 42px;
+
     height: 42px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     flex-shrink: 0;
@@ -2066,12 +2752,15 @@ dialog.server-modal::backdrop {
     margin-left: 20px;
 
     border: 1px solid #cfdeed;
+
     border-radius: 10px;
 
     background: #ffffff;
+
     color: #526b86;
 
     font-size: 25px;
+
     font-weight: 400;
 
     line-height: 1;
@@ -2086,12 +2775,16 @@ dialog.server-modal::backdrop {
 
 .server-delete-close:hover {
     background: #f5f8fb;
+
     border-color: #b8cadd;
+
     color: #071a35;
 }
 
 /* =========================================================
+
    DELETE CONTENT
+
    ========================================================= */
 
 .server-delete-content {
@@ -2104,21 +2797,27 @@ dialog.server-modal::backdrop {
 
 .server-delete-warning-icon {
     width: 42px;
+
     height: 42px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     flex-shrink: 0;
 
     border: 1px solid #f0aaaa;
+
     border-radius: 50%;
 
     background: #fff3f3;
+
     color: #c62828;
 
     font-size: 20px;
+
     font-weight: 700;
 }
 
@@ -2128,6 +2827,7 @@ dialog.server-modal::backdrop {
     color: #10243f;
 
     font-size: 16px;
+
     font-weight: 700;
 }
 
@@ -2141,17 +2841,21 @@ dialog.server-modal::backdrop {
     color: #6f8197;
 
     font-size: 14px;
+
     line-height: 1.6;
 }
 
 /* =========================================================
+
    DELETE FOOTER
+
    ========================================================= */
 
 .server-delete-footer {
     display: flex;
 
     align-items: center;
+
     justify-content: flex-end;
 
     gap: 10px;
@@ -2175,13 +2879,17 @@ dialog.server-modal::backdrop {
     padding: 0 20px;
 
     border: 1px solid #cfdeed;
+
     border-radius: 9px;
 
     background: #ffffff;
+
     color: #183452;
 
     font-family: inherit;
+
     font-size: 14px;
+
     font-weight: 600;
 
     cursor: pointer;
@@ -2193,6 +2901,7 @@ dialog.server-modal::backdrop {
 
 .server-delete-cancel:hover {
     background: #f4f7fa;
+
     border-color: #b8cadd;
 }
 
@@ -2204,13 +2913,17 @@ dialog.server-modal::backdrop {
     padding: 0 20px;
 
     border: 1px solid #e67b7b;
+
     border-radius: 9px;
 
     background: #fff1f1;
+
     color: #b42318;
 
     font-family: inherit;
+
     font-size: 14px;
+
     font-weight: 700;
 
     cursor: pointer;
@@ -2223,12 +2936,16 @@ dialog.server-modal::backdrop {
 
 .server-delete-confirm:hover {
     background: #ffe3e3;
+
     border-color: #d95f5f;
+
     color: #981b1b;
 }
 
 /* =========================================================
+
    RESPONSIVE
+
    ========================================================= */
 
 @media (max-width: 600px) {
@@ -2255,18 +2972,3832 @@ dialog.server-modal::backdrop {
 
 .servers-table .server-action[data-action="delete"]::after {
     content: "Delete";
+
     font-size: 13px;
+
     font-weight: 600;
 }
 
 .servers-table .server-action[data-action="delete"] {
     border: 1px solid #e5bcbc !important;
+
     background: #fff5f5 !important;
+
     color: #b33b3b !important;
 }
 
 .servers-table .server-action[data-action="delete"]:hover {
     border-color: #d88f8f !important;
+
     background: #ffeaea !important;
+
     color: #9f2f2f !important;
+}
+
+/* ============================================================
+   NETASSET — SERVER MODAL MASTER COMPATIBILITY
+   ------------------------------------------------------------
+   Master modal controls the shell.
+   Original Server CSS controls the form/detail content.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   FORM CONTENT — preserve original Server visual language
+   ------------------------------------------------------------ */
+
+.netasset-form-modal__grid > .server-form-section,
+.netasset-form-modal__grid
+    > .server-form-section.netasset-form-modal__field--full {
+    min-width: 0;
+    padding: 24px 0;
+    border-bottom: 1px solid #e5ebf2;
+}
+
+.netasset-form-modal__grid > .server-form-section:first-child {
+    padding-top: 0;
+}
+
+.netasset-form-modal__grid > .server-form-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.netasset-form-modal__grid .server-form-section-title {
+    margin-bottom: 18px;
+    color: #58779b;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.netasset-form-modal__grid .server-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 20px;
+}
+
+/*
+ * Current master Blade uses netasset-form-modal__field
+ * instead of the old server-form-field class.
+ */
+.netasset-form-modal__grid .netasset-form-modal__field {
+    min-width: 0;
+    margin: 0;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__label {
+    display: block;
+    margin: 0 0 7px;
+    color: #385675;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__label span {
+    color: #0faaa8;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__input,
+.netasset-form-modal__grid .netasset-form-modal__select,
+.netasset-form-modal__grid .netasset-form-modal__textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cfdae7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #16324f;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__input,
+.netasset-form-modal__grid .netasset-form-modal__select {
+    height: 42px;
+    min-height: 42px;
+    padding: 0 12px;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__textarea {
+    min-height: 86px;
+    padding: 11px 12px;
+    resize: vertical;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__input::placeholder,
+.netasset-form-modal__grid .netasset-form-modal__textarea::placeholder {
+    color: #9aacc0;
+}
+
+.netasset-form-modal__grid .netasset-form-modal__input:focus,
+.netasset-form-modal__grid .netasset-form-modal__select:focus,
+.netasset-form-modal__grid .netasset-form-modal__textarea:focus {
+    border-color: #16b8b4;
+    box-shadow: 0 0 0 3px rgba(22, 184, 180, 0.1);
+}
+
+/* Textareas / fields that are explicitly full width */
+.netasset-form-modal__grid .server-form-field.full,
+.netasset-form-modal__grid .server-form-field--full,
+.netasset-form-modal__grid .netasset-form-modal__field--full-field {
+    grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------
+   VIEW CONTENT — preserve original Server detail visual language
+   ------------------------------------------------------------ */
+
+.netasset-view-modal__detail-grid > .server-view-section {
+    min-width: 0;
+    padding: 0 0 26px;
+    margin: 0 0 26px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.netasset-view-modal__detail-grid > .server-view-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.netasset-view-modal__detail-grid .server-view-section-title {
+    margin-bottom: 18px;
+    color: #476887;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.netasset-view-modal__detail-grid .server-view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 36px;
+}
+
+.netasset-view-modal__detail-grid .server-view-item {
+    min-width: 0;
+}
+
+.netasset-view-modal__detail-grid .server-view-item > span,
+.netasset-view-modal__detail-grid .server-view-text > span {
+    display: block;
+    margin-bottom: 6px;
+    color: #7187a0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.netasset-view-modal__detail-grid .server-view-item > strong {
+    display: block;
+    color: #102a43;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.netasset-view-modal__detail-grid .server-view-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.netasset-view-modal__detail-grid .server-view-text p {
+    margin: 0;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid #d9e3ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334e68;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------
+   MASTER SHELL SAFETY
+   ------------------------------------------------------------
+   These selectors make sure the old Server shell can never
+   resize the new master dialog.
+   ------------------------------------------------------------ */
+
+dialog.netasset-form-modal,
+dialog.netasset-view-modal,
+dialog.netasset-delete-modal {
+    padding: 0;
+}
+
+dialog.netasset-form-modal > .netasset-form-modal__content,
+dialog.netasset-view-modal > .netasset-view-modal__content,
+dialog.netasset-delete-modal > .netasset-delete-modal__content {
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE — content only
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+    .netasset-form-modal__grid .server-form-grid,
+    .netasset-view-modal__detail-grid .server-view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .netasset-view-modal__detail-grid .server-view-text {
+        grid-template-columns: 1fr;
+    }
+
+    .netasset-form-modal__grid > .server-form-section {
+        padding: 20px 0;
+    }
+}
+
+/* ============================================================
+   NETASSET — SERVER MODAL GRID FIX
+   ------------------------------------------------------------
+   IMPORTANT:
+   The master form/view components provide an outer grid.
+   Server sections already contain their own 2-column grids.
+   Therefore the outer slot MUST be one vertical column.
+   ============================================================ */
+
+.netasset-form-modal__grid {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+}
+
+.netasset-form-modal__grid > .server-form-section {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.netasset-form-modal__grid > .server-form-section + .server-form-section {
+    margin-top: 0;
+}
+
+.netasset-form-modal__grid .server-form-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 16px 20px !important;
+    width: 100%;
+}
+
+.netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+}
+
+.netasset-view-modal__detail-grid > .server-view-section {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.netasset-view-modal__detail-grid .server-view-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 36px !important;
+    width: 100%;
+}
+
+@media (max-width: 760px) {
+    .netasset-form-modal__grid .server-form-grid,
+    .netasset-view-modal__detail-grid .server-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — SERVERS PAGE
+   COMPLETE DARK MODE OVERRIDE
+   CSS ONLY — KEEP BLADE & JAVASCRIPT UNCHANGED
+   ============================================================ */
+
+/* 1. PAGE INVENTORY */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-page {
+    color: #e5edf7;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-inventory {
+    background: #111e30 !important;
+    border: 1px solid #2a3c54 !important;
+    color: #e5edf7 !important;
+    box-shadow: none !important;
+}
+
+/* 2. TOOLBAR, SEARCH & FILTER */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-toolbar {
+    background: #16263b !important;
+    border-bottom: 1px solid #2a3c54 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-search
+    input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-status-filter {
+    background-color: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #e5edf7 !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-search
+    input::placeholder {
+    color: #8fa9c6 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-search-icon {
+    color: #8fa9c6 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-search
+    input:focus,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-status-filter:focus {
+    border-color: #12b8b0 !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 176, 0.14) !important;
+}
+
+/* Dropdown options */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-status-filter
+    option {
+    background: #17263a;
+    color: #e5edf7;
+}
+
+/* 3. STATISTICS CARDS */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-statistics {
+    background: #111e30 !important;
+    border-bottom-color: #2a3c54 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-statistics
+    .servers-stat {
+    background: #111e30 !important;
+    border-right-color: #2a3c54 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-statistics
+    .servers-stat:hover {
+    background: #192b41 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-stat-label {
+    color: #91afd0 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-stat-value {
+    color: #f0f6ff !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-stat.active::after {
+    background: #12cfc0 !important;
+}
+
+/* 4. TABLE */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table {
+    background: #111e30 !important;
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    thead,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    thead
+    tr {
+    background: #1b2d43 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    th {
+    background: #1b2d43 !important;
+    border-bottom-color: #30465f !important;
+    color: #91afd0 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    tbody
+    tr,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    tbody
+    td {
+    background: #111e30 !important;
+    border-bottom-color: #2a3c54 !important;
+    color: #dce7f5 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    tbody
+    tr:hover,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    tbody
+    tr:hover
+    td {
+    background: #192b41 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-name,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-hardware-vendor {
+    color: #f0f6ff !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-subname,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-hardware-model {
+    color: #91a9c5 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-mono {
+    color: #b8d2ee !important;
+}
+
+/* Server identity icon */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-icon,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-empty-icon {
+    background: #19394b !important;
+    color: #43d9ce !important;
+}
+
+/* 5. LIFECYCLE STATUS BADGES */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-status.active {
+    background: #103b3d !important;
+    border-color: #087f7b !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-status.maintenance {
+    background: #3a3020 !important;
+    border-color: #80652d !important;
+    color: #f4cd72 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-status.retired {
+    background: #293548 !important;
+    border-color: #475a72 !important;
+    color: #bdcadd !important;
+}
+
+/* Operational indicators */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-operational.up {
+    color: #42ddbd !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-operational.down {
+    color: #ff7b86 !important;
+}
+
+/* 6. VIEW / EDIT / DELETE BUTTONS */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    .server-action:not([data-action="delete"]) {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #dce9f8 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    .server-action[data-action="edit"] {
+    background: #103b3d !important;
+    border-color: #087f7b !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    .server-action[data-action="delete"] {
+    background: #3c2631 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    .server-action:not([data-action="delete"]):hover {
+    background: #234057 !important;
+    border-color: #12b8b0 !important;
+    color: #65eee1 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-table
+    .server-action[data-action="delete"]:hover {
+    background: #512d3b !important;
+    border-color: #b45a70 !important;
+    color: #ffc0ca !important;
+}
+
+/* 7. FOOTER & EMPTY STATE */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-footer {
+    background: #111e30 !important;
+    border-top-color: #2a3c54 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-result-count,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-empty-text {
+    color: #91a9c5 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .servers-empty-title {
+    color: #e5edf7 !important;
+}
+
+/* ============================================================
+   8. ADD / EDIT / VIEW / DELETE MODALS
+   Master modal component selectors from current Blade
+   ============================================================ */
+
+/* Add/Edit form modal shell */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-form-modal,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-view-modal,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-delete-modal {
+    background: #16263b !important;
+    border-color: #30465f !important;
+    color: #e5edf7 !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Modal content surfaces */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__content,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__content,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal__content {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Modal header */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__header,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal__header {
+    background: #16263b !important;
+    border-bottom-color: #30465f !important;
+    color: #e5edf7 !important;
+}
+
+/* Modal title, description and eyebrow */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__header
+    h1,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__header
+    h2,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__header
+    h1,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__header
+    h2,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__title,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__title {
+    color: #f0f6ff !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__description,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__description {
+    color: #a8bfd9 !important;
+}
+
+/* Modal body & section dividers */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__body,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__body,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal__body {
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__grid
+    > .server-form-section,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__detail-grid
+    > .server-view-section {
+    border-bottom-color: #30465f !important;
+}
+
+/* Form section headings and labels */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-form-section-title,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__label,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-view-section-title,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-view-item
+    > span,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .server-view-text
+    > div
+    > span {
+    color: #91afd0 !important;
+}
+
+/* Form fields */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__input,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__select,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__textarea {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #e5edf7 !important;
+    color-scheme: dark;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__input::placeholder,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__textarea::placeholder {
+    color: #829bb8 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__select
+    option {
+    background: #1b2d43 !important;
+    color: #e5edf7 !important;
+}
+
+/* View modal values and description/notes panels */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__detail-grid
+    .server-view-item
+    > strong {
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__detail-grid
+    .server-view-text
+    p {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #c9d8e9 !important;
+}
+
+/* Modal footer */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__footer,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__footer,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal__footer {
+    background: #16263b !important;
+    border-top-color: #30465f !important;
+}
+
+/* Close / cancel buttons */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__close,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__close,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__cancel,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__footer
+    button {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #e5edf7 !important;
+}
+
+/* Primary submit buttons */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__submit {
+    background: #0faea6 !important;
+    border-color: #0faea6 !important;
+    color: #061b27 !important;
+}
+
+/* Delete confirmation */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal
+    button,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal__cancel {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #e5edf7 !important;
+}
+
+/* Keep delete confirmation visually distinct */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-delete-modal
+    button[type="submit"] {
+    background: #512d3b !important;
+    border-color: #854454 !important;
+    color: #ffb5c2 !important;
+}
+
+/* Modal scrollbars */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-form-modal__body,
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .netasset-view-modal__body {
+    scrollbar-color: #45617e #16263b;
+}
+
+/* Responsive: keep the existing layout behavior */
+@media (max-width: 760px) {
+    .servers-page {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — SERVER VIEW MODAL
+   Single layout source: centered dialog + independent scroll
+   ========================================================= */
+
+dialog.netasset-view-modal[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+
+    width: min(820px, calc(100vw - 48px)) !important;
+    height: min(760px, calc(100dvh - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+    max-height: calc(100dvh - 48px) !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #30465f !important;
+    border-radius: 16px !important;
+    background: #16263b !important;
+    color: #e5edf7 !important;
+
+    display: block !important;
+}
+
+dialog.netasset-view-modal::backdrop {
+    background: rgb(3 10 21 / 76%) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* Main modal layout */
+dialog.netasset-view-modal[open] > .netasset-view-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Header stays at the top */
+dialog.netasset-view-modal[open] .netasset-view-modal__header {
+    position: relative !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+
+    background: #16263b !important;
+    border-bottom: 1px solid #30465f !important;
+}
+
+/* Only the detail area scrolls */
+dialog.netasset-view-modal[open] .netasset-view-modal__body {
+    display: block !important;
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 22px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    box-sizing: border-box !important;
+
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Detail sections keep their natural height */
+dialog.netasset-view-modal[open] .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Footer remains visible and never covers the content */
+dialog.netasset-view-modal[open] .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    width: 100% !important;
+    min-height: 76px !important;
+    margin: 0 !important;
+    padding: 14px 28px !important;
+    box-sizing: border-box !important;
+
+    border-top: 1px solid #30465f !important;
+    background: #16263b !important;
+    z-index: 2;
+}
+
+/* Close button */
+dialog.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    min-width: 120px;
+    min-height: 46px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    dialog.netasset-view-modal[open] {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 32px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 32px) !important;
+        border-radius: 12px !important;
+    }
+
+    dialog.netasset-view-modal[open] .netasset-view-modal__body {
+        padding: 18px !important;
+    }
+
+    dialog.netasset-view-modal[open] .netasset-view-modal__footer {
+        min-height: 66px !important;
+        padding: 10px 18px !important;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — SERVER VIEW MODAL BOTTOM SPACING
+   Improve bottom gap between form content and Close footer
+   ========================================================= */
+
+dialog.netasset-view-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+dialog.netasset-view-modal > .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+}
+
+/* Scrollable content area */
+dialog.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 20px 28px 56px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Detail content */
+dialog.netasset-view-modal .netasset-view-modal__detail-grid {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 40px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Give the final section additional breathing room */
+dialog.netasset-view-modal
+    .netasset-view-modal__detail-grid
+    .server-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 32px !important;
+    border-bottom: 0 !important;
+}
+
+/* Footer stays below the scrollable content */
+dialog.netasset-view-modal .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 76px !important;
+    padding: 14px 28px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    box-sizing: border-box !important;
+    z-index: 2;
+}
+
+/* Responsive spacing */
+@media (max-width: 600px) {
+    dialog.netasset-view-modal .netasset-view-modal__body {
+        padding: 18px 18px 40px !important;
+    }
+
+    dialog.netasset-view-modal .netasset-view-modal__detail-grid {
+        padding-bottom: 28px !important;
+    }
+
+    dialog.netasset-view-modal
+        .netasset-view-modal__detail-grid
+        .server-view-section:last-child {
+        padding-bottom: 24px !important;
+    }
+
+    dialog.netasset-view-modal .netasset-view-modal__footer {
+        min-height: 68px !important;
+        padding: 12px 18px !important;
+    }
+}
+
+/* ============================================================
+   NETASSET — FINAL FIX: SERVER VIEW MODAL POSITION & SCROLL
+   Keep modal inside viewport and prevent content overflow.
+   ============================================================ */
+
+dialog.netasset-view-modal[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+
+    width: min(900px, calc(100vw - 48px)) !important;
+    height: min(820px, calc(100dvh - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+    max-height: calc(100dvh - 48px) !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Modal container */
+dialog.netasset-view-modal[open] > .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Header stays visible at the top */
+dialog.netasset-view-modal[open] .netasset-view-modal__header {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Only the content area scrolls */
+dialog.netasset-view-modal[open] .netasset-view-modal__body {
+    position: relative !important;
+    flex: 1 1 0% !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 24px 28px !important;
+    margin: 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+
+    box-sizing: border-box !important;
+}
+
+/* Detail sections use their natural content height */
+dialog.netasset-view-modal[open] .netasset-view-modal__detail-grid {
+    display: block !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Avoid excessive empty space at the bottom */
+dialog.netasset-view-modal[open]
+    .netasset-view-modal__detail-grid
+    .server-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Footer stays visible below the scrollable body */
+dialog.netasset-view-modal[open] .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 70px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+
+    margin: 0 !important;
+    padding: 14px 28px !important;
+
+    box-sizing: border-box !important;
+    z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    dialog.netasset-view-modal[open] {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog.netasset-view-modal[open] .netasset-view-modal__body {
+        padding: 18px !important;
+    }
+
+    dialog.netasset-view-modal[open] .netasset-view-modal__footer {
+        min-height: 64px !important;
+        padding: 12px 18px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — FIX VIEW MODAL POSITION
+   Center modal relative to the viewport
+   ========================================================= */
+
+dialog.netasset-view-modal {
+    position: fixed !important;
+
+    inset: 0 !important;
+    margin: auto !important;
+
+    width: min(820px, calc(100vw - 48px)) !important;
+    height: min(760px, calc(100dvh - 48px)) !important;
+
+    max-width: calc(100vw - 48px) !important;
+    max-height: calc(100dvh - 48px) !important;
+
+    padding: 0 !important;
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+    border: 1px solid #30465f !important;
+    border-radius: 16px !important;
+
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Backdrop covers the entire viewport */
+dialog.netasset-view-modal::backdrop {
+    background: rgb(3 10 21 / 76%) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    dialog.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* =========================================================
+   SERVER VIEW MODAL — REFINED SIZE & SCROLL
+   ========================================================= */
+
+dialog.netasset-view-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+
+    width: min(820px, calc(100vw - 48px)) !important;
+    height: auto !important;
+    max-height: min(700px, calc(100dvh - 64px)) !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #30465f !important;
+    border-radius: 16px !important;
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+dialog.netasset-view-modal::backdrop {
+    background: rgb(3 10 21 / 76%) !important;
+    backdrop-filter: blur(3px);
+}
+
+dialog.netasset-view-modal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    max-height: min(700px, calc(100dvh - 64px)) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+}
+
+@media (max-width: 600px) {
+    dialog.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 32px) !important;
+        border-radius: 12px !important;
+    }
+
+    dialog.netasset-view-modal .netasset-view-modal__content {
+        max-height: calc(100dvh - 32px) !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — SERVER VIEW MODAL
+   Single source of truth: viewport-safe modal + independent scroll
+   ========================================================= */
+
+dialog#viewServerModal.netasset-view-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+
+    width: min(820px, calc(100vw - 40px)) !important;
+    height: min(760px, calc(100dvh - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: calc(100dvh - 40px) !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #30465f !important;
+    border-radius: 16px !important;
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Backdrop */
+dialog#viewServerModal.netasset-view-modal::backdrop {
+    background: rgb(3 10 21 / 76%) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* Layout: header | scrollable body | footer */
+dialog#viewServerModal.netasset-view-modal[open]
+    > .netasset-view-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    background: #16263b !important;
+    color: #e5edf7 !important;
+}
+
+/* Header remains visible */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__header {
+    position: relative !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+
+    border-bottom: 1px solid #30465f !important;
+    background: #16263b !important;
+    box-sizing: border-box !important;
+}
+
+/* Only the detail section scrolls */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__body {
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 24px 28px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-gutter: stable;
+
+    box-sizing: border-box !important;
+    background: #16263b !important;
+}
+
+/* Details use their natural height */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-grid {
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 0 12px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Do not clip the detail sections */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-grid
+    .server-view-section {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-grid
+    .server-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 8px !important;
+    border-bottom: 0 !important;
+}
+
+/* Footer remains visible and separate from scrolling content */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 72px !important;
+
+    margin: 0 !important;
+    padding: 12px 28px !important;
+
+    border-top: 1px solid #30465f !important;
+    background: #16263b !important;
+    box-sizing: border-box !important;
+    z-index: 2;
+}
+
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    min-width: 120px;
+    min-height: 46px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    dialog#viewServerModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+        border-radius: 12px !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__body {
+        padding: 18px !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__footer {
+        min-height: 64px !important;
+        padding: 10px 18px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — FINAL FIX VIEW SERVER MODAL
+   Keep header visible, center modal, scroll details only
+   ========================================================= */
+
+dialog#viewServerModal.netasset-view-modal:not([open]) {
+    display: none !important;
+}
+
+dialog#viewServerModal.netasset-view-modal[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+
+    width: min(820px, calc(100vw - 40px)) !important;
+    height: min(760px, calc(100dvh - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: calc(100dvh - 40px) !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    display: block !important;
+}
+
+dialog#viewServerModal.netasset-view-modal[open]
+    > .netasset-view-modal__content {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Header: title and close button must remain visible */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+
+    height: auto !important;
+    min-height: 118px !important;
+    padding: 24px 28px !important;
+    margin: 0 !important;
+
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    border-bottom: 1px solid #30465f !important;
+    background: #16263b !important;
+}
+
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header
+    h1,
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header
+    h2,
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header
+    h3 {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    margin: 4px 0 6px !important;
+    color: #e5edf7 !important;
+}
+
+/* Only the details area scrolls */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__body {
+    display: block !important;
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 24px 28px !important;
+    margin: 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    box-sizing: border-box !important;
+}
+
+/* Details should not create their own clipped area */
+dialog#viewServerModal.netasset-view-modal[open] .server-view-section {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Footer and Close button stay at the bottom */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    width: 100% !important;
+    min-height: 76px !important;
+    height: auto !important;
+
+    padding: 14px 28px !important;
+    margin: 0 !important;
+
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid #30465f !important;
+    background: #16263b !important;
+}
+
+dialog#viewServerModal.netasset-view-modal::backdrop {
+    background: rgb(3 10 21 / 76%) !important;
+    backdrop-filter: blur(3px);
+}
+
+@media (max-width: 600px) {
+    dialog#viewServerModal.netasset-view-modal[open] {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__header {
+        padding: 18px !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__body {
+        padding: 18px !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__footer {
+        padding: 10px 18px !important;
+    }
+}
+
+/* =========================================================
+   SERVER EDIT MODAL — SPACING ABOVE FOOTER
+   ========================================================= */
+
+dialog.netasset-form-modal .netasset-form-modal__body {
+    padding-bottom: 28px !important;
+}
+
+dialog.netasset-form-modal .netasset-form-modal__footer {
+    flex-shrink: 0 !important;
+    min-height: 84px !important;
+    padding: 18px 28px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Give the last form section some breathing room */
+dialog.netasset-form-modal .server-form-section:last-child {
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+}
+
+/* Keep the footer separated from the scrollable form */
+dialog.netasset-form-modal .netasset-form-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+dialog.netasset-form-modal .netasset-form-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+@media (max-width: 600px) {
+    dialog.netasset-form-modal .netasset-form-modal__footer {
+        padding: 14px 18px !important;
+        min-height: 72px !important;
+    }
+
+    dialog.netasset-form-modal .netasset-form-modal__body {
+        padding-bottom: 20px !important;
+    }
+}
+
+/* Reduce excess space below Notes */
+dialog.netasset-form-modal .netasset-form-modal__body {
+    padding-bottom: 12px !important;
+}
+
+dialog.netasset-form-modal .netasset-form-modal__footer {
+    min-height: 68px !important;
+    padding: 12px 28px !important;
+}
+
+dialog.netasset-form-modal .server-form-section:last-child {
+    margin-bottom: 4px !important;
+    padding-bottom: 0 !important;
+}
+
+/* =========================================================
+   SERVER DELETE MODAL — MATCH RACK TEMPLATE
+   ========================================================= */
+
+dialog#serverDeleteModal.netasset-delete-modal .netasset-delete-modal__confirm,
+dialog#serverDeleteModal .netasset-delete-modal__confirm,
+dialog#serverDeleteModal button[type="submit"] {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    color: #ffffff !important;
+    border: 1px solid #d93636 !important;
+    border-radius: 10px !important;
+
+    min-height: 52px !important;
+    padding: 0 26px !important;
+
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+dialog#serverDeleteModal.netasset-delete-modal
+    .netasset-delete-modal__confirm:hover,
+dialog#serverDeleteModal .netasset-delete-modal__confirm:hover,
+dialog#serverDeleteModal button[type="submit"]:hover {
+    background: #c92d2d !important;
+    background-color: #c92d2d !important;
+    color: #ffffff !important;
+    border-color: #c92d2d !important;
+}
+
+/* Match the Rack modal footer */
+dialog#serverDeleteModal.netasset-delete-modal .netasset-delete-modal__footer,
+dialog#serverDeleteModal .netasset-delete-modal__footer {
+    background: #1a3049 !important;
+    border-top: 1px solid #30465f !important;
+}
+
+/* Keep the Cancel button neutral */
+dialog#serverDeleteModal .netasset-delete-modal__cancel {
+    background: #1b3048 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #3b5673 !important;
+    border-radius: 10px !important;
+    min-height: 52px !important;
+}
+
+/* =========================================================
+   NETASSET — SERVER DELETE MODAL REFINEMENT
+   ========================================================= */
+
+dialog.netasset-delete-modal {
+    width: min(560px, calc(100vw - 32px));
+    max-width: 560px;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: #111f32;
+    color: #e5edf8;
+    border: 1px solid #30445d;
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 38%);
+}
+
+dialog.netasset-delete-modal::backdrop {
+    background: rgb(3 10 22 / 72%);
+    backdrop-filter: blur(3px);
+}
+
+/* Header */
+dialog.netasset-delete-modal .netasset-delete-modal__header {
+    background: #17263a;
+    border-bottom: 1px solid #2b4059;
+}
+
+/* Main content */
+dialog.netasset-delete-modal .netasset-delete-modal__body {
+    background: #111f32;
+    color: #dce7f5;
+}
+
+/* Warning panel */
+dialog.netasset-delete-modal .netasset-delete-modal__warning {
+    background: rgb(239 68 68 / 9%);
+    border: 1px solid rgb(248 113 113 / 35%);
+    border-radius: 10px;
+    color: #e5edf8;
+}
+
+/* Asset code */
+dialog.netasset-delete-modal .netasset-delete-modal__target {
+    background: #19283d;
+    border: 1px solid #3a4c65;
+    border-radius: 8px;
+    color: #ffaaa9;
+    overflow-wrap: anywhere;
+}
+
+/* Confirmation message */
+dialog.netasset-delete-modal .netasset-delete-modal__notice {
+    background: #17263a;
+    border: 1px solid #2b4059;
+    border-radius: 9px;
+    color: #a9c4e5;
+}
+
+/* Footer */
+dialog.netasset-delete-modal .netasset-delete-modal__footer {
+    background: #17263a;
+    border-top: 1px solid #2b4059;
+}
+
+/* Cancel button */
+dialog.netasset-delete-modal .netasset-modal__secondary-btn {
+    background: #1b2d43;
+    border: 1px solid #354b65;
+    color: #e5edf8;
+}
+
+dialog.netasset-delete-modal .netasset-modal__secondary-btn:hover {
+    background: #243951;
+}
+
+/* Delete button */
+dialog.netasset-delete-modal .netasset-delete-modal__confirm {
+    background: rgb(239 68 68 / 15%);
+    border: 1px solid rgb(248 113 113 / 42%);
+    color: #ffb0b8;
+}
+
+dialog.netasset-delete-modal .netasset-delete-modal__confirm:hover {
+    background: rgb(239 68 68 / 24%);
+    border-color: rgb(248 113 113 / 65%);
+}
+
+/* Keyboard focus */
+dialog.netasset-delete-modal button:focus-visible {
+    outline: 2px solid #64b5f6;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   FIX — DELETE SERVER BUTTON MATCHES RACK TEMPLATE
+   Override the existing dark-mode confirmation button style
+   ========================================================= */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-delete-modal
+    button[type="submit"] {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    border: 1px solid #d93636 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    dialog.netasset-delete-modal
+    button[type="submit"]:hover {
+    background: #c92d2d !important;
+    background-color: #c92d2d !important;
+    border-color: #c92d2d !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   SERVERS — LIGHT MODE MODAL OVERRIDE
+   Append at the VERY END of servers.css
+   ========================================================= */
+
+html[data-theme="light"] body dialog#viewServerModal,
+html[data-theme="light"] body dialog#serverDeleteModal,
+html[data-theme="light"] body dialog#editServerModal,
+html[data-theme="light"] body dialog#addServerModal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d7e2ed !important;
+}
+
+/* View Server: fix dark header/body/footer mismatch */
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    .netasset-view-modal__header,
+html[data-theme="light"] body dialog#viewServerModal .netasset-view-modal__body,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    .netasset-view-modal__footer,
+html[data-theme="light"] body dialog#viewServerModal .server-modal-header,
+html[data-theme="light"] body dialog#viewServerModal .server-modal-body,
+html[data-theme="light"] body dialog#viewServerModal .server-modal-footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #dce5ee !important;
+}
+
+/* Prevent white detail panels from looking inset */
+html[data-theme="light"] body dialog#viewServerModal .server-view-section,
+html[data-theme="light"] body dialog#viewServerModal .server-view-grid,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    .server-view-section-title {
+    background: transparent !important;
+    color: #173a5f !important;
+}
+
+html[data-theme="light"] body dialog#viewServerModal .server-view-section {
+    border-color: #dce5ee !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    :is(.netasset-view-modal__title, h1, h2, h3, p) {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    :is(.server-view-section-title, .server-view-section h3) {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    :is(.server-view-grid span, .server-view-item span) {
+    color: #71869e !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal
+    :is(.server-view-grid strong, .server-view-item strong) {
+    color: #173454 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Add/Edit Server form surfaces */
+html[data-theme="light"]
+    body
+    :is(dialog#addServerModal, dialog#editServerModal)
+    :is(
+        .netasset-form-modal__header,
+        .netasset-form-modal__body,
+        .netasset-form-modal__footer,
+        .server-form-section
+    ) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #dce5ee !important;
+}
+
+/* Delete Server: white shell and footer */
+html[data-theme="light"]
+    body
+    dialog#serverDeleteModal
+    :is(
+        .netasset-delete-modal__header,
+        .netasset-delete-modal__body,
+        .netasset-delete-modal__footer
+    ) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d7e2ed !important;
+}
+
+/* Warning panel */
+html[data-theme="light"]
+    body
+    dialog#serverDeleteModal
+    :is(.netasset-delete-modal__warning, .customer-delete-message) {
+    background: #fff7f7 !important;
+    background-color: #fff7f7 !important;
+    color: #173a5f !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 10px !important;
+}
+
+/* Delete target/code field */
+html[data-theme="light"]
+    body
+    dialog#serverDeleteModal
+    :is(.netasset-delete-modal__target, .netasset-delete-modal__code) {
+    background: #192b42 !important;
+    color: #ffffff !important;
+    border-color: #334b66 !important;
+}
+
+/* Delete button remains red */
+html[data-theme="light"]
+    body
+    dialog#serverDeleteModal
+    :is(.netasset-delete-modal__confirm, button[type="submit"]) {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    border: 1px solid #d93636 !important;
+    color: #ffffff !important;
+}
+
+/* Keep text readable inside the confirmation message */
+html[data-theme="light"]
+    body
+    dialog#serverDeleteModal
+    :is(.netasset-delete-modal__description, .netasset-delete-modal__message) {
+    color: #526b88 !important;
+}
+
+/* =========================================================
+   NETASSET SERVERS — MODAL THEME OVERRIDE
+   Append this block at the VERY END of resources/css/servers.css.
+   Uses actual IDs from servers/index.blade.php:
+   #viewServerModal and #deleteServerModal
+   ========================================================= */
+
+/* ---------- VIEW SERVER: LIGHT MODE SHELL ---------- */
+html[data-theme="light"] body dialog#viewServerModal.netasset-view-modal,
+html[data-theme="light"] body dialog#viewServerModal.server-view-modal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #d7e2ed !important;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 22%) !important;
+}
+
+/* The shared view component uses these three surfaces.
+   Override the unconditional dark declarations in servers.css. */
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__body,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #dce5ee !important;
+    color-scheme: light !important;
+}
+
+/* Header typography */
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header
+    :is(h1, h2, h3, p, span),
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.server-view-modal
+    .server-modal-header
+    :is(h1, h2, h3, p, span) {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__header
+    p,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.server-view-modal
+    .server-modal-header
+    p {
+    color: #617d9b !important;
+}
+
+/* Detail sections should blend into the modal body */
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .server-view-section,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-block {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #173a5f !important;
+    border-color: #dce5ee !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .server-view-section-title {
+    color: #31577a !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .server-view-item
+    > span,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-block
+    span {
+    color: #6c86a2 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .server-view-item
+    > strong,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__detail-block
+    p {
+    color: #173454 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Close button stays consistent with the light template */
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__close,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.server-view-modal
+    .server-modal-close {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__close:hover,
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.server-view-modal
+    .server-modal-close:hover {
+    background: #f4f8fc !important;
+    color: #173a5f !important;
+}
+
+/* ---------- DELETE SERVER: CORRECT ID IS #deleteServerModal ---------- */
+html[data-theme="light"] body dialog#deleteServerModal.netasset-delete-modal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #d7e2ed !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 22%) !important;
+}
+
+/* Header, body and footer must not inherit dark surfaces */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__body,
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d7e2ed !important;
+    color-scheme: light !important;
+}
+
+/* Delete modal header text */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__header
+    :is(h1, h2, h3, p, span),
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    > p {
+    color: #173a5f !important;
+}
+
+/* Warning card: pale red, not dark purple/blue */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+    background-color: #fff7f7 !important;
+    color: #173a5f !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__warning
+    :is(h1, h2, h3, p, span, strong, label) {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__warning
+    :is(h1, h2, h3, strong) {
+    color: #b42323 !important;
+}
+
+/* Keep the asset-code chip dark for contrast, like the reference template */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #192b42 !important;
+    background-color: #192b42 !important;
+    color: #ffaaa0 !important;
+    border: 1px solid #334b66 !important;
+    border-radius: 8px !important;
+}
+
+/* Confirmation notice: light neutral surface */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__notice {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #5c7693 !important;
+    border: 1px solid #d7e2ed !important;
+    border-radius: 9px !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__notice
+    :is(p, span, strong) {
+    color: #5c7693 !important;
+}
+
+/* Cancel button: white with blue-grey outline */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    :is(.netasset-delete-modal__cancel, .netasset-modal__secondary-btn) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    :is(.netasset-delete-modal__cancel, .netasset-modal__secondary-btn):hover {
+    background: #f4f8fc !important;
+    color: #173a5f !important;
+    border-color: #b8cadd !important;
+}
+
+/* Confirm delete remains solid red */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    :is(.netasset-delete-modal__confirm, button[type="submit"]) {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    color: #ffffff !important;
+    border: 1px solid #d93636 !important;
+    border-radius: 9px !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    :is(.netasset-delete-modal__confirm, button[type="submit"]):hover {
+    background: #c92d2d !important;
+    background-color: #c92d2d !important;
+    color: #ffffff !important;
+    border-color: #c92d2d !important;
+}
+
+/* Theme-aware backdrop */
+html[data-theme="light"] body dialog#viewServerModal::backdrop,
+html[data-theme="light"] body dialog#deleteServerModal::backdrop {
+    background: rgb(15 23 42 / 48%) !important;
+    backdrop-filter: blur(3px) !important;
+}
+
+/* Do not alter Dark Mode: these rules only apply to data-theme="light". */
+
+/* =========================================================
+   SERVERS — LIGHT MODE DELETE ASSET CODE FIX
+   Pastikan kotak asset code tidak lagi berwarna navy.
+   ========================================================= */
+
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__target,
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    .netasset-delete-modal__code {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #b42323 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-weight: 600 !important;
+}
+
+/* Pastikan teks di dalam kotak ikut menggunakan warna terang */
+html[data-theme="light"]
+    body
+    dialog#deleteServerModal.netasset-delete-modal
+    :is(.netasset-delete-modal__target, .netasset-delete-modal__code)
+    * {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #b42323 !important;
+}
+
+/* =========================================================
+   NETASSET — SERVER MODAL
+   FIX SAVE CHANGES BUTTON
+   ========================================================= */
+
+dialog.server-modal .server-form-footer .server-form-submit,
+dialog.server-modal .server-form-footer button[type="submit"],
+.server-delete-modal .server-form-footer .server-form-submit {
+    background-color: #12b8ad !important;
+    border-color: #12b8ad !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Hover */
+dialog.server-modal .server-form-footer .server-form-submit:hover,
+dialog.server-modal .server-form-footer button[type="submit"]:hover {
+    background-color: #078f88 !important;
+    border-color: #078f88 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Active */
+dialog.server-modal .server-form-footer .server-form-submit:active,
+dialog.server-modal .server-form-footer button[type="submit"]:active {
+    background-color: #067a75 !important;
+    border-color: #067a75 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* =========================================================
+   NETASSET — SERVER ADD/EDIT MODAL
+   FIX SAVE CHANGES — ACTUAL MODAL STRUCTURE
+   ========================================================= */
+
+/* Target tombol utama hanya di modal Add/Edit Server */
+html
+    body
+    dialog#editServerModal
+    .netasset-form-modal__footer
+    button[type="submit"],
+html
+    body
+    dialog#addServerModal
+    .netasset-form-modal__footer
+    button[type="submit"] {
+    background: #10aaa7 !important;
+    background-color: #10aaa7 !important;
+    background-image: none !important;
+    border: 1px solid #10aaa7 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Hover */
+html
+    body
+    dialog#editServerModal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover,
+html
+    body
+    dialog#addServerModal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover {
+    background: #0d9996 !important;
+    background-color: #0d9996 !important;
+    border-color: #0d9996 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Active */
+html
+    body
+    dialog#editServerModal
+    .netasset-form-modal__footer
+    button[type="submit"]:active,
+html
+    body
+    dialog#addServerModal
+    .netasset-form-modal__footer
+    button[type="submit"]:active {
+    background: #087f7c !important;
+    background-color: #087f7c !important;
+    border-color: #087f7c !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* =====================================================
+   NETASSET — SERVERS TABLE DENSITY
+   Compact / Comfortable settings
+===================================================== */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .servers-page .servers-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .servers-page .servers-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE — RESTORE CURRENT TABLE SIZE */
+html[data-tables="comfortable"] .servers-page .servers-table th {
+    height: 56px !important;
+    padding: 0 18px !important;
+}
+
+html[data-tables="comfortable"] .servers-page .servers-table td {
+    height: 100px !important;
+    padding: 16px 18px !important;
+}
+
+/* ============================================================
+   NETASSET — SERVER DETAIL MODAL
+   MATCH OLT DETAIL MODAL DESIGN
+   ============================================================ */
+
+/* 1. MODAL SIZE */
+dialog#viewServerModal.netasset-view-modal[open] {
+    width: min(900px, calc(100vw - 40px)) !important;
+    max-width: 900px !important;
+
+    height: min(760px, calc(100dvh - 40px)) !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    color: #173d62 !important;
+}
+
+/* 2. MODAL CONTENT */
+dialog#viewServerModal .netasset-view-modal__content {
+    background: #ffffff !important;
+    color: #173d62 !important;
+}
+
+/* 3. HEADER */
+dialog#viewServerModal .netasset-view-modal__header {
+    min-height: 118px !important;
+    padding: 24px 32px !important;
+
+    background: #ffffff !important;
+    border-bottom: 1px solid #dbe4ed !important;
+}
+
+dialog#viewServerModal .netasset-view-modal__title {
+    color: #173d62 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+}
+
+dialog#viewServerModal .netasset-view-modal__description {
+    color: #7187a2 !important;
+    font-size: 14px !important;
+}
+
+/* 4. BODY */
+dialog#viewServerModal .netasset-view-modal__body {
+    padding: 24px 32px !important;
+    background: #ffffff !important;
+}
+
+/* 5. SECTION */
+dialog#viewServerModal .server-view-section {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 0 0 26px !important;
+    margin: 0 0 26px !important;
+
+    border-bottom: 1px solid #dbe4ed !important;
+    background: transparent !important;
+}
+
+dialog#viewServerModal .server-view-section:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+/* 6. SECTION HEADING */
+dialog#viewServerModal .server-view-section-title {
+    margin: 0 0 20px !important;
+
+    color: #476887 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* 7. INFORMATION GRID */
+dialog#viewServerModal .server-view-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    column-gap: 36px !important;
+    row-gap: 22px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    background: transparent !important;
+}
+
+/* 8. INFORMATION ITEM */
+dialog#viewServerModal .server-view-item {
+    display: block !important;
+    min-width: 0 !important;
+    background: transparent !important;
+}
+
+/* FIELD LABEL */
+dialog#viewServerModal .server-view-item > span {
+    display: block !important;
+    margin: 0 0 6px !important;
+
+    color: #7187a0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* FIELD VALUE */
+dialog#viewServerModal .server-view-item > strong {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+
+    color: #102a43 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+
+    overflow-wrap: anywhere !important;
+}
+
+/* 9. LIFECYCLE BADGE */
+dialog#viewServerModal #viewLifecycle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 88px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+
+    border: 1px solid #9fe4df !important;
+    border-radius: 999px !important;
+
+    background: #e8f9f7 !important;
+    color: #087f7b !important;
+
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: capitalize !important;
+}
+
+/* 10. MONOSPACED VALUES */
+dialog#viewServerModal .server-mono {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #334e68 !important;
+}
+
+/* 11. ADDITIONAL INFORMATION */
+dialog#viewServerModal .server-view-text {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+}
+
+dialog#viewServerModal .server-view-text > div > span {
+    display: block !important;
+    margin-bottom: 6px !important;
+
+    color: #7187a0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+}
+
+dialog#viewServerModal .server-view-text p {
+    margin: 0 !important;
+    color: #334e68 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+/* 12. FOOTER */
+dialog#viewServerModal .netasset-view-modal__footer {
+    min-height: 84px !important;
+    padding: 14px 32px !important;
+
+    background: #ffffff !important;
+    border-top: 1px solid #dbe4ed !important;
+}
+
+/* 13. CLOSE BUTTON */
+dialog#viewServerModal .netasset-modal__secondary-btn {
+    min-width: 140px !important;
+    min-height: 46px !important;
+
+    border: 1px solid #cfdae7 !important;
+    border-radius: 9px !important;
+
+    background: #ffffff !important;
+    color: #173d62 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+/* 14. DARK MODE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal.netasset-view-modal[open],
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal
+    .netasset-view-modal__content {
+    background: #162438 !important;
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal
+    :is(
+        .netasset-view-modal__header,
+        .netasset-view-modal__body,
+        .netasset-view-modal__footer
+    ) {
+    background: #162438 !important;
+    border-color: #344963 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal
+    .server-view-section {
+    border-bottom-color: #344963 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal
+    :is(.netasset-view-modal__title, .server-view-item > strong) {
+    color: #e5edf7 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal
+    :is(.server-view-section-title, .server-view-item > span) {
+    color: #91b0d0 !important;
+}
+
+/* 15. RESPONSIVE */
+@media (max-width: 600px) {
+    dialog#viewServerModal.netasset-view-modal[open] {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#viewServerModal .server-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    dialog#viewServerModal .server-view-text {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =========================================================
+   NETASSET SERVERS — ACTION BUTTONS
+   Match Switch Page
+   ========================================================= */
+
+/* ACTION CONTAINER */
+.servers-page .server-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+/* BASE BUTTON */
+.servers-page .servers-table .server-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 0 !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* BUTTON LABELS */
+.servers-page .server-action::after {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.servers-page .server-action[data-action="view"]::after {
+    content: "View";
+}
+
+.servers-page .server-action[data-action="edit"]::after {
+    content: "Edit";
+}
+
+.servers-page .server-action[data-action="delete"]::after {
+    content: "Delete";
+}
+
+/* VIEW */
+.servers-page .server-action[data-action="view"] {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.servers-page .server-action[data-action="view"]:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.servers-page .server-action[data-action="edit"] {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.servers-page .server-action[data-action="edit"]:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.servers-page .server-action[data-action="delete"] {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.servers-page .server-action[data-action="delete"]:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.servers-page .server-action:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* DARK MODE */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .servers-page
+    .server-action[data-action="view"] {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #dce9f8 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .servers-page
+    .server-action[data-action="edit"] {
+    background: #103b3d !important;
+    border-color: #087f7b !important;
+    color: #45e0d2 !important;
+}
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    .servers-page
+    .server-action[data-action="delete"] {
+    background: #3c2631 !important;
+    border-color: #854454 !important;
+    color: #ff9aaa !important;
 }

@@ -20,11 +20,14 @@
 
             <div class="topology-page-header-content">
 
-                <div class="breadcrumb">
-                    <span>Network Resources</span>
-                    <span class="sep">/</span>
-                    <strong>Network Topology</strong>
-                </div>
+            
+ <p class="topology-page-description">
+                  Network Topology
+                </p>
+   
+
+
+             
 
                 <h1 class="page-title">
                     Network Topology

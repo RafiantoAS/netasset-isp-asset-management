@@ -13,12 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const viewModal = document.getElementById("certificateViewModal");
     const deleteModal = document.getElementById("certificateDeleteModal");
 
-    const deleteCertificateCode = document.getElementById(
-        "deleteCertificateCode",
-    );
-
-    const deleteCertificateName = document.getElementById(
-        "deleteCertificateName",
+    const deleteCertificateTarget = deleteModal?.querySelector(
+        "[data-delete-target]",
     );
 
     const closeDeleteModalButton = document.getElementById(
@@ -755,15 +751,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         selectedDeleteForm = deleteForm;
 
-        const code = deleteForm.dataset.certificateCode || "-";
-        const name = deleteForm.dataset.certificateName || "-";
+        const code = deleteForm.dataset.certificateCode || "";
+        const name = deleteForm.dataset.certificateName || "";
 
-        if (deleteCertificateCode) {
-            deleteCertificateCode.textContent = code;
-        }
-
-        if (deleteCertificateName) {
-            deleteCertificateName.textContent = name;
+        if (deleteCertificateTarget) {
+            deleteCertificateTarget.textContent =
+                [code, name].filter(Boolean).join(" — ") || "Certificate";
         }
 
         openDialog(deleteModal);

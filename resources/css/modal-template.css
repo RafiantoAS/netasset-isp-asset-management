@@ -1,0 +1,1576 @@
+/*
+
+============================================================
+
+NETASSET — MODAL TEMPLATE
+
+
+
+Master CSS for:
+
+1. View / Detail
+
+2. Create / Edit
+
+3. Delete / Confirm
+
+
+
+Architecture:
+
+- This file owns modal UI and layout only.
+
+- Page-specific JavaScript owns modal data and CRUD behavior.
+
+- Module CSS may style content classes, but not the modal shell.
+
+============================================================
+
+*/
+
+/* ============================================================
+
+   0. SHARED FOUNDATION
+
+============================================================ */
+
+:root {
+    --modal-font-heading: "Space Grotesk", sans-serif;
+
+    --modal-font-body: "Inter", sans-serif;
+
+    --modal-font-mono: "IBM Plex Mono", monospace;
+
+    --modal-border: #d5e0eb;
+
+    --modal-divider: #dbe4ed;
+
+    --modal-input-border: #c8d7e6;
+
+    --modal-text: #173d62;
+
+    --modal-muted: #647b93;
+
+    --modal-accent: #12b8ad;
+
+    --modal-accent-ring: rgba(18, 184, 173, 0.18);
+
+    --modal-danger: #b33b3b;
+
+    --modal-danger-border: #d88f8f;
+}
+
+/* Shared modal box-sizing / typography */
+
+dialog.netasset-view-modal,
+dialog.netasset-form-modal,
+dialog.netasset-delete-modal {
+    font-family: var(--modal-font-body);
+
+    color: var(--modal-text);
+}
+
+dialog.netasset-view-modal *,
+dialog.netasset-form-modal *,
+dialog.netasset-delete-modal * {
+    box-sizing: border-box;
+}
+
+/* Native dialog defaults */
+
+dialog.netasset-view-modal,
+dialog.netasset-form-modal,
+dialog.netasset-delete-modal {
+    margin: auto;
+
+    padding: 0;
+
+    background: #ffffff;
+}
+
+dialog.netasset-view-modal::backdrop,
+dialog.netasset-form-modal::backdrop,
+dialog.netasset-delete-modal::backdrop {
+    background: rgba(11, 18, 32, 0.56);
+}
+
+/* ============================================================
+   1. VIEW / DETAIL MODAL — MASTER
+   Width: 700px
+============================================================ */
+
+dialog.netasset-view-modal {
+    width: min(700px, calc(100vw - 40px));
+    max-width: 700px;
+
+    height: min(760px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid var(--modal-border);
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.22),
+        0 4px 16px rgba(7, 27, 53, 0.08);
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   VIEW MODAL — CONTENT
+============================================================ */
+
+.netasset-view-modal__content {
+    display: grid;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        72px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   VIEW MODAL — HEADER
+============================================================ */
+
+.netasset-view-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   VIEW MODAL — TITLE
+============================================================ */
+
+.netasset-view-modal__title {
+    margin: 0 0 6px;
+
+    font-family: var(--modal-font-heading);
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: var(--modal-text);
+}
+
+/* ============================================================
+   VIEW MODAL — DESCRIPTION
+============================================================ */
+
+.netasset-view-modal__description {
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--modal-muted);
+}
+
+/* ============================================================
+   VIEW MODAL — BODY
+============================================================ */
+
+.netasset-view-modal__body {
+    min-height: 0;
+
+    padding: 24px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   VIEW MODAL — MAIN GRID
+============================================================ */
+
+.netasset-view-modal__detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0 18px;
+
+    min-width: 0;
+}
+
+/* ============================================================
+   VIEW MODAL — GENERIC SECTION
+============================================================ */
+
+.netasset-view-modal__section {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0 0 22px;
+
+    border-bottom: 2px solid var(--modal-divider);
+
+    box-sizing: border-box;
+}
+
+/* Every section after the first */
+
+.netasset-view-modal__section + .netasset-view-modal__section {
+    padding-top: 28px;
+}
+
+/* Last section */
+
+.netasset-view-modal__section:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+/* ============================================================
+   VIEW MODAL — SECTION TITLE
+============================================================ */
+
+.netasset-view-modal__section-title {
+    margin: 0 0 20px;
+
+    font-family: var(--modal-font-heading);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+/* ============================================================
+   VIEW MODAL — SECTION GRID
+============================================================ */
+
+.netasset-view-modal__section-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 28px;
+    row-gap: 22px;
+
+    min-width: 0;
+}
+
+/* ============================================================
+   VIEW MODAL — DETAIL ITEM
+============================================================ */
+
+.netasset-view-modal__item {
+    min-width: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* Remove bottom border from last row */
+
+/* ============================================================
+   VIEW MODAL — FIELD LABEL
+============================================================ */
+
+.netasset-view-modal__item-label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    font-family: var(--modal-font-body);
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 500;
+
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+
+    color: var(--modal-muted);
+}
+
+/* ============================================================
+   VIEW MODAL — FIELD VALUE
+============================================================ */
+
+.netasset-view-modal__item-value {
+    display: block;
+
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+
+    color: var(--modal-text);
+
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   VIEW MODAL — FOOTER
+============================================================ */
+
+.netasset-view-modal__footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-height: 72px;
+
+    padding: 14px 24px;
+
+    border-top: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+
+   2. CREATE / EDIT MODAL — MASTER
+
+   Width: 860px
+
+============================================================ */
+
+dialog.netasset-form-modal {
+    width: min(860px, calc(100vw - 48px));
+
+    max-width: 860px;
+
+    height: auto;
+
+    max-height: calc(100vh - 48px);
+
+    border: 1px solid var(--modal-border);
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 24px 70px rgba(7, 27, 53, 0.22),
+        0 4px 16px rgba(7, 27, 53, 0.08);
+
+    overflow: hidden;
+}
+
+.netasset-form-modal__content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.netasset-form-modal__header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex: 0 0 auto;
+
+    min-height: 108px;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+}
+
+.netasset-form-modal__eyebrow {
+    margin: 0 0 5px;
+
+    font-family: var(--modal-font-mono);
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-muted);
+}
+
+.netasset-form-modal__title {
+    margin: 0 0 6px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: var(--modal-text);
+}
+
+.netasset-form-modal__description {
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: var(--modal-muted);
+}
+
+.netasset-form-modal__body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    padding: 24px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+}
+
+.netasset-form-modal__body form {
+    margin: 0;
+}
+
+.netasset-form-modal__grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px 16px;
+
+    width: 100%;
+}
+
+.netasset-form-modal__field {
+    min-width: 0;
+}
+
+.netasset-form-modal__field--full {
+    grid-column: 1 / -1;
+}
+
+.netasset-form-modal__label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    color: var(--modal-text);
+}
+
+.netasset-form-modal__input,
+.netasset-form-modal__select,
+.netasset-form-modal__textarea {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 10px 13px;
+
+    border: 1px solid var(--modal-input-border);
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: var(--modal-text);
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.netasset-form-modal__textarea {
+    min-height: 96px;
+
+    resize: vertical;
+}
+
+.netasset-form-modal__input:focus,
+.netasset-form-modal__select:focus,
+.netasset-form-modal__textarea:focus {
+    border-color: var(--modal-accent);
+
+    box-shadow: 0 0 0 3px var(--modal-accent-ring);
+}
+
+.netasset-form-modal__footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    min-height: 76px;
+
+    padding: 14px 24px;
+
+    border-top: 1px solid var(--modal-divider);
+
+    background: #ffffff;
+}
+
+.netasset-modal__secondary-btn,
+.netasset-modal__primary-btn {
+    min-height: 42px;
+
+    border-radius: 8px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.netasset-modal__secondary-btn {
+    min-width: 112px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: var(--modal-text);
+}
+
+.netasset-modal__primary-btn {
+    min-width: 132px;
+
+    padding: 0 20px;
+
+    border: 1px solid #12a99f;
+
+    background: #12b8ad;
+
+    color: #ffffff;
+}
+
+/* ============================================================
+
+   3. DELETE / CONFIRM MODAL — MASTER
+
+   Width: 620px
+
+============================================================ */
+
+dialog.netasset-delete-modal {
+    width: min(620px, calc(100vw - 64px));
+
+    max-width: 620px;
+
+    height: fit-content;
+
+    min-height: 0;
+
+    max-height: min(620px, calc(100vh - 64px));
+
+    border: 1px solid #d3dfec;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
+
+    overflow: hidden;
+}
+
+.netasset-delete-modal__content {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    height: auto;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.netasset-delete-modal__header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex: 0 0 auto;
+
+    padding: 24px 32px;
+
+    border-bottom: 1px solid #d4e0ec;
+
+    background: #ffffff;
+}
+
+.netasset-delete-modal__title {
+    margin: 0 0 6px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 27px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: var(--modal-text);
+}
+
+.netasset-delete-modal__description {
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: var(--modal-muted);
+}
+
+.netasset-delete-modal__body {
+    flex: 0 0 auto;
+
+    min-height: 0;
+
+    padding: 28px 32px;
+
+    overflow: visible;
+}
+
+.netasset-delete-modal__warning {
+    padding: 22px 24px;
+
+    border: 1px solid #e5bcbc;
+
+    border-radius: 10px;
+
+    background: #fff7f7;
+}
+
+.netasset-delete-modal__warning-title {
+    margin: 0 0 12px;
+
+    color: #a63232;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    text-transform: uppercase;
+}
+
+.netasset-delete-modal__warning-text {
+    margin: 0;
+
+    color: #5e7187;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.netasset-delete-modal__target {
+    margin: 14px 0 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e5bcbc;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #9f2f2f;
+
+    font-family: var(--modal-font-mono);
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.netasset-delete-modal__warning-description {
+    margin: 14px 0 0;
+
+    color: #6e7884;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.netasset-delete-modal__confirm-note {
+    margin-top: 20px;
+
+    padding: 15px 17px;
+
+    border: 1px solid #d9e3ed;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: #647b93;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.netasset-delete-modal__footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    min-height: 72px;
+
+    padding: 14px 32px;
+
+    border-top: 1px solid #d9e3ed;
+
+    background: #ffffff;
+}
+
+.netasset-delete-modal__cancel,
+.netasset-delete-modal__confirm {
+    min-height: 44px;
+
+    border-radius: 8px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.netasset-delete-modal__cancel {
+    min-width: 112px;
+
+    padding: 0 18px;
+
+    border: 1px solid #cbdbea;
+
+    background: #ffffff;
+
+    color: var(--modal-text);
+}
+
+.netasset-delete-modal__confirm {
+    min-width: 132px;
+
+    padding: 0 20px;
+
+    border: 1px solid var(--modal-danger-border);
+
+    background: var(--modal-danger);
+
+    color: #ffffff;
+}
+
+/* ============================================================
+
+   4. SHARED CLOSE BUTTON
+
+============================================================ */
+
+.netasset-modal__close {
+    flex: 0 0 46px;
+
+    width: 46px;
+
+    height: 46px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: var(--modal-text);
+
+    font-family: var(--modal-font-body);
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+
+   5. CONTENT COMPATIBILITY
+
+   Existing Router / Switch / Server content can live inside
+
+   the master modal shell without taking control of the shell.
+
+============================================================ */
+
+/* ---------- FORM: module section compatibility ---------- */
+
+.netasset-form-modal .router-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+.netasset-form-modal .router-form-section {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 20px 0 22px;
+
+    border-top: 1px solid var(--modal-divider);
+}
+
+.netasset-form-modal .router-form-section:first-of-type {
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+.netasset-form-modal .router-form-section-title {
+    margin: 0 0 16px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+.netasset-form-modal .router-form-field {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.netasset-form-modal .router-form-field label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    color: var(--modal-text);
+}
+
+.netasset-form-modal .router-form-field input,
+.netasset-form-modal .router-form-field select,
+.netasset-form-modal .router-form-field textarea {
+    width: 100%;
+
+    min-height: 46px;
+
+    margin: 0;
+
+    padding: 10px 13px;
+
+    border: 1px solid var(--modal-input-border);
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: var(--modal-text);
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    outline: none;
+
+    box-shadow: none;
+
+    appearance: auto;
+}
+
+.netasset-form-modal .router-form-field textarea {
+    min-height: 96px;
+
+    resize: vertical;
+}
+
+.netasset-form-modal .router-form-field input:focus,
+.netasset-form-modal .router-form-field select:focus,
+.netasset-form-modal .router-form-field textarea:focus {
+    border-color: var(--modal-accent);
+
+    box-shadow: 0 0 0 3px var(--modal-accent-ring);
+}
+
+/* ---------- VIEW: module detail compatibility ---------- */
+
+.netasset-view-modal .router-detail-section {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 12px 0;
+
+    border-top: 1px solid var(--modal-divider);
+}
+
+.netasset-view-modal .router-detail-section:first-child {
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+.netasset-view-modal .router-detail-section-title {
+    margin: 0 0 10px;
+
+    font-family: var(--modal-font-heading);
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    letter-spacing: 0.07em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-text);
+}
+
+.netasset-view-modal .router-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px 28px;
+}
+
+.netasset-view-modal .router-detail-grid > div {
+    min-width: 0;
+}
+
+.netasset-view-modal .router-detail-grid span {
+    display: block;
+
+    margin: 0 0 5px;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    font-weight: 500;
+
+    letter-spacing: 0.05em;
+
+    text-transform: uppercase;
+
+    color: var(--modal-muted);
+}
+
+.netasset-view-modal .router-detail-grid strong {
+    display: block;
+
+    margin: 0;
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    color: var(--modal-text);
+
+    overflow-wrap: anywhere;
+}
+
+.netasset-view-modal .router-detail-section > p {
+    margin: 0;
+
+    padding: 13px 14px;
+
+    border: 1px solid var(--modal-border);
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: var(--modal-text);
+
+    font-family: var(--modal-font-body);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+
+   6. RESPONSIVE — VIEW / FORM
+
+============================================================ */
+
+@media (max-width: 760px) {
+    dialog.netasset-view-modal,
+    dialog.netasset-form-modal {
+        width: calc(100vw - 24px);
+
+        max-width: none;
+
+        max-height: calc(100vh - 24px);
+    }
+
+    dialog.netasset-view-modal {
+        height: calc(100vh - 24px);
+    }
+
+    .netasset-view-modal__header,
+    .netasset-form-modal__header {
+        padding: 18px;
+    }
+
+    .netasset-view-modal__title,
+    .netasset-form-modal__title {
+        font-size: 21px;
+    }
+
+    .netasset-view-modal__body,
+    .netasset-form-modal__body {
+        padding: 20px 18px 22px;
+    }
+
+    .netasset-view-modal__detail-grid,
+    .netasset-form-modal__grid,
+    .netasset-form-modal .router-form-grid,
+    .netasset-view-modal .router-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .netasset-form-modal__header {
+        min-height: 92px;
+    }
+
+    .netasset-view-modal__footer,
+    .netasset-form-modal__footer {
+        padding: 12px 18px;
+    }
+
+    .netasset-view-modal__content {
+        grid-template-rows: auto minmax(0, 1fr) 64px;
+    }
+
+    .netasset-view-modal__footer {
+        height: 64px;
+
+        min-height: 64px;
+    }
+}
+
+/* ============================================================
+
+   7. RESPONSIVE — DELETE
+
+============================================================ */
+
+@media (max-width: 800px) {
+    dialog.netasset-delete-modal {
+        width: calc(100vw - 32px);
+
+        max-width: none;
+
+        max-height: calc(100vh - 32px);
+    }
+
+    .netasset-delete-modal__header {
+        padding: 22px 24px;
+    }
+
+    .netasset-delete-modal__body {
+        padding: 24px;
+    }
+
+    .netasset-delete-modal__footer {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    dialog.netasset-delete-modal {
+        width: calc(100vw - 20px);
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 11px;
+    }
+
+    .netasset-delete-modal__header,
+    .netasset-delete-modal__body {
+        padding: 20px;
+    }
+
+    .netasset-delete-modal__footer {
+        padding: 14px 20px;
+
+        flex-wrap: wrap;
+    }
+
+    .netasset-delete-modal__cancel,
+    .netasset-delete-modal__confirm {
+        flex: 1;
+
+        min-width: 0;
+    }
+}
+
+/* ============================================================
+
+   8. PAGE SCROLLBAR
+
+   Keep the page scrollbar stable while native dialogs are open.
+
+============================================================ */
+
+/* ============================================================
+   8. PAGE SCROLLBAR — MASTER
+   Single page scrollbar.
+============================================================ */
+
+/* ============================================================
+   8. PAGE SCROLLBAR — NETASSET MASTER
+============================================================ */
+
+html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+
+    background: #f4f7fa;
+
+    scrollbar-width: thin;
+    scrollbar-color: #aeb8c4 #f4f7fa;
+}
+
+/* ============================================================
+   CHROME / EDGE / SAFARI
+============================================================ */
+
+html::-webkit-scrollbar {
+    width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+    background: #f4f7fa;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: #aeb8c4;
+    border-radius: 999px;
+    border: 2px solid #f4f7fa;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: #929eab;
+}
+
+html::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* Keep one page scrollbar when dialogs are open */
+
+html:has(dialog[open]) {
+    overflow-y: scroll !important;
+}
+
+body:has(dialog[open]) {
+    overflow-y: visible !important;
+}
+
+/* ============================================================
+   NETASSET — VIEW MODAL FOOTER BUTTON
+   DEFINITIVE FIX
+============================================================ */
+
+dialog.netasset-view-modal .netasset-view-modal__content {
+    position: relative !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__footer {
+    position: absolute !important;
+
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100% !important;
+    height: 64px !important;
+    min-height: 64px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    padding: 10px 24px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+    border-top: 1px solid #dbe4ed !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    z-index: 999999 !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__close-footer {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 112px !important;
+    height: 42px !important;
+    min-width: 112px !important;
+    min-height: 42px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #c8d7e6 !important;
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+    color: #173d62 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+
+    cursor: pointer !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    position: relative !important;
+    z-index: 1000000 !important;
+}
+
+dialog.netasset-view-modal .netasset-view-modal__close-footer:hover {
+    background: #f5f8fb !important;
+    border-color: #aebfd0 !important;
+}
+
+/* ============================================================
+   NETASSET — VIEW MODAL DARK MODE
+   Footer divider and surface colors
+============================================================ */
+
+html[data-theme="dark"] dialog.netasset-view-modal {
+    background: #162438 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__content {
+    background: #162438 !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__header {
+    background: #162438 !important;
+    border-bottom: 1px solid #344963 !important;
+}
+
+html[data-theme="dark"] dialog.netasset-view-modal .netasset-view-modal__body {
+    background: #162438 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #162438 !important;
+    border-top: 1px solid #344963 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer::before,
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-view-modal__footer::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog.netasset-view-modal
+    .netasset-modal__secondary-btn {
+    background: #1b3048 !important;
+    border-color: #405873 !important;
+    color: #e2eaf3 !important;
+}
+
+/* NETASSET — Force white text on shared primary modal buttons */
+html[data-theme="dark"] dialog.netasset-form-modal .netasset-modal__primary-btn,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    button.netasset-modal__primary-btn,
+html[data-theme="dark"]
+    dialog.netasset-form-modal
+    .netasset-modal__primary-btn
+    *,
+html[data-theme="dark"] dialog.netasset-form-modal button[type="submit"],
+html[data-theme="dark"] dialog.netasset-form-modal button[type="submit"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   NETASSET — FORM MODAL PRIMARY BUTTON
+   Light Mode: white button, matching Rack reference
+   Dark Mode: preserve the existing teal button
+============================================================ */
+
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-modal__primary-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173d62 !important;
+    -webkit-text-fill-color: #173d62 !important;
+    border: 1px solid #cbdbea !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-modal__primary-btn:hover {
+    background: #f5f9fd !important;
+    background-color: #f5f9fd !important;
+    color: #173d62 !important;
+    -webkit-text-fill-color: #173d62 !important;
+    border-color: #aebfd2 !important;
+}
+
+html[data-theme="light"]
+    dialog.netasset-form-modal
+    .netasset-modal__primary-btn:focus-visible {
+    outline: 2px solid #12b8ad !important;
+    outline-offset: 2px !important;
+}
+
+/* =========================================================
+   RACK MODAL — LIGHT MODE SAVE CHANGES BUTTON
+   Force the primary action to use the NETASSET teal style.
+========================================================= */
+
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button.netasset-modal__primary-btn,
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button[type="submit"] {
+    background: #12b8ad !important;
+    background-color: #12b8ad !important;
+    border: 1px solid #12a99f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button.netasset-modal__primary-btn:hover,
+html[data-theme="light"]
+    body
+    dialog#rackModal
+    .netasset-form-modal__footer
+    button[type="submit"]:hover {
+    background: #0fa69d !important;
+    background-color: #0fa69d !important;
+    border-color: #0b958d !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ganti menjadi — khusus View Server yang sedang terbuka */
+dialog#viewServerModal.netasset-view-modal[open] {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Prevent modal flash before page initialization */
+dialog.netasset-view-modal,
+dialog.netasset-form-modal,
+dialog.netasset-delete-modal {
+    visibility: hidden;
+}
+
+dialog.netasset-view-modal[open],
+dialog.netasset-form-modal[open],
+dialog.netasset-delete-modal[open] {
+    visibility: visible;
+}

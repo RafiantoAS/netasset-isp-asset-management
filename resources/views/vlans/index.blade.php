@@ -305,835 +305,641 @@
 {{-- =============================================================
    ADD VLAN MODAL
 ============================================================= --}}
-<dialog
+{{-- ================================================================
+     ADD VLAN — MASTER FORM MODAL
+================================================================= --}}
+
+<x-modals.form
     id="addVlanModal"
-    class="vlan-modal"
+    eyebrow="NETWORK RESOURCE"
+    title="Add VLAN"
+    description="Create a new VLAN configuration."
+    formId="addVlanForm"
+    submitText="Create VLAN"
 >
+    @csrf
 
-    <div class="vlan-modal-content">
+    {{-- CORE INFORMATION --}}
+    <div class="vlan-form-section">
 
-        <div class="vlan-modal-header">
+        <div class="vlan-form-section-title">
+            CORE INFORMATION
+        </div>
 
-            <div>
-                <h2>Add VLAN</h2>
+        <div class="netasset-form-modal__grid">
 
-                <p>
-                    Create a new VLAN configuration.
-                </p>
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="add_vlan_id"
+                    class="netasset-form-modal__label"
+                >
+                    VLAN ID
+                </label>
+
+                <input
+                    type="number"
+                    id="add_vlan_id"
+                    name="vlan_id"
+                    class="netasset-form-modal__input"
+                    min="1"
+                    max="4094"
+                    placeholder="10"
+                    required
+                >
+
             </div>
 
-            <button
-                type="button"
-                class="modal-close-btn"
-                data-close-modal="addVlanModal"
-            >
-                ×
-            </button>
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="add_name"
+                    class="netasset-form-modal__label"
+                >
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="add_name"
+                    name="name"
+                    class="netasset-form-modal__input"
+                    placeholder="Customer VLAN"
+                    required
+                >
+
+            </div>
+
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="add_status"
+                    class="netasset-form-modal__label"
+                >
+                    Status
+                </label>
+
+                <select
+                    id="add_status"
+                    name="status"
+                    class="netasset-form-modal__select"
+                    required
+                >
+                    <option value="active" selected>
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+                </select>
+
+            </div>
 
         </div>
 
+    </div>
 
-        <form
-            action="{{ route('vlans.store') }}"
-            method="POST"
-            class="vlan-form"
-        >
 
-            @csrf
+    {{-- NETWORK INFORMATION --}}
+    <div class="vlan-form-section">
 
+        <div class="vlan-form-section-title">
+            NETWORK INFORMATION
+        </div>
 
-            <div class="form-section">
+        <div class="netasset-form-modal__grid">
 
-                <div class="form-section-title">
-                    CORE INFORMATION
-                </div>
+            <div class="netasset-form-modal__field">
 
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="add_vlan_id">
-                            VLAN ID
-                        </label>
-
-                        <input
-                            type="number"
-                            id="add_vlan_id"
-                            name="vlan_id"
-                            value="{{ old('vlan_id') }}"
-                            placeholder="10"
-                            min="1"
-                            max="4094"
-                            required
-                        >
-
-                        @error('vlan_id')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="add_name">
-                            Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="add_name"
-                            name="name"
-                            value="{{ old('name') }}"
-                            placeholder="Customer VLAN"
-                            required
-                        >
-
-                        @error('name')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="add_status">
-                            Status
-                        </label>
-
-                        <select
-                            id="add_status"
-                            name="status"
-                            required
-                        >
-
-                            <option
-                                value="active"
-                                {{ old('status', 'active') === 'active' ? 'selected' : '' }}
-                            >
-                                Active
-                            </option>
-
-                            <option
-                                value="inactive"
-                                {{ old('status') === 'inactive' ? 'selected' : '' }}
-                            >
-                                Inactive
-                            </option>
-
-                        </select>
-
-                        @error('status')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NETWORK INFORMATION
-                </div>
-
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="add_network">
-                            Network / CIDR
-                        </label>
-
-                        <input
-                            type="text"
-                            id="add_network"
-                            name="network"
-                            value="{{ old('network') }}"
-                            placeholder="10.10.10.0/24"
-                        >
-
-                        @error('network')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="add_gateway">
-                            Gateway
-                        </label>
-
-                        <input
-                            type="text"
-                            id="add_gateway"
-                            name="gateway"
-                            value="{{ old('gateway') }}"
-                            placeholder="10.10.10.1"
-                        >
-
-                        @error('gateway')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    DESCRIPTION
-                </div>
-
-                <div class="form-group">
-
-                    <label for="add_description">
-                        Description
-                    </label>
-
-                    <textarea
-                        id="add_description"
-                        name="description"
-                        rows="4"
-                        placeholder="Describe this VLAN..."
-                    >{{ old('description') }}</textarea>
-
-                    @error('description')
-                        <div class="form-error">
-                            {{ $message }}
-                        </div>
-                    @enderror
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NOTES
-                </div>
-
-                <div class="form-group">
-
-                    <label for="add_notes">
-                        Notes
-                    </label>
-
-                    <textarea
-                        id="add_notes"
-                        name="notes"
-                        rows="4"
-                        placeholder="Additional notes..."
-                    >{{ old('notes') }}</textarea>
-
-                    @error('notes')
-                        <div class="form-error">
-                            {{ $message }}
-                        </div>
-                    @enderror
-
-                </div>
-
-            </div>
-
-
-            <div class="vlan-modal-footer">
-
-                <button
-                    type="button"
-                    class="secondary-btn"
-                    data-close-modal="addVlanModal"
+                <label
+                    for="add_network"
+                    class="netasset-form-modal__label"
                 >
-                    Cancel
-                </button>
+                    Network / CIDR
+                </label>
 
-                <button
-                    type="submit"
-                    class="primary-btn"
+                <input
+                    type="text"
+                    id="add_network"
+                    name="network"
+                    class="netasset-form-modal__input"
+                    placeholder="10.10.10.0/24"
                 >
-                    Create VLAN
-                </button>
 
             </div>
 
-        </form>
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    for="add_gateway"
+                    class="netasset-form-modal__label"
+                >
+                    Gateway
+                </label>
+
+                <input
+                    type="text"
+                    id="add_gateway"
+                    name="gateway"
+                    class="netasset-form-modal__input"
+                    placeholder="10.10.10.1"
+                >
+
+            </div>
+
+        </div>
 
     </div>
 
-</dialog>
+
+    {{-- DESCRIPTION --}}
+    <div class="vlan-form-section">
+
+        <div class="vlan-form-section-title">
+            DESCRIPTION
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    for="add_description"
+                    class="netasset-form-modal__label"
+                >
+                    Description
+                </label>
+
+                <textarea
+                    id="add_description"
+                    name="description"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                    placeholder="Describe this VLAN..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- NOTES --}}
+    <div class="vlan-form-section">
+
+        <div class="vlan-form-section-title">
+            NOTES
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    for="add_notes"
+                    class="netasset-form-modal__label"
+                >
+                    Notes
+                </label>
+
+                <textarea
+                    id="add_notes"
+                    name="notes"
+                    class="netasset-form-modal__textarea"
+                    rows="3"
+                    placeholder="Additional notes..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</x-modals.form>
 
 
 {{-- =============================================================
    VIEW VLAN MODAL
 ============================================================= --}}
-<dialog
+{{-- ================================================================
+     VIEW VLAN — MASTER VIEW MODAL
+================================================================= --}}
+
+<x-modals.view
     id="viewVlanModal"
-    class="vlan-modal"
+    eyebrow="NETWORK RESOURCE"
+    title="VLAN Details"
+    description="VLAN configuration and network details."
 >
 
-    <div class="vlan-modal-content">
+    {{-- ========================================================
+         CORE INFORMATION
+    ========================================================= --}}
 
-        <div class="vlan-modal-header">
+    <section class="netasset-view-modal__section">
 
-            <div>
-                <h2>VLAN Details</h2>
+        <h3 class="netasset-view-modal__section-title">
+            CORE INFORMATION
+        </h3>
 
-                <p>
-                    VLAN configuration and network details.
-                </p>
-            </div>
+        <div class="netasset-view-modal__section-grid">
 
-            <button
-                type="button"
-                class="modal-close-btn"
-                data-close-modal="viewVlanModal"
-            >
-                ×
-            </button>
+            <div class="netasset-view-modal__item">
 
-        </div>
+                <span class="netasset-view-modal__item-label">
+                    VLAN ID
+                </span>
 
-
-        <div class="vlan-view-content">
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    CORE INFORMATION
-                </div>
-
-                <div class="view-grid">
-
-                    <div class="view-item">
-
-                        <label>
-                            VLAN ID
-                        </label>
-
-                        <div
-                            class="modal-value technical-value"
-                            id="viewVlanId"
-                        >
-                            -
-                        </div>
-
-                    </div>
-
-
-                    <div class="view-item">
-
-                        <label>
-                            Name
-                        </label>
-
-                        <div
-                            class="modal-value"
-                            id="viewVlanName"
-                        >
-                            -
-                        </div>
-
-                    </div>
-
-
-                    <div class="view-item">
-
-                        <label>
-                            Status
-                        </label>
-
-                        <div
-                            class="modal-value"
-                            id="viewVlanStatus"
-                        >
-                            -
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NETWORK INFORMATION
-                </div>
-
-                <div class="view-grid">
-
-                    <div class="view-item">
-
-                        <label>
-                            Network / CIDR
-                        </label>
-
-                        <div
-                            class="modal-value technical-value"
-                            id="viewVlanNetwork"
-                        >
-                            -
-                        </div>
-
-                    </div>
-
-
-                    <div class="view-item">
-
-                        <label>
-                            Gateway
-                        </label>
-
-                        <div
-                            class="modal-value technical-value"
-                            id="viewVlanGateway"
-                        >
-                            -
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    DESCRIPTION
-                </div>
-
-                <div
-                    class="modal-text"
-                    id="viewVlanDescription"
+                <strong
+                    id="viewVlanId"
+                    class="netasset-view-modal__item-value"
                 >
-                    -
-                </div>
+                    —
+                </strong>
 
             </div>
 
 
-            <div class="form-section">
+            <div class="netasset-view-modal__item">
 
-                <div class="form-section-title">
-                    NOTES
-                </div>
+                <span class="netasset-view-modal__item-label">
+                    Name
+                </span>
 
-                <div
-                    class="modal-text"
-                    id="viewVlanNotes"
+                <strong
+                    id="viewVlanName"
+                    class="netasset-view-modal__item-value"
                 >
-                    -
-                </div>
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    Status
+                </span>
+
+                <span
+                    id="viewVlanStatus"
+                    class="status-badge"
+                >
+                    —
+                </span>
 
             </div>
 
         </div>
 
+    </section>
 
-        <div class="vlan-modal-footer">
 
-            <button
-                type="button"
-                class="secondary-btn"
-                data-close-modal="viewVlanModal"
-            >
-                Close
-            </button>
+    {{-- ========================================================
+         NETWORK INFORMATION
+    ========================================================= --}}
 
-            <button
-                type="button"
-                class="primary-btn"
-                id="viewVlanEditBtn"
-            >
-                Edit VLAN
-            </button>
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            NETWORK INFORMATION
+        </h3>
+
+        <div class="netasset-view-modal__section-grid">
+
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    Network / CIDR
+                </span>
+
+                <strong
+                    id="viewVlanNetwork"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="netasset-view-modal__item">
+
+                <span class="netasset-view-modal__item-label">
+                    Gateway
+                </span>
+
+                <strong
+                    id="viewVlanGateway"
+                    class="netasset-view-modal__item-value"
+                >
+                    —
+                </strong>
+
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
-</dialog>
+
+    {{-- ========================================================
+         DESCRIPTION
+    ========================================================= --}}
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            DESCRIPTION
+        </h3>
+
+        <p
+            id="viewVlanDescription"
+            class="netasset-view-modal__item-value"
+        >
+            —
+        </p>
+
+    </section>
+
+
+    {{-- ========================================================
+         NOTES
+    ========================================================= --}}
+
+    <section class="netasset-view-modal__section">
+
+        <h3 class="netasset-view-modal__section-title">
+            NOTES
+        </h3>
+
+        <p
+            id="viewVlanNotes"
+            class="netasset-view-modal__item-value"
+        >
+            —
+        </p>
+
+    </section>
+
+</x-modals.view>
 
 
 {{-- =============================================================
    EDIT VLAN MODAL
 ============================================================= --}}
-<dialog
+{{-- ================================================================
+     EDIT VLAN — MASTER FORM MODAL
+================================================================= --}}
+{{-- =========================================================
+     EDIT VLAN — MASTER FORM MODAL
+========================================================= --}}
+
+<x-modals.form
     id="editVlanModal"
-    class="vlan-modal"
+    eyebrow="NETWORK RESOURCE"
+    title="Edit VLAN"
+    description="Update VLAN configuration information."
+    formId="editVlanForm"
+    submitText="Update VLAN"
 >
+    @csrf
+    @method('PUT')
 
-    <div class="vlan-modal-content">
+    {{-- =====================================================
+         CORE INFORMATION
+    ====================================================== --}}
 
-        <div class="vlan-modal-header">
+    <section class="vlan-form-section">
 
-            <div>
-                <h2>Edit VLAN</h2>
-
-                <p>
-                    Update VLAN configuration information.
-                </p>
-            </div>
-
-            <button
-                type="button"
-                class="modal-close-btn"
-                data-close-modal="editVlanModal"
-            >
-                ×
-            </button>
-
+        <div class="vlan-form-section-title">
+            CORE INFORMATION
         </div>
 
+        <div class="netasset-form-modal__grid">
 
-        <form
-            id="editVlanForm"
-            method="POST"
-            class="vlan-form"
-        >
+            <div class="netasset-form-modal__field">
 
-            @csrf
-            @method('PUT')
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    CORE INFORMATION
-                </div>
-
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="edit_vlan_id">
-                            VLAN ID
-                        </label>
-
-                        <input
-                            type="number"
-                            id="edit_vlan_id"
-                            name="vlan_id"
-                            min="1"
-                            max="4094"
-                            required
-                        >
-
-                        @error('vlan_id')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_name">
-                            Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_name"
-                            name="name"
-                            required
-                        >
-
-                        @error('name')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_status">
-                            Status
-                        </label>
-
-                        <select
-                            id="edit_status"
-                            name="status"
-                            required
-                        >
-
-                            <option value="active">
-                                Active
-                            </option>
-
-                            <option value="inactive">
-                                Inactive
-                            </option>
-
-                        </select>
-
-                        @error('status')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NETWORK INFORMATION
-                </div>
-
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="edit_network">
-                            Network / CIDR
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_network"
-                            name="network"
-                            placeholder="10.10.10.0/24"
-                        >
-
-                        @error('network')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="edit_gateway">
-                            Gateway
-                        </label>
-
-                        <input
-                            type="text"
-                            id="edit_gateway"
-                            name="gateway"
-                            placeholder="10.10.10.1"
-                        >
-
-                        @error('gateway')
-                            <div class="form-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    DESCRIPTION
-                </div>
-
-                <div class="form-group">
-
-                    <label for="edit_description">
-                        Description
-                    </label>
-
-                    <textarea
-                        id="edit_description"
-                        name="description"
-                        rows="4"
-                        placeholder="Describe this VLAN..."
-                    ></textarea>
-
-                    @error('description')
-                        <div class="form-error">
-                            {{ $message }}
-                        </div>
-                    @enderror
-
-                </div>
-
-            </div>
-
-
-            <div class="form-section">
-
-                <div class="form-section-title">
-                    NOTES
-                </div>
-
-                <div class="form-group">
-
-                    <label for="edit_notes">
-                        Notes
-                    </label>
-
-                    <textarea
-                        id="edit_notes"
-                        name="notes"
-                        rows="4"
-                        placeholder="Additional notes..."
-                    ></textarea>
-
-                    @error('notes')
-                        <div class="form-error">
-                            {{ $message }}
-                        </div>
-                    @enderror
-
-                </div>
-
-            </div>
-
-
-            <div class="vlan-modal-footer">
-
-                <button
-                    type="button"
-                    class="secondary-btn"
-                    data-close-modal="editVlanModal"
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_vlan_id"
                 >
-                    Cancel
-                </button>
+                    VLAN ID
+                </label>
 
-                <button
-                    type="submit"
-                    class="primary-btn"
+                <input
+                    class="netasset-form-modal__input"
+                    type="number"
+                    id="edit_vlan_id"
+                    name="vlan_id"
+                    min="1"
+                    max="4094"
+                    required
                 >
-                    Update VLAN
-                </button>
 
             </div>
 
-        </form>
 
-    </div>
+            <div class="netasset-form-modal__field">
 
-</dialog>
-
-<dialog id="deleteVlanModal" class="vlan-modal delete-vlan-modal-dialog">
-    <div class="vlan-modal-content delete-vlan-modal">
-
-        <div class="modal-header">
-            <div>
-                <h2>Delete VLAN</h2>
-                <p>Confirm that you want to delete this VLAN.</p>
-            </div>
-
-            <button
-                type="button"
-                class="modal-close"
-                data-close-modal="deleteVlanModal"
-                aria-label="Close"
-            >
-                ×
-            </button>
-        </div>
-
-        <div class="modal-body">
-
-            <div class="delete-confirmation-box">
-
-                <h3>DELETE CONFIRMATION</h3>
-
-                <p>
-                    You are about to permanently delete:
-                </p>
-
-                <div class="delete-resource-name" id="deleteVlanName">
-                    -
-                </div>
-
-                <p class="delete-description">
-                    This action cannot be undone. Please make sure this VLAN
-                    is no longer required before continuing.
-                </p>
-
-            </div>
-
-            <div class="delete-warning">
-                <strong>Warning:</strong>
-                Deleting this VLAN may affect related network resources,
-                interfaces, and assignments.
-            </div>
-
-        </div>
-
-        <div class="modal-footer delete-modal-footer">
-
-            <button
-                type="button"
-                class="btn btn-secondary btn-cancel"
-                data-close-modal="deleteVlanModal"
-            >
-                Cancel
-            </button>
-
-            <form
-                id="deleteVlanForm"
-                method="POST"
-                class="delete-form"
-            >
-                @csrf
-                @method('DELETE')
-
-                <button
-                    type="submit"
-                    class="btn btn-danger delete-confirm-btn"
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_name"
                 >
-                    Delete VLAN
-                </button>
-            </form>
+                    Name
+                </label>
+
+                <input
+                    class="netasset-form-modal__input"
+                    type="text"
+                    id="edit_name"
+                    name="name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_status"
+                >
+                    Status
+                </label>
+
+                <select
+                    class="netasset-form-modal__select"
+                    id="edit_status"
+                    name="status"
+                    required
+                >
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+                </select>
+
+            </div>
 
         </div>
 
-    </div>
-</dialog>
+    </section>
+
+
+    {{-- =====================================================
+         NETWORK INFORMATION
+    ====================================================== --}}
+
+    <section class="vlan-form-section">
+
+        <div class="vlan-form-section-title">
+            NETWORK INFORMATION
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_network"
+                >
+                    Network / CIDR
+                </label>
+
+                <input
+                    class="netasset-form-modal__input"
+                    type="text"
+                    id="edit_network"
+                    name="network"
+                    placeholder="10.10.10.0/24"
+                >
+
+            </div>
+
+
+            <div class="netasset-form-modal__field">
+
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_gateway"
+                >
+                    Gateway
+                </label>
+
+                <input
+                    class="netasset-form-modal__input"
+                    type="text"
+                    id="edit_gateway"
+                    name="gateway"
+                    placeholder="10.10.10.1"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {{-- =====================================================
+         DESCRIPTION
+    ====================================================== --}}
+
+    <section class="vlan-form-section">
+
+        <div class="vlan-form-section-title">
+            DESCRIPTION
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_description"
+                >
+                    Description
+                </label>
+
+                <textarea
+                    class="netasset-form-modal__textarea"
+                    id="edit_description"
+                    name="description"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {{-- =====================================================
+         NOTES
+    ====================================================== --}}
+
+    <section class="vlan-form-section">
+
+        <div class="vlan-form-section-title">
+            NOTES
+        </div>
+
+        <div class="netasset-form-modal__grid">
+
+            <div class="netasset-form-modal__field netasset-form-modal__field--full">
+
+                <label
+                    class="netasset-form-modal__label"
+                    for="edit_notes"
+                >
+                    Notes
+                </label>
+
+                <textarea
+                    class="netasset-form-modal__textarea"
+                    id="edit_notes"
+                    name="notes"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</x-modals.form>
+
+
+{{-- ================================================================
+     DELETE VLAN — MASTER DELETE MODAL
+================================================================= --}}
+
+<x-modals.delete
+    id="deleteVlanModal"
+    title="Delete VLAN"
+    description="This action cannot be undone."
+    target="VLAN"
+    targetLabel="VLAN"
+    confirmText="Delete VLAN"
+    formId="deleteVlanForm"
+    formMethod="DELETE"
+/>
 
 
 @endsection

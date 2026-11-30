@@ -2653,8 +2653,24 @@
     box-shadow: 0 0 0 3px var(--net-cyan-soft);
 }
 
-.dashboard-activity-item:hover {
-    background: #fbfdff;
+.dashboard-activity-item,
+.dashboard-activity-item:hover,
+.dashboard-activity-item:focus,
+.dashboard-activity-item:focus-within {
+    background-color: #132338 !important;
+    color: #e2eaf5 !important;
+    border-color: #2b425c;
+    outline: none;
+    box-shadow: none;
+}
+
+.dashboard-activity-item:hover .activity-main strong,
+.dashboard-activity-item:hover .activity-main span {
+    color: #e2eaf5 !important;
+}
+
+.dashboard-activity-item:hover time {
+    color: #91a9c5 !important;
 }
 
 /* =========================================================
@@ -4178,10 +4194,36 @@
         padding-left 0.15s ease;
 }
 
-.activity-row:hover {
-    background: #f8fbff;
+.dashboard-page .activity-card .activity-list .activity-row,
+.dashboard-page .activity-card .activity-list .activity-row:hover,
+.dashboard-page .activity-card .activity-list .activity-row:focus,
+.dashboard-page .activity-card .activity-list .activity-row:focus-within,
+.dashboard-page .activity-card .activity-list .activity-row:active {
+    background: #132338 !important;
+    background-color: #132338 !important;
+    background-image: none !important;
+    color: #e5edf8 !important;
+    border-bottom: 1px solid #263b53 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding-left: 0 !important;
+}
 
-    padding-left: 4px;
+.dashboard-page .activity-card .activity-row .activity-main,
+.dashboard-page .activity-card .activity-row .activity-icon,
+.dashboard-page .activity-card .activity-row time {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.dashboard-page .activity-card .activity-row .activity-main strong {
+    color: #e5edf8 !important;
+}
+
+.dashboard-page .activity-card .activity-row .activity-main span,
+.dashboard-page .activity-card .activity-row time {
+    color: #91a9c5 !important;
 }
 
 .activity-icon {
@@ -4921,9 +4963,20 @@
 }
 
 .legend-row:hover {
-    background: #f7fbff;
-
+    background: #1b3049 !important;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #304c68;
     transform: translateX(2px);
+}
+
+.legend-row:hover .legend-name,
+.legend-row:hover strong,
+.legend-row:hover small {
+    color: #e5edf8 !important;
+}
+
+.legend-row:hover .legend-dot {
+    transform: scale(1.18);
 }
 
 .legend-name {
@@ -7670,3 +7723,975 @@
         transition: none !important;
     }
 }
+
+/* ============================================================
+/* ============================================================
+   NETASSET — DASHBOARD THEME + COMPONENT OVERRIDES
+   Consolidated theme rules. Keep layout fixes separate from
+   theme colors so Light/Dark mode cannot leak into each other.
+   Theme source: html[data-theme="light|dark"].
+   ============================================================ */
+
+/* Dashboard-specific layout corrections (theme independent) */
+.dashboard-page .dashboard-bottom-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    row-gap: 18px;
+    align-content: start;
+}
+
+.dashboard-page .dashboard-bottom-grid > .activity-card,
+.dashboard-page .dashboard-bottom-grid > .quick-access-card {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+    margin: 0;
+    transform: none;
+}
+
+.dashboard-page .dashboard-bottom-grid > .activity-card::after {
+    content: none;
+    display: none;
+}
+
+.dashboard-page .topology-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dashboard-page .topology-card .topology-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    min-width: 0;
+    margin: 9px 12px 13px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    transform: none;
+}
+
+.dashboard-page .topology-card .topology-button:hover {
+    transform: none;
+}
+
+.dashboard-page .topology-card .topology-stats {
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dashboard-page .topology-card .topology-stat {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Prevent hover overlays from creating a white flash on cards. */
+.dashboard-page .dashboard-kpi-card::before,
+.dashboard-page .dashboard-kpi-card::after {
+    pointer-events: none;
+}
+
+/* ----------------------------- DARK MODE ----------------------------- */
+html[data-theme="dark"] .dashboard-page {
+    --dash-bg: #0d192a;
+    --dash-surface: #111f32;
+    --dash-surface-raised: #17283e;
+    --dash-surface-hover: #1b3048;
+    --dash-border: #2b4059;
+    --dash-border-soft: #263b53;
+    --dash-text: #e5edf8;
+    --dash-heading: #f1f6fd;
+    --dash-muted: #91a9c5;
+    --dash-subtle: #a9bfd8;
+    background: var(--dash-bg);
+    color: var(--dash-text);
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-card,
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card {
+    background: var(--dash-surface);
+    color: var(--dash-text);
+    border: 1px solid var(--dash-border);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-card:hover,
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card:hover {
+    background: var(--dash-surface-hover);
+    border-color: #3b5877;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 22%);
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card:focus,
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card:focus-visible,
+html[data-theme="dark"] .dashboard-page .dashboard-card:focus {
+    color: var(--dash-text);
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card.kpi-total {
+    border-top: 3px solid #38bdf8;
+}
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card.kpi-active {
+    border-top: 3px solid #16b887;
+}
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card.kpi-maintenance {
+    border-top: 3px solid #f0a51a;
+}
+html[data-theme="dark"] .dashboard-page .dashboard-kpi-card.kpi-retired {
+    border-top: 3px solid #ef4d59;
+}
+
+html[data-theme="dark"] .dashboard-page .kpi-label {
+    color: var(--dash-subtle);
+}
+html[data-theme="dark"] .dashboard-page .kpi-value-row strong,
+html[data-theme="dark"] .dashboard-page .donut-center strong,
+html[data-theme="dark"] .dashboard-page .legend-row strong,
+html[data-theme="dark"] .dashboard-page .provider-row strong,
+html[data-theme="dark"] .dashboard-page .resource-item strong,
+html[data-theme="dark"] .dashboard-page .quick-action strong,
+html[data-theme="dark"] .dashboard-page .topology-stat strong {
+    color: var(--dash-heading);
+}
+
+html[data-theme="dark"] .dashboard-page .kpi-content small,
+html[data-theme="dark"] .dashboard-page .dashboard-card-header > div > span,
+html[data-theme="dark"] .dashboard-page .resource-title > div > span,
+html[data-theme="dark"] .dashboard-page .donut-center span,
+html[data-theme="dark"] .dashboard-page .legend-row small,
+html[data-theme="dark"] .dashboard-page .utilization-label strong,
+html[data-theme="dark"] .dashboard-page .location-row small,
+html[data-theme="dark"] .dashboard-page .provider-row small,
+html[data-theme="dark"] .dashboard-page .activity-main span,
+html[data-theme="dark"] .dashboard-page .activity-row time,
+html[data-theme="dark"] .dashboard-page .quick-action small,
+html[data-theme="dark"] .dashboard-page .dashboard-footer {
+    color: var(--dash-muted);
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-card-header h2,
+html[data-theme="dark"] .dashboard-page .resource-title h2 {
+    color: #e8f0fb;
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-select {
+    background: #1b2e45;
+    border-color: #38516e;
+    color: #c4d8ef;
+}
+html[data-theme="dark"] .dashboard-page .dashboard-select:hover {
+    background: #263d57;
+    border-color: #4c6d8e;
+}
+html[data-theme="dark"] .dashboard-page .dashboard-select span {
+    color: #a7bfd9;
+}
+
+html[data-theme="dark"] .dashboard-page .dashboard-donut {
+    box-shadow:
+        0 0 0 1px #344c66,
+        0 8px 20px rgb(0 0 0 / 20%);
+}
+html[data-theme="dark"] .dashboard-page .dashboard-donut::after {
+    background: #17283e;
+    box-shadow: 0 0 0 1px #304761;
+}
+html[data-theme="dark"] .dashboard-page .legend-name,
+html[data-theme="dark"] .dashboard-page .utilization-label,
+html[data-theme="dark"] .dashboard-page .location-label span,
+html[data-theme="dark"] .dashboard-page .provider-name,
+html[data-theme="dark"] .dashboard-page .health-name {
+    color: #b5c8df;
+}
+
+html[data-theme="dark"] .dashboard-page .kpi-total .kpi-icon {
+    background: rgb(25 118 232 / 16%);
+    color: #60a5fa;
+}
+html[data-theme="dark"] .dashboard-page .kpi-active .kpi-icon {
+    background: rgb(22 184 127 / 15%);
+    color: #4adea7;
+}
+html[data-theme="dark"] .dashboard-page .kpi-maintenance .kpi-icon {
+    background: rgb(240 165 26 / 15%);
+    color: #fbbf24;
+}
+html[data-theme="dark"] .dashboard-page .kpi-retired .kpi-icon {
+    background: rgb(239 77 89 / 15%);
+    color: #fb8790;
+}
+
+html[data-theme="dark"] .dashboard-page .resource-icon.physical {
+    background: rgb(25 118 232 / 16%);
+    color: #60a5fa;
+}
+html[data-theme="dark"] .dashboard-page .resource-icon.network {
+    background: rgb(21 159 196 / 16%);
+    color: #5dd4f2;
+}
+html[data-theme="dark"] .dashboard-page .resource-icon.virtual {
+    background: rgb(118 85 232 / 17%);
+    color: #b5a1ff;
+}
+
+html[data-theme="dark"] .dashboard-page .resource-item,
+html[data-theme="dark"] .dashboard-page .topology-stat,
+html[data-theme="dark"] .dashboard-page .quick-action {
+    background: var(--dash-surface-raised);
+    border-color: var(--dash-border);
+    color: var(--dash-text);
+}
+html[data-theme="dark"] .dashboard-page .resource-item:hover,
+html[data-theme="dark"] .dashboard-page .topology-stat:hover,
+html[data-theme="dark"] .dashboard-page .quick-action:hover {
+    background: #203650;
+    border-color: #426384;
+}
+html[data-theme="dark"] .dashboard-page .resource-item-icon {
+    color: #71b7ff;
+}
+html[data-theme="dark"] .dashboard-page .resource-item-name,
+html[data-theme="dark"] .dashboard-page .topology-stat span {
+    color: #a9bfd8;
+}
+html[data-theme="dark"]
+    .dashboard-page
+    .resource-item:hover
+    .resource-item-name,
+html[data-theme="dark"] .dashboard-page .resource-item:hover strong {
+    color: #8ec5ff;
+}
+
+html[data-theme="dark"] .dashboard-page .progress-track,
+html[data-theme="dark"] .dashboard-page .location-progress,
+html[data-theme="dark"] .dashboard-page .provider-bar {
+    background: #263b53;
+}
+
+html[data-theme="dark"] .dashboard-page .health-row,
+html[data-theme="dark"] .dashboard-page .attention-row {
+    background: transparent;
+    border-bottom: 1px solid var(--dash-border-soft);
+    box-shadow: none;
+}
+html[data-theme="dark"] .dashboard-page .health-dot,
+html[data-theme="dark"] .dashboard-page .health-status {
+    background: #123c35;
+    color: #55e2b1;
+    border: 1px solid #24785f;
+    box-shadow: none;
+}
+html[data-theme="dark"] .dashboard-page .health-indicator {
+    background: #16b887;
+    box-shadow: 0 0 0 3px rgb(22 184 135 / 14%);
+}
+html[data-theme="dark"] .dashboard-page .attention-label {
+    color: #c4d5e8;
+}
+html[data-theme="dark"] .dashboard-page .attention-row strong {
+    background: rgb(239 77 89 / 15%);
+    color: #ff929c;
+}
+
+html[data-theme="dark"] .dashboard-page .view-all {
+    color: #65adff;
+}
+html[data-theme="dark"] .dashboard-page .view-all:hover {
+    color: #a3d0ff;
+    background: #1b3049;
+}
+html[data-theme="dark"] .dashboard-page .topology-button {
+    background: rgb(25 118 232 / 17%);
+    border: 1px solid rgb(96 165 250 / 25%);
+    color: #8ec5ff;
+}
+html[data-theme="dark"] .dashboard-page .topology-button:hover {
+    background: rgb(25 118 232 / 28%);
+}
+
+html[data-theme="dark"] .dashboard-page .activity-card .activity-list {
+    background: var(--dash-surface);
+    border-radius: 0 0 10px 10px;
+}
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row,
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row:hover,
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row:focus,
+html[data-theme="dark"]
+    .dashboard-page
+    .activity-card
+    .activity-row:focus-visible,
+html[data-theme="dark"]
+    .dashboard-page
+    .activity-card
+    .activity-row:focus-within,
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row:active {
+    background: var(--dash-surface);
+    color: var(--dash-text);
+    border-bottom: 1px solid var(--dash-border-soft);
+    box-shadow: none;
+    outline: none;
+}
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row > *,
+html[data-theme="dark"] .dashboard-page .activity-card .activity-row:hover > * {
+    background: transparent;
+    box-shadow: none;
+}
+html[data-theme="dark"] .dashboard-page .activity-main strong {
+    color: #e5edf8;
+}
+html[data-theme="dark"] .dashboard-page .activity-main span,
+html[data-theme="dark"] .dashboard-page .activity-row time {
+    color: var(--dash-muted);
+}
+
+html[data-theme="dark"] .dashboard-page .quick-access-item,
+html[data-theme="dark"] .dashboard-page .quick-action-card {
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+html[data-theme="dark"] .dashboard-page .quick-access-item:hover,
+html[data-theme="dark"] .dashboard-page .quick-action-card:hover {
+    background: var(--dash-surface-hover);
+    border-color: #14b8b0;
+    color: #f1f7ff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 16%);
+    transform: translateY(-2px);
+}
+html[data-theme="dark"] .dashboard-page ::selection {
+    background: #24517a;
+    color: #fff;
+}
+
+/* ----------------------------- LIGHT MODE ---------------------------- */
+html[data-theme="light"] .dashboard-page {
+    --dash-bg: #f5f8fc;
+    --dash-surface: #fff;
+    --dash-surface-raised: #f8fbff;
+    --dash-surface-hover: #f1f8ff;
+    --dash-border: #dce7f2;
+    --dash-border-soft: #edf2f7;
+    --dash-text: #173b61;
+    --dash-heading: #173b61;
+    --dash-muted: #8498ad;
+    --dash-subtle: #496784;
+    background: var(--dash-bg);
+    color: var(--dash-text);
+    color-scheme: light;
+}
+
+html[data-theme="light"] .dashboard-page .dashboard-card,
+html[data-theme="light"] .dashboard-page .dashboard-kpi-card {
+    background: var(--dash-surface);
+    color: var(--dash-text);
+    border: 1px solid var(--dash-border);
+    box-shadow: 0 1px 3px rgb(15 42 67 / 4%);
+}
+html[data-theme="light"] .dashboard-page .dashboard-card:hover,
+html[data-theme="light"] .dashboard-page .dashboard-kpi-card:hover {
+    background: var(--dash-surface);
+    border-color: #cdddeb;
+    box-shadow: 0 4px 12px rgb(23 59 97 / 7%);
+}
+html[data-theme="light"] .dashboard-page .dashboard-kpi-card:focus,
+html[data-theme="light"] .dashboard-page .dashboard-kpi-card:focus-visible {
+    color: var(--dash-text);
+}
+
+html[data-theme="light"] .dashboard-page .dashboard-card-header h2,
+html[data-theme="light"] .dashboard-page .resource-title h2,
+html[data-theme="light"] .dashboard-page .kpi-value-row strong,
+html[data-theme="light"] .dashboard-page .donut-center strong,
+html[data-theme="light"] .dashboard-page .legend-row strong,
+html[data-theme="light"] .dashboard-page .provider-row strong,
+html[data-theme="light"] .dashboard-page .resource-item strong,
+html[data-theme="light"] .dashboard-page .quick-action strong,
+html[data-theme="light"] .dashboard-page .topology-stat strong {
+    color: var(--dash-heading);
+}
+html[data-theme="light"] .dashboard-page .dashboard-card-header > div > span,
+html[data-theme="light"] .dashboard-page .resource-title > div > span,
+html[data-theme="light"] .dashboard-page .kpi-label,
+html[data-theme="light"] .dashboard-page .kpi-content small,
+html[data-theme="light"] .dashboard-page .donut-center span,
+html[data-theme="light"] .dashboard-page .legend-name,
+html[data-theme="light"] .dashboard-page .legend-row small,
+html[data-theme="light"] .dashboard-page .utilization-label,
+html[data-theme="light"] .dashboard-page .location-label span,
+html[data-theme="light"] .dashboard-page .provider-name,
+html[data-theme="light"] .dashboard-page .provider-row small,
+html[data-theme="light"] .dashboard-page .activity-main span,
+html[data-theme="light"] .dashboard-page .activity-row time,
+html[data-theme="light"] .dashboard-page .quick-action small,
+html[data-theme="light"] .dashboard-page .health-name {
+    color: var(--dash-subtle);
+}
+html[data-theme="light"] .dashboard-page .activity-main strong {
+    color: #395a79;
+}
+
+html[data-theme="light"] .dashboard-page .dashboard-select {
+    background: #f7fbff;
+    border-color: #d9e7f5;
+    color: #426582;
+}
+html[data-theme="light"] .dashboard-page .dashboard-select:hover {
+    background: #edf6ff;
+    border-color: #bdd9f3;
+}
+html[data-theme="light"] .dashboard-page .dashboard-donut {
+    box-shadow:
+        0 0 0 1px #edf2f7,
+        0 3px 8px rgb(23 59 97 / 6%);
+}
+html[data-theme="light"] .dashboard-page .dashboard-donut::after {
+    background: #fff;
+    box-shadow:
+        0 0 0 1px #edf2f7,
+        0 3px 8px rgb(23 59 97 / 6%);
+}
+
+html[data-theme="light"] .dashboard-page .resource-item,
+html[data-theme="light"] .dashboard-page .topology-stat,
+html[data-theme="light"] .dashboard-page .quick-action {
+    background: var(--dash-surface-raised);
+    color: var(--dash-text);
+    border-color: var(--dash-border);
+    box-shadow: none;
+}
+html[data-theme="light"] .dashboard-page .resource-item:hover,
+html[data-theme="light"] .dashboard-page .topology-stat:hover,
+html[data-theme="light"] .dashboard-page .quick-action:hover {
+    background: var(--dash-surface-hover);
+    border-color: #c5ddf2;
+    box-shadow: 0 3px 8px rgb(23 119 219 / 8%);
+}
+html[data-theme="light"] .dashboard-page .resource-item-name,
+html[data-theme="light"] .dashboard-page .topology-stat span {
+    color: #4c6a87;
+}
+html[data-theme="light"] .dashboard-page .topology-button {
+    background: #dcecff;
+    border-color: #dcecff;
+    color: #1473d5;
+}
+html[data-theme="light"] .dashboard-page .topology-button:hover {
+    background: #cfe5ff;
+}
+
+html[data-theme="light"] .dashboard-page .health-row,
+html[data-theme="light"] .dashboard-page .attention-row {
+    background: transparent;
+    border-bottom: 1px solid var(--dash-border-soft);
+    box-shadow: none;
+}
+html[data-theme="light"] .dashboard-page .health-dot,
+html[data-theme="light"] .dashboard-page .health-status {
+    background: #e8faf3;
+    color: #0b9d6c;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+html[data-theme="light"] .dashboard-page .health-indicator {
+    background: #0aa875;
+    box-shadow: 0 0 0 3px rgb(10 168 117 / 12%);
+}
+html[data-theme="light"] .dashboard-page .attention-label {
+    color: #496784;
+}
+html[data-theme="light"] .dashboard-page .attention-row strong {
+    background: #fff0f1;
+    color: #c93d4a;
+}
+
+html[data-theme="light"] .dashboard-page .progress-track,
+html[data-theme="light"] .dashboard-page .location-progress,
+html[data-theme="light"] .dashboard-page .provider-bar {
+    background: #e8eef5;
+}
+html[data-theme="light"] .dashboard-page .dashboard-footer {
+    color: #8a9bae;
+}
+html[data-theme="light"] .dashboard-page .view-all {
+    color: #1473d5;
+}
+html[data-theme="light"] .dashboard-page .view-all:hover {
+    color: #0f5fb5;
+    background: #edf6ff;
+}
+
+html[data-theme="light"] .dashboard-page .activity-card .activity-list {
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+}
+html[data-theme="light"] .dashboard-page .activity-card .activity-row,
+html[data-theme="light"] .dashboard-page .activity-card .activity-row:hover,
+html[data-theme="light"] .dashboard-page .activity-card .activity-row:focus,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-row:focus-visible,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-row:focus-within,
+html[data-theme="light"] .dashboard-page .activity-card .activity-row:active {
+    background: #fff;
+    color: var(--dash-text);
+    border-bottom: 1px solid var(--dash-border-soft);
+    box-shadow: none;
+    outline: none;
+}
+html[data-theme="light"] .dashboard-page .activity-card .activity-row > *,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-row:hover
+    > * {
+    background: transparent;
+    box-shadow: none;
+}
+html[data-theme="light"] .dashboard-page .activity-main strong {
+    color: #395a79;
+}
+html[data-theme="light"] .dashboard-page .activity-main span,
+html[data-theme="light"] .dashboard-page .activity-row time {
+    color: #8498ad;
+}
+
+html[data-theme="light"] .dashboard-page .quick-access-item:hover,
+html[data-theme="light"] .dashboard-page .quick-action-card:hover {
+    background: var(--dash-surface-hover);
+    border-color: #c5ddf2;
+    color: var(--dash-text);
+    box-shadow: 0 3px 8px rgb(23 119 219 / 8%);
+    transform: translateY(-1px);
+}
+
+/* Accessibility: preserve a visible keyboard focus without white flashes. */
+html[data-theme="dark"] .dashboard-page :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+html[data-theme="light"] .dashboard-page :focus-visible {
+    outline: 2px solid #1473d5;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   LIGHT THEME HOTFIX — ASSIGNMENT OVERVIEW + RECENT ACTIVITY
+   Keep these surfaces light when html[data-theme="light"] is active.
+   ========================================================= */
+
+html[data-theme="light"] .dashboard-page .assignment-card .chart-legend,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #173b61 !important;
+    border-color: #dce7f2 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] .dashboard-page .assignment-card .chart-legend > *,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    > *,
+html[data-theme="light"] .dashboard-page .assignment-card .legend-row,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .legend-row {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #173b61 !important;
+    border-color: #e5edf5 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] .dashboard-page .assignment-card .legend-row strong,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .legend-row
+    strong {
+    color: #173b61 !important;
+}
+
+html[data-theme="light"] .dashboard-page .assignment-card .legend-row small,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .legend-row
+    small,
+html[data-theme="light"] .dashboard-page .assignment-card .legend-name,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .legend-name {
+    color: #6e849b !important;
+}
+
+html[data-theme="light"] .dashboard-page .activity-card .activity-list,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:hover,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:focus,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:focus-visible,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:focus-within,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:active {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #173b61 !important;
+    border-color: #e5edf5 !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    > *,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row:hover
+    > *,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    .activity-main,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    .activity-icon,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    time {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    .activity-main
+    strong {
+    color: #294d70 !important;
+}
+
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    .activity-main
+    span,
+html[data-theme="light"]
+    .dashboard-page
+    .activity-card
+    .activity-list
+    .activity-row
+    time {
+    color: #8498ad !important;
+}
+
+/* =========================================================
+   FINAL LIGHT MODE HOVER — CHART LEGENDS
+   Asset Distribution, Asset Lifecycle, Assignment Overview
+   Keep a visible light-blue hover without dark-mode colors.
+========================================================= */
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:hover,
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:focus,
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:focus-visible,
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:active,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:hover,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:focus,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:focus-visible,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:active,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:hover,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:focus,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:focus-visible,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:active {
+    background: #eef6ff !important;
+    background-color: #eef6ff !important;
+    background-image: none !important;
+    color: #173b61 !important;
+    border-color: #c8def5 !important;
+    box-shadow: inset 0 0 0 1px #d6e8fb !important;
+    transform: translateX(2px);
+    cursor: default;
+}
+
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:hover
+    .legend-name,
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:hover
+    strong,
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:hover
+    small,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:hover
+    .legend-name,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:hover
+    strong,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:hover
+    small,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:hover
+    .legend-name,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:hover
+    strong,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:hover
+    small {
+    color: #173b61 !important;
+}
+
+html[data-theme="light"]
+    .dashboard-page
+    .distribution-content
+    .chart-legend
+    .legend-row:hover
+    .legend-dot,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-card
+    .chart-legend
+    .legend-row:hover
+    .legend-dot,
+html[data-theme="light"]
+    .dashboard-page
+    .assignment-overview-content
+    .chart-legend
+    .legend-row:hover
+    .legend-dot {
+    transform: scale(1.12);
+}
+
+/* =========================================================
+   NETASSET — DASHBOARD COMPACT LAYOUT
+   Visual spacing only.
+   Preserve Blade content, data, colors, and theme behavior.
+========================================================= */
+
+/* =========================================================
+   NETASSET — DASHBOARD COMPACT LAYOUT
+   Connected to Settings > Compact Tables
+   Compact checked   = tighter dashboard spacing
+   Compact unchecked = original dashboard layout
+========================================================= */
+
+/* COMPACT MODE — ONLY WHEN SETTING IS ENABLED */
+html[data-tables="compact"] .dashboard-page .dashboard-header {
+    margin-bottom: 16px;
+}
+
+html[data-tables="compact"] .dashboard-page .dashboard-kpi-card,
+html[data-tables="compact"] .dashboard-page .dashboard-stat-card {
+    min-height: 82px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+html[data-tables="compact"] .dashboard-page .dashboard-kpis,
+html[data-tables="compact"] .dashboard-page .dashboard-stat-grid {
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+html[data-tables="compact"] .dashboard-page .dashboard-card-header {
+    padding-top: 11px;
+    padding-bottom: 8px;
+}
+
+html[data-tables="compact"] .dashboard-page .distribution-content {
+    min-height: 150px;
+    padding-bottom: 10px;
+}
+
+html[data-tables="compact"] .dashboard-page .dashboard-chart-grid,
+html[data-tables="compact"] .dashboard-page .resource-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-three-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-analytics-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-resource-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-info-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-bottom-grid {
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+html[data-tables="compact"] .dashboard-page .resource-header {
+    padding-top: 10px;
+    padding-bottom: 7px;
+}
+
+html[data-tables="compact"] .dashboard-page .resource-card {
+    padding-bottom: 8px;
+}
+
+html[data-tables="compact"] .dashboard-page .resource-item,
+html[data-tables="compact"] .dashboard-page .dashboard-resource-item {
+    min-height: 58px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+html[data-tables="compact"] .dashboard-page .health-row,
+html[data-tables="compact"] .dashboard-page .attention-row,
+html[data-tables="compact"] .dashboard-page .activity-row {
+    min-height: 27px;
+}
+
+html[data-tables="compact"] .dashboard-page .utilization-list,
+html[data-tables="compact"] .dashboard-page .location-list,
+html[data-tables="compact"] .dashboard-page .provider-list {
+    gap: 7px;
+    padding-bottom: 10px;
+}
+
+html[data-tables="compact"] .dashboard-page .quick-action,
+html[data-tables="compact"] .dashboard-page .dashboard-quick-action {
+    min-height: 64px;
+}
+
+html[data-tables="compact"] .dashboard-page .quick-access-grid,
+html[data-tables="compact"] .dashboard-page .dashboard-quick-access {
+    padding-bottom: 10px;
+}
+
+/* COMFORTABLE MODE:
+   No override needed.
+   Original dashboard CSS remains in effect when unchecked. */

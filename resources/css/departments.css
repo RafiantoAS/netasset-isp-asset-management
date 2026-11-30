@@ -627,98 +627,121 @@
 }
 
 /* =========================================================
-   18. ACTIONS — VMS MASTER
+   18. ACTIONS — USERS TEMPLATE STANDARD
+   One canonical definition for View / Edit / Delete.
    ========================================================= */
 
-.department-table-actions {
+.departments-page .department-table-actions {
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     flex-wrap: nowrap;
     white-space: nowrap;
+    box-sizing: border-box;
 }
 
-.department-table-actions form {
+.departments-page .department-table-actions form {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
     margin: 0;
     padding: 0;
 }
 
-.department-action-btn {
-    width: 76px;
-    min-width: 76px;
-    height: 44px;
-
-    padding: 0 14px;
-
+.departments-page .department-table-actions .department-action-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
+    flex: 0 0 76px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    margin: 0;
+    padding: 0 15px;
     box-sizing: border-box;
-
-    border: 1px solid #cbdbea;
+    border: 1px solid #405772;
     border-radius: 9px;
-
-    background: #ffffff;
-    color: #173d62;
-
-    font-family: inherit;
+    background: #17283e;
+    color: #dce7f5;
+    font-family: "Inter", sans-serif;
     font-size: 13px;
     font-weight: 600;
     line-height: 1;
-
+    text-align: center;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none;
     transition:
-        border-color 0.18s ease,
         background-color 0.18s ease,
+        border-color 0.18s ease,
         color 0.18s ease,
         box-shadow 0.18s ease,
         transform 0.18s ease;
 }
 
-.department-action-btn:hover,
-.department-action-view:hover {
-    border-color: #cbdbea;
-    background: #f7fafc;
-    color: #173d62;
-    box-shadow: 0 3px 9px rgba(23, 61, 98, 0.08);
-    transform: translateY(-1px);
+/* VIEW */
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ) {
+    border-color: #405772;
+    background: #17283e;
+    color: #dce7f5;
+}
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ):hover {
+    border-color: #58718c;
+    background: #20344c;
+    color: #ffffff;
 }
 
-.department-action-edit {
-    border-color: #8ddbd5;
-    background: #e9faf8;
-    color: #087f7b;
+/* EDIT */
+.departments-page .department-table-actions .department-action-edit {
+    border-color: #286c61;
+    background: #173b37;
+    color: #6ee7c8;
+}
+.departments-page .department-table-actions .department-action-edit:hover {
+    border-color: #348b7c;
+    background: #1b4a43;
+    color: #a4f5dc;
 }
 
-.department-action-edit:hover {
-    border-color: #12b8b5;
-    background: #d9f7f4;
-    color: #056d69;
-    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
-    transform: translateY(-1px);
+/* DELETE */
+.departments-page .department-table-actions .department-action-delete {
+    border-color: #75414b;
+    background: #3a222c;
+    color: #ffb4b4;
+}
+.departments-page .department-table-actions .department-action-delete:hover {
+    border-color: #a85864;
+    background: #512833;
+    color: #ffd0d0;
 }
 
-.department-action-delete {
-    border-color: #e8baba;
-    background: #fff7f7;
-    color: #b33a3a;
+.departments-page .department-table-actions .department-action-btn:active {
+    transform: none;
+    box-shadow: none;
 }
-
-.department-action-delete:hover {
-    border-color: #d99a9a;
-    background: #ffeded;
-    color: #a52f2f;
-    box-shadow: 0 3px 9px rgba(179, 58, 58, 0.1);
-    transform: translateY(-1px);
+.departments-page
+    .department-table-actions
+    .department-action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35);
+    outline-offset: 2px;
 }
 
 /* =========================================================
@@ -1864,249 +1887,6 @@
    ========================================================= */
 
 /* =========================================================
-   ACTION BUTTONS
-   MATCHES NETASSET TABLE TEMPLATE
-   ========================================================= */
-
-.departments-page .table-actions {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    width: 100%;
-
-    flex-wrap: nowrap;
-
-    white-space: nowrap;
-
-    box-sizing: border-box;
-}
-
-/* =========================================================
-   ACTION FORM
-   ========================================================= */
-
-.departments-page .table-actions form {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    margin: 0;
-    padding: 0;
-
-    flex: 0 0 auto;
-}
-
-/* =========================================================
-   DEPARTMENT ACTION BUTTONS
-   MATCHES NETASSET TABLE BUTTON TEMPLATE
-   ========================================================= */
-
-/* ACTION WRAPPER */
-
-.departments-page .department-table-actions {
-    display: flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    gap: 10px !important;
-
-    width: 100% !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    flex-wrap: nowrap !important;
-
-    white-space: nowrap !important;
-
-    box-sizing: border-box !important;
-}
-
-/* DELETE FORM */
-
-.departments-page .department-table-actions form,
-.departments-page .department-delete-form {
-    display: flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: auto !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    flex: 0 0 auto !important;
-}
-
-/* =========================================================
-   BUTTON BASE
-   ========================================================= */
-
-.departments-page .department-table-actions .department-action-btn {
-    display: inline-flex !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    flex: 0 0 78px !important;
-
-    width: 78px !important;
-    min-width: 78px !important;
-    max-width: 78px !important;
-
-    height: 50px !important;
-    min-height: 50px !important;
-    max-height: 50px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    box-sizing: border-box !important;
-
-    border-radius: 9px !important;
-
-    background: #ffffff !important;
-
-    font-family: "Inter", sans-serif !important;
-
-    font-size: 14px !important;
-    font-weight: 600 !important;
-
-    line-height: 1 !important;
-
-    text-align: center !important;
-
-    white-space: nowrap !important;
-
-    cursor: pointer !important;
-
-    appearance: none !important;
-    -webkit-appearance: none !important;
-
-    box-shadow: none !important;
-
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease !important;
-}
-
-/* =========================================================
-   VIEW
-   ========================================================= */
-
-.departments-page
-    .department-table-actions
-    .department-action-btn:not(.department-action-edit):not(
-        .department-action-delete
-    ) {
-    border: 1px solid #c7d4e2 !important;
-
-    background: #f6f8fb !important;
-
-    color: #315a80 !important;
-}
-
-.departments-page
-    .department-table-actions
-    .department-action-btn:not(.department-action-edit):not(
-        .department-action-delete
-    ):hover {
-    border-color: #9eb3c8 !important;
-
-    background: #edf3f8 !important;
-
-    color: #173f65 !important;
-
-    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
-
-    transform: translateY(-1px) !important;
-}
-
-/* =========================================================
-   EDIT
-   ========================================================= */
-
-.departments-page .department-table-actions .department-action-edit {
-    border: 1px solid #8ddbd5 !important;
-
-    background: #e9faf8 !important;
-
-    color: #087f7b !important;
-}
-
-.departments-page .department-table-actions .department-action-edit:hover {
-    border-color: #12b8b5 !important;
-
-    background: #d9f7f4 !important;
-
-    color: #056d69 !important;
-
-    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
-
-    transform: translateY(-1px) !important;
-}
-
-/* =========================================================
-   DELETE
-   ========================================================= */
-
-.departments-page .department-table-actions .department-action-delete {
-    border: 1px solid #e5bcbc !important;
-
-    background: #fff5f5 !important;
-
-    color: #b33b3b !important;
-}
-
-.departments-page .department-table-actions .department-action-delete:hover {
-    border-color: #d88f8f !important;
-
-    background: #ffeaea !important;
-
-    color: #9f2f2f !important;
-
-    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
-
-    transform: translateY(-1px) !important;
-}
-
-/* =========================================================
-   ACTIVE
-   ========================================================= */
-
-.departments-page .department-table-actions .department-action-btn:active {
-    transform: translateY(0) !important;
-
-    box-shadow: none !important;
-}
-
-/* =========================================================
-   FOCUS
-   ========================================================= */
-
-.departments-page .department-table-actions .department-action-btn:focus {
-    outline: none !important;
-}
-
-.departments-page
-    .department-table-actions
-    .department-action-btn:focus-visible {
-    outline: 2px solid rgba(7, 159, 157, 0.45) !important;
-
-    outline-offset: 2px !important;
-}
-
-/* =========================================================
    DELETE DEPARTMENT MODAL
    NETASSET MASTER TEMPLATE
    ========================================================= */
@@ -3105,4 +2885,6069 @@
     .department-delete-dialog .department-modal-footer form {
         justify-content: flex-end !important;
     }
+}
+
+/* =========================================================
+   DEPARTMENTS — SHARED MODAL FORM REFINEMENT
+   Add this block at the very end of departments.css
+   ========================================================= */
+
+/* ---------- Native dialog base ---------- */
+
+#departmentModal,
+#editDepartmentModal,
+#viewDepartmentModal,
+#deleteDepartmentModal {
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: visible;
+    background: transparent;
+    color: #173c62;
+}
+
+#departmentModal::backdrop,
+#editDepartmentModal::backdrop,
+#viewDepartmentModal::backdrop,
+#deleteDepartmentModal::backdrop {
+    background: rgba(12, 29, 48, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* ---------- Add / Edit modal sizing ---------- */
+
+#departmentModal,
+#editDepartmentModal {
+    width: min(900px, calc(100vw - 32px));
+}
+
+#departmentModal .netasset-form-modal__content,
+#editDepartmentModal .netasset-form-modal__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 48px);
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(9, 35, 62, 0.2);
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+}
+
+/* ---------- Modal header ---------- */
+
+#departmentModal .netasset-form-modal__header,
+#editDepartmentModal .netasset-form-modal__header {
+    position: relative;
+    flex: 0 0 auto;
+    padding: 26px 36px 24px;
+    border-bottom: 1px solid #dbe5ef;
+    background: #fff;
+}
+
+#departmentModal .netasset-form-modal__eyebrow,
+#editDepartmentModal .netasset-form-modal__eyebrow {
+    margin: 0 52px 9px 0;
+    color: #6686a8;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+#departmentModal .netasset-form-modal__title,
+#editDepartmentModal .netasset-form-modal__title {
+    margin: 0 52px 8px 0;
+    color: #0d345a;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#departmentModal .netasset-form-modal__description,
+#editDepartmentModal .netasset-form-modal__description {
+    margin: 0;
+    color: #7895b5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Close button from shared component */
+
+#departmentModal .netasset-modal__close,
+#editDepartmentModal .netasset-modal__close {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #cbdced;
+    border-radius: 10px;
+    background: #fff;
+    color: #123b63;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+#departmentModal .netasset-modal__close:hover,
+#editDepartmentModal .netasset-modal__close:hover {
+    border-color: #12b8b5;
+    background: #e9faf8;
+    transform: translateY(-1px);
+}
+
+/* ---------- Scrollable form body ---------- */
+
+#departmentModal .netasset-form-modal__body,
+#editDepartmentModal .netasset-form-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 28px 36px 32px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+}
+
+#departmentModal .netasset-form-modal__body form,
+#editDepartmentModal .netasset-form-modal__body form {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* ---------- Two-column field grid ---------- */
+
+#departmentModal .netasset-form-modal__grid,
+#editDepartmentModal .netasset-form-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 26px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Section heading spans both columns */
+
+#departmentModal .department-form-section-title,
+#editDepartmentModal .department-form-section-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 0 2px;
+    color: #52759a;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+}
+
+/* ---------- Field wrappers ---------- */
+
+#departmentModal .department-form-group,
+#editDepartmentModal .department-form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+#departmentModal .department-form-group--full,
+#editDepartmentModal .department-form-group--full {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+
+#departmentModal .department-form-group label,
+#editDepartmentModal .department-form-group label {
+    display: block;
+    margin: 0;
+    color: #244969;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#departmentModal .department-form-group label span,
+#editDepartmentModal .department-form-group label span {
+    color: #d94e4e;
+}
+
+/* ---------- Inputs, textarea, select ---------- */
+
+#departmentModal .department-form-group input,
+#departmentModal .department-form-group textarea,
+#departmentModal .department-form-group select,
+#editDepartmentModal .department-form-group input,
+#editDepartmentModal .department-form-group textarea,
+#editDepartmentModal .department-form-group select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px 15px;
+    border: 1px solid #cddceb;
+    border-radius: 9px;
+    outline: none;
+    background-color: #fff;
+    color: #173c62;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    box-shadow: none;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+#departmentModal .department-form-group input,
+#departmentModal .department-form-group select,
+#editDepartmentModal .department-form-group input,
+#editDepartmentModal .department-form-group select {
+    height: 48px;
+}
+
+/* Textarea needs its own height */
+
+#departmentModal .department-form-group textarea,
+#editDepartmentModal .department-form-group textarea {
+    min-height: 124px;
+    height: 124px;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+#departmentModal .department-form-group input::placeholder,
+#departmentModal .department-form-group textarea::placeholder,
+#editDepartmentModal .department-form-group input::placeholder,
+#editDepartmentModal .department-form-group textarea::placeholder {
+    color: #9aafc5;
+    opacity: 1;
+}
+
+#departmentModal .department-form-group input:hover,
+#departmentModal .department-form-group textarea:hover,
+#departmentModal .department-form-group select:hover,
+#editDepartmentModal .department-form-group input:hover,
+#editDepartmentModal .department-form-group textarea:hover,
+#editDepartmentModal .department-form-group select:hover {
+    border-color: #afc5da;
+}
+
+#departmentModal .department-form-group input:focus,
+#departmentModal .department-form-group textarea:focus,
+#departmentModal .department-form-group select:focus,
+#editDepartmentModal .department-form-group input:focus,
+#editDepartmentModal .department-form-group textarea:focus,
+#editDepartmentModal .department-form-group select:focus {
+    border-color: #12b8b5;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.12);
+}
+
+#departmentModal .department-form-group select,
+#editDepartmentModal .department-form-group select {
+    cursor: pointer;
+}
+
+/* ---------- Modal footer ---------- */
+
+#departmentModal .netasset-form-modal__footer,
+#editDepartmentModal .netasset-form-modal__footer {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 36px;
+    border-top: 1px solid #dbe5ef;
+    background: #fff;
+}
+
+/* Shared secondary and primary buttons */
+
+#departmentModal .netasset-modal__secondary-btn,
+#editDepartmentModal .netasset-modal__secondary-btn,
+#departmentModal .netasset-modal__primary-btn,
+#editDepartmentModal .netasset-modal__primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 128px;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+#departmentModal .netasset-modal__secondary-btn,
+#editDepartmentModal .netasset-modal__secondary-btn {
+    border: 1px solid #cbdced;
+    background: #fff;
+    color: #4e6f91;
+}
+
+#departmentModal .netasset-modal__secondary-btn:hover,
+#editDepartmentModal .netasset-modal__secondary-btn:hover {
+    border-color: #afc5da;
+    background: #f5f8fb;
+}
+
+#departmentModal .netasset-modal__primary-btn,
+#editDepartmentModal .netasset-modal__primary-btn {
+    border: 1px solid #12b8b5;
+    background: #12b8b5;
+    color: #fff;
+}
+
+#departmentModal .netasset-modal__primary-btn:hover,
+#editDepartmentModal .netasset-modal__primary-btn:hover {
+    border-color: #087f7b;
+    background: #087f7b;
+    transform: translateY(-1px);
+}
+
+/* ---------- View modal: consistent detail layout ---------- */
+
+#viewDepartmentModal {
+    width: min(880px, calc(100vw - 32px));
+}
+
+#viewDepartmentModal .netasset-view-modal__content {
+    width: 100%;
+    max-height: calc(100dvh - 48px);
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(9, 35, 62, 0.2);
+    font-family: "Inter", sans-serif;
+}
+
+#viewDepartmentModal .netasset-view-modal__body {
+    min-height: 0;
+    max-height: calc(100dvh - 260px);
+    padding: 28px 36px;
+    overflow-y: auto;
+}
+
+#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px 28px;
+}
+
+#viewDepartmentModal .department-view-identity {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #d5e0eb;
+}
+
+#viewDepartmentModal .department-view-avatar {
+    display: inline-flex;
+    flex: 0 0 58px;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid #a8e7e4;
+    border-radius: 13px;
+    background: #e9faf8;
+    color: #0ba9a5;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#viewDepartmentModal .department-view-identity-copy {
+    min-width: 0;
+}
+
+#viewDepartmentModal .department-view-identity-copy h3 {
+    margin: 0 0 7px;
+    color: #123b63;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#viewDepartmentModal .department-view-identity-copy > span {
+    color: #7895b5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+#viewDepartmentModal .department-detail-section-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #52759a;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+}
+
+#viewDepartmentModal .department-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+}
+
+#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1;
+}
+
+#viewDepartmentModal .department-detail-item > span {
+    color: #7895b5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#viewDepartmentModal .department-detail-item > strong {
+    max-width: 100%;
+    color: #173c62;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#viewDepartmentModal .department-detail-item > strong.is-active {
+    color: #16835f;
+}
+
+#viewDepartmentModal .department-detail-item > strong.is-inactive {
+    color: #778695;
+}
+
+/* ---------- Responsive modal layout ---------- */
+
+@media (max-width: 700px) {
+    #departmentModal,
+    #editDepartmentModal,
+    #viewDepartmentModal {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    #departmentModal .netasset-form-modal__content,
+    #editDepartmentModal .netasset-form-modal__content,
+    #viewDepartmentModal .netasset-view-modal__content {
+        max-height: calc(100dvh - 24px);
+        border-radius: 13px;
+    }
+
+    #departmentModal .netasset-form-modal__header,
+    #editDepartmentModal .netasset-form-modal__header {
+        padding: 22px 22px 20px;
+    }
+
+    #departmentModal .netasset-form-modal__title,
+    #editDepartmentModal .netasset-form-modal__title {
+        font-size: 24px;
+    }
+
+    #departmentModal .netasset-modal__close,
+    #editDepartmentModal .netasset-modal__close {
+        top: 18px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+    }
+
+    #departmentModal .netasset-form-modal__body,
+    #editDepartmentModal .netasset-form-modal__body {
+        padding: 24px 22px;
+    }
+
+    #departmentModal .netasset-form-modal__grid,
+    #editDepartmentModal .netasset-form-modal__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #departmentModal .department-form-section-title,
+    #editDepartmentModal .department-form-section-title,
+    #departmentModal .department-form-group--full,
+    #editDepartmentModal .department-form-group--full {
+        grid-column: 1;
+    }
+
+    #departmentModal .netasset-form-modal__footer,
+    #editDepartmentModal .netasset-form-modal__footer {
+        padding: 16px 22px;
+        gap: 10px;
+    }
+
+    #departmentModal .netasset-modal__secondary-btn,
+    #editDepartmentModal .netasset-modal__secondary-btn,
+    #departmentModal .netasset-modal__primary-btn,
+    #editDepartmentModal .netasset-modal__primary-btn {
+        min-width: 0;
+        flex: 1 1 0;
+        padding: 0 12px;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__body {
+        padding: 24px 22px;
+        max-height: calc(100dvh - 230px);
+    }
+
+    #viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #viewDepartmentModal .department-view-identity,
+    #viewDepartmentModal .department-detail-section-title,
+    #viewDepartmentModal .department-detail-item--full {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    #departmentModal .netasset-form-modal__eyebrow,
+    #editDepartmentModal .netasset-form-modal__eyebrow {
+        font-size: 10px;
+    }
+
+    #departmentModal .netasset-form-modal__title,
+    #editDepartmentModal .netasset-form-modal__title {
+        font-size: 22px;
+    }
+
+    #departmentModal .netasset-form-modal__description,
+    #editDepartmentModal .netasset-form-modal__description {
+        max-width: 90%;
+        font-size: 13px;
+    }
+
+    #departmentModal .department-form-group input,
+    #departmentModal .department-form-group textarea,
+    #departmentModal .department-form-group select,
+    #editDepartmentModal .department-form-group input,
+    #editDepartmentModal .department-form-group textarea,
+    #editDepartmentModal .department-form-group select {
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   VIEW DEPARTMENT — DETAIL LAYOUT FIX
+   ========================================================= */
+
+#viewDepartmentModal .netasset-view-modal__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto;
+}
+
+#viewDepartmentModal .netasset-view-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 28px 36px 34px;
+    overflow-y: auto;
+}
+
+#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px 30px;
+}
+
+/* Department identity */
+
+#viewDepartmentModal .department-view-identity {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    margin: 0 0 2px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid #d5e0eb;
+}
+
+#viewDepartmentModal .department-view-avatar {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+#viewDepartmentModal .department-view-identity-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#viewDepartmentModal .department-view-identity-copy h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#viewDepartmentModal .department-view-identity-copy > span {
+    display: block;
+    line-height: 1.5;
+}
+
+/* Section title */
+
+#viewDepartmentModal .department-detail-section-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 0 2px;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+}
+
+/* Individual detail fields */
+
+#viewDepartmentModal .department-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#viewDepartmentModal .department-detail-item > span {
+    display: block;
+    margin: 0;
+    color: #7895b5;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+#viewDepartmentModal .department-detail-item > strong {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    color: #173c62;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* Description occupies the full row */
+
+#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1;
+    padding-top: 2px;
+}
+
+#viewDepartmentModal #viewDepartmentDescription {
+    width: 100%;
+    font-weight: 500;
+}
+
+/* Status */
+
+#viewDepartmentModal #viewDepartmentStatus.is-active {
+    color: #16835f;
+}
+
+#viewDepartmentModal #viewDepartmentStatus.is-inactive {
+    color: #778695;
+}
+
+/* Keep the view modal footer aligned */
+
+#viewDepartmentModal .netasset-view-modal__footer {
+    flex: 0 0 auto;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    #viewDepartmentModal .netasset-view-modal__body {
+        padding: 24px 22px;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #viewDepartmentModal .department-view-identity,
+    #viewDepartmentModal .department-detail-section-title,
+    #viewDepartmentModal .department-detail-item--full {
+        grid-column: 1;
+    }
+
+    #viewDepartmentModal .department-view-avatar {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+    }
+
+    #viewDepartmentModal .department-view-identity-copy h3 {
+        font-size: 19px;
+    }
+}
+
+/* FINAL OVERRIDE — VIEW DEPARTMENT GRID */
+#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    column-gap: 32px;
+    row-gap: 22px;
+}
+
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-view-identity,
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-section-title,
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item:not(.department-detail-item--full) {
+    grid-column: auto !important;
+    width: 100%;
+    min-width: 0;
+}
+
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item
+    > span,
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item
+    > strong {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    #viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 20px;
+    }
+
+    #viewDepartmentModal
+        .netasset-view-modal__detail-grid
+        > .department-view-identity,
+    #viewDepartmentModal
+        .netasset-view-modal__detail-grid
+        > .department-detail-section-title,
+    #viewDepartmentModal
+        .netasset-view-modal__detail-grid
+        > .department-detail-item {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — MATCH CUSTOMER DETAIL MODAL
+   ========================================================= */
+
+/* Modal sizing */
+#viewDepartmentModal {
+    width: min(900px, calc(100vw - 48px)) !important;
+    max-width: 900px !important;
+    max-height: calc(100dvh - 48px);
+}
+
+#viewDepartmentModal .netasset-view-modal__content {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 48px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+#viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto;
+    padding: 26px 28px;
+}
+
+#viewDepartmentModal .netasset-view-modal__title {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Scrollable content */
+#viewDepartmentModal .netasset-view-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    padding: 28px;
+    overflow-y: auto;
+}
+
+#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+/* Department identity */
+#viewDepartmentModal .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 24px;
+}
+
+#viewDepartmentModal .department-view-identity-copy h3 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Section heading */
+#viewDepartmentModal .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Field labels */
+#viewDepartmentModal .department-detail-item > span {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Field values */
+#viewDepartmentModal .department-detail-item > strong {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+/* Description */
+#viewDepartmentModal #viewDepartmentDescription {
+    width: 100%;
+    font-weight: 650;
+}
+
+/* Full-width description */
+#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Footer */
+#viewDepartmentModal .netasset-view-modal__footer {
+    flex: 0 0 auto;
+    padding: 14px 28px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    #viewDepartmentModal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px);
+    }
+
+    #viewDepartmentModal .netasset-view-modal__content {
+        max-height: calc(100dvh - 24px);
+    }
+
+    #viewDepartmentModal .netasset-view-modal__header,
+    #viewDepartmentModal .netasset-view-modal__body {
+        padding: 22px;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 20px;
+    }
+
+    #viewDepartmentModal .department-view-identity,
+    #viewDepartmentModal .department-detail-section-title,
+    #viewDepartmentModal .department-detail-item {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — MATCH USER DETAILS
+   ========================================================= */
+
+dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(820px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(820px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__content {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    overflow: hidden !important;
+}
+
+/* Header: same proportions as User Details */
+dialog#viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 22px 26px 20px !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__eyebrow {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.075em !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__title {
+    font-size: 27px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__description {
+    margin-top: 7px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+/* Body */
+dialog#viewDepartmentModal .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    padding: 22px 0 24px !important;
+    overflow-y: auto !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 24px !important;
+    padding: 0 26px !important;
+}
+
+/* Identity */
+dialog#viewDepartmentModal .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    min-width: 0 !important;
+    margin: 0 0 2px !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #d4e0ed !important;
+}
+
+dialog#viewDepartmentModal .department-view-avatar {
+    box-sizing: border-box !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    font-size: 18px !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy h3 {
+    margin: 0 0 7px !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy > span {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+}
+
+/* Information heading */
+dialog#viewDepartmentModal .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* Field labels */
+dialog#viewDepartmentModal .department-detail-item > span {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+/* Field values */
+dialog#viewDepartmentModal .department-detail-item > strong {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+}
+
+dialog#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+dialog#viewDepartmentModal #viewDepartmentDescription {
+    font-weight: 650 !important;
+}
+
+/* Footer */
+dialog#viewDepartmentModal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    padding: 12px 26px !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__content {
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__body {
+        padding: 20px 0 22px !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px !important;
+        padding: 0 20px !important;
+    }
+
+    dialog#viewDepartmentModal .department-view-identity {
+        gap: 12px !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 20px !important;
+    }
+
+    dialog#viewDepartmentModal .department-view-avatar {
+        flex-basis: 50px !important;
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 16px !important;
+    }
+
+    dialog#viewDepartmentModal .department-view-identity-copy h3 {
+        font-size: 18px !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* FINAL FIX — Department Details modal */
+dialog#viewDepartmentModal.netasset-view-modal {
+    width: min(800px, calc(100vw - 40px)) !important;
+    max-width: min(800px, calc(100vw - 40px)) !important;
+}
+
+/* Department Information heading */
+dialog#viewDepartmentModal .department-detail-section-title,
+dialog#viewDepartmentModal .netasset-view-modal__detail-grid > h3,
+dialog#viewDepartmentModal .netasset-view-modal__detail-grid > h4 {
+    color: #173f68 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    opacity: 1 !important;
+}
+
+/* Keep information fields aligned and readable */
+dialog#viewDepartmentModal .netasset-view-modal__detail-grid {
+    padding-left: 26px !important;
+    padding-right: 26px !important;
+}
+
+@media (max-width: 640px) {
+    dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+}
+
+/* =========================================================
+   FINAL OVERRIDE — DEPARTMENT ADD / EDIT FORMS
+   Scope intentionally limited to Add/Edit form modals.
+   Shared modal components, View modal, Delete modal, and page
+   table styles are left unchanged.
+   ========================================================= */
+
+dialog#departmentModal.netasset-form-modal,
+dialog#editDepartmentModal.netasset-form-modal {
+    box-sizing: border-box !important;
+    width: min(900px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(900px, calc(100vw - 40px)) !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+}
+
+dialog#departmentModal .netasset-form-modal__content,
+dialog#editDepartmentModal .netasset-form-modal__content {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    overflow: hidden !important;
+}
+
+dialog#departmentModal .netasset-form-modal__header,
+dialog#editDepartmentModal .netasset-form-modal__header {
+    flex: 0 0 auto !important;
+    padding: 24px 32px 22px !important;
+}
+
+dialog#departmentModal .netasset-form-modal__body,
+dialog#editDepartmentModal .netasset-form-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 26px 32px 30px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+dialog#departmentModal .netasset-form-modal__grid,
+dialog#editDepartmentModal .netasset-form-modal__grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    column-gap: 24px !important;
+    row-gap: 22px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+dialog#departmentModal .department-form-section-title,
+dialog#editDepartmentModal .department-form-section-title {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+dialog#departmentModal .department-form-group,
+dialog#editDepartmentModal .department-form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+dialog#departmentModal .department-form-group--full,
+dialog#editDepartmentModal .department-form-group--full {
+    grid-column: 1 / -1 !important;
+}
+
+dialog#departmentModal .department-form-group > label,
+dialog#editDepartmentModal .department-form-group > label {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    line-height: 1.45 !important;
+}
+
+dialog#departmentModal .department-form-group > input,
+dialog#departmentModal .department-form-group > select,
+dialog#departmentModal .department-form-group > textarea,
+dialog#editDepartmentModal .department-form-group > input,
+dialog#editDepartmentModal .department-form-group > select,
+dialog#editDepartmentModal .department-form-group > textarea {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+dialog#departmentModal .department-form-group > input,
+dialog#departmentModal .department-form-group > select,
+dialog#editDepartmentModal .department-form-group > input,
+dialog#editDepartmentModal .department-form-group > select {
+    min-height: 48px !important;
+}
+
+dialog#departmentModal .department-form-group > textarea,
+dialog#editDepartmentModal .department-form-group > textarea {
+    min-height: 124px !important;
+    resize: vertical !important;
+}
+
+dialog#departmentModal .netasset-form-modal__footer,
+dialog#editDepartmentModal .netasset-form-modal__footer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    padding: 16px 32px !important;
+}
+
+@media (max-width: 700px) {
+    dialog#departmentModal.netasset-form-modal,
+    dialog#editDepartmentModal.netasset-form-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#departmentModal .netasset-form-modal__content,
+    dialog#editDepartmentModal .netasset-form-modal__content {
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#departmentModal .netasset-form-modal__header,
+    dialog#editDepartmentModal .netasset-form-modal__header {
+        padding: 20px 20px 18px !important;
+    }
+
+    dialog#departmentModal .netasset-form-modal__body,
+    dialog#editDepartmentModal .netasset-form-modal__body {
+        padding: 22px 20px 24px !important;
+    }
+
+    dialog#departmentModal .netasset-form-modal__grid,
+    dialog#editDepartmentModal .netasset-form-modal__grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 19px !important;
+    }
+
+    dialog#departmentModal .department-form-section-title,
+    dialog#editDepartmentModal .department-form-section-title,
+    dialog#departmentModal .department-form-group--full,
+    dialog#editDepartmentModal .department-form-group--full {
+        grid-column: 1 / -1 !important;
+    }
+
+    dialog#departmentModal .netasset-form-modal__footer,
+    dialog#editDepartmentModal .netasset-form-modal__footer {
+        padding: 14px 20px !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+/* =========================================================
+   FINAL STATUS BADGE — MATCH CUSTOMERS TEMPLATE
+========================================================= */
+
+.departments-page .department-table .department-status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    width: auto !important;
+    min-width: 88px !important;
+    height: auto !important;
+    min-height: 30px !important;
+    padding: 0 12px !important;
+
+    box-sizing: border-box !important;
+    border: 1px solid #cadceb !important;
+    border-radius: 999px !important;
+
+    background: #f8fbfe !important;
+    color: #52749a !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+.departments-page .department-table .department-status-dot {
+    display: inline-block !important;
+
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    flex: 0 0 7px !important;
+
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+/* ACTIVE — same as Customers */
+.departments-page
+    .department-table
+    .department-status-badge.department-status-active {
+    border-color: #a9e5df !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.departments-page
+    .department-table
+    .department-status-badge.department-status-active
+    .department-status-dot {
+    background: #087f7b !important;
+}
+
+/* INACTIVE — same as Customers */
+.departments-page
+    .department-table
+    .department-status-badge.department-status-inactive {
+    border-color: #d3dce6 !important;
+    background: #f3f6f9 !important;
+    color: #71849a !important;
+}
+
+.departments-page
+    .department-table
+    .department-status-badge.department-status-inactive
+    .department-status-dot {
+    background: #8b9bab !important;
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — STATUS BADGE
+   MATCH CUSTOMERS ACTIVE / INACTIVE BADGE
+========================================================= */
+
+#viewDepartmentModal #viewDepartmentStatus.department-view-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    width: fit-content !important;
+    min-width: 88px !important;
+    min-height: 30px !important;
+    padding: 0 12px !important;
+
+    border: 1px solid #a9e5df !important;
+    border-radius: 999px !important;
+
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+/* Dot before status text */
+#viewDepartmentModal #viewDepartmentStatus.department-view-status::before {
+    content: "" !important;
+
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    flex: 0 0 7px !important;
+
+    border-radius: 50% !important;
+    background: #087f7b !important;
+}
+
+/* INACTIVE state */
+#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status.status-inactive {
+    border-color: #d3dce6 !important;
+    background: #f3f6f9 !important;
+    color: #71849a !important;
+}
+
+#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status.status-inactive::before {
+    background: #8b9bab !important;
+}
+
+/* =========================================================
+   NETASSET — DEPARTMENTS DARK MODE
+   Page, toolbar, statistics, table, actions and CRUD modals
+   Keep existing light mode unchanged.
+   ========================================================= */
+
+/* ---------- 1. Page and main panel ---------- */
+html[data-theme="dark"] body .departments-page {
+    --department-navy: #e7eef8;
+    --department-text: #dce7f5;
+    --department-muted: #9fb4cd;
+    --department-border: #344961;
+    --department-soft: #1b2d44;
+    --department-bg: #0d192b;
+    --department-card: #111f32;
+    --department-accent: #12b8ad;
+    --department-accent-dark: #0e988f;
+    --department-accent-soft: #173b43;
+    --department-success: #6ee7c8;
+    --department-success-bg: #173b37;
+
+    background: #0d192b !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-content,
+html[data-theme="dark"] body .departments-page .department-panel {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-panel {
+    border-color: #344961 !important;
+    box-shadow: none !important;
+}
+
+/* ---------- 2. Search toolbar ---------- */
+html[data-theme="dark"] body .departments-page .department-toolbar {
+    background: #111f32 !important;
+    border-bottom-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-search {
+    background: #17283e !important;
+    border-color: #405772 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-search:focus-within {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-search-icon {
+    color: #91a8c2 !important;
+    border-right-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-search input {
+    background: transparent !important;
+    color: #f1f6ff !important;
+    caret-color: #12b8ad;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-search
+    input::placeholder {
+    color: #91a8c2 !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] body .departments-page .department-filter select {
+    background-color: #17283e !important;
+    color: #e7eef8 !important;
+    border-color: #405772 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body .departments-page .department-filter select:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-filter
+    select
+    option {
+    background: #17283e !important;
+    color: #e7eef8 !important;
+}
+
+/* ---------- 3. Statistics cards ---------- */
+html[data-theme="dark"] body .departments-page .department-stats {
+    background: #111f32 !important;
+    border-bottom-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-stat-card {
+    background: #111f32 !important;
+    border-right-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-stat-card:hover {
+    background: #17283e !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-stat-card
+    .stat-label {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-stat-card
+    .stat-value {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-stat-card.active-stat::after {
+    background: #12b8ad !important;
+}
+
+/* ---------- 4. Table header and rows ---------- */
+html[data-theme="dark"] body .departments-page .department-table-wrapper,
+html[data-theme="dark"] body .departments-page .department-table {
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-table thead,
+html[data-theme="dark"] body .departments-page .department-table thead tr,
+html[data-theme="dark"] body .departments-page .department-table thead th {
+    background: #17283e !important;
+    color: #c4d5e9 !important;
+    border-bottom-color: #405772 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-table tbody tr,
+html[data-theme="dark"] body .departments-page .department-table tbody td {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+    border-bottom-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table
+    tbody
+    tr:hover
+    td {
+    background: #192c43 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table
+    tbody
+    tr:last-child
+    td {
+    border-bottom-color: transparent !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-code {
+    color: #9fb8d4 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-name {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-description {
+    color: #a9bdd5 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-avatar {
+    background: #173b43 !important;
+    color: #6ee7d8 !important;
+    border-color: #286b70 !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-empty-state,
+html[data-theme="dark"] body .departments-page .department-table-footer {
+    background: #111f32 !important;
+    color: #9fb4cd !important;
+    border-color: #344961 !important;
+}
+
+/* ---------- 5. Active / inactive badges ---------- */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-status-badge.department-status-active {
+    background: #173b37 !important;
+    border-color: #286c61 !important;
+    color: #6ee7c8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-status-badge.department-status-active
+    .department-status-dot {
+    background: #6ee7c8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-status-badge.department-status-inactive {
+    background: #253247 !important;
+    border-color: #45566d !important;
+    color: #b5c2d3 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-status-badge.department-status-inactive
+    .department-status-dot {
+    background: #9aaabd !important;
+}
+
+/* ---------- 6. Table action buttons ---------- */
+html[data-theme="dark"] body .departments-page .department-action-btn {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .departments-page .department-action-btn:hover {
+    background: #263e59 !important;
+    color: #ffffff !important;
+    border-color: #52708f !important;
+}
+
+/* EDIT BUTTON — MATCH USERS TEMPLATE */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-action-btn.department-action-edit {
+    background: #103b3b !important;
+    border-color: #087d78 !important;
+    color: #45e0d2 !important;
+}
+
+/* EDIT BUTTON HOVER */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-action-btn.department-action-edit:hover {
+    background: #174c4b !important;
+    border-color: #12b8ad !important;
+    color: #79fff0 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-action-btn.department-action-delete {
+    background: #42232b !important;
+    color: #ffb4ba !important;
+    border-color: #88424d !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-action-btn.department-action-delete:hover {
+    background: #592b35 !important;
+    color: #ffe1e3 !important;
+    border-color: #c65b68 !important;
+}
+
+/* ---------- 7. Add / Edit modal ---------- */
+html[data-theme="dark"] body dialog#departmentModal.netasset-form-modal,
+html[data-theme="dark"] body dialog#editDepartmentModal.netasset-form-modal {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .netasset-form-modal__content,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__content {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .netasset-form-modal__header,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .netasset-form-modal__footer,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__header,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__footer {
+    background: #15263c !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"] body dialog#departmentModal .netasset-form-modal__title,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__title {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .netasset-form-modal__eyebrow,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__eyebrow {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] body dialog#departmentModal .netasset-form-modal__body,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__body {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-section-title,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-section-title,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > label,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > label {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > input,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > select,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > textarea,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > input,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > select,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea {
+    background: #1b2d44 !important;
+    color: #f1f6ff !important;
+    border-color: #405772 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    input::placeholder,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    textarea::placeholder,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    input::placeholder,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    textarea::placeholder {
+    color: #91a8c2 !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > input:focus,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > select:focus,
+html[data-theme="dark"]
+    body
+    dialog#departmentModal
+    .department-form-group
+    > textarea:focus,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > input:focus,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > select:focus,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+    outline: none !important;
+}
+
+/* ---------- 8. View details modal ---------- */
+html[data-theme="dark"] body dialog#viewDepartmentModal.netasset-view-modal {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    background: #15263c !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__title,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__eyebrow,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-avatar {
+    background: #173b43 !important;
+    color: #6ee7d8 !important;
+    border-color: #286b70 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-section-title {
+    color: #b9cce2 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item {
+    background: #15263c !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    strong,
+html[data-theme="dark"] body dialog#viewDepartmentModal #viewDepartmentCode {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status {
+    background: #173b37 !important;
+    border-color: #286c61 !important;
+    color: #6ee7c8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status.status-inactive {
+    background: #253247 !important;
+    border-color: #45566d !important;
+    color: #b5c2d3 !important;
+}
+
+/* ---------- 9. Delete confirmation modal ---------- */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal.netasset-delete-modal {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__content,
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__body {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__header,
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__footer {
+    background: #15263c !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__title {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__description {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning,
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm-note {
+    background: #2a1b27 !important;
+    color: #ffdada !important;
+    border-color: #82434b !important;
+}
+
+/* ---------- 10. Dialog backdrops ---------- */
+html[data-theme="dark"] body dialog#departmentModal::backdrop,
+html[data-theme="dark"] body dialog#editDepartmentModal::backdrop,
+html[data-theme="dark"] body dialog#viewDepartmentModal::backdrop,
+html[data-theme="dark"] body dialog#deleteDepartmentModal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+}
+
+/* ---------- 11. Add button ---------- */
+html[data-theme="dark"] body .topbar-action-primary {
+    background: #12b8ad !important;
+    border-color: #12b8ad !important;
+    color: #062b32 !important;
+}
+
+html[data-theme="dark"] body .topbar-action-primary:hover {
+    background: #35d3c6 !important;
+    border-color: #35d3c6 !important;
+    color: #062b32 !important;
+}
+
+/* ---------- 12. Responsive safeguard ---------- */
+@media (max-width: 700px) {
+    html[data-theme="dark"] body .departments-page .department-toolbar {
+        background: #111f32 !important;
+    }
+
+    html[data-theme="dark"] body .departments-page .department-table-wrapper {
+        background: #111f32 !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENTS MODALS — MATCH PROVIDERS TEMPLATE
+   View / Edit / Delete
+   ========================================================= */
+
+/* ---------- VIEW: compact modal dimensions ---------- */
+html[data-theme="dark"] dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(800px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(800px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 35%) !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 24px 28px !important;
+    background: #172a40 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    padding: 24px 28px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    min-height: 68px !important;
+    padding: 12px 28px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header::before,
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header::after,
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body::before,
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body::after,
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer::before,
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer::after {
+    box-shadow: none !important;
+}
+
+/* View header typography */
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__eyebrow {
+    color: #83b4e9 !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .netasset-view-modal__title {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__description {
+    color: #a9c5e5 !important;
+}
+
+/* Identity section */
+html[data-theme="dark"] dialog#viewDepartmentModal .department-view-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 0 24px !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .department-view-avatar {
+    flex: 0 0 56px !important;
+    width: 56px !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #286b70 !important;
+    border-radius: 14px !important;
+    background: #173b43 !important;
+    color: #6ee7d8 !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-view-identity-copy {
+    min-width: 0 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    margin: 0 0 6px !important;
+    color: #f1f6ff !important;
+    font-size: 21px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    span {
+    color: #b9cce2 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+}
+
+/* Information section */
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-section-title {
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    color: #c4d5e9 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.035em !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-view-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 22px 26px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span {
+    color: #9fb4cd !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > strong {
+    max-width: 100% !important;
+    color: #e7eef8 !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-height: 32px !important;
+    padding: 0 13px !important;
+    border: 1px solid #286c61 !important;
+    border-radius: 999px !important;
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    flex: 0 0 7px !important;
+    border-radius: 50% !important;
+    background: #20b49f !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status.status-inactive {
+    background: #253247 !important;
+    border-color: #45566d !important;
+    color: #b5c2d3 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status.status-inactive::before {
+    background: #9aaabd !important;
+}
+
+/* ---------- EDIT: provider-like form layout ---------- */
+html[data-theme="dark"] dialog#departmentModal.netasset-form-modal,
+html[data-theme="dark"] dialog#editDepartmentModal.netasset-form-modal {
+    box-sizing: border-box !important;
+    width: min(1020px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(1020px, calc(100vw - 40px)) !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 16px !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__content,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-form-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-height: calc(100dvh - 40px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__header,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-form-modal__header {
+    flex: 0 0 auto !important;
+    padding: 24px 36px !important;
+    background: #172a40 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__body,
+html[data-theme="dark"] dialog#editDepartmentModal .netasset-form-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 28px 36px 32px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__footer,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-form-modal__footer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    padding: 16px 36px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .department-form-section-title,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-section-title {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    padding: 0 0 14px !important;
+    color: #c4d5e9 !important;
+    border-bottom: 1px solid #344961 !important;
+    background: transparent !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .department-form-group,
+html[data-theme="dark"] dialog#editDepartmentModal .department-form-group {
+    min-width: 0 !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .department-form-group > label,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > label {
+    color: #e0eaf7 !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .department-form-group > input,
+html[data-theme="dark"] dialog#departmentModal .department-form-group > select,
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    > textarea,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > input,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > select,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    background: #1b2d44 !important;
+    color: #f1f6ff !important;
+    border: 1px solid #405772 !important;
+    border-radius: 10px !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    > input:focus,
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    > select:focus,
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    > textarea:focus,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > input:focus,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > select:focus,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea:focus {
+    outline: none !important;
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    input::placeholder,
+html[data-theme="dark"]
+    dialog#departmentModal
+    .department-form-group
+    textarea::placeholder,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    input::placeholder,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .department-form-group
+    textarea::placeholder {
+    color: #91a8c2 !important;
+    opacity: 1 !important;
+}
+
+/* ---------- DELETE: dark warning and target card ---------- */
+html[data-theme="dark"] dialog#deleteDepartmentModal.netasset-delete-modal {
+    box-sizing: border-box !important;
+    width: min(700px, calc(100vw - 40px)) !important;
+    max-width: min(700px, calc(100vw - 40px)) !important;
+    max-height: calc(100dvh - 40px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__content {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 0 !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__header,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__footer {
+    background: #172a40 !important;
+    color: #e7eef8 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__body {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__title {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__description {
+    color: #a9c5e5 !important;
+}
+
+/* Warning panel */
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning {
+    background: #2a1b27 !important;
+    color: #ffdada !important;
+    border: 1px solid #82434b !important;
+    border-radius: 12px !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning
+    *,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-warning
+    * {
+    color: #ffdada !important;
+}
+
+/* Target department card: remove white background */
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__target,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__target-card,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__object,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__object-card,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__target-name,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__object-name {
+    background: #111f32 !important;
+    color: #ffb4ba !important;
+    border: 1px solid #82434b !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm-note {
+    background: #172a40 !important;
+    color: #dce7f5 !important;
+    border: 1px solid #344961 !important;
+    border-radius: 10px !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm-note
+    * {
+    color: #dce7f5 !important;
+}
+
+/* Buttons: keep a consistent dark-theme palette */
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"] dialog#departmentModal .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-modal__secondary-btn,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-modal__secondary-btn {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog#departmentModal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-modal__secondary-btn:hover {
+    background: #263b55 !important;
+    border-color: #68829f !important;
+}
+
+html[data-theme="dark"] dialog#departmentModal .netasset-modal__primary-btn,
+html[data-theme="dark"]
+    dialog#editDepartmentModal
+    .netasset-modal__primary-btn {
+    background: #12b8ad !important;
+    color: #062b32 !important;
+    border-color: #12b8ad !important;
+}
+
+html[data-theme="dark"]
+    dialog#deleteDepartmentModal
+    .netasset-modal__danger-btn {
+    background: #bd3d46 !important;
+    color: #ffffff !important;
+    border: 1px solid #d3545b !important;
+}
+
+/* Backdrops */
+html[data-theme="dark"] dialog#viewDepartmentModal::backdrop,
+html[data-theme="dark"] dialog#departmentModal::backdrop,
+html[data-theme="dark"] dialog#editDepartmentModal::backdrop,
+html[data-theme="dark"] dialog#deleteDepartmentModal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    html[data-theme="dark"] dialog#viewDepartmentModal.netasset-view-modal,
+    html[data-theme="dark"] dialog#departmentModal.netasset-form-modal,
+    html[data-theme="dark"] dialog#editDepartmentModal.netasset-form-modal,
+    html[data-theme="dark"] dialog#deleteDepartmentModal.netasset-delete-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        dialog#viewDepartmentModal
+        .netasset-view-modal__header,
+    html[data-theme="dark"]
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body,
+    html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__header,
+    html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__body,
+    html[data-theme="dark"]
+        dialog#editDepartmentModal
+        .netasset-form-modal__header,
+    html[data-theme="dark"]
+        dialog#editDepartmentModal
+        .netasset-form-modal__body {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        dialog#viewDepartmentModal
+        .department-view-details-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px !important;
+    }
+
+    html[data-theme="dark"]
+        dialog#viewDepartmentModal
+        .department-detail-item--full {
+        grid-column: auto !important;
+    }
+
+    html[data-theme="dark"] dialog#departmentModal .netasset-form-modal__footer,
+    html[data-theme="dark"]
+        dialog#editDepartmentModal
+        .netasset-form-modal__footer,
+    html[data-theme="dark"]
+        dialog#deleteDepartmentModal
+        .netasset-delete-modal__footer {
+        padding: 14px 20px !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — DEPARTMENT VIEW MODAL HEIGHT & GRID
+   ========================================================= */
+
+html[data-theme="dark"] #viewDepartmentModal {
+    box-sizing: border-box !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 32px) !important;
+    overflow: hidden !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 32px) !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 220px) !important;
+    padding: 24px 28px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 22px 28px !important;
+    width: 100% !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-view-identity,
+html[data-theme="dark"] #viewDepartmentModal .department-detail-section-title,
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > span {
+    color: #9fb4cd !important;
+    background: transparent !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > strong {
+    color: #e7eef8 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    min-height: 68px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        #viewDepartmentModal
+        .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    html[data-theme="dark"] #viewDepartmentModal .department-view-identity,
+    html[data-theme="dark"]
+        #viewDepartmentModal
+        .department-detail-section-title,
+    html[data-theme="dark"] #viewDepartmentModal .department-detail-item {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — DEPARTMENT VIEW MODAL
+   Final alignment with the shared Providers modal template
+   ========================================================= */
+
+/* Modal geometry: use the same compact width as Providers. */
+#viewDepartmentModal {
+    box-sizing: border-box !important;
+    width: min(770px, calc(100vw - 32px)) !important;
+    max-width: 770px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+#viewDepartmentModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border-radius: inherit !important;
+}
+
+/* Keep header and close button consistent with the shared template. */
+#viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .netasset-modal__close {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 9px !important;
+}
+
+/* Body and slot grid must occupy the full available width. */
+#viewDepartmentModal .netasset-view-modal__body {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 230px) !important;
+    margin: 0 !important;
+    padding: 26px 26px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 22px 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity spans both columns instead of being squeezed into one. */
+#viewDepartmentModal .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 22px !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .department-view-avatar {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+}
+
+#viewDepartmentModal .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+#viewDepartmentModal .department-view-identity-copy h3 {
+    margin: 0 0 6px !important;
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+}
+
+#viewDepartmentModal .department-view-identity-copy > span {
+    display: block !important;
+}
+
+/* Section heading spans the grid, like the Provider information headings. */
+#viewDepartmentModal .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+}
+
+/* Detail items should not look like separate colored cards. */
+#viewDepartmentModal .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 7px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .department-detail-item > span {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .department-detail-item > strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+
+#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Footer remains in normal document flow; no detached blank area. */
+#viewDepartmentModal .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px !important;
+    margin: 0 !important;
+    padding: 14px 26px !important;
+    box-sizing: border-box !important;
+}
+
+/* Dark theme palette, matching the Providers modal. */
+html[data-theme="dark"] #viewDepartmentModal,
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__content {
+    background: #111f32 !important;
+    border-color: #344961 !important;
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__header,
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__footer {
+    background: #172a40 !important;
+    border-color: #344961 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__body {
+    background: #111f32 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-modal__close {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-modal__close:hover {
+    background: #263b55 !important;
+    border-color: #68829f !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-view-identity {
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-view-identity-copy h3,
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > strong {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .department-view-identity-copy
+    > span,
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > span {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-section-title {
+    color: #c6d5e6 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal #viewDepartmentStatus.is-active {
+    color: #61e0bc !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal #viewDepartmentStatus.is-inactive {
+    color: #b6c4d5 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-modal__secondary-btn {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+}
+
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-modal__secondary-btn:hover {
+    background: #263b55 !important;
+    border-color: #68829f !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+}
+
+/* Small screens: stack fields without horizontal overflow. */
+@media (max-width: 640px) {
+    #viewDepartmentModal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__content {
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__header {
+        padding: 22px 20px !important;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__body {
+        max-height: calc(100dvh - 210px) !important;
+        padding: 22px 20px 24px !important;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    #viewDepartmentModal .department-view-identity,
+    #viewDepartmentModal .department-detail-section-title,
+    #viewDepartmentModal .department-detail-item,
+    #viewDepartmentModal .department-detail-item--full {
+        grid-column: 1 / -1 !important;
+    }
+
+    #viewDepartmentModal .netasset-view-modal__footer {
+        padding: 14px 20px !important;
+    }
+}
+
+/* =========================================================
+   EDIT DEPARTMENT — MATCH SHARED PROVIDER FORM MODAL
+   Scoped only to #editDepartmentModal; other modals untouched.
+   ========================================================= */
+html[data-theme="dark"] body dialog#editDepartmentModal.netasset-form-modal {
+    box-sizing: border-box !important;
+    width: min(860px, calc(100vw - 48px)) !important;
+    min-width: 0 !important;
+    max-width: min(860px, calc(100vw - 48px)) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 48px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 32%) !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal.netasset-form-modal
+    .netasset-form-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 48px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    box-sizing: border-box !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    flex: 0 0 auto !important;
+    min-height: 108px !important;
+    padding: 22px 28px !important;
+    background: #172a40 !important;
+    border-bottom: 1px solid #344961 !important;
+    box-sizing: border-box !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__header
+    .netasset-modal__close {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__header
+    .netasset-modal__close:hover {
+    background: #263b55 !important;
+    border-color: #68829f !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 190px) !important;
+    padding: 24px 28px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111f32 !important;
+    box-sizing: border-box !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-section-title {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    padding: 0 0 14px !important;
+    color: #c4d5e9 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #344961 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.02em !important;
+}
+html[data-theme="dark"] body dialog#editDepartmentModal .department-form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > label {
+    margin: 0 !important;
+    color: #e0eaf7 !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > input,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > select,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    background: #1b2d44 !important;
+    color: #f1f6ff !important;
+    border: 1px solid #405772 !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color-scheme: dark !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea {
+    min-height: 96px !important;
+    resize: vertical !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > input:focus,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > select:focus,
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group
+    > textarea:focus {
+    outline: none !important;
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 14%) !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .department-form-group--full {
+    grid-column: 1 / -1 !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-form-modal__footer {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    min-height: 76px !important;
+    margin: 0 !important;
+    padding: 14px 28px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-modal__secondary-btn {
+    min-width: 112px !important;
+    min-height: 44px !important;
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 9px !important;
+}
+html[data-theme="dark"]
+    body
+    dialog#editDepartmentModal
+    .netasset-modal__primary-btn {
+    min-height: 44px !important;
+    background: #12b8ad !important;
+    color: #062b32 !important;
+    border: 1px solid #12b8ad !important;
+    border-radius: 9px !important;
+}
+html[data-theme="dark"] body dialog#editDepartmentModal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+@media (max-width: 700px) {
+    html[data-theme="dark"]
+        body
+        dialog#editDepartmentModal.netasset-form-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+    html[data-theme="dark"]
+        body
+        dialog#editDepartmentModal
+        .netasset-form-modal__content {
+        max-height: calc(100dvh - 24px) !important;
+    }
+    html[data-theme="dark"]
+        body
+        dialog#editDepartmentModal
+        .netasset-form-modal__header {
+        padding: 18px 20px !important;
+    }
+    html[data-theme="dark"]
+        body
+        dialog#editDepartmentModal
+        .netasset-form-modal__body {
+        max-height: calc(100dvh - 170px) !important;
+        padding: 20px !important;
+    }
+    html[data-theme="dark"]
+        body
+        dialog#editDepartmentModal
+        .netasset-form-modal__footer {
+        padding: 12px 20px !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+/* =========================================================
+   DELETE DEPARTMENT — DARK VERSION OF LIGHT DELETE TEMPLATE
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal.netasset-delete-modal {
+    width: min(760px, calc(100vw - 32px)) !important;
+    max-width: min(760px, calc(100vw - 32px)) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #344961 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 35%) !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__content {
+    width: 100% !important;
+    padding: 0 !important;
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    box-sizing: border-box !important;
+}
+
+/* Header */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    padding: 24px 34px !important;
+    background: #172a40 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__title {
+    margin: 0 0 8px !important;
+    color: #f1f6ff !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__description {
+    margin: 0 !important;
+    color: #9fb9d8 !important;
+    font-size: 15px !important;
+}
+
+/* Close button */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__close,
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-modal__close {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* Body spacing */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 30px 34px !important;
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+/* Warning panel: dark red, like the light template's soft red */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning {
+    padding: 24px 26px !important;
+    background: #291d29 !important;
+    color: #f0e4eb !important;
+    border: 1px solid #82434b !important;
+    border-radius: 12px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning-title {
+    margin: 0 0 14px !important;
+    color: #ffaaa7 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning-text,
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__warning-description {
+    color: #e4d7e1 !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__target {
+    margin: 14px 0 !important;
+    padding: 14px 16px !important;
+    background: #111f32 !important;
+    color: #ffaaa7 !important;
+    border: 1px solid #82434b !important;
+    border-radius: 9px !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Confirmation note */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm-note {
+    padding: 16px 18px !important;
+    background: #1b2d44 !important;
+    color: #b8cbe1 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* Footer */
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    padding: 16px 34px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__cancel {
+    min-height: 46px !important;
+    padding: 0 24px !important;
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405772 !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm {
+    min-height: 46px !important;
+    padding: 0 24px !important;
+    background: #b83b3b !important;
+    color: #ffffff !important;
+    border: 1px solid #d45a5a !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__cancel:hover {
+    background: #263b55 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteDepartmentModal
+    .netasset-delete-modal__confirm:hover {
+    background: #d14848 !important;
+}
+
+/* Backdrop */
+html[data-theme="dark"] body dialog#deleteDepartmentModal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    html[data-theme="dark"]
+        body
+        dialog#deleteDepartmentModal.netasset-delete-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#deleteDepartmentModal
+        .netasset-delete-modal__header {
+        padding: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#deleteDepartmentModal
+        .netasset-delete-modal__body {
+        padding: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#deleteDepartmentModal
+        .netasset-delete-modal__footer {
+        padding: 14px 20px !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+/* =========================================================
+   FIX — DEPARTMENT VIEW MODAL CONTENT WIDTH & GRID
+   Letakkan di PALING BAWAH departments.css
+   ========================================================= */
+
+html[data-theme="dark"] body dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(880px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(880px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Header stays full width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 24px 30px !important;
+}
+
+/* Body must stretch across the modal */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    display: block !important;
+    flex: 0 1 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 230px) !important;
+    box-sizing: border-box !important;
+    padding: 28px 30px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Main grid: use the full available width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 24px 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Identity: avatar + department name on one row */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 24px !important;
+    box-sizing: border-box !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-avatar {
+    flex: 0 0 62px !important;
+    width: 62px !important;
+    min-width: 62px !important;
+    height: 62px !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 7px !important;
+    font-size: 23px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+/* Section heading spans both columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* Fields use their actual grid column width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Footer stays attached to the bottom of the modal */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 14px 30px !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+}
+
+/* Smaller screens */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__content {
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+        max-height: calc(100dvh - 200px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .department-view-identity,
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .department-detail-section-title,
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .department-detail-item {
+        grid-column: 1 / -1 !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__footer {
+        padding: 14px 20px !important;
+    }
+}
+
+/* =========================================================
+   NETASSET — DEPARTMENT VIEW MODAL
+   Correct layout: the modal BODY is the grid container
+   ========================================================= */
+
+html[data-theme="dark"] body dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(880px, calc(100vw - 40px)) !important;
+    max-width: min(880px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Header */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* THE FIX: make the body itself a two-column grid */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    align-items: start !important;
+    gap: 22px 32px !important;
+
+    flex: 0 1 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 220px) !important;
+
+    margin: 0 !important;
+    padding: 28px 30px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    background: #111f32 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Identity spans both columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Section heading spans both columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* Code and status occupy separate columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Description spans both columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+/* Footer remains attached to the content */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 14px 30px !important;
+    box-sizing: border-box !important;
+    background: #172a40 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+        padding: 22px 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__footer {
+        padding: 14px 20px !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT VIEW — CLEAN LAYOUT
+   ========================================================= */
+
+/* =========================================================
+   DEPARTMENT VIEW MODAL — FINAL LAYOUT FIX
+   Match the existing Blade wrapper:
+   .netasset-view-modal__detail-grid
+   ========================================================= */
+
+/* Modal body: do not use the body as the grid container */
+dialog#viewDepartmentModal .netasset-view-modal__body,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: calc(100dvh - 220px) !important;
+    padding: 26px 30px !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* The actual wrapper from index.blade.php */
+dialog#viewDepartmentModal .netasset-view-modal__detail-grid,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    align-items: start !important;
+    gap: 22px 32px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity and section heading use the full width */
+dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-view-identity,
+dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-section-title,
+dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Department identity */
+dialog#viewDepartmentModal .department-view-identity {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+
+    margin: 0 !important;
+    padding: 0 0 22px !important;
+    box-sizing: border-box !important;
+}
+
+dialog#viewDepartmentModal .department-view-avatar {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy h3 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 7px !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+/* Information heading */
+dialog#viewDepartmentModal .department-detail-section-title {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+/* Individual fields */
+dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+dialog#viewDepartmentModal .department-detail-item > span,
+dialog#viewDepartmentModal .department-detail-item > strong {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Description occupies both columns */
+dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    dialog#viewDepartmentModal .netasset-view-modal__body,
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__detail-grid,
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    dialog#viewDepartmentModal
+        .netasset-view-modal__detail-grid
+        > .department-detail-item {
+        grid-column: 1 / -1 !important;
+    }
+
+    dialog#viewDepartmentModal .department-view-avatar {
+        flex-basis: 50px !important;
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — ACTUAL BLADE STRUCTURE FIX
+   ========================================================= */
+
+dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(900px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(900px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__body {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    align-items: start !important;
+    gap: 22px 28px !important;
+
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 220px) !important;
+
+    margin: 0 !important;
+    padding: 26px 32px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity and information heading span the entire body */
+dialog#viewDepartmentModal .department-view-identity,
+dialog#viewDepartmentModal .department-detail-section-title,
+dialog#viewDepartmentModal .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 0 22px !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+dialog#viewDepartmentModal .department-view-identity-copy h3 {
+    margin: 0 0 6px !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+}
+
+dialog#viewDepartmentModal .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+dialog#viewDepartmentModal .department-detail-item > span,
+dialog#viewDepartmentModal .department-detail-item > strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+}
+
+dialog#viewDepartmentModal .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Dark theme */
+html[data-theme="dark"] dialog#viewDepartmentModal .netasset-view-modal__body {
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .department-detail-item {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > strong {
+    color: #e7eef8 !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#viewDepartmentModal .netasset-view-modal__body {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+        padding: 22px 20px !important;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — DEPARTMENT DETAILS MODAL HEIGHT & LAYOUT
+   ========================================================= */
+
+html[data-theme="dark"] dialog#viewDepartmentModal.netasset-view-modal {
+    position: fixed !important;
+
+    /* Stop dialog from stretching between top and bottom */
+    inset: auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: min(820px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(820px, calc(100vw - 40px)) !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"] dialog#viewDepartmentModal .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 200px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+html[data-theme="dark"]
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 640px) {
+    html[data-theme="dark"] dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        max-height: calc(100dvh - 180px) !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — FIX NESTED DETAIL GRID
+   ========================================================= */
+
+html[data-theme="dark"] #viewDepartmentModal .netasset-view-modal__body {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 26px 0 28px !important;
+    overflow-x: hidden !important;
+}
+
+/* Outer wrapper: must not create a second two-column grid */
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Inner grid: use the full width of the modal */
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    column-gap: 28px !important;
+    row-gap: 22px !important;
+    margin: 0 !important;
+    padding: 0 26px !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity and section heading span both columns */
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-view-identity,
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-section-title,
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+}
+
+/* Individual fields */
+html[data-theme="dark"]
+    #viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > span {
+    color: #9fb4cd !important;
+    line-height: 1.45 !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-item > strong {
+    color: #e7eef8 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+}
+
+html[data-theme="dark"] #viewDepartmentModal .department-detail-section-title {
+    color: #c4d5e8 !important;
+}
+
+/* Identity separator */
+html[data-theme="dark"] #viewDepartmentModal .department-view-identity {
+    border-bottom-color: #344961 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        #viewDepartmentModal
+        .netasset-view-modal__detail-grid
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 18px !important;
+        padding: 0 20px !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT VIEW MODAL — FINAL CASCADE FIX
+   Match Providers View modal
+   ========================================================= */
+
+/* Modal dimensions and shell */
+html[data-theme="dark"] body dialog#viewDepartmentModal.netasset-view-modal {
+    box-sizing: border-box !important;
+    width: min(760px, calc(100vw - 40px)) !important;
+    max-width: min(760px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    border: 1px solid #344961 !important;
+    border-radius: 15px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    box-shadow: none !important;
+}
+
+/* Header */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    padding: 22px 26px !important;
+    background: #162a42 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__title {
+    margin: 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.025em !important;
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__description {
+    margin: 7px 0 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #9fb4cd !important;
+}
+
+/* Body */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 24px 26px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #111f32 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* The real grid: all five children are direct children */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: start !important;
+    column-gap: 28px !important;
+    row-gap: 22px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Identity row */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    min-width: 0 !important;
+    margin: 0 0 2px !important;
+    padding: 0 0 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #344961 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-avatar {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    margin: 0 0 6px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.02em !important;
+    color: #f1f6ff !important;
+    overflow-wrap: anywhere !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    > span {
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: #9fb4cd !important;
+}
+
+/* Section heading */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    color: #dce7f5 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* CRITICAL FIX:
+   Override the older, more-specific dark-theme field backgrounds */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Labels */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #9fb4cd !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Values — remove old padding and divider on every field */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > strong {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    line-height: 1.5 !important;
+    color: #e7eef8 !important;
+    overflow-wrap: anywhere !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Status badge */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: fit-content !important;
+    min-width: 88px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 13px !important;
+    border: 1px solid #286c61 !important;
+    border-radius: 999px !important;
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    #viewDepartmentStatus.department-view-status::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #12b8ad !important;
+}
+
+/* Footer */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px !important;
+    margin: 0 !important;
+    padding: 12px 26px !important;
+    background: #162a42 !important;
+    border: 0 !important;
+    border-top: 1px solid #344961 !important;
+    box-shadow: none !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__content {
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__header {
+        padding: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px 24px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__footer {
+        padding: 12px 20px !important;
+    }
+}
+
+/* =========================================================
+   FINAL PATCH — DEPARTMENT MODAL WIDTH
+   Fix body accidentally remaining a two-column grid
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    display: block !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    align-self: stretch !important;
+    padding: 26px !important;
+    box-sizing: border-box !important;
+}
+
+/* Restore the actual detail grid to the full body width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    column-gap: 28px !important;
+    row-gap: 22px !important;
+    box-sizing: border-box !important;
+}
+
+/* Full-width identity, heading, and description */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .department-view-identity,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .department-detail-section-title,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 20px !important;
+    }
+}
+
+/* =========================================================
+   FIX — DEPARTMENT MODAL NESTED DETAIL GRID
+   Outer wrapper = full width
+   Inner wrapper = actual information grid
+   ========================================================= */
+
+html[data-theme="dark"] body #viewDepartmentModal .netasset-view-modal__body {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    padding: 28px 30px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Outer wrapper: must NOT become a two-column grid */
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Inner wrapper: the real information grid */
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    align-content: start !important;
+    gap: 24px 30px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Full-width identity, section title and description */
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid
+    > .department-view-identity,
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid
+    > .department-detail-section-title,
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid
+    > .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity row */
+html[data-theme="dark"] body #viewDepartmentModal .department-view-identity {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 24px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #344961 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 8px !important;
+    font-size: 23px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+/* Clean individual fields */
+html[data-theme="dark"] body #viewDepartmentModal .department-detail-item,
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .department-detail-item--full {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    #viewDepartmentModal
+    .department-detail-item
+    > strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow-wrap: anywhere !important;
+    color: #e7eef8 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        #viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        #viewDepartmentModal
+        .netasset-view-modal__body
+        > .netasset-view-modal__detail-grid
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — DEPARTMENT DETAILS CONTENT WIDTH
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 28px !important;
+    box-sizing: border-box !important;
+}
+
+/* Make every detail-grid wrapper use the available width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Main detail grid */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 24px 30px !important;
+}
+
+/* If there is a nested grid, let it fill the parent too */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    gap: 24px 30px !important;
+}
+
+/* Identity separator must span the available content width */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Description uses the full row */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT VIEW — FINAL STRUCTURAL OVERRIDE
+   Fix nested grid width and remove field background boxes.
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 22px 28px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity and section heading span both columns */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-view-identity,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-detail-section-title,
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+}
+
+/* Remove the unwanted boxes around individual fields */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-detail-item
+    > span {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #9fb4cd !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-detail-item
+    > strong {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #e7eef8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Keep the department name on a normal, wide identity row */
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .department-view-identity-copy
+    h3 {
+    max-width: 100% !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+    html[data-theme="dark"]
+        body
+        dialog#viewDepartmentModal.netasset-view-modal
+        .netasset-view-modal__body
+        > .netasset-view-modal__detail-grid
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT DETAILS — LIGHT MODE LAYOUT FIX
+   Match the User Details modal template
+   ========================================================= */
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__body {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 26px 30px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #173c62 !important;
+}
+
+/* Main information layout */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    align-content: start !important;
+    gap: 22px 30px !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Identity: avatar and department name on one horizontal row */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 22px !important;
+
+    border-bottom: 1px solid #dfe7ef !important;
+    box-sizing: border-box !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-avatar {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    height: 52px !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    margin: 0 0 6px !important;
+    color: #173c62 !important;
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+
+/* Section heading spans the complete content width */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-section-title {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #173c62 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 700 !important;
+}
+
+/* Department code and status: two balanced columns */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > span {
+    display: block !important;
+    color: #7895b5 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item
+    > strong {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+
+    color: #173c62 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    font-weight: 600 !important;
+
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+
+/* Description occupies a complete row */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+/* Keep the modal footer white in light mode */
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-top: 1px solid #dfe7ef !important;
+    box-sizing: border-box !important;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body {
+        padding: 22px 20px !important;
+    }
+
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .department-view-identity,
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .department-detail-section-title,
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .department-detail-item--full {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — DEPARTMENT DETAILS CONTENT WIDTH
+   Light Mode | Match NETASSET shared modal template
+   ========================================================= */
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__body {
+    display: block !important;
+    flex: 1 1 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 26px 32px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal.netasset-view-modal
+    .netasset-view-modal__body
+    > .netasset-view-modal__detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    justify-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 22px 28px !important;
+    box-sizing: border-box !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 16px !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy {
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-view-identity-copy
+    h3 {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-section-title,
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item--full {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+}
+
+html:not([data-theme="dark"])
+    body
+    dialog#viewDepartmentModal
+    .department-detail-item {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 640px) {
+    html:not([data-theme="dark"])
+        body
+        dialog#viewDepartmentModal
+        .netasset-view-modal__body
+        > .netasset-view-modal__detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* =========================================================
+   NETASSET DEPARTMENTS — PREVENT CLOSED MODAL FLASH
+   Keep shared native dialog modals hidden until opened.
+   Add, View, Edit, and Delete modal IDs verified in Blade.
+   ========================================================= */
+
+dialog#departmentModal:not([open]),
+dialog#viewDepartmentModal:not([open]),
+dialog#editDepartmentModal:not([open]),
+dialog#deleteDepartmentModal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Keep the shared modal visible when it is explicitly opened. */
+dialog#departmentModal[open],
+dialog#viewDepartmentModal[open],
+dialog#editDepartmentModal[open],
+dialog#deleteDepartmentModal[open] {
+    visibility: visible;
+}
+
+/* ============================================================
+   NETASSET — DEPARTMENTS TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only adjust vertical table spacing.
+   Preserve horizontal spacing, column widths, colors and modals.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .departments-page .department-table thead tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .departments-page .department-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .departments-page .department-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — RESTORE ORIGINAL LAYOUT */
+html[data-tables="comfortable"] .departments-page .department-table thead tr {
+    height: 56px !important;
+}
+
+html[data-tables="comfortable"] .departments-page .department-table thead th {
+    height: 56px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .departments-page .department-table tbody td {
+    height: 92px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
 }

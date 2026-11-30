@@ -2402,3 +2402,2987 @@ dialog.customer-delete-modal .customer-modal-footer {
     height: auto !important;
     min-height: 0 !important;
 }
+
+/* =========================================================
+   CUSTOMERS — VIEW MODAL
+   Align with the NETASSET License Details layout
+   Scoped only to Customer Details.
+========================================================= */
+
+dialog#customerViewModal.netasset-view-modal {
+    width: min(760px, calc(100vw - 40px)) !important;
+    max-width: 760px !important;
+    height: min(760px, calc(100vh - 40px)) !important;
+    max-height: calc(100vh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+dialog#customerViewModal.netasset-view-modal::backdrop {
+    background: rgba(15, 28, 45, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+dialog#customerViewModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__header {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    padding: 22px 24px !important;
+    border-bottom: 1px solid #dbe4ed !important;
+    background: #fff !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__eyebrow {
+    margin: 0 0 7px !important;
+    color: #56789d !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__title {
+    margin: 0 !important;
+    color: #153e66 !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__description {
+    margin: 7px 0 0 !important;
+    color: #64809f !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+dialog#customerViewModal .netasset-modal__close {
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    height: 50px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 1px solid #d1dfed !important;
+    border-radius: 11px !important;
+    background: #fff !important;
+    color: #153e66 !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 0 24px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: #fff !important;
+    scrollbar-width: thin;
+    scrollbar-color: #b9c7d5 #f5f8fb;
+}
+
+dialog#customerViewModal .netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+dialog#customerViewModal .customer-detail-section {
+    display: block !important;
+    width: 100% !important;
+    padding: 26px 0 28px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d5e1ed !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+}
+
+dialog#customerViewModal .customer-detail-section:last-child {
+    border-bottom: 0 !important;
+}
+
+dialog#customerViewModal .customer-section-title {
+    margin: 0 0 20px !important;
+    color: #173f68 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.35px !important;
+    text-transform: uppercase !important;
+}
+
+dialog#customerViewModal .customer-detail-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 28px !important;
+    row-gap: 24px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+dialog#customerViewModal .detail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+dialog#customerViewModal .detail-item-wide {
+    grid-column: 1 / -1 !important;
+}
+
+dialog#customerViewModal .detail-label {
+    margin: 0 !important;
+    color: #64809f !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+dialog#customerViewModal .detail-value {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #173f68 !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    box-shadow: none !important;
+}
+
+dialog#customerViewModal #view_customer_address,
+dialog#customerViewModal #view_customer_notes {
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    white-space: pre-wrap !important;
+}
+
+dialog#customerViewModal #view_customer_type,
+dialog#customerViewModal #view_customer_status {
+    align-self: flex-start !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    padding: 12px 24px !important;
+    border-top: 1px solid #dbe4ed !important;
+    background: #fff !important;
+}
+
+dialog#customerViewModal .netasset-modal__secondary-btn {
+    min-width: 122px !important;
+    min-height: 44px !important;
+    padding: 10px 20px !important;
+    border: 1px solid #d1dfed !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #153e66 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+@media (max-width: 640px) {
+    dialog#customerViewModal.netasset-view-modal {
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#customerViewModal .netasset-view-modal__header {
+        padding: 18px !important;
+    }
+
+    dialog#customerViewModal .netasset-view-modal__title {
+        font-size: 22px !important;
+    }
+
+    dialog#customerViewModal .netasset-view-modal__body {
+        padding: 0 18px !important;
+    }
+
+    dialog#customerViewModal .customer-detail-section {
+        padding: 22px 0 !important;
+    }
+
+    dialog#customerViewModal .customer-detail-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 18px !important;
+    }
+
+    dialog#customerViewModal .detail-item-wide {
+        grid-column: auto !important;
+    }
+
+    dialog#customerViewModal .netasset-view-modal__footer {
+        padding: 12px 18px !important;
+    }
+}
+
+/* =========================================================
+   CUSTOMER DETAILS — SCROLL & STATUS FIX
+   Append at the very end of customers.css
+========================================================= */
+
+/* Keep the modal content constrained to the dialog height */
+dialog#customerViewModal.netasset-view-modal {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Ensure the content wrapper can shrink inside the dialog */
+dialog#customerViewModal .netasset-view-modal__content {
+    height: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+}
+
+/* The body is the only vertically scrollable area */
+dialog#customerViewModal .netasset-view-modal__body {
+    flex: 1 1 0% !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain;
+    scroll-padding-bottom: 24px;
+    padding-bottom: 24px !important;
+}
+
+/* Add space after the final section so Notes can scroll fully above footer */
+dialog#customerViewModal .netasset-view-modal__detail-grid {
+    padding-bottom: 8px !important;
+}
+
+dialog#customerViewModal .customer-detail-section:last-child {
+    padding-bottom: 28px !important;
+}
+
+/* Keep the footer visible without covering the scrollable content */
+dialog#customerViewModal .netasset-view-modal__footer {
+    position: relative !important;
+    z-index: 2 !important;
+    flex: 0 0 auto !important;
+    background: #fff !important;
+}
+
+/* Match the ACTIVE status pill in License Details */
+dialog#customerViewModal #view_customer_status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    width: fit-content !important;
+    min-height: 34px !important;
+    padding: 7px 15px !important;
+    border: 1px solid #9be5e2 !important;
+    border-radius: 999px !important;
+    background: #eafaf8 !important;
+    color: #008f91 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* If JavaScript renders the status as a nested badge, normalize it too */
+dialog#customerViewModal #view_customer_status span {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    font: inherit !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+    dialog#customerViewModal .netasset-view-modal__body {
+        padding-bottom: 20px !important;
+    }
+
+    dialog#customerViewModal #view_customer_status {
+        min-height: 32px !important;
+        padding: 6px 13px !important;
+    }
+}
+
+/* =========================================================
+   CUSTOMERS — FULL-WIDTH ADDRESS & NOTES
+   Match the License Description field layout
+========================================================= */
+
+/* Make Address and Notes span both columns */
+dialog.netasset-form-modal #form_customer_address,
+dialog.netasset-form-modal #form_customer_notes {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 106px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    resize: vertical;
+}
+
+/* Make the parent form groups span the full grid width */
+dialog.netasset-form-modal .form-group:has(#form_customer_address),
+dialog.netasset-form-modal .form-group:has(#form_customer_notes) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Keep the spacing consistent with other form fields */
+dialog.netasset-form-modal .form-group:has(#form_customer_address),
+dialog.netasset-form-modal .form-group:has(#form_customer_notes) {
+    margin-bottom: 0 !important;
+}
+
+dialog.netasset-form-modal #form_customer_address,
+dialog.netasset-form-modal #form_customer_notes {
+    padding: 16px !important;
+    border-radius: 10px !important;
+    line-height: 1.5 !important;
+}
+
+/* Keep the full-width layout on desktop; use the modal width on mobile */
+@media (max-width: 760px) {
+    dialog.netasset-form-modal #form_customer_address,
+    dialog.netasset-form-modal #form_customer_notes {
+        min-height: 100px !important;
+    }
+}
+
+/* CUSTOMER VIEW MODAL — RESTORE CENTERED DIALOG */
+
+dialog#customerViewModal.netasset-view-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+
+    width: min(760px, calc(100vw - 40px)) !important;
+    max-width: 760px !important;
+    height: min(760px, calc(100vh - 40px)) !important;
+    max-height: calc(100vh - 40px) !important;
+
+    padding: 0 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+dialog#customerViewModal.netasset-view-modal:not([open]) {
+    display: none !important;
+}
+
+dialog#customerViewModal.netasset-view-modal[open] {
+    display: block !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__header,
+dialog#customerViewModal .netasset-view-modal__footer {
+    flex: 0 0 auto !important;
+}
+
+dialog#customerViewModal .netasset-view-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 24px !important;
+}
+
+/* Match the status badge in the Customers table */
+#customerViewModal #view_customer_status .customer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 1px solid #a9e5df;
+    border-radius: 999px;
+    background: #e9faf8;
+    color: #087f7b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+#customerViewModal #view_customer_status .customer-status-dot {
+    display: inline-block;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    border-radius: 50%;
+    background: #0d9488;
+}
+
+#customerViewModal #view_customer_status .status-inactive {
+    border-color: #d7e0e9;
+    background: #f4f6f8;
+    color: #64748b;
+}
+
+#customerViewModal #view_customer_status .status-inactive .customer-status-dot {
+    background: #94a3b8;
+}
+
+#customerViewModal #view_customer_status .customer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px 12px;
+    border: 1px solid #a9e5df;
+    border-radius: 999px;
+    background: #e9faf8;
+    color: #087f7b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+#customerViewModal #view_customer_status .customer-status-dot {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    margin: 0;
+    border-radius: 50%;
+    background: #0d9488;
+}
+
+/* =========================================================
+   CUSTOMERS — DARK MODE PANEL OVERRIDE
+   Dark Mode only; preserve layout and dimensions.
+   ========================================================= */
+
+html[data-theme="dark"] body .customers-page {
+    background: #0d192b !important;
+    color: #dce7f5 !important;
+}
+
+/* Main panel and toolbar */
+html[data-theme="dark"] body .customers-page .customer-content,
+html[data-theme="dark"] body .customers-page .customer-panel,
+html[data-theme="dark"] body .customers-page .customer-filter-row,
+html[data-theme="dark"] body .customers-page .customer-stats {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+    border-color: #344961 !important;
+}
+
+/* Search and filters */
+html[data-theme="dark"] body .customers-page .customer-search,
+html[data-theme="dark"] body .customers-page .customer-filter {
+    background: #111f32 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-search input,
+html[data-theme="dark"] body .customers-page .customer-filter select {
+    background: #17283e !important;
+    color: #f1f6ff !important;
+    border-color: #405772 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    body
+    .customers-page
+    .customer-search
+    input::placeholder {
+    color: #9fb4cd !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] body .customers-page .customer-filter select option {
+    background: #17283e !important;
+    color: #f1f6ff !important;
+}
+
+/* Statistics cards */
+html[data-theme="dark"] body .customers-page .customer-stat-card {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-stat-card .stat-label {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-stat-card .stat-value {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-stat-card:hover {
+    background: #17283e !important;
+}
+
+/* Table — support the actual customer table and its sections */
+html[data-theme="dark"] body .customers-page .customer-table,
+html[data-theme="dark"] body .customers-page .customer-table-wrapper,
+html[data-theme="dark"] body .customers-page .customer-table thead,
+html[data-theme="dark"] body .customers-page .customer-table thead tr,
+html[data-theme="dark"] body .customers-page .customer-table thead th,
+html[data-theme="dark"] body .customers-page .customer-table tbody tr,
+html[data-theme="dark"] body .customers-page .customer-table tbody td,
+html[data-theme="dark"] body .customers-page .customer-table tfoot,
+html[data-theme="dark"] body .customers-page .customer-table-footer {
+    background-color: #111f32 !important;
+    color: #dce7f5 !important;
+    border-color: #344961 !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-table thead,
+html[data-theme="dark"] body .customers-page .customer-table thead tr,
+html[data-theme="dark"] body .customers-page .customer-table thead th {
+    background-color: #17283e !important;
+    color: #c4d5e9 !important;
+    border-bottom-color: #405772 !important;
+}
+
+/* Customer identity and secondary text */
+html[data-theme="dark"] body .customers-page .customer-code,
+html[data-theme="dark"] body .customers-page .customer-description,
+html[data-theme="dark"] body .customers-page .customer-table-footer {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-name,
+html[data-theme="dark"] body .customers-page .customer-identity,
+html[data-theme="dark"] body .customers-page .customer-table tbody td strong {
+    color: #f1f6ff !important;
+}
+
+/* Keep action button colors consistent with the existing dark theme */
+html[data-theme="dark"] body .customers-page .customer-panel {
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   CUSTOMERS — MATCH USERS DARK MODE COMPONENT COLORS
+   Color only. Keep current layout and dimensions.
+   ========================================================= */
+
+/* Customer name and secondary information */
+html[data-theme="dark"] body .customers-page .customer-primary,
+html[data-theme="dark"] body .customers-page .customer-contact-name {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"] body .customers-page .customer-secondary,
+html[data-theme="dark"] body .customers-page .customer-contact-detail,
+html[data-theme="dark"] body .customers-page .customer-contact-phone,
+html[data-theme="dark"] body .customers-page .technical-value {
+    color: #9fb4cd !important;
+}
+
+/* Initial avatar */
+html[data-theme="dark"] body .customers-page .customer-avatar {
+    background: #173b43 !important;
+    color: #63e5db !important;
+    border-color: #28656a !important;
+}
+
+/* Customer type badges */
+html[data-theme="dark"] body .customers-page .customer-type-badge {
+    background: #1b2d44 !important;
+    color: #c4d5e9 !important;
+    border-color: #405772 !important;
+}
+
+/* Active / inactive status badges */
+html[data-theme="dark"] body .customers-page .customer-status-badge {
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    border-color: #28665d !important;
+}
+
+html[data-theme="dark"]
+    body
+    .customers-page
+    .customer-status-badge.status-inactive {
+    background: #263448 !important;
+    color: #bdcbe0 !important;
+    border-color: #40516a !important;
+}
+
+/* Action buttons — match the dark Users page */
+html[data-theme="dark"] body .customers-page .action-btn.view-btn {
+    background: #17283e !important;
+    color: #dce7f5 !important;
+    border-color: #405772 !important;
+}
+
+html[data-theme="dark"] body .customers-page .action-btn.view-btn:hover {
+    background: #203650 !important;
+    border-color: #58718e !important;
+}
+
+html[data-theme="dark"] body .customers-page .action-btn.edit-btn {
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    border-color: #28665d !important;
+}
+
+html[data-theme="dark"] body .customers-page .action-btn.edit-btn:hover {
+    background: #205047 !important;
+}
+
+html[data-theme="dark"] body .customers-page .action-btn.delete-btn {
+    background: #3a222c !important;
+    color: #ffaaaa !important;
+    border-color: #75404a !important;
+}
+
+html[data-theme="dark"] body .customers-page .action-btn.delete-btn:hover {
+    background: #4a2935 !important;
+}
+
+/* =========================================================
+   CUSTOMERS — CRUD MODALS DARK MODE TEMPLATE FIX
+   Add / Edit / View / Delete
+   Color-only patch: preserve modal dimensions and layout.
+   ========================================================= */
+
+html[data-theme="dark"] body dialog#customerFormModal,
+html[data-theme="dark"] body dialog#customerViewModal,
+html[data-theme="dark"] body dialog#customerDeleteModal {
+    background: #111f32 !important;
+    color: #e5edf7 !important;
+    border-color: #354b65 !important;
+    color-scheme: dark;
+}
+
+/* Modal containers and content areas */
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-container,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-container,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-container,
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerFormModal .customer-form-body,
+html[data-theme="dark"] body dialog#customerViewModal .customer-detail-body,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-body {
+    background: #111f32 !important;
+    color: #e5edf7 !important;
+    border-color: #354b65 !important;
+    box-shadow: none !important;
+}
+
+/* Modal header */
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-header {
+    background: #192d45 !important;
+    border-bottom-color: #354b65 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-header h2,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header h2,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    h2 {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-header p,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p,
+html[data-theme="dark"] body dialog .modal-breadcrumb {
+    color: #9fb4cd !important;
+}
+
+/* Form section headings and labels */
+html[data-theme="dark"] body dialog#customerFormModal .form-section-title,
+html[data-theme="dark"] body dialog#customerFormModal .form-group label {
+    color: #cbd8e8 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .form-section {
+    border-color: #354b65 !important;
+}
+
+/* Add/Edit inputs */
+html[data-theme="dark"] body dialog#customerFormModal .form-group input,
+html[data-theme="dark"] body dialog#customerFormModal .form-group select,
+html[data-theme="dark"] body dialog#customerFormModal .form-group textarea {
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    border-color: #405873 !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    input::placeholder,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    textarea::placeholder {
+    color: #91a6bf !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .form-group input:focus,
+html[data-theme="dark"] body dialog#customerFormModal .form-group select:focus,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    textarea:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 18%) !important;
+}
+
+/* View modal labels and values */
+html[data-theme="dark"] body dialog#customerViewModal .customer-section-title,
+html[data-theme="dark"] body dialog#customerViewModal .detail-value {
+    color: #e5edf7 !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .detail-label {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .customer-detail-section,
+html[data-theme="dark"] body dialog#customerViewModal .detail-item {
+    border-color: #354b65 !important;
+}
+
+/* View status badge */
+html[data-theme="dark"] body dialog#customerViewModal .customer-status-badge {
+    background: #173b37 !important;
+    color: #6ee7c8 !important;
+    border-color: #28665d !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .customer-type-badge {
+    background: #1b2d44 !important;
+    color: #c4d5e9 !important;
+    border-color: #405772 !important;
+}
+
+/* Delete warning area */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message {
+    background: #30232e !important;
+    color: #e5edf7 !important;
+    border-color: #70414e !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    span {
+    color: #e5cbd2 !important;
+}
+
+html[data-theme="dark"] body dialog#customerDeleteModal #deleteCustomerName {
+    color: #ffb4b4 !important;
+}
+
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-icon {
+    background: #3a2632 !important;
+    color: #ffaaaa !important;
+    border-color: #70414e !important;
+}
+
+/* Footer surfaces */
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-footer,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-footer,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-footer {
+    background: #192d45 !important;
+    color: #e5edf7 !important;
+    border-top-color: #354b65 !important;
+}
+
+/* Footer buttons */
+html[data-theme="dark"] body dialog#customerFormModal .secondary-btn,
+html[data-theme="dark"] body dialog#customerViewModal .secondary-btn,
+html[data-theme="dark"] body dialog#customerDeleteModal .secondary-btn {
+    background: #1b3048 !important;
+    color: #e5edf7 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .primary-btn,
+html[data-theme="dark"] body dialog#customerViewModal .primary-btn {
+    background: #12b8ad !important;
+    color: #062a31 !important;
+    border-color: #12b8ad !important;
+}
+
+html[data-theme="dark"] body dialog#customerDeleteModal .delete-confirm-btn {
+    background: #a93242 !important;
+    color: #ffffff !important;
+    border-color: #c54d5b !important;
+}
+
+/* Close button */
+html[data-theme="dark"] body dialog#customerFormModal .modal-close-btn,
+html[data-theme="dark"] body dialog#customerViewModal .modal-close-btn,
+html[data-theme="dark"] body dialog#customerDeleteModal .modal-close-btn {
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    border-color: #405873 !important;
+}
+
+/* Modal backdrop */
+html[data-theme="dark"] body dialog#customerFormModal::backdrop,
+html[data-theme="dark"] body dialog#customerViewModal::backdrop,
+html[data-theme="dark"] body dialog#customerDeleteModal::backdrop {
+    background: rgb(3 10 20 / 72%) !important;
+}
+
+/* CUSTOMER VIEW — stronger dark-mode overrides */
+html[data-theme="dark"] body #customerViewModal.customer-modal,
+html[data-theme="dark"] body #customerViewModal .customer-modal-container,
+html[data-theme="dark"] body #customerViewModal .customer-detail-body {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .customer-modal-header,
+html[data-theme="dark"] body #customerViewModal .customer-modal-footer {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .customer-modal-header h2,
+html[data-theme="dark"] body #customerViewModal .customer-section-title,
+html[data-theme="dark"] body #customerViewModal .detail-value,
+html[data-theme="dark"] body #customerViewModal .detail-value *,
+html[data-theme="dark"] body #customerViewModal .technical-value {
+    color: #e2eaf3 !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .modal-breadcrumb,
+html[data-theme="dark"] body #customerViewModal .customer-modal-header p,
+html[data-theme="dark"] body #customerViewModal .detail-label {
+    color: #9fb2ca !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .customer-detail-section,
+html[data-theme="dark"] body #customerViewModal .detail-item {
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .modal-close-btn,
+html[data-theme="dark"] body #customerViewModal .secondary-btn {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body #customerViewModal .primary-btn {
+    background-color: #12b8ad !important;
+    color: #062a31 !important;
+    border-color: #12b8ad !important;
+}
+
+/* =========================================================
+   NETASSET — CUSTOMERS VIEW MODAL
+   FINAL DARK-MODE COLOR SYNC
+   CSS-only patch: preserve the Blade and existing layout.
+   Keep this block at the very end of customers.css so it wins
+   over older duplicate modal color rules.
+   ========================================================= */
+
+html[data-theme="dark"] body dialog#customerViewModal {
+    color-scheme: dark !important;
+    background: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+/* Modal surfaces: target the shared view-modal component and
+   the actual customer detail sections without changing geometry. */
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__content,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__body,
+html[data-theme="dark"] body dialog#customerViewModal .customer-detail-body,
+html[data-theme="dark"] body dialog#customerViewModal .customer-detail-section {
+    background-color: #162438 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__footer,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-footer {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #344963 !important;
+}
+
+/* Header title, eyebrow/breadcrumb and description */
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    h1,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    h2,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header h1,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .customer-modal-header
+    h2 {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__eyebrow,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__description,
+html[data-theme="dark"] body dialog#customerViewModal .modal-breadcrumb,
+html[data-theme="dark"] body dialog#customerViewModal .customer-modal-header p {
+    color: #9fb2ca !important;
+}
+
+/* Detail section headings, labels and values */
+html[data-theme="dark"] body dialog#customerViewModal .customer-section-title {
+    color: #9fb9d5 !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .detail-label {
+    color: #9fb2ca !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .detail-value,
+html[data-theme="dark"] body dialog#customerViewModal .detail-value *,
+html[data-theme="dark"] body dialog#customerViewModal .technical-value {
+    color: #e2eaf3 !important;
+}
+
+/* Address and notes are value panels, so darken their surfaces too.
+   The IDs match the existing Blade; no markup change is required. */
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_address,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_notes {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+/* Classification/status badges keep their semantic colors */
+html[data-theme="dark"] body dialog#customerViewModal .customer-status-badge,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_status {
+    background-color: #173b37 !important;
+    color: #6ee7c8 !important;
+    border-color: #28665d !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .customer-type-badge,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_type {
+    background-color: #1b2d44 !important;
+    color: #c4d5e9 !important;
+    border-color: #405772 !important;
+}
+
+/* Close and footer buttons */
+html[data-theme="dark"] body dialog#customerViewModal .modal-close-btn {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .secondary-btn {
+    background-color: #1b3048 !important;
+    color: #e2eaf3 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body dialog#customerViewModal .primary-btn {
+    background-color: #12b8ad !important;
+    color: #062a31 !important;
+    border-color: #12b8ad !important;
+}
+
+/* Scrollbar contrast for the View body */
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__body,
+html[data-theme="dark"] body dialog#customerViewModal .customer-detail-body {
+    scrollbar-color: #506780 #162438 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__body::-webkit-scrollbar-track,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .customer-detail-body::-webkit-scrollbar-track {
+    background: #162438 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__body::-webkit-scrollbar-thumb,
+html[data-theme="dark"]
+    body
+    dialog#customerViewModal
+    .customer-detail-body::-webkit-scrollbar-thumb {
+    background: #506780 !important;
+}
+
+/* =========================================================
+   CUSTOMERS — VIEW MODAL BUTTON OVERRIDE
+   Match User Details template
+   ========================================================= */
+
+/* Tombol X di header */
+dialog#customerViewModal .netasset-view-modal__header > button,
+dialog#customerViewModal
+    .netasset-view-modal__header
+    button[aria-label*="close" i],
+dialog#customerViewModal .netasset-view-modal__header button[title*="close" i] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    height: 52px !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #405873 !important;
+    border-radius: 11px !important;
+
+    background: #1b3048 !important;
+    color: #e2eaf3 !important;
+
+    box-shadow: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+/* Hover tombol X */
+dialog#customerViewModal .netasset-view-modal__header > button:hover,
+dialog#customerViewModal
+    .netasset-view-modal__header
+    button[aria-label*="close" i]:hover,
+dialog#customerViewModal
+    .netasset-view-modal__header
+    button[title*="close" i]:hover {
+    border-color: #5a7898 !important;
+    background: #243d58 !important;
+    color: #ffffff !important;
+}
+
+/* Tombol Close di footer */
+dialog#customerViewModal .netasset-view-modal__footer button,
+dialog#customerViewModal .customer-modal-footer button,
+dialog#customerViewModal .secondary-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 132px !important;
+    min-height: 50px !important;
+
+    padding: 0 24px !important;
+
+    border: 1px solid #405873 !important;
+    border-radius: 10px !important;
+
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+
+    box-shadow: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+/* Hover tombol Close */
+dialog#customerViewModal .netasset-view-modal__footer button:hover,
+dialog#customerViewModal .customer-modal-footer button:hover,
+dialog#customerViewModal .secondary-btn:hover {
+    border-color: #5a7898 !important;
+    background: #243d58 !important;
+    color: #ffffff !important;
+}
+
+/* Focus keyboard */
+dialog#customerViewModal .netasset-view-modal__header button:focus-visible,
+dialog#customerViewModal .netasset-view-modal__footer button:focus-visible,
+dialog#customerViewModal .customer-modal-footer button:focus-visible {
+    outline: 2px solid rgba(18, 184, 181, 0.65) !important;
+    outline-offset: 3px !important;
+}
+
+/* =========================================================
+   CUSTOMER DETAILS — REMOVE VALUE BACKGROUNDS
+   Keep text only in Customer Type, Address, and Notes
+   ========================================================= */
+
+/* Customer Type: hilangkan background dan border badge */
+dialog#customerViewModal #view_customer_type,
+dialog#customerViewModal .customer-type-badge,
+dialog#customerViewModal .detail-value.customer-type-badge {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Address and Notes: hilangkan panel background */
+dialog#customerViewModal #view_customer_address,
+dialog#customerViewModal #view_customer_notes {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Pastikan teks tetap terbaca pada dark mode */
+html[data-theme="dark"] dialog#customerViewModal #view_customer_type,
+html[data-theme="dark"] dialog#customerViewModal .customer-type-badge,
+html[data-theme="dark"] dialog#customerViewModal #view_customer_address,
+html[data-theme="dark"] dialog#customerViewModal #view_customer_notes {
+    background: transparent !important;
+    color: #e2eaf3 !important;
+    border-color: transparent !important;
+}
+
+/* Pastikan teks tetap terbaca pada light mode */
+html[data-theme="light"] dialog#customerViewModal #view_customer_type,
+html[data-theme="light"] dialog#customerViewModal .customer-type-badge,
+html[data-theme="light"] dialog#customerViewModal #view_customer_address,
+html[data-theme="light"] dialog#customerViewModal #view_customer_notes {
+    background: transparent !important;
+    color: #173f66 !important;
+    border-color: transparent !important;
+}
+
+/* FINAL FIX — CUSTOMER VIEW BACKGROUNDS */
+
+/* Customer Type */
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_type,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_type *,
+html[data-theme="dark"] body dialog#customerViewModal .customer-type-badge {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+/* Address dan Notes */
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_address,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_address *,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_notes,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_notes * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Pertahankan warna teks dark mode */
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_type,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_address,
+html[data-theme="dark"] body dialog#customerViewModal #view_customer_notes {
+    color: #e2eaf3 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Light mode */
+html[data-theme="light"] body dialog#customerViewModal #view_customer_type,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_type *,
+html[data-theme="light"] body dialog#customerViewModal .customer-type-badge,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_address,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_address *,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_notes,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_notes * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] body dialog#customerViewModal #view_customer_type,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_address,
+html[data-theme="light"] body dialog#customerViewModal #view_customer_notes {
+    color: #173f66 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .form-group textarea {
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    color-scheme: dark !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    input::placeholder,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    textarea::placeholder {
+    color: #91a6bf !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .form-group input:focus,
+html[data-theme="dark"] body dialog#customerFormModal .form-group select:focus,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .form-group
+    textarea:focus {
+    background: #1b3048 !important;
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 18%) !important;
+    outline: none !important;
+}
+
+/* Header close button */
+html[data-theme="dark"] body dialog#customerFormModal .modal-close-btn,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__header
+    button {
+    width: 52px !important;
+    min-width: 52px !important;
+    height: 52px !important;
+    padding: 0 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 11px !important;
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .modal-close-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__header
+    button:hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+}
+
+/* Footer */
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-footer,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__footer {
+    background: #192d45 !important;
+    color: #e5edf7 !important;
+    border-top: 1px solid #354b65 !important;
+}
+
+/* Cancel button */
+html[data-theme="dark"] body dialog#customerFormModal .secondary-btn {
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .secondary-btn:hover {
+    background: #243d58 !important;
+    color: #ffffff !important;
+    border-color: #5a7898 !important;
+}
+
+/* Save Changes / Add Customer */
+html[data-theme="dark"] body dialog#customerFormModal .primary-btn,
+html[data-theme="dark"] body dialog#customerFormModal button[type="submit"] {
+    background: #12b8ad !important;
+    color: #062a31 !important;
+    border: 1px solid #12b8ad !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .primary-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    button[type="submit"]:hover {
+    background: #0fa79e !important;
+    border-color: #0fa79e !important;
+    color: #062a31 !important;
+}
+
+/* Scrollbar */
+html[data-theme="dark"] body dialog#customerFormModal .customer-form-body {
+    scrollbar-color: #506780 #111f32 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .customer-form-body::-webkit-scrollbar-track {
+    background: #111f32 !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .customer-form-body::-webkit-scrollbar-thumb {
+    background: #506780 !important;
+}
+
+/* Backdrop */
+html[data-theme="dark"] body dialog#customerFormModal::backdrop {
+    background: rgb(3 10 20 / 72%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* Title and description use the actual shared component selectors */
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__title {
+    color: #f1f6ff !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__eyebrow {
+    color: #9fb9d5 !important;
+}
+
+/* Body and sections */
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__body,
+html[data-theme="dark"] body dialog#customerFormModal .form-section {
+    background: #111f32 !important;
+    color: #e5edf7 !important;
+    border-color: #354b65 !important;
+}
+
+/* Section headings and labels — improve contrast */
+html[data-theme="dark"] body dialog#customerFormModal .form-section-title,
+html[data-theme="dark"] body dialog#customerFormModal .form-group label {
+    color: #cbd8e8 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .form-group label span {
+    color: #ff8f8f !important;
+}
+
+/* Inputs / select / textarea */
+html[data-theme="dark"] body dialog#customerFormModal input,
+html[data-theme="dark"] body dialog#customerFormModal select,
+html[data-theme="dark"] body dialog#customerFormModal textarea {
+    background-color: #1b3048 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    color-scheme: dark !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal input::placeholder,
+html[data-theme="dark"] body dialog#customerFormModal textarea::placeholder {
+    color: #91a6bf !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal input:focus,
+html[data-theme="dark"] body dialog#customerFormModal select:focus,
+html[data-theme="dark"] body dialog#customerFormModal textarea:focus {
+    background-color: #1b3048 !important;
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 18%) !important;
+    outline: none !important;
+}
+
+/* Close X */
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__header
+    button,
+html[data-theme="dark"] body dialog#customerFormModal .modal-close-btn {
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__header
+    button:hover,
+html[data-theme="dark"] body dialog#customerFormModal .modal-close-btn:hover {
+    background: #243d58 !important;
+    color: #ffffff !important;
+    border-color: #5a7898 !important;
+}
+
+/* Footer — dark surface */
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__footer,
+html[data-theme="dark"] body dialog#customerFormModal .customer-modal-footer {
+    background: #192d45 !important;
+    color: #e5edf7 !important;
+    border-top: 1px solid #354b65 !important;
+}
+
+/* Cancel */
+html[data-theme="dark"] body dialog#customerFormModal .secondary-btn,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__footer
+    button:not([type="submit"]) {
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .secondary-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__footer
+    button:not([type="submit"]):hover {
+    background: #243d58 !important;
+    color: #ffffff !important;
+    border-color: #5a7898 !important;
+}
+
+/* Add Customer / Save Changes */
+html[data-theme="dark"] body dialog#customerFormModal .primary-btn,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    button[type="submit"][form="customerForm"] {
+    background: #12b8ad !important;
+    color: #062a31 !important;
+    border: 1px solid #12b8ad !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal .primary-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    button[type="submit"][form="customerForm"]:hover {
+    background: #0fa79e !important;
+    border-color: #0fa79e !important;
+}
+
+/* Scrollbar and backdrop */
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    .netasset-form-modal__body,
+html[data-theme="dark"] body dialog#customerFormModal .customer-form-body {
+    scrollbar-color: #506780 #111f32 !important;
+}
+
+html[data-theme="dark"] body dialog#customerFormModal::backdrop {
+    background: rgb(3 10 20 / 72%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* =========================================================
+   CUSTOMER ADD / EDIT MODAL — HEADER WHITE PATCH
+   Append this AFTER every other customers.css override.
+   Targets the actual first/header region without assuming
+   the shared component's internal class names.
+   ========================================================= */
+
+html[data-theme="dark"] body dialog#customerFormModal > :first-child {
+    background: #192d45 !important;
+    color: #e5edf7 !important;
+    border-bottom: 1px solid #354b65 !important;
+    box-shadow: none !important;
+}
+
+/* Catch common header wrappers if the component adds one */
+html[data-theme="dark"] body dialog#customerFormModal > :first-child,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child > *,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child header,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child section,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child div {
+    background-color: #192d45 !important;
+    border-color: #354b65 !important;
+    box-shadow: none !important;
+}
+
+/* Heading is currently too pale against the white header */
+html[data-theme="dark"] body dialog#customerFormModal > :first-child h1,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child h2,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child h3,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    > :first-child
+    [class*="title"] {
+    color: #f1f6ff !important;
+    opacity: 1 !important;
+}
+
+/* Breadcrumb / eyebrow and description */
+html[data-theme="dark"] body dialog#customerFormModal > :first-child p,
+html[data-theme="dark"] body dialog#customerFormModal > :first-child small,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    > :first-child
+    [class*="description"],
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    > :first-child
+    [class*="eyebrow"],
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    > :first-child
+    [class*="breadcrumb"] {
+    color: #a9bfd8 !important;
+    opacity: 1 !important;
+}
+
+/* Close button stays visible on dark header */
+html[data-theme="dark"] body dialog#customerFormModal > :first-child button,
+html[data-theme="dark"]
+    body
+    dialog#customerFormModal
+    > :first-child
+    [aria-label*="close" i] {
+    background: #213a56 !important;
+    color: #f1f6ff !important;
+    border-color: #405873 !important;
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   CUSTOMER DELETE MODAL — MATCH USER DELETE TEMPLATE
+   CSS override only. Append at the VERY END of customers.css.
+   ========================================================= */
+
+/* Modal shell */
+html[data-theme="dark"] body dialog#customerDeleteModal.customer-delete-modal,
+html[data-theme="dark"] body dialog#customerDeleteModal {
+    background: #111f32 !important;
+    color: #edf4ff !important;
+    border: 1px solid #354b65 !important;
+    border-radius: 16px !important;
+    color-scheme: dark !important;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 40%) !important;
+    overflow: hidden !important;
+}
+
+/* Header */
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-header,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__header {
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border-bottom: 1px solid #354b65 !important;
+    padding: 24px 28px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    h1,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    h2,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__title {
+    color: #f1f6ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.025em !important;
+    margin: 0 0 6px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__description {
+    color: #a9bfd8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+/* Close X */
+html[data-theme="dark"] body dialog#customerDeleteModal .modal-close-btn,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    button,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    [data-modal-close="customerDeleteModal"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 11px !important;
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    font-size: 22px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body dialog#customerDeleteModal .modal-close-btn:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    button:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    [data-modal-close="customerDeleteModal"]:hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+}
+
+/* Main body */
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-body,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__body,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-container {
+    background: #111f32 !important;
+    color: #edf4ff !important;
+    border-color: #354b65 !important;
+    padding: 24px 28px !important;
+    gap: 16px !important;
+}
+
+/* Warning panel */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__warning {
+    background: #2b202b !important;
+    color: #edf4ff !important;
+    border: 1px solid #814653 !important;
+    border-radius: 11px !important;
+    padding: 22px 24px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    h3,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    h4,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__warning-title {
+    color: #ff928f !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    margin: 0 0 14px !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    span,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__warning
+    p {
+    color: #edf4ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+/* Selected customer name — remove the white field */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__target,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    .customer-delete-name,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-message
+    strong {
+    display: block !important;
+    background: #111f32 !important;
+    color: #ffb4b2 !important;
+    border: 1px solid #814653 !important;
+    border-radius: 8px !important;
+    padding: 14px 16px !important;
+    margin: 12px 0 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    box-shadow: none !important;
+}
+
+/* Confirmation information panel */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-confirmation,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__notice,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-note {
+    background: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+/* Footer */
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-footer,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__footer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: #192d45 !important;
+    color: #edf4ff !important;
+    border-top: 1px solid #354b65 !important;
+    padding: 16px 28px !important;
+}
+
+/* Cancel button */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__cancel,
+html[data-theme="dark"] body dialog#customerDeleteModal .secondary-btn {
+    min-height: 48px !important;
+    padding: 0 22px !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__cancel:hover,
+html[data-theme="dark"] body dialog#customerDeleteModal .secondary-btn:hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+}
+
+/* Destructive action button */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__confirm,
+html[data-theme="dark"] body dialog#customerDeleteModal .delete-confirm-btn {
+    min-height: 48px !important;
+    padding: 0 22px !important;
+    border: 1px solid #d64242 !important;
+    border-radius: 9px !important;
+    background: #cf3838 !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__confirm:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .delete-confirm-btn:hover {
+    background: #b92e35 !important;
+    border-color: #e35b5b !important;
+}
+
+/* Keep the modal backdrop consistent */
+html[data-theme="dark"] body dialog#customerDeleteModal::backdrop {
+    background: rgb(3 10 20 / 72%) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* =========================================================
+   CUSTOMER DELETE MODAL — FINAL TEMPLATE ALIGNMENT
+   Fix Cancel button width and confirmation panel below Warning.
+   Append AFTER the previous customer delete override.
+   ========================================================= */
+
+/* Make Cancel button match Delete User template dimensions */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__cancel,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-footer
+    .secondary-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: 122px !important;
+    min-width: 122px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 18px !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    background: #1b3048 !important;
+    color: #edf4ff !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep the footer buttons aligned and spaced like Delete User */
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-modal-footer,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    padding: 16px 34px !important;
+}
+
+/* The confirmation note under Warning should be navy, not white */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-confirmation,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__notice,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-note,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-container
+    > p:last-child {
+    background: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    margin: 16px 0 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+}
+
+/* Generic fallback for the component's confirmation paragraph */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > p:last-child,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > div:last-child:not(.customer-delete-message) {
+    background: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    margin-top: 16px !important;
+}
+
+/* Align vertical spacing with the User delete template */
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-body,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__body {
+    gap: 16px !important;
+}
+
+/* Keep Cancel hover state consistent */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__cancel:hover,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-footer
+    .secondary-btn:hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   CUSTOMER DELETE — CONFIRMATION NOTICE MATCHES DELETE USER
+   Append this at the very end of resources/css/customers.css.
+   This specifically fixes the white notice under the warning.
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-confirmation,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__notice,
+html[data-theme="dark"] body dialog#customerDeleteModal .customer-delete-note,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > p:last-child,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-container
+    > p:last-child,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__body
+    > p:last-child {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    margin: 16px 0 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+}
+
+/* If the notice is wrapped in another element, prevent white child surfaces */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-confirmation
+    *,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__notice
+    *,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-note
+    * {
+    background-color: transparent !important;
+    color: inherit !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   NETASSET — CUSTOMER DELETE CONFIRMATION NOTICE FIX
+   Targets the actual second item inside the delete modal body,
+   rather than relying on guessed notice class names.
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > :not(.customer-delete-message) {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    margin: 16px 0 0 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep the Warning panel itself unchanged */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > .customer-delete-message {
+    background: #30232e !important;
+    color: #e5edf7 !important;
+    border-color: #70414e !important;
+}
+
+/* In case the confirmation text is nested inside a paragraph/span */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > :not(.customer-delete-message)
+    p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-body
+    > :not(.customer-delete-message)
+    span {
+    background: transparent !important;
+    color: inherit !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    font: inherit !important;
+}
+
+/* Fallback if the notice is the last direct child of the modal container */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-delete-container
+    > :last-child:not(.customer-modal-header):not(.customer-modal-footer):not(
+        .customer-delete-body
+    ) {
+    background: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+}
+
+/* =========================================================
+   NETASSET — CUSTOMER DELETE CONFIRMATION NOTICE
+   Append at the VERY END of resources/css/customers.css.
+   Targets the confirmation notice within the actual delete modal.
+   ========================================================= */
+
+/* Dark theme: style likely notice elements without changing Warning panel or footer */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    :is(
+        .customer-delete-body,
+        .netasset-delete-modal__body,
+        .customer-delete-container
+    )
+    > :not(.customer-delete-message):not(.netasset-delete-modal__warning):not(
+        .customer-modal-header
+    ):not(.customer-modal-footer) {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Common explicit notice class names, including if nested one level deeper */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    :is(
+        .customer-delete-confirmation,
+        .customer-delete-note,
+        .netasset-delete-modal__notice,
+        .netasset-delete-modal__description,
+        .customer-delete-description,
+        .confirmation-message,
+        .confirmation-notice
+    ) {
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+    color: #a9bfd8 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+}
+
+/* Preserve the Warning panel and its text */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    :is(.customer-delete-message, .netasset-delete-modal__warning) {
+    background: #30232e !important;
+    color: #e5edf7 !important;
+    border-color: #70414e !important;
+}
+
+/* Keep notice child text from painting a white background of its own */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    :is(
+        .customer-delete-confirmation,
+        .customer-delete-note,
+        .netasset-delete-modal__notice,
+        .netasset-delete-modal__description,
+        .customer-delete-description,
+        .confirmation-message,
+        .confirmation-notice
+    )
+    * {
+    background-color: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+}
+
+/* Also cover the exact notice style in light theme if the page is switched */
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    :is(
+        .customer-delete-confirmation,
+        .customer-delete-note,
+        .netasset-delete-modal__notice,
+        .netasset-delete-modal__description,
+        .customer-delete-description,
+        .confirmation-message,
+        .confirmation-notice
+    ) {
+    background: #f3f6f9 !important;
+    background-color: #f3f6f9 !important;
+    color: #647b93 !important;
+    border: 1px solid #d3dce6 !important;
+    border-radius: 9px !important;
+    padding: 16px 18px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    box-shadow: none !important;
+}
+
+/* FIX: Customer Delete — header description */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p {
+    display: block !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    color: #a9bfd8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   NETASSET — CUSTOMER DELETE HEADER DESCRIPTION: DEFINITIVE FIX
+   Append this AFTER every other rule in resources/css/customers.css.
+   The shared x-modals.delete component uses its own description class,
+   so target that actual component selector rather than guessing p only.
+   ========================================================= */
+
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    .netasset-delete-modal__description,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    small,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    [class*="description"],
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    [class*="subtitle"] {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #a9bfd8 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    letter-spacing: normal !important;
+    text-align: left !important;
+    text-decoration: none !important;
+}
+
+/* Remove inherited box styling from descendants without affecting the title or close button */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__description
+    *,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p
+    *,
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    small
+    * {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    font: inherit !important;
+}
+
+/* Preserve the header layout while keeping the subtitle directly below the title */
+html[data-theme="dark"]
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Light theme equivalent */
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .netasset-delete-modal__description,
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    .netasset-delete-modal__description,
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    p,
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    small,
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    [class*="description"],
+html:not([data-theme="dark"])
+    body
+    dialog#customerDeleteModal
+    .customer-modal-header
+    [class*="subtitle"] {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #647b93 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* =========================================================
+   CUSTOMERS — FINAL LIGHT MODE MODAL COLOR FIX
+   Fix dark buttons appearing in Light Mode
+   ========================================================= */
+
+/* Modal surfaces */
+html[data-theme="light"] body dialog#customerViewModal,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__content,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__body,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__footer,
+html[data-theme="light"] body dialog#customerViewModal .customer-detail-body,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .customer-detail-section {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173f66 !important;
+    border-color: #d9e3ed !important;
+    box-shadow: none !important;
+    color-scheme: light !important;
+}
+
+/* Header close X — white, not navy */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    > button,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    button[aria-label*="close" i],
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    button[title*="close" i],
+html[data-theme="light"] body dialog#customerViewModal .modal-close-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173f66 !important;
+    border: 1px solid #cbdbea !important;
+    box-shadow: none !important;
+}
+
+/* Header X hover */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__header
+    > button:hover,
+html[data-theme="light"] body dialog#customerViewModal .modal-close-btn:hover {
+    background: #f2f8fc !important;
+    background-color: #f2f8fc !important;
+    color: #173f66 !important;
+    border-color: #12b8b5 !important;
+}
+
+/* Footer — white */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__footer,
+html[data-theme="light"] body dialog#customerViewModal .customer-modal-footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-top: 1px solid #d9e3ed !important;
+    color: #173f66 !important;
+}
+
+/* Close button — white, not navy */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__footer
+    button,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .customer-modal-footer
+    button,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-modal__secondary-btn,
+html[data-theme="light"] body dialog#customerViewModal .secondary-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173f66 !important;
+    border: 1px solid #cbdbea !important;
+    box-shadow: none !important;
+}
+
+/* Footer button hover */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .netasset-view-modal__footer
+    button:hover,
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    .customer-modal-footer
+    button:hover,
+html[data-theme="light"] body dialog#customerViewModal .secondary-btn:hover {
+    background: #f2f8fc !important;
+    background-color: #f2f8fc !important;
+    color: #173f66 !important;
+    border-color: #b8cadd !important;
+}
+
+/* Keep the status badge turquoise */
+html[data-theme="light"]
+    body
+    dialog#customerViewModal
+    #view_customer_status
+    .customer-status-badge {
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+    border-color: #a9e5df !important;
+}
+
+/* =========================================================
+   NETASSET — CUSTOMERS TABLE DENSITY SETTINGS
+   Compact / Comfortable
+   Only changes vertical table spacing.
+   ========================================================= */
+
+/* COMPACT MODE */
+html[data-tables="compact"] .customers-page .customer-table thead tr {
+    height: auto !important;
+}
+
+html[data-tables="compact"] .customers-page .customer-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .customers-page .customer-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — RESTORE ORIGINAL SIZES */
+html[data-tables="comfortable"] .customers-page .customer-table thead tr {
+    height: 52px !important;
+}
+
+html[data-tables="comfortable"] .customers-page .customer-table thead th {
+    height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .customers-page .customer-table tbody td {
+    height: 84px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   CUSTOMERS — ACTION BUTTON OVERRIDE
+   Match Switch / Equipment final styling
+   ========================================================= */
+
+.customers-page .table-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.customers-page .table-actions .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.customers-page .table-actions .action-btn.view-btn {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.customers-page .table-actions .action-btn.view-btn:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.customers-page .table-actions .action-btn.edit-btn {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.customers-page .table-actions .action-btn.edit-btn:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.customers-page .table-actions .action-btn.delete-btn {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.customers-page .table-actions .action-btn.delete-btn:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.customers-page .table-actions .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* FOCUS */
+.customers-page .table-actions .action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
+    outline-offset: 2px !important;
+}
+
+/* =========================================================
+   CUSTOMERS — ACTION BUTTON OVERRIDE
+   Match Switch / Equipment final styling
+   ========================================================= */
+
+.customers-page .table-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.customers-page .table-actions .action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.customers-page .table-actions .action-btn.view-btn {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.customers-page .table-actions .action-btn.view-btn:hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+/* EDIT */
+.customers-page .table-actions .action-btn.edit-btn {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.customers-page .table-actions .action-btn.edit-btn:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.customers-page .table-actions .action-btn.delete-btn {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.customers-page .table-actions .action-btn.delete-btn:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.customers-page .table-actions .action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* FOCUS */
+.customers-page .table-actions .action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
+    outline-offset: 2px !important;
+}

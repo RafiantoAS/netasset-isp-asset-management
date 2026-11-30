@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
+
+    @php
+    $appSettings = \App\Models\AppSetting::query()
+        ->whereIn('key', [
+            'systemName',
+            'organizationName',
+            'systemDescription',
+        ])
+        ->pluck('value', 'key');
+
+    $systemName = $appSettings->get('systemName', 'NETASSET');
+    $organizationName = $appSettings->get('organizationName', 'ISP Network');
+    $systemDescription = $appSettings->get(
+        'systemDescription',
+        'ISP Asset Management System'
+    );
+@endphp
+
     <meta charset="UTF-8">
     <meta
         name="viewport"
@@ -8,34 +26,123 @@
     >
 <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>
-        @yield('title', 'NETASSET')
-    </title>
-{{-- Global CSS + Page Assets --}}
+    @yield('title', $systemName)
+</title>
 
-@vite([
-    'resources/css/app.css',
-    'resources/css/users.css',
-    'resources/css/departments.css',
-    'resources/css/routers.css',
-    'resources/css/servers.css',
-    'resources/css/ip-addresses.css',
-    'resources/css/vlans.css',
-    'resources/css/asns.css',
-     'resources/css/interfaces.css',
-     'resources/css/reports.css',
-     'resources/css/report-detail.css',
-     'resources/css/storage.css',
+<meta name="description" content="{{ $systemDescription }}">
+{{-- =========================================================
+     GLOBAL + ROUTE-SPECIFIC ASSETS
+     app.css / app.js are loaded on every authenticated page.
+     Page assets are loaded only on the route that needs them.
+========================================================= --}}
 
-    'resources/js/app.js',
-    'resources/js/users.js',
-    'resources/js/departments.js',
-    'resources/js/routers.js',
-    'resources/js/storage.js',
-])
+@php
+    $pageStyles = [];
+    $pageScripts = [];
 
-{{-- Page-specific CSS --}}
+    /*
+|--------------------------------------------------------------------------
+| Switches
+|--------------------------------------------------------------------------
+*/
+if (request()->routeIs('switches.*')) {
+    $pageStyles[] = 'resources/css/switches.css';
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reports
+|--------------------------------------------------------------------------
+*/
+if (request()->routeIs('reports.*')) {
+    $pageStyles[] = 'resources/css/reports.css';
+}
+
+    /*
+    |--------------------------------------------------------------------------
+    | Physical Assets
+    |--------------------------------------------------------------------------
+    */
+  if (request()->routeIs('routers.*')) {
+    $pageStyles[] = 'resources/css/routers.css';
+    $pageScripts[] = 'resources/js/routers.js';
+
+} elseif (request()->routeIs('servers.*')) {
+    $pageStyles[] = 'resources/css/servers.css';
+    $pageScripts[] = 'resources/js/servers.js';
+
+} elseif (request()->routeIs('vms.*')) {
+    $pageStyles[] = 'resources/css/vms.css';
+    $pageScripts[] = 'resources/js/vms.js';
+
+} elseif (request()->routeIs('storage.*')) {
+    $pageStyles[] = 'resources/css/storage.css';
+}
+
+/*
+    |--------------------------------------------------------------------------
+    | Master Data JavaScript
+    | Their CSS is supplied by each page through @push('styles').
+    |--------------------------------------------------------------------------
+    */
+    if (request()->routeIs('users.*')) {
+        $pageScripts[] = 'resources/js/users.js';
+    } elseif (request()->routeIs('departments.*')) {
+        $pageScripts[] = 'resources/js/departments.js';
+    }
+
+
+    $viteEntries = array_merge(
+        [
+            'resources/css/app.css',
+            'resources/js/app.js',
+        ],
+        $pageStyles,
+        $pageScripts
+    );
+@endphp
+
+@vite($viteEntries)
+
+{{-- Page-specific CSS pushed by individual Blade views --}}
 @stack('styles')
+
+{{-- Apply saved appearance settings before the page is painted --}}
+<script>
+    (() => {
+        const STORAGE_KEY = 'netasset_settings_master_data';
+
+        try {
+            const stored = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || '{}'
+            );
+
+            const settings = stored.settings || {};
+            const root = document.documentElement;
+
+            root.dataset.theme =
+                settings.theme === 'dark' ? 'dark' : 'light';
+
+            root.dataset.sidebar =
+                settings.expandedSidebar === false
+                    ? 'compact'
+                    : 'expanded';
+
+            root.dataset.tables =
+                settings.compactTables === true
+                    ? 'compact'
+                    : 'comfortable';
+        } catch (error) {
+            const root = document.documentElement;
+
+            root.dataset.theme = 'light';
+            root.dataset.sidebar = 'expanded';
+            root.dataset.tables = 'comfortable';
+        }
+    })();
+</script>
 </head>
+
 
 <body class="@yield('body_class')">
 
@@ -55,15 +162,15 @@
 
         <div class="brand-text">
 
-            <span class="brand-name">
-                NETASSET
-            </span>
+    <span class="brand-name">
+        {{ $systemName }}
+    </span>
 
-            <span class="brand-sub">
-                ISP Asset Management
-            </span>
+    <span class="brand-sub">
+        {{ $organizationName }}
+    </span>
 
-        </div>
+</div>
 
     </div>
 
@@ -424,7 +531,7 @@
         >
 
             <summary>
-                Customers / Users
+                Business Management
             </summary>
 
             <div class="nav-children">
@@ -513,7 +620,7 @@
                 @endif
             "
         >
-            Lifecycle / Status
+            Lifecycle 
         </a>
 
 
@@ -543,7 +650,7 @@
                 @endif
             "
         >
-            Settings / Master Data
+            Settings 
         </a>
 
 

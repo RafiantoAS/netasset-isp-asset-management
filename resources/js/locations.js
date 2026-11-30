@@ -115,9 +115,14 @@ document.addEventListener("DOMContentLoaded", () => {
     --------------------------------------------------------------------- */
 
     function openModal(modal) {
-        if (!modal) {
-            return;
-        }
+        if (!modal) return;
+
+        // Tutup dialog lokasi lain sebelum membuka dialog yang dipilih.
+        [addModal, viewModal, editModal, deleteModal].forEach((item) => {
+            if (item && item !== modal && item.open) {
+                item.close();
+            }
+        });
 
         if (typeof modal.showModal === "function") {
             if (!modal.open) {
@@ -895,35 +900,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.openLocationDelete = function (location) {
         if (!location) {
-            console.warn("NETASSET Locations: Location data missing.");
-
+            console.error("Location data missing.");
             return;
         }
 
         if (!deleteModal || !deleteForm) {
-            console.warn("NETASSET Locations: Delete modal/form not found.");
-
+            console.error("Delete modal or form not found.");
             return;
         }
 
-        /*
-         * Set DELETE route.
-         */
-
+        // Set URL untuk proses DELETE.
         deleteForm.action = `${window.location.origin}/locations/${location.id}`;
 
-        /*
-         * Set location name.
-         */
+        // Ambil nama lokasi yang dipilih.
+        const locationName = String(
+            location.name ||
+                location.location_name ||
+                location.location_code ||
+                "Unknown Location",
+        ).trim();
 
-        const nameElement = document.getElementById("deleteLocationName");
+        // Isi target pada modal Delete.
+        const targetElement = deleteModal.querySelector("[data-delete-target]");
 
-        if (nameElement) {
-            nameElement.textContent = location.name || "this location";
+        if (targetElement) {
+            targetElement.textContent = locationName;
+        } else {
+            console.error(
+                "Delete target element [data-delete-target] not found.",
+            );
         }
 
+        // Simpan ID lokasi yang sedang dipilih.
         deleteModal.dataset.locationId = location.id;
 
+        // Tampilkan modal.
         openModal(deleteModal);
     };
 
@@ -936,12 +947,16 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const id = button.dataset.locationId;
-
             const location = findLocationById(id);
 
-            if (location) {
-                window.openLocationDelete(location);
+            if (!location) {
+                console.error("Location not found for delete:", id);
+                return;
             }
+
+            console.log("Location selected for delete:", location);
+
+            window.openLocationDelete(location);
         });
     });
 

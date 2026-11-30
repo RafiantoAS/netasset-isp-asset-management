@@ -1,15 +1,11 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const page = document.querySelector(".equipments-page");
+const page = document.querySelector(".equipments-page");
 
-    if (!page) {
-        return;
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | ELEMENTS
-    |--------------------------------------------------------------------------
-    */
+if (!page) {
+    console.warn("NETASSET Equipment: .equipments-page tidak ditemukan.");
+} else {
+    // =========================================================================
+    // ELEMENTS
+    // =========================================================================
 
     const addModal = document.getElementById("addEquipmentModal");
     const viewModal = document.getElementById("viewEquipmentModal");
@@ -17,60 +13,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const deleteModal = document.getElementById("deleteEquipmentModal");
 
     const addButton = document.getElementById("openAddEquipmentModal");
-    const closeAddButton = document.getElementById("closeAddEquipmentModal");
-    const cancelAddButton = document.getElementById("cancelAddEquipment");
 
-    const closeViewButton = document.getElementById("closeViewEquipmentModal");
-    const closeViewBottomButton = document.getElementById(
-        "closeViewEquipmentModalBottom",
-    );
-
-    const closeEditButton = document.getElementById("closeEditEquipmentModal");
-    const cancelEditButton = document.getElementById("cancelEditEquipment");
-
-    const closeDeleteButton = document.getElementById(
-        "closeDeleteEquipmentModal",
-    );
-
-    const cancelDeleteButton = document.getElementById("cancelDeleteEquipment");
-
-    const confirmDeleteButton = document.getElementById(
-        "confirmDeleteEquipment",
-    );
-
-    const deleteEquipmentTitle = document.getElementById(
-        "deleteEquipmentTitle",
-    );
+    const addForm = document.getElementById("addEquipmentForm");
+    const addFormMethod = document.getElementById("addEquipmentFormMethod");
 
     const editForm = document.getElementById("editEquipmentForm");
+    const editFormMethod = document.getElementById("editEquipmentFormMethod");
+
+    const deleteForm = document.getElementById("deleteEquipmentForm");
+    const deleteTarget = deleteModal?.querySelector(
+        ".netasset-delete-modal__target",
+    );
+
+    const viewContent = viewModal?.querySelector(
+        ".netasset-view-modal__detail-grid",
+    );
 
     const searchInput = document.getElementById("equipmentSearch");
-
     const statusFilter = document.getElementById("equipmentStatusFilter");
 
     const resultCount = document.getElementById("equipmentResultCount");
-
     const footerCount = document.getElementById("equipmentFooterCount");
 
     const rows = Array.from(page.querySelectorAll(".equipment-row"));
 
-    /*
-    |--------------------------------------------------------------------------
-    | HELPERS
-    |--------------------------------------------------------------------------
-    */
+    const statusCards = Array.from(
+        page.querySelectorAll(".equipment-stat-card"),
+    );
+
+    // =========================================================================
+    // MODAL HELPERS
+    // =========================================================================
 
     function openModal(modal) {
         if (!modal) {
             return;
         }
 
-        if (typeof modal.showModal === "function") {
-            if (!modal.open) {
-                modal.showModal();
-            }
-        } else {
-            modal.setAttribute("open", "");
+        if (!modal.open) {
+            modal.showModal();
         }
     }
 
@@ -79,12 +60,14 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (typeof modal.close === "function" && modal.open) {
+        if (modal.open) {
             modal.close();
-        } else {
-            modal.removeAttribute("open");
         }
     }
+
+    // =========================================================================
+    // GENERAL HELPERS
+    // =========================================================================
 
     function setValue(id, value) {
         const element = document.getElementById(id);
@@ -94,6 +77,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         element.value = value === null || value === undefined ? "" : value;
+    }
+
+    function valueOrDash(value) {
+        if (value === null || value === undefined || value === "") {
+            return "—";
+        }
+
+        return value;
     }
 
     function escapeHtml(value) {
@@ -110,67 +101,230 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function getAsset(equipment) {
-        return equipment && equipment.asset ? equipment.asset : {};
+        return equipment?.asset || {};
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | ADD EQUIPMENT
-    |--------------------------------------------------------------------------
-    */
+    function getLocation(asset) {
+        return asset?.location || {};
+    }
+
+    function getProvider(asset) {
+        return asset?.provider || {};
+    }
+
+    function capitalize(value) {
+        if (!value) {
+            return "—";
+        }
+
+        const stringValue = String(value);
+
+        return stringValue.charAt(0).toUpperCase() + stringValue.slice(1);
+    }
+
+    // ---------------------------------------------------------------------
+    // ADD EQUIPMENT
+    // ---------------------------------------------------------------------
 
     if (addButton && addModal) {
         addButton.addEventListener("click", () => {
+            if (addForm) {
+                addForm.reset();
+
+                addForm.method = "POST";
+                addForm.action = "/equipments";
+            }
+
+            if (addFormMethod) {
+                addFormMethod.value = "POST";
+            }
+
             openModal(addModal);
         });
     }
 
-    if (closeAddButton && addModal) {
-        closeAddButton.addEventListener("click", () => {
-            closeModal(addModal);
-        });
+    // =========================================================================
+    // VIEW EQUIPMENT
+    // =========================================================================
+
+    function renderViewItem(label, value, technical = false) {
+        const technicalClass = technical ? " technical-value" : "";
+
+        return `
+            <div class="equipment-view-item">
+                <span>${escapeHtml(label)}</span>
+
+                <strong class="${technicalClass}">
+                    ${escapeHtml(valueOrDash(value))}
+                </strong>
+            </div>
+        `;
     }
 
-    if (cancelAddButton && addModal) {
-        cancelAddButton.addEventListener("click", () => {
-            closeModal(addModal);
-        });
+    function renderLifecycleStatus(status) {
+        const normalized = String(status ?? "")
+            .trim()
+            .toLowerCase();
+
+        const labels = {
+            active: "Active",
+            maintenance: "Maintenance",
+            retired: "Retired",
+        };
+
+        const className = Object.prototype.hasOwnProperty.call(
+            labels,
+            normalized,
+        )
+            ? normalized
+            : "unknown";
+
+        const label = labels[normalized] || "—";
+
+        return `
+        <div class="equipment-view-item">
+            <span>Lifecycle Status</span>
+
+            <strong class="equipment-view-lifecycle equipment-view-lifecycle--${className}">
+                ${escapeHtml(label)}
+            </strong>
+        </div>
+    `;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | VIEW EQUIPMENT
-    |--------------------------------------------------------------------------
-    */
+    function renderViewText(label, value) {
+        return `
+            <div class="equipment-view-text-item">
+                <span>${escapeHtml(label)}</span>
 
-    const viewTitle = document.getElementById("viewEquipmentTitle");
+                <p>
+                    ${escapeHtml(valueOrDash(value))}
+                </p>
+            </div>
+        `;
+    }
 
-    const viewSubtitle = document.getElementById("viewEquipmentSubtitle");
+    function renderOperationalStatus(status) {
+        const normalized = String(status ?? "")
+            .trim()
+            .toLowerCase();
 
-    const viewContent = document.getElementById("viewEquipmentContent");
+        const allowedStatuses = ["up", "down", "maintenance"];
+
+        const className = allowedStatuses.includes(normalized)
+            ? normalized
+            : "unknown";
+
+        const label = className === "unknown" ? "—" : normalized.toUpperCase();
+
+        return `
+        <strong class="equipment-view-operational equipment-view-operational--${className}">
+            ${escapeHtml(label)}
+        </strong>
+    `;
+    }
+
+    function renderViewSection(title, items) {
+        return `
+            <section class="equipment-view-section">
+
+                <div class="equipment-view-section-title">
+                    ${escapeHtml(title)}
+                </div>
+
+                <div class="equipment-view-grid">
+                    ${items.join("")}
+                </div>
+
+            </section>
+        `;
+    }
+
+    function renderEquipmentView(equipment) {
+        const asset = getAsset(equipment);
+
+        const location = getLocation(asset);
+        const provider = getProvider(asset);
+
+        return (
+            renderViewSection("CORE ASSET", [
+                renderViewItem("Asset Code", asset.asset_code, true),
+
+                renderViewItem("Asset Name", asset.name),
+
+                renderViewItem("Serial Number", asset.serial_number, true),
+
+                renderLifecycleStatus(asset.status),
+
+                renderViewItem("Location", location.name),
+
+                renderViewItem("Provider", provider.name),
+            ]) +
+            renderViewSection("EQUIPMENT INFORMATION", [
+                renderViewItem("Hostname", equipment.hostname),
+
+                renderViewItem("Vendor", equipment.vendor),
+
+                renderViewItem("Model", equipment.model),
+
+                renderViewItem("Part Number", equipment.part_number),
+
+                renderViewItem("Equipment Type", equipment.equipment_type),
+            ]) +
+            renderViewSection("NETWORK", [
+                renderViewItem("Management IP", equipment.management_ip, true),
+
+                renderViewItem("MAC Address", equipment.mac_address, true),
+
+                `
+                    <div class="equipment-view-item">
+                        <span>Operational Status</span>
+                        ${renderOperationalStatus(equipment.operational_status)}
+                    </div>
+                `,
+            ]) +
+            renderViewSection("PHYSICAL LOCATION", [
+                renderViewItem("Rack", equipment.rack),
+
+                renderViewItem("Rack U", equipment.rack_u),
+            ]) +
+            `
+                <section class="equipment-view-section">
+
+                    <div class="equipment-view-section-title">
+                        ADDITIONAL INFORMATION
+                    </div>
+
+                    <div class="equipment-view-text">
+                        ${renderViewText("Description", asset.description)}
+
+                        ${renderViewText("Notes", equipment.notes)}
+                    </div>
+
+                </section>
+            `
+        );
+    }
 
     async function viewEquipment(equipmentId) {
         if (!viewModal || !viewContent) {
+            console.error(
+                "Equipment View: modal or content element not found.",
+            );
+
             return;
         }
 
-        openModal(viewModal);
-
-        if (viewTitle) {
-            viewTitle.textContent = "Equipment Details";
-        }
-
-        if (viewSubtitle) {
-            viewSubtitle.textContent = "Loading equipment information...";
-        }
-
-        viewContent.innerHTML = `
-            <div class="equipment-view-loading">
-                Loading equipment...
-            </div>
-        `;
-
         try {
+            /*
+             * IMPORTANT:
+             * Fetch first.
+             * Render first.
+             * Open modal after data is ready.
+             *
+             * This prevents blank white modal.
+             */
+
             const response = await fetch(`/equipments/${equipmentId}`, {
                 method: "GET",
 
@@ -187,202 +341,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const equipment = await response.json();
 
-            const asset = getAsset(equipment);
+            viewContent.innerHTML = renderEquipmentView(equipment);
 
-            if (viewTitle) {
-                viewTitle.textContent = asset.name || "Equipment Details";
-            }
-
-            if (viewSubtitle) {
-                viewSubtitle.textContent = asset.asset_code
-                    ? `Asset ${asset.asset_code}`
-                    : "Equipment asset information.";
-            }
-
-            viewContent.innerHTML = `
-                <div class="equipment-view-grid">
-
-                    <div class="equipment-view-section">
-
-                        <div class="equipment-view-section-title">
-                            CORE ASSET
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Asset Code</span>
-                            <strong>
-                                ${escapeHtml(asset.asset_code)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Asset Name</span>
-                            <strong>
-                                ${escapeHtml(asset.name)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Serial Number</span>
-                            <strong>
-                                ${escapeHtml(asset.serial_number)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Lifecycle Status</span>
-                            <strong>
-                                ${escapeHtml(asset.status)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Location</span>
-                            <strong>
-                                ${escapeHtml(
-                                    asset.location ? asset.location.name : "-",
-                                )}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Provider</span>
-                            <strong>
-                                ${escapeHtml(
-                                    asset.provider ? asset.provider.name : "-",
-                                )}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="equipment-view-section">
-
-                        <div class="equipment-view-section-title">
-                            EQUIPMENT INFORMATION
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Hostname</span>
-                            <strong>
-                                ${escapeHtml(equipment.hostname)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Vendor</span>
-                            <strong>
-                                ${escapeHtml(equipment.vendor)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Model</span>
-                            <strong>
-                                ${escapeHtml(equipment.model)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Part Number</span>
-                            <strong>
-                                ${escapeHtml(equipment.part_number)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Equipment Type</span>
-                            <strong>
-                                ${escapeHtml(equipment.equipment_type)}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="equipment-view-section">
-
-                        <div class="equipment-view-section-title">
-                            NETWORK
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Management IP</span>
-                            <strong class="technical-value">
-                                ${escapeHtml(equipment.management_ip)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>MAC Address</span>
-                            <strong class="technical-value">
-                                ${escapeHtml(equipment.mac_address)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Operational Status</span>
-                            <strong>
-                                ${escapeHtml(equipment.operational_status)}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="equipment-view-section">
-
-                        <div class="equipment-view-section-title">
-                            PHYSICAL LOCATION
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Rack</span>
-                            <strong>
-                                ${escapeHtml(equipment.rack)}
-                            </strong>
-                        </div>
-
-                        <div class="equipment-view-item">
-                            <span>Rack U</span>
-                            <strong>
-                                ${escapeHtml(equipment.rack_u)}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="equipment-view-section equipment-view-full">
-
-                        <div class="equipment-view-section-title">
-                            DESCRIPTION
-                        </div>
-
-                        <div class="equipment-view-description">
-                            ${escapeHtml(asset.description) || "-"}
-                        </div>
-
-                    </div>
-
-
-                    <div class="equipment-view-section equipment-view-full">
-
-                        <div class="equipment-view-section-title">
-                            NOTES
-                        </div>
-
-                        <div class="equipment-view-description">
-                            ${escapeHtml(equipment.notes) || "-"}
-                        </div>
-
-                    </div>
-
-                </div>
-            `;
+            openModal(viewModal);
         } catch (error) {
-            console.error("View Equipment Error:", error);
+            console.error("Equipment View Error:", error);
 
             viewContent.innerHTML = `
                 <div class="equipment-view-error">
@@ -390,10 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
 
-            if (viewSubtitle) {
-                viewSubtitle.textContent =
-                    "Unable to load equipment information.";
-            }
+            openModal(viewModal);
         }
     }
 
@@ -402,8 +362,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const equipmentId = button.dataset.equipmentId;
 
             if (!equipmentId) {
-                console.error("Equipment ID missing.");
-
                 return;
             }
 
@@ -411,58 +369,29 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    if (closeViewButton && viewModal) {
-        closeViewButton.addEventListener("click", () => {
-            closeModal(viewModal);
-        });
-    }
-
-    if (closeViewBottomButton && viewModal) {
-        closeViewBottomButton.addEventListener("click", () => {
-            closeModal(viewModal);
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | EDIT EQUIPMENT
-    |--------------------------------------------------------------------------
-    */
-
-    const editTitle = document.getElementById("editEquipmentTitle");
-
-    const editSubtitle = document.getElementById("editEquipmentSubtitle");
+    // =========================================================================
+    // EDIT EQUIPMENT
+    // =========================================================================
 
     async function editEquipment(equipmentId) {
         if (!editModal || !editForm) {
             return;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | IMPORTANT
-        |--------------------------------------------------------------------------
-        | Set the update URL FIRST.
-        |
-        | PUT /equipments/{id}
-        |--------------------------------------------------------------------------
-        */
-
+        // IMPORTANT:
+        // Laravel update harus dikirim sebagai POST + hidden _method=PUT
+        editForm.method = "POST";
         editForm.action = `/equipments/${equipmentId}`;
 
-        console.log("Equipment ID:", equipmentId);
-
-        console.log("Edit Form Action:", editForm.action);
-
-        openModal(editModal);
+        if (editFormMethod) {
+            editFormMethod.value = "PUT";
+        }
 
         try {
             const response = await fetch(`/equipments/${equipmentId}/edit`, {
                 method: "GET",
-
                 headers: {
                     Accept: "application/json",
-
                     "X-Requested-With": "XMLHttpRequest",
                 },
             });
@@ -472,94 +401,63 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const equipment = await response.json();
-
             const asset = getAsset(equipment);
 
-            /*
-            |--------------------------------------------------------------------------
-            | CORE ASSET
-            |--------------------------------------------------------------------------
-            */
+            // =====================================================
+            // CORE ASSET
+            // =====================================================
 
             setValue("edit_asset_code", asset.asset_code);
-
             setValue("edit_asset_name", asset.name);
-
             setValue("edit_serial_number", asset.serial_number);
-
             setValue("edit_status", asset.status);
-
             setValue("edit_location_id", asset.location_id);
-
             setValue("edit_provider_id", asset.provider_id);
-
             setValue("edit_description", asset.description);
 
-            /*
-            |--------------------------------------------------------------------------
-            | EQUIPMENT INFORMATION
-            |--------------------------------------------------------------------------
-            */
+            // =====================================================
+            // EQUIPMENT INFORMATION
+            // =====================================================
 
             setValue("edit_hostname", equipment.hostname);
-
             setValue("edit_vendor", equipment.vendor);
-
             setValue("edit_model", equipment.model);
-
             setValue("edit_part_number", equipment.part_number);
-
-            setValue("edit_management_ip", equipment.management_ip);
-
-            setValue("edit_mac_address", equipment.mac_address);
-
             setValue("edit_equipment_type", equipment.equipment_type);
 
-            /*
-            |--------------------------------------------------------------------------
-            | PHYSICAL LOCATION
-            |--------------------------------------------------------------------------
-            */
+            // =====================================================
+            // NETWORK
+            // =====================================================
+
+            setValue("edit_management_ip", equipment.management_ip);
+            setValue("edit_mac_address", equipment.mac_address);
+
+            // =====================================================
+            // PHYSICAL LOCATION
+            // =====================================================
 
             setValue("edit_rack", equipment.rack);
-
             setValue("edit_rack_u", equipment.rack_u);
-
             setValue("edit_operational_status", equipment.operational_status);
 
-            /*
-            |--------------------------------------------------------------------------
-            | NOTES
-            |--------------------------------------------------------------------------
-            */
+            // =====================================================
+            // NOTES
+            // =====================================================
 
             setValue("edit_notes", equipment.notes);
 
-            if (editTitle) {
-                editTitle.textContent = asset.asset_code
-                    ? `Edit ${asset.asset_code}`
-                    : "Edit Equipment";
-            }
-
-            if (editSubtitle) {
-                editSubtitle.textContent = "Update equipment information.";
-            }
-
-            /*
-            |--------------------------------------------------------------------------
-            | SET ACTION AGAIN
-            |--------------------------------------------------------------------------
-            |
-            | Safety check after loading.
-            |--------------------------------------------------------------------------
-            */
-
+            // Make absolutely sure the form is still configured
+            // correctly before opening the modal.
+            editForm.method = "POST";
             editForm.action = `/equipments/${equipmentId}`;
+
+            if (editFormMethod) {
+                editFormMethod.value = "PUT";
+            }
+
+            openModal(editModal);
         } catch (error) {
-            console.error("Edit Equipment Error:", error);
-
-            closeModal(editModal);
-
+            console.error("Equipment Edit Error:", error);
             alert("Unable to load equipment information.");
         }
     }
@@ -569,8 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const equipmentId = button.dataset.equipmentId;
 
             if (!equipmentId) {
-                console.error("Equipment ID missing.");
-
+                console.error("Equipment Edit: equipment ID tidak ditemukan.");
                 return;
             }
 
@@ -578,23 +475,83 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    if (closeEditButton && editModal) {
-        closeEditButton.addEventListener("click", () => {
-            closeModal(editModal);
-        });
-    }
+    // =========================================================================
+    // DELETE EQUIPMENT
+    // =========================================================================
 
-    if (cancelEditButton && editModal) {
-        cancelEditButton.addEventListener("click", () => {
-            closeModal(editModal);
-        });
-    }
+    // =========================================================================
+    // DELETE EQUIPMENT
+    // =========================================================================
 
-    /*
-    |--------------------------------------------------------------------------
-    | SEARCH + STATUS FILTER
-    |--------------------------------------------------------------------------
-    */
+    page.querySelectorAll(".action-delete").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            // =====================================================
+            // IMPORTANT:
+            // Prevent the original row form from submitting
+            // immediately.
+            // =====================================================
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (!deleteModal || !deleteForm) {
+                return;
+            }
+
+            // =====================================================
+            // Get the original delete form from this row
+            // =====================================================
+            const sourceForm = button.closest(".delete-equipment-form");
+
+            if (!sourceForm) {
+                return;
+            }
+
+            // =====================================================
+            // Get the real DELETE URL from the row form
+            // =====================================================
+            const deleteUrl = sourceForm.action;
+
+            // =====================================================
+            // Get equipment name
+            // =====================================================
+            const equipmentName =
+                sourceForm.dataset.equipmentName || "this equipment";
+
+            // =====================================================
+            // Get equipment code from current row
+            // =====================================================
+            const row = button.closest(".equipment-row");
+
+            const assetElement = row?.querySelector(".asset-main");
+
+            const equipmentCode = assetElement?.textContent?.trim() || "";
+
+            // =====================================================
+            // Configure confirmation form
+            // =====================================================
+            deleteForm.action = deleteUrl;
+
+            deleteForm.method = "POST";
+
+            // =====================================================
+            // Configure target text
+            // =====================================================
+            if (deleteTarget) {
+                deleteTarget.textContent = equipmentCode
+                    ? `${equipmentCode} — ${equipmentName}`
+                    : equipmentName;
+            }
+
+            // =====================================================
+            // Open confirmation modal ONLY
+            // =====================================================
+            openModal(deleteModal);
+        });
+    });
+
+    // =========================================================================
+    // SEARCH + STATUS FILTER
+    // =========================================================================
 
     function filterEquipments() {
         const searchValue = (searchInput?.value || "").trim().toLowerCase();
@@ -642,31 +599,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (statusFilter) {
         statusFilter.addEventListener("change", () => {
-            const selectedStatus = statusFilter.value;
-
             statusCards.forEach((card) => {
                 card.classList.remove("active-card");
             });
 
             const selectedCard = page.querySelector(
-                `.equipment-stat-card[data-status-filter="${selectedStatus}"]`,
+                `.equipment-stat-card[data-status-filter="${statusFilter.value}"]`,
             );
 
-            if (selectedCard) {
-                selectedCard.classList.add("active-card");
-            }
+            selectedCard?.classList.add("active-card");
 
             filterEquipments();
         });
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | STATUS CARDS
-    |--------------------------------------------------------------------------
-    */
-
-    const statusCards = page.querySelectorAll(".equipment-stat-card");
+    // =========================================================================
+    // STATUS CARDS
+    // =========================================================================
 
     statusCards.forEach((card) => {
         card.addEventListener("click", () => {
@@ -684,7 +633,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 searchInput.value = "";
             }
 
-            // Pindahkan garis active ke card yang diklik
             statusCards.forEach((item) => {
                 item.classList.remove("active-card");
             });
@@ -693,110 +641,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
             filterEquipments();
         });
-    });
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE CONFIRMATION
-    |--------------------------------------------------------------------------
-    */
-    /*
-|--------------------------------------------------------------------------
-| DELETE CONFIRMATION MODAL
-|--------------------------------------------------------------------------
-*/
 
-    let deleteForm = null;
+        /*
+         * Accessibility:
+         * allow Enter / Space on stat cards.
+         */
 
-    page.querySelectorAll(".delete-equipment-form").forEach((form) => {
-        form.addEventListener("submit", (event) => {
+        card.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") {
+                return;
+            }
+
             event.preventDefault();
 
-            deleteForm = form;
-
-            const equipmentName =
-                form.dataset.equipmentName || "this equipment";
-
-            if (deleteEquipmentTitle) {
-                deleteEquipmentTitle.textContent = equipmentName;
-            }
-
-            openModal(deleteModal);
+            card.click();
         });
     });
 
-    if (closeDeleteButton && deleteModal) {
-        closeDeleteButton.addEventListener("click", () => {
-            deleteForm = null;
+    // =========================================================================
+    // INITIAL FILTER
+    // =========================================================================
 
-            closeModal(deleteModal);
-        });
-    }
-
-    if (cancelDeleteButton && deleteModal) {
-        cancelDeleteButton.addEventListener("click", () => {
-            deleteForm = null;
-
-            closeModal(deleteModal);
-        });
-    }
-
-    if (confirmDeleteButton && deleteModal) {
-        confirmDeleteButton.addEventListener("click", () => {
-            if (!deleteForm) {
-                return;
-            }
-
-            const formToSubmit = deleteForm;
-
-            deleteForm = null;
-
-            closeModal(deleteModal);
-
-            formToSubmit.submit();
-        });
-    }
-    /*
-    |--------------------------------------------------------------------------
-    | BACKDROP CLOSE
-    |--------------------------------------------------------------------------
-    */
-
-    [addModal, viewModal, editModal, deleteModal].forEach((modal) => {
-        if (!modal) {
-            return;
-        }
-
-        modal.addEventListener("click", (event) => {
-            if (event.target !== modal) {
-                return;
-            }
-
-            closeModal(modal);
-        });
-    });
-
-    /*
-    |--------------------------------------------------------------------------
-    | ESC KEY
-    |--------------------------------------------------------------------------
-    */
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") {
-            return;
-        }
-
-        closeModal(addModal);
-        closeModal(viewModal);
-        closeModal(editModal);
-        closeModal(deleteModal);
-    });
-
-    /*
-    |--------------------------------------------------------------------------
-    | INITIALIZE
-    |--------------------------------------------------------------------------
-    */
-
+    // Global modal-template.js handles close buttons and backdrop behavior.
     filterEquipments();
-});
+}

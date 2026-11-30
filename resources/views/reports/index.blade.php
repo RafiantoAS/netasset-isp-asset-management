@@ -21,9 +21,6 @@
 @endsection
 
 @section('topbar_actions')
-    <button type="button" class="topbar-action-secondary">
-        ↻
-    </button>
 @endsection
 
 @section('content')

@@ -1,55 +1,52 @@
+
 @extends('layouts.app')
+
+@section('title', 'Location Inventory | NETASSET')
+
+@section('breadcrumb')
+    <span>Reports</span>
+    <span class="breadcrumb-separator">/</span>
+    <span>Location Inventory</span>
+@endsection
+
+@section('topbar_title')
+    Location Inventory
+@endsection
+
+@section('topbar_subtitle')
+    Review all network locations and their hierarchy.
+@endsection
+
+@section('topbar_actions')
+    <a
+        href="{{ route('reports.index') }}"
+        class="topbar-action-secondary"
+    >
+        ← Back to Reports
+    </a>
+
+    <a
+        href="{{ route('reports.export.excel', ['report' => 'location-inventory']) }}"
+        class="topbar-action-primary"
+    >
+        Export Excel
+    </a>
+
+    <a
+        href="{{ route('reports.export.pdf', ['report' => 'location-inventory']) }}"
+        class="topbar-action-primary topbar-action-pdf"
+    >
+        Export PDF
+    </a>
+@endsection
 
 @section('content')
 
 <div class="report-page">
 
-    {{-- REPORT HEADER --}}
-    <div class="report-header">
-
-        <div>
-            <div class="report-eyebrow">
-                REPORTS / LOCATION INVENTORY
-            </div>
-
-            <h1 class="report-title">
-                Location Inventory
-            </h1>
-
-            <p class="report-description">
-                Review all network locations and their hierarchy.
-            </p>
-        </div>
-
-        <div class="report-actions">
-
-            <a
-                href="{{ route('reports.index') }}"
-                class="report-btn report-btn-secondary"
-            >
-                ← Back to Reports
-            </a>
-
-            <a 
-    href="{{ route('reports.export.excel', ['report' => 'location-inventory']) }}" 
-    class="report-btn report-btn-primary" 
->
-    Export Excel 
-</a> 
-
-<a 
-    href="{{ route('reports.export.pdf', ['report' => 'location-inventory']) }}" 
-    class="topbar-action-pdf" 
->
-    Export PDF 
-</a>
-
-        </div>
-
-    </div>
-
-
-    {{-- REPORT META --}}
+    {{-- =========================
+         REPORT META
+    ========================== --}}
     <div class="report-meta">
 
         <div>
@@ -75,7 +72,9 @@
     </div>
 
 
-    {{-- REPORT STATS --}}
+    {{-- =========================
+         REPORT STATS
+    ========================== --}}
     <div class="report-stats">
 
         <div class="report-stat">
@@ -132,7 +131,9 @@
     </div>
 
 
-    {{-- REPORT TABLE --}}
+    {{-- =========================
+         REPORT TABLE
+    ========================== --}}
     <div class="report-panel">
 
         <div class="report-panel-header">

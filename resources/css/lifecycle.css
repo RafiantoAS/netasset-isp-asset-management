@@ -2918,3 +2918,2847 @@
 
     background: #f9fbfd !important;
 }
+
+/* =========================================================
+   ACTIVE / INACTIVE STATUS BADGE
+   Match Providers status badge template
+========================================================= */
+
+.lifecycle-table .lifecycle-status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    min-width: 96px !important;
+    min-height: 38px !important;
+    padding: 0 13px !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #d3dce6 !important;
+    border-radius: 999px !important;
+
+    background: #f3f6f9 !important;
+    color: #647b93 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+.lifecycle-table .lifecycle-status-dot {
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+
+    width: 7px !important;
+    height: 7px !important;
+
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+.lifecycle-table .lifecycle-status-badge.lifecycle-status-active {
+    border-color: #c9ebdf !important;
+    background: #eaf8f3 !important;
+    color: #188b70 !important;
+}
+
+.lifecycle-table .lifecycle-status-badge.lifecycle-status-inactive {
+    border-color: #d3dce6 !important;
+    background: #f3f6f9 !important;
+    color: #647b93 !important;
+}
+
+/* =====================================================
+   LIFECYCLE — SIDEBAR NAVIGATION OVERRIDE
+   Scope: Lifecycle / Status only
+   ===================================================== */
+
+body.lifecycle-page .sidebar {
+    width: var(--sidebar-width, 260px);
+    min-width: var(--sidebar-width, 260px);
+    box-sizing: border-box;
+    background: var(--sidebar, #081323);
+    color: var(--sidebar-text, #a8bad0);
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+body.lifecycle-page .sidebar-brand {
+    flex-shrink: 0;
+}
+
+body.lifecycle-page .sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+body.lifecycle-page .sidebar-nav .nav-top,
+body.lifecycle-page .sidebar-nav .nav-group > summary {
+    box-sizing: border-box;
+    min-height: 38px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.lifecycle-page .sidebar-nav .nav-sub {
+    box-sizing: border-box;
+    min-height: 34px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+body.lifecycle-page .sidebar-nav .nav-top.active,
+body.lifecycle-page .sidebar-nav .nav-sub.active {
+    font-weight: 600;
+}
+
+body.lifecycle-page .sidebar-user-menu {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   LIFECYCLE / STATUS — MAIN PAGE TEMPLATE ALIGNMENT
+   Scoped to this page; does not change the shared layout.
+   ========================================================= */
+
+body.lifecycle-page .lifecycle-content {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 30px 36px;
+    box-sizing: border-box;
+}
+
+body.lifecycle-page .lifecycle-panel {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0 0;
+    overflow: hidden;
+    border: 1px solid var(--border, #d7e0ea);
+    border-radius: 12px;
+    background: var(--surface, #ffffff);
+    box-shadow: 0 2px 8px rgb(15 35 60 / 4%);
+    box-sizing: border-box;
+}
+
+body.lifecycle-page .lifecycle-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 210px) minmax(
+            180px,
+            210px
+        );
+    align-items: center;
+    gap: 12px;
+    min-height: auto;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border, #d7e0ea);
+    background: var(--surface, #ffffff);
+    box-sizing: border-box;
+}
+
+body.lifecycle-page .lifecycle-search {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border, #d7e0ea);
+    border-radius: 9px;
+    background: var(--surface-soft, #f8fafc);
+    box-sizing: border-box;
+}
+
+body.lifecycle-page .lifecycle-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text, #071a33);
+    font: inherit;
+    box-shadow: none;
+}
+
+body.lifecycle-page .lifecycle-search input::placeholder {
+    color: var(--text-muted, #5d7895);
+}
+
+body.lifecycle-page .lifecycle-filters {
+    display: contents;
+}
+
+body.lifecycle-page .lifecycle-filter-group {
+    min-width: 0;
+}
+
+body.lifecycle-page .lifecycle-filter-group label {
+    display: none;
+}
+
+body.lifecycle-page .lifecycle-filter-group select {
+    width: 100%;
+    height: 48px;
+    padding: 0 36px 0 14px;
+    border: 1px solid var(--border, #d7e0ea);
+    border-radius: 9px;
+    background-color: var(--surface-soft, #f8fafc);
+    color: var(--text, #071a33);
+    font: inherit;
+    box-sizing: border-box;
+}
+
+body.lifecycle-page .lifecycle-stat-card {
+    background: var(--surface, #ffffff);
+    color: var(--text, #071a33);
+    border-color: var(--border, #d7e0ea);
+}
+
+body.lifecycle-page .lifecycle-stat-card .stat-label,
+body.lifecycle-page .lifecycle-stat-card .stat-description {
+    color: var(--text-muted, #5d7895);
+}
+
+body.lifecycle-page .lifecycle-stat-card .stat-value {
+    color: var(--text, #071a33);
+}
+
+body.lifecycle-page .lifecycle-table-heading {
+    background: var(--surface, #ffffff);
+    color: var(--text, #071a33);
+}
+
+body.lifecycle-page .lifecycle-table-heading h2 {
+    color: var(--text, #071a33);
+}
+
+body.lifecycle-page .lifecycle-table-heading p {
+    color: var(--text-muted, #5d7895);
+}
+
+body.lifecycle-page .lifecycle-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+body.lifecycle-page .lifecycle-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface, #ffffff);
+    color: var(--text, #071a33);
+}
+
+body.lifecycle-page .lifecycle-table thead th {
+    background: var(--surface-soft, #f8fafc);
+    color: var(--text-soft, #29435f);
+    border-bottom: 1px solid var(--border, #d7e0ea);
+}
+
+body.lifecycle-page .lifecycle-table tbody td {
+    background: var(--surface, #ffffff);
+    color: var(--text, #071a33);
+    border-bottom: 1px solid var(--border, #d7e0ea);
+}
+
+body.lifecycle-page .lifecycle-table tbody tr:hover td {
+    background: var(--surface-soft, #f8fafc);
+}
+
+@media (max-width: 900px) {
+    body.lifecycle-page .lifecycle-content {
+        padding: 20px 16px 28px;
+    }
+
+    body.lifecycle-page .lifecycle-toolbar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    body.lifecycle-page .lifecycle-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    body.lifecycle-page .lifecycle-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+    }
+
+    body.lifecycle-page .lifecycle-search {
+        grid-column: auto;
+    }
+}
+
+/* =========================================================
+   NETASSET — LIFECYCLE / STATUS DARK THEME
+   Visual styling only. Preserve existing page functionality.
+   ========================================================= */
+
+body.lifecycle-page .lifecycle-content {
+    color: #edf5ff;
+}
+
+/* Main panel */
+body.lifecycle-page .lifecycle-panel {
+    background: #101d30 !important;
+    color: #edf5ff !important;
+    border: 1px solid #344961 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+/* Search and filter toolbar */
+body.lifecycle-page .lifecycle-toolbar {
+    background: #101d30 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+body.lifecycle-page .lifecycle-search input,
+body.lifecycle-page .lifecycle-filter-group select {
+    background: #17283e !important;
+    color: #f2f7ff !important;
+    border: 1px solid #3b526d !important;
+    border-radius: 9px;
+}
+
+body.lifecycle-page .lifecycle-search input::placeholder {
+    color: #9aafc8 !important;
+}
+
+body.lifecycle-page .lifecycle-search input:focus,
+body.lifecycle-page .lifecycle-filter-group select:focus {
+    border-color: #12b8ad !important;
+    outline: 2px solid rgb(18 184 173 / 18%);
+    outline-offset: 1px;
+}
+
+/* Statistic cards */
+body.lifecycle-page .lifecycle-stat-card {
+    background: #14243a !important;
+    color: #f2f7ff !important;
+    border-color: #344961 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+body.lifecycle-page .lifecycle-stat-card .stat-label,
+body.lifecycle-page .lifecycle-stat-card .stat-description {
+    color: #a8bdd5 !important;
+}
+
+body.lifecycle-page .lifecycle-stat-card .stat-value {
+    color: #f4f8ff !important;
+}
+
+/* Table title section */
+body.lifecycle-page .lifecycle-table-heading {
+    background: #14243a !important;
+    color: #f2f7ff !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+body.lifecycle-page .lifecycle-table-heading h2 {
+    color: #f4f8ff !important;
+}
+
+body.lifecycle-page .lifecycle-table-heading p,
+body.lifecycle-page .lifecycle-table-heading span {
+    color: #a8bdd5 !important;
+}
+
+/* Table wrapper */
+body.lifecycle-page .lifecycle-table-wrapper {
+    background: #111f33 !important;
+    overflow-x: auto;
+}
+
+/* Table base */
+body.lifecycle-page .lifecycle-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111f33 !important;
+    color: #edf5ff !important;
+}
+
+/* Header */
+body.lifecycle-page .lifecycle-table thead th {
+    background: #1b2c43 !important;
+    color: #dce9f8 !important;
+    border-bottom: 2px solid #405772 !important;
+    border-right: 1px solid #344961 !important;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+}
+
+body.lifecycle-page .lifecycle-table thead th:last-child {
+    border-right: 0 !important;
+}
+
+/* Body rows */
+body.lifecycle-page .lifecycle-table tbody tr {
+    background: #132238 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+body.lifecycle-page .lifecycle-table tbody td {
+    background: #132238 !important;
+    color: #dce8f7 !important;
+    border-bottom: 1px solid #344961 !important;
+    border-right: 1px solid #263c54 !important;
+    padding-top: 17px;
+    padding-bottom: 17px;
+    transition: background-color 160ms ease;
+}
+
+body.lifecycle-page .lifecycle-table tbody td:last-child {
+    border-right: 0 !important;
+}
+
+/* Alternating rows */
+body.lifecycle-page .lifecycle-table tbody tr:nth-child(even),
+body.lifecycle-page .lifecycle-table tbody tr:nth-child(even) td {
+    background: #17283e !important;
+}
+
+/* Hover */
+body.lifecycle-page .lifecycle-table tbody tr:hover td {
+    background: #20364e !important;
+}
+
+/* Status names: fix dark/invisible text */
+body.lifecycle-page .lifecycle-status-name,
+body.lifecycle-page .lifecycle-status-name span,
+body.lifecycle-page .lifecycle-status-name strong,
+body.lifecycle-page .lifecycle-status-name b {
+    color: #f2f7ff !important;
+    opacity: 1 !important;
+    font-weight: 600;
+}
+
+/* Keep status color dots */
+body.lifecycle-page .lifecycle-status-name .status-dot {
+    flex-shrink: 0;
+}
+
+/* Footer */
+body.lifecycle-page .lifecycle-table-footer {
+    background: #101d30 !important;
+    color: #b5c8df !important;
+    border-top: 1px solid #405772 !important;
+}
+
+body.lifecycle-page .lifecycle-table-footer span,
+body.lifecycle-page .lifecycle-table-footer strong {
+    color: #dce8f7 !important;
+}
+
+/* Keyboard focus */
+body.lifecycle-page .lifecycle-panel button:focus-visible,
+body.lifecycle-page .lifecycle-panel a:focus-visible {
+    outline: 2px solid #12b8ad;
+    outline-offset: 3px;
+}
+
+/* Responsive table */
+@media (max-width: 760px) {
+    body.lifecycle-page .lifecycle-table {
+        min-width: 850px;
+    }
+}
+
+/* =========================================================
+   LIFECYCLE — FINAL VISUAL CONSISTENCY FIX
+   CSS only. Preserve existing HTML and JavaScript.
+   ========================================================= */
+
+/* 1. Satukan background halaman dengan tema navy */
+.lifecycle-page,
+.lifecycle-page .main,
+.lifecycle-page .lifecycle-main,
+.lifecycle-page .lifecycle-content {
+    background: #0d192b !important;
+    color: #e7effb !important;
+    min-width: 0;
+}
+
+/* Hindari ruang putih di sekitar card */
+.lifecycle-page .lifecycle-content {
+    padding: 30px !important;
+    box-sizing: border-box;
+}
+
+/* 2. Main panel */
+.lifecycle-page .lifecycle-panel {
+    width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    background: #111f33 !important;
+    border: 1px solid #344961 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+/* 3. Search toolbar */
+.lifecycle-page .lifecycle-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: #111f33 !important;
+    border-bottom: 1px solid #3b5068 !important;
+    box-sizing: border-box;
+}
+
+.lifecycle-page .lifecycle-search {
+    min-width: 0;
+    width: 100%;
+}
+
+.lifecycle-page .lifecycle-search input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #182a40 !important;
+    color: #f1f6ff !important;
+    border: 1px solid #3b526d !important;
+    box-shadow: none !important;
+}
+
+.lifecycle-page .lifecycle-search input::placeholder {
+    color: #9db1ca !important;
+}
+
+.lifecycle-page .lifecycle-search input:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 2px rgb(18 184 173 / 15%) !important;
+}
+
+.lifecycle-page .lifecycle-filter-group select {
+    background-color: #182a40 !important;
+    color: #f1f6ff !important;
+    border-color: #3b526d !important;
+}
+
+/* 4. Statistics */
+.lifecycle-page .lifecycle-stats {
+    background: #132238 !important;
+    border-bottom: 1px solid #405772 !important;
+}
+
+.lifecycle-page .lifecycle-stat,
+.lifecycle-page .lifecycle-stat-card {
+    background: #132238 !important;
+    border-right: 1px solid #344961 !important;
+    border-bottom-color: #344961 !important;
+}
+
+.lifecycle-page .lifecycle-stat:last-child,
+.lifecycle-page .lifecycle-stat-card:last-child {
+    border-right: 0 !important;
+}
+
+.lifecycle-page .lifecycle-stat-label,
+.lifecycle-page .lifecycle-stat-card .stat-label {
+    color: #a8bdd5 !important;
+}
+
+.lifecycle-page .lifecycle-stat-value,
+.lifecycle-page .lifecycle-stat-card .stat-value {
+    color: #f4f8ff !important;
+}
+
+.lifecycle-page .lifecycle-stat-description,
+.lifecycle-page .lifecycle-stat-card .stat-description {
+    color: #a1b7d1 !important;
+}
+
+.lifecycle-page .lifecycle-stat-card.is-selected::after {
+    background: #12b8ad !important;
+}
+
+/* 5. Registry heading */
+.lifecycle-page .lifecycle-table-heading {
+    background: #111f33 !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+.lifecycle-page .lifecycle-table-heading h2 {
+    color: #f1f6ff !important;
+}
+
+.lifecycle-page .lifecycle-table-heading p,
+.lifecycle-page .lifecycle-result-count {
+    color: #a8bdd5 !important;
+}
+
+/* 6. Table structure and stronger separators */
+.lifecycle-page .lifecycle-table-wrapper {
+    background: #111f33 !important;
+}
+
+.lifecycle-page .lifecycle-table {
+    width: 100%;
+    background: #111f33 !important;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.lifecycle-page .lifecycle-table thead th {
+    background: #1b2c43 !important;
+    color: #dce9f8 !important;
+    border-bottom: 2px solid #405772 !important;
+    border-right: 1px solid #344961 !important;
+}
+
+.lifecycle-page .lifecycle-table thead th:last-child {
+    border-right: 0 !important;
+}
+
+.lifecycle-page .lifecycle-table tbody tr,
+.lifecycle-page .lifecycle-table tbody td {
+    background: #111f33 !important;
+    color: #e7effb !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+.lifecycle-page .lifecycle-table tbody td {
+    border-right: 1px solid #293e56 !important;
+}
+
+.lifecycle-page .lifecycle-table tbody td:last-child {
+    border-right: 0 !important;
+}
+
+/* Alternate rows, but keep the palette consistent */
+.lifecycle-page .lifecycle-table tbody tr:nth-child(even) td {
+    background: #16263b !important;
+}
+
+.lifecycle-page .lifecycle-table tbody tr:hover td {
+    background: #20364e !important;
+}
+
+/* 7. Status names — prevent dark text on dark background */
+.lifecycle-page .lifecycle-table .lifecycle-status-name,
+.lifecycle-page .lifecycle-table .lifecycle-status-name strong,
+.lifecycle-page .lifecycle-table .lifecycle-status-name span {
+    color: #f1f6ff !important;
+    opacity: 1 !important;
+    font-weight: 600;
+}
+
+/* Keep each status dot's individual color */
+.lifecycle-page .lifecycle-status-name .status-dot {
+    flex-shrink: 0;
+}
+
+/* Keep Active / Inactive badges readable */
+.lifecycle-page .lifecycle-table .lifecycle-status-badge.active,
+.lifecycle-page
+    .lifecycle-table
+    .lifecycle-status-badge.lifecycle-status-active {
+    background: #eaf8f3 !important;
+    border-color: #c9ebdf !important;
+    color: #188b70 !important;
+}
+
+.lifecycle-page .lifecycle-table .lifecycle-status-badge.inactive {
+    background: #f1f5f9 !important;
+    border-color: #d3dce6 !important;
+    color: #647b93 !important;
+}
+
+/* 8. Table footer */
+.lifecycle-page .lifecycle-table-footer {
+    background: #111f33 !important;
+    color: #b5c8df !important;
+    border-top: 1px solid #405772 !important;
+}
+
+.lifecycle-page .lifecycle-table-footer strong {
+    color: #f1f6ff !important;
+}
+
+/* 9. Responsive layout */
+@media (max-width: 900px) {
+    .lifecycle-page .lifecycle-content {
+        padding: 20px !important;
+    }
+
+    .lifecycle-page .lifecycle-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lifecycle-page .lifecycle-filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .lifecycle-page .lifecycle-content {
+        padding: 14px !important;
+    }
+
+    .lifecycle-page .lifecycle-filters,
+    .lifecycle-page .lifecycle-filter-group {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   LIFECYCLE — SEARCH FIELD ALIGNMENT FIX
+   ========================================================= */
+
+.lifecycle-page .lifecycle-toolbar {
+    grid-template-columns: minmax(0, 1fr) 430px !important;
+    gap: 14px !important;
+    align-items: center !important;
+}
+
+.lifecycle-page .lifecycle-search {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.lifecycle-page .lifecycle-search input,
+.lifecycle-page .lifecycle-search input[type="search"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 0 16px 0 44px !important;
+
+    border: 1px solid #3b526d !important;
+    border-radius: 9px !important;
+
+    background: #182a40 !important;
+    color: #f1f6ff !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    line-height: normal !important;
+    box-sizing: border-box !important;
+}
+
+.lifecycle-page .lifecycle-search input:hover {
+    border-color: #536d8a !important;
+}
+
+.lifecycle-page .lifecycle-search input:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 12%) !important;
+}
+
+.lifecycle-page .lifecycle-search input::placeholder {
+    color: #9db1ca !important;
+    opacity: 1 !important;
+}
+
+.lifecycle-page .lifecycle-search-icon {
+    position: absolute !important;
+    left: 15px !important;
+    top: 50% !important;
+    z-index: 2 !important;
+    transform: translateY(-50%) !important;
+    color: #8ba8c8 !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+}
+
+.lifecycle-page .lifecycle-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.lifecycle-page .lifecycle-filter-group {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.lifecycle-page .lifecycle-filter-group select {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+    .lifecycle-page .lifecycle-toolbar {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .lifecycle-page .lifecycle-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .lifecycle-page .lifecycle-filters {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* =========================================================
+   LIFECYCLE — FINAL BUTTON THEME OVERRIDE
+   ========================================================= */
+
+/* RESET VIEW — target langsung melalui ID */
+#refreshStatuses {
+    background: #182a40 !important;
+    color: #e5eefb !important;
+    border: 1px solid #3b526d !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+#refreshStatuses:hover {
+    background: #243951 !important;
+    color: #ffffff !important;
+    border-color: #64809e !important;
+}
+
+/* ADD STATUS — target langsung melalui ID */
+#openAddStatus {
+    background: #12b8ad !important;
+    color: #062b32 !important;
+    border: 1px solid #12b8ad !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+#openAddStatus:hover {
+    background: #35d3c6 !important;
+    color: #062b32 !important;
+    border-color: #35d3c6 !important;
+}
+
+/* EDIT — class tombol asli dari lifecycle.css */
+.lifecycle-actions .lifecycle-action-btn:not(.lifecycle-delete-btn),
+.lifecycle-action-buttons .lifecycle-action-btn:not(.lifecycle-delete-btn) {
+    background: #173c42 !important;
+    color: #6ee7d8 !important;
+    border: 1px solid #267f7b !important;
+    box-shadow: none !important;
+}
+
+.lifecycle-actions .lifecycle-action-btn:not(.lifecycle-delete-btn):hover,
+.lifecycle-action-buttons
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover {
+    background: #205158 !important;
+    color: #a1fff1 !important;
+    border-color: #40bdb0 !important;
+}
+
+/* DELETE */
+.lifecycle-actions .lifecycle-delete-btn,
+.lifecycle-action-buttons .lifecycle-delete-btn {
+    background: #42232b !important;
+    color: #ffb4ba !important;
+    border: 1px solid #9f4651 !important;
+    box-shadow: none !important;
+}
+
+.lifecycle-actions .lifecycle-delete-btn:hover,
+.lifecycle-action-buttons .lifecycle-delete-btn:hover {
+    background: #592b35 !important;
+    color: #ffe1e3 !important;
+    border-color: #d66a76 !important;
+}
+
+/* LIFECYCLE — REMOVE VERTICAL TABLE DIVIDERS */
+.lifecycle-page .status-table th,
+.lifecycle-page .status-table td {
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Keep horizontal row separators */
+.lifecycle-page .status-table th,
+.lifecycle-page .status-table td {
+    border-bottom: 1px solid #30445d;
+}
+
+/* LIFECYCLE — REMOVE VERTICAL COLUMN LINES */
+body.lifecycle-page .lifecycle-table thead th,
+body.lifecycle-page .lifecycle-table tbody td {
+    border-left: 0 !important;
+    border-right: 0 !important;
+}
+
+/* Preserve horizontal separators between rows */
+body.lifecycle-page .lifecycle-table thead th {
+    border-bottom: 2px solid #405772 !important;
+}
+
+body.lifecycle-page .lifecycle-table tbody td {
+    border-bottom: 1px solid #344961 !important;
+}
+
+/* =========================================================
+   LIFECYCLE CRUD MODALS — DARK MODE
+   Add Status, Edit Status, Delete Status
+   ========================================================= */
+
+body.lifecycle-page .lifecycle-modal,
+body.lifecycle-page .lifecycle-modal-content,
+body.lifecycle-page .lifecycle-modal-dialog,
+body.lifecycle-page .lifecycle-modal-panel {
+    background: #132238 !important;
+    color: #e7effb !important;
+    border-color: #344961 !important;
+}
+
+/* Modal header */
+body.lifecycle-page .lifecycle-modal header,
+body.lifecycle-page .lifecycle-modal-header,
+body.lifecycle-page .lifecycle-delete-header {
+    background: #132238 !important;
+    color: #f1f6ff !important;
+    border-bottom: 1px solid #344961 !important;
+}
+
+/* Modal titles and descriptions */
+body.lifecycle-page .lifecycle-modal h1,
+body.lifecycle-page .lifecycle-modal h2,
+body.lifecycle-page .lifecycle-modal h3,
+body.lifecycle-page .lifecycle-modal p,
+body.lifecycle-page .lifecycle-modal label,
+body.lifecycle-page .lifecycle-modal .lifecycle-modal-eyebrow {
+    color: #dce8f7 !important;
+}
+
+/* Form fields */
+body.lifecycle-page
+    .lifecycle-modal
+    input:not([type="checkbox"]):not([type="color"]),
+body.lifecycle-page .lifecycle-modal select,
+body.lifecycle-page .lifecycle-modal textarea {
+    background: #0d192b !important;
+    color: #f1f6ff !important;
+    border: 1px solid #405772 !important;
+    color-scheme: dark;
+}
+
+/* Placeholder */
+body.lifecycle-page .lifecycle-modal input::placeholder,
+body.lifecycle-page .lifecycle-modal textarea::placeholder {
+    color: #91a8c2 !important;
+}
+
+/* Disabled / readonly fields */
+body.lifecycle-page .lifecycle-modal input:disabled,
+body.lifecycle-page .lifecycle-modal input[readonly] {
+    background: #1b2c43 !important;
+    color: #a8bdd5 !important;
+    opacity: 1 !important;
+}
+
+/* Footer */
+body.lifecycle-page .lifecycle-modal-footer,
+body.lifecycle-page .lifecycle-modal footer {
+    background: #101d30 !important;
+    border-top: 1px solid #344961 !important;
+}
+
+/* Cancel and close buttons */
+body.lifecycle-page .lifecycle-modal .lifecycle-modal-secondary,
+body.lifecycle-page .lifecycle-modal .lifecycle-modal-close {
+    background: #1b2c43 !important;
+    color: #e7effb !important;
+    border: 1px solid #405772 !important;
+}
+
+/* Primary save buttons */
+body.lifecycle-page .lifecycle-modal .lifecycle-modal-primary {
+    background: #12b8ad !important;
+    color: #062b32 !important;
+    border-color: #12b8ad !important;
+}
+
+/* Delete confirmation panel */
+body.lifecycle-page .lifecycle-delete-body,
+body.lifecycle-page .lifecycle-delete-object-card {
+    background: #132238 !important;
+    color: #e7effb !important;
+    border-color: #344961 !important;
+}
+
+/* Warning box remains red-tinted but dark */
+body.lifecycle-page .lifecycle-delete-warning,
+body.lifecycle-page .lifecycle-modal .lifecycle-warning {
+    background: #2a1b27 !important;
+    color: #ffdada !important;
+    border: 1px solid #82434b !important;
+}
+
+/* Preserve readable destructive action */
+body.lifecycle-page .lifecycle-modal .lifecycle-modal-danger,
+body.lifecycle-page .lifecycle-modal .lifecycle-delete-confirm {
+    background: #b83b3b !important;
+    color: #ffffff !important;
+    border-color: #b83b3b !important;
+}
+
+/* Keyboard focus */
+body.lifecycle-page .lifecycle-modal input:focus,
+body.lifecycle-page .lifecycle-modal select:focus,
+body.lifecycle-page .lifecycle-modal textarea:focus {
+    outline: none !important;
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgb(18 184 173 / 15%) !important;
+}
+
+/* =========================================================
+   LIFECYCLE / STATUS — DARK MODE CRUD MODALS
+   Covers Add, Edit, and Delete dialogs only.
+   ========================================================= */
+
+html[data-theme="dark"] body.lifecycle-page dialog.netasset-form-modal,
+html[data-theme="dark"] body.lifecycle-page dialog.netasset-delete-modal {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__content,
+html[data-theme="dark"] body.lifecycle-page .netasset-delete-modal__content {
+    background: #111f32 !important;
+    color: #e7eef8 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__header,
+html[data-theme="dark"] body.lifecycle-page .netasset-delete-modal__header,
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__footer,
+html[data-theme="dark"] body.lifecycle-page .netasset-delete-modal__footer {
+    background: #15263c !important;
+    color: #e7eef8 !important;
+    border-color: #344963 !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__title,
+html[data-theme="dark"] body.lifecycle-page .netasset-delete-modal__title {
+    color: #f3f7fc !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__description,
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__eyebrow {
+    color: #9fb4cd !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__body,
+html[data-theme="dark"] body.lifecycle-page .netasset-delete-modal__body {
+    background: #111f32 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__body label,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    .form-section-title {
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[data-theme="dark"] body.lifecycle-page .netasset-form-modal__body select,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    textarea {
+    background-color: #1b2d44 !important;
+    color: #f3f7fc !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input::placeholder,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    textarea::placeholder {
+    color: #91a7c0 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input:focus,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    select:focus,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    textarea:focus {
+    border-color: #12b8ad !important;
+    outline-color: #12b8ad !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-modal__close {
+    background: #1b2d44 !important;
+    color: #e7eef8 !important;
+    border-color: #405873 !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .netasset-modal__close:hover {
+    background: #263d58 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal::backdrop,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-delete-modal::backdrop {
+    background: rgb(2 8 18 / 78%) !important;
+}
+
+/* =========================================================
+   LIFECYCLE — DARK MODE COLOR INPUT
+   ========================================================= */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"],
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"] {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    background: #1b2d44 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 10px;
+    padding: 8px;
+    min-height: 56px;
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+/* Warna pilihan di dalam input */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 2px;
+    background: transparent;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"]::-webkit-color-swatch {
+    border: 1px solid #61758e;
+    border-radius: 3px;
+}
+
+/* Firefox */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"]::-moz-color-swatch {
+    border: 1px solid #61758e;
+    border-radius: 3px;
+}
+
+/* Efek saat dipilih */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal__body
+    input[type="color"]:focus-visible {
+    outline: 2px solid #12b8ad;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   LIFECYCLE — DELETE MODAL DARK THEME
+   Warning, target status, and confirmation surfaces
+   ========================================================= */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-warning {
+    background: #1b293c !important;
+    border: 1px solid #75434a !important;
+    border-radius: 12px;
+    color: #dce7f3 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-warning
+    strong {
+    color: #ff8d93 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-warning
+    p {
+    color: #b7c7da !important;
+}
+
+/* Status name being deleted */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-object-card {
+    background: #1b2d44 !important;
+    border-color: #344b66 !important;
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-object-info
+    strong {
+    color: #f1f6fc !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-object-info
+    span {
+    color: #91a9c3 !important;
+}
+
+/* Modal content and confirmation note */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-body {
+    background: #101e30 !important;
+    color: #dce7f3 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-body
+    > p,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-body
+    .lifecycle-delete-confirm-note {
+    background: #1b2d44 !important;
+    border-color: #344b66 !important;
+    color: #b7c7da !important;
+}
+
+/* Footer */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-footer {
+    background: #16283d !important;
+    border-top-color: #344b66 !important;
+}
+
+/* Cancel button */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-secondary {
+    background: #1b2d44 !important;
+    border-color: #405873 !important;
+    color: #e7eef8 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-secondary:hover {
+    background: #263c55 !important;
+    border-color: #58718e !important;
+}
+
+/* Keep destructive action visibly red */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-confirm-btn {
+    background: #b93840 !important;
+    border-color: #d3545b !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-confirm-btn:hover {
+    background: #d0444c !important;
+    border-color: #e5686e !important;
+}
+
+/* =========================================================
+   FIX: DELETE STATUS MODAL INNER SURFACES
+   Scope: Lifecycle delete modal only
+   ========================================================= */
+
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-body {
+    background: #101e30 !important;
+    color: #e7eef8 !important;
+}
+
+/* Warning panel */
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-warning {
+    background: #1b293c !important;
+    background-color: #1b293c !important;
+    border: 1px solid #75434a !important;
+    color: #dce7f3 !important;
+    box-shadow: none !important;
+}
+
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-warning strong {
+    color: #ff8d93 !important;
+}
+
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-warning p {
+    color: #b7c7da !important;
+}
+
+/* Status card */
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-object-card {
+    background: #1b2d44 !important;
+    background-color: #1b2d44 !important;
+    border: 1px solid #344b66 !important;
+    color: #e7eef8 !important;
+}
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-object-info
+    strong {
+    color: #f1f6fc !important;
+}
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-object-info
+    span {
+    color: #91a9c3 !important;
+}
+
+/* Any confirmation/information panel inside the modal */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-body
+    > div:not(.lifecycle-delete-object-card):not(.lifecycle-delete-warning) {
+    background: #1b2d44 !important;
+    background-color: #1b2d44 !important;
+    border-color: #344b66 !important;
+    color: #b7c7da !important;
+}
+
+/* Footer */
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-modal-footer {
+    background: #16283d !important;
+    border-top: 1px solid #344b66 !important;
+}
+
+/* Cancel button */
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-modal-secondary {
+    background: #1b2d44 !important;
+    border-color: #405873 !important;
+    color: #e7eef8 !important;
+}
+
+/* Delete button stays red */
+body.lifecycle-page dialog#deleteStatusModal .lifecycle-delete-confirm-btn {
+    background: #b93840 !important;
+    border-color: #d3545b !important;
+    color: #fff !important;
+}
+
+/* DARK MODE — force both delete confirmation panels */
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-warning,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-warning
+    * {
+    color: #e5edf8 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-warning {
+    background: #17283d !important;
+    background-color: #17283d !important;
+    border: 1px solid #344b66 !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-warning
+    strong {
+    color: #ff969b !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-warning
+    p {
+    color: #bdcce0 !important;
+}
+
+/* Confirmation panel: target common confirmation/info elements */
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-body
+    > p,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-body
+    > .lifecycle-delete-confirmation,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-body
+    > .lifecycle-delete-note {
+    background: #17283d !important;
+    background-color: #17283d !important;
+    border: 1px solid #344b66 !important;
+    color: #bdcce0 !important;
+}
+
+/* =========================================================
+   NETASSET — DARK MODE DELETE WARNING + CONFIRM NOTE
+   ========================================================= */
+
+html[data-theme="dark"] .netasset-delete-modal__warning,
+html[data-theme="dark"] .netasset-delete-modal__confirm-note {
+    background: #17283d !important;
+    background-color: #17283d !important;
+    border: 1px solid #344b66 !important;
+    box-shadow: none !important;
+    color: #c2d0e2 !important;
+}
+
+/* Warning title */
+html[data-theme="dark"] .netasset-delete-modal__warning-title {
+    color: #ff969b !important;
+}
+
+/* Text inside warning */
+html[data-theme="dark"] .netasset-delete-modal__warning-text,
+html[data-theme="dark"] .netasset-delete-modal__warning-description {
+    color: #c2d0e2 !important;
+}
+
+/* Deleted item name */
+html[data-theme="dark"] .netasset-delete-modal__target {
+    background: #101e30 !important;
+    border-color: #405873 !important;
+    color: #f1f6fc !important;
+}
+
+/* Confirmation text */
+html[data-theme="dark"] .netasset-delete-modal__confirm-note {
+    color: #c2d0e2 !important;
+}
+
+/* Remove teal selection underline from Total Status card */
+
+/* =========================================================
+   LIFECYCLE — RESTORE LIGHT MODE
+   Override hardcoded dark colors from older CSS rules
+   ========================================================= */
+
+html[data-theme="light"] body.lifecycle-page,
+html[data-theme="light"] body.lifecycle-page .main,
+html[data-theme="light"] body.lifecycle-page .lifecycle-main,
+html[data-theme="light"] body.lifecycle-page .lifecycle-content {
+    background: #f4f7fb !important;
+    color: #071b3a !important;
+}
+
+/* Main panel */
+html[data-theme="light"] body.lifecycle-page .lifecycle-panel {
+    background: #ffffff !important;
+    border-color: #d5e0eb !important;
+    box-shadow: none !important;
+}
+
+/* Toolbar and section heading */
+html[data-theme="light"] body.lifecycle-page .lifecycle-toolbar,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-heading,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-wrapper,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-footer {
+    background: #ffffff !important;
+    color: #071b3a !important;
+    border-color: #d5e0eb !important;
+}
+
+/* Search and filters */
+html[data-theme="light"] body.lifecycle-page .lifecycle-search input,
+html[data-theme="light"] body.lifecycle-page .lifecycle-filter-group select {
+    background: #ffffff !important;
+    color: #173c62 !important;
+    border-color: #cddceb !important;
+}
+
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-search
+    input::placeholder {
+    color: #7891af !important;
+}
+
+/* Statistics cards */
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-card,
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat {
+    background: #ffffff !important;
+    color: #071b3a !important;
+    border-color: #d5e0eb !important;
+}
+
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-card .stat-label,
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-label {
+    color: #5b789b !important;
+}
+
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-card .stat-value,
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-value {
+    color: #071b3a !important;
+}
+
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-stat-card
+    .stat-description,
+html[data-theme="light"] body.lifecycle-page .lifecycle-stat-description {
+    color: #6682a4 !important;
+}
+
+/* Table header */
+html[data-theme="light"] body.lifecycle-page .lifecycle-table thead,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table th {
+    background: #f1f5f9 !important;
+    color: #537398 !important;
+    border-color: #d5e0eb !important;
+}
+
+/* Table rows and cells */
+html[data-theme="light"] body.lifecycle-page .lifecycle-table tbody tr,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table tbody td,
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-table
+    tbody
+    tr:nth-child(even),
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-table
+    tbody
+    tr:nth-child(even)
+    td {
+    background: #ffffff !important;
+    color: #12375d !important;
+    border-color: #dfe7ef !important;
+}
+
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-table
+    tbody
+    tr:hover
+    td {
+    background: #f8fafc !important;
+}
+
+/* Status name and table metadata */
+html[data-theme="light"] body.lifecycle-page .lifecycle-status-name,
+html[data-theme="light"] body.lifecycle-page .lifecycle-status-name span,
+html[data-theme="light"] body.lifecycle-page .lifecycle-status-name strong,
+html[data-theme="light"] body.lifecycle-page .lifecycle-status-name b,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-footer span,
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-footer strong {
+    color: #071b3a !important;
+}
+
+/* Page header text — prevent pale text on white */
+html[data-theme="light"] body.lifecycle-page .lifecycle-heading .breadcrumb {
+    color: #6682a4 !important;
+}
+
+html[data-theme="light"] body.lifecycle-page .lifecycle-heading .page-title {
+    color: #071b3a !important;
+}
+
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-heading
+    .page-description {
+    color: #5d7895 !important;
+}
+
+/* Empty state */
+html[data-theme="light"] body.lifecycle-page .lifecycle-empty-state,
+html[data-theme="light"] body.lifecycle-page .lifecycle-empty-state h3 {
+    background: #ffffff !important;
+    color: #071b3a !important;
+}
+
+html[data-theme="light"] body.lifecycle-page .lifecycle-empty-state p {
+    color: #6682a4 !important;
+}
+
+/* =========================================================
+   LIFECYCLE — LIGHT MODE FIX
+   Registry heading, description and separator
+========================================================= */
+
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-heading,
+html:not([data-theme="dark"]) body.lifecycle-page .lifecycle-table-heading {
+    background: #ffffff !important;
+    color: #071a33 !important;
+    border-top: 1px solid #d7e0ea !important;
+    border-bottom: 1px solid #d7e0ea !important;
+}
+
+/* Status Registry title */
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-heading h2,
+html:not([data-theme="dark"]) body.lifecycle-page .lifecycle-table-heading h2 {
+    color: #071a33 !important;
+    opacity: 1 !important;
+}
+
+/* Description below Status Registry */
+html[data-theme="light"] body.lifecycle-page .lifecycle-table-heading p,
+html:not([data-theme="dark"]) body.lifecycle-page .lifecycle-table-heading p {
+    color: #5d7895 !important;
+    opacity: 1 !important;
+}
+
+/* Status count on the right */
+html[data-theme="light"] body.lifecycle-page .lifecycle-result-count,
+html:not([data-theme="dark"]) body.lifecycle-page .lifecycle-result-count {
+    color: #5d7895 !important;
+    opacity: 1 !important;
+}
+
+/* Divider below the statistics cards */
+html[data-theme="light"] body.lifecycle-page .lifecycle-stats,
+html:not([data-theme="dark"]) body.lifecycle-page .lifecycle-stats {
+    border-bottom: 1px solid #d7e0ea !important;
+}
+
+/* Keep the selected-card indicator teal */
+html[data-theme="light"]
+    body.lifecycle-page
+    .lifecycle-stat-card.is-selected::after,
+html:not([data-theme="dark"])
+    body.lifecycle-page
+    .lifecycle-stat-card.is-selected::after {
+    background: #12b8ad !important;
+}
+
+/* =========================================================
+   NETASSET — LIFECYCLE BUTTONS
+   Dark Mode refinement
+   Scope: table actions + CRUD modal buttons
+   ========================================================= */
+
+/* ---------- TABLE: EDIT ---------- */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn),
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-action-btn:not(.lifecycle-delete-btn) {
+    background: #173b49 !important;
+    border: 1px solid #287b80 !important;
+    color: #83e4dc !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover {
+    background: #20515b !important;
+    border-color: #3aa8a5 !important;
+    color: #c0fffa !important;
+    transform: translateY(-1px);
+}
+
+/* ---------- TABLE: DELETE ---------- */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-delete-btn,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-delete-btn {
+    background: #40232d !important;
+    border: 1px solid #87404b !important;
+    color: #ffb8bd !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-delete-btn:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-delete-btn:hover {
+    background: #572832 !important;
+    border-color: #c4515b !important;
+    color: #ffe1e3 !important;
+    transform: translateY(-1px);
+}
+
+/* ---------- EDIT / ADD MODAL FOOTER ---------- */
+
+/* Cancel */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal
+    .lifecycle-modal-secondary {
+    background: #1b2d44 !important;
+    border: 1px solid #405873 !important;
+    color: #dce7f3 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal
+    .lifecycle-modal-secondary:hover {
+    background: #263c55 !important;
+    border-color: #58718e !important;
+    color: #ffffff !important;
+}
+
+/* Save Changes */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal
+    .lifecycle-modal-primary {
+    background: #12aaa4 !important;
+    border: 1px solid #12aaa4 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal
+    .lifecycle-modal-primary:hover {
+    background: #16beb5 !important;
+    border-color: #16beb5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(18, 184, 173, 0.18) !important;
+}
+
+/* ---------- DELETE MODAL FOOTER ---------- */
+
+/* Cancel */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-secondary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-secondary {
+    background: #1b2d44 !important;
+    border: 1px solid #405873 !important;
+    color: #dce7f3 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-secondary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-secondary:hover {
+    background: #263c55 !important;
+    border-color: #58718e !important;
+    color: #ffffff !important;
+}
+
+/* Confirm Delete */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-confirm-btn,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-confirm-btn {
+    background: #a9363f !important;
+    border: 1px solid #c64b54 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-delete-confirm-btn:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-delete-confirm-btn:hover {
+    background: #c3444c !important;
+    border-color: #e05a63 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(195, 68, 76, 0.18) !important;
+}
+
+/* ---------- KEYBOARD FOCUS ---------- */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal
+    button:focus-visible,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    button:focus-visible,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    button:focus-visible {
+    outline: 2px solid #35c9bf !important;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   LIFECYCLE — FINAL EDIT MODAL BUTTON COLOR FIX
+   Dark Mode only
+   ========================================================= */
+
+@media (prefers-color-scheme: dark) {
+    /* No global changes here; theme is controlled by data-theme. */
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal-footer
+    button.lifecycle-modal-secondary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .lifecycle-modal-secondary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button:first-of-type {
+    background-color: #1b2d44 !important;
+    background-image: none !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal-footer
+    button.lifecycle-modal-secondary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .lifecycle-modal-secondary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button:first-of-type:hover {
+    background-color: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* SAVE CHANGES */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal-footer
+    button.lifecycle-modal-primary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .lifecycle-modal-primary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button:last-of-type {
+    background-color: #12aaa4 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #12aaa4 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-modal-footer
+    button.lifecycle-modal-primary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .lifecycle-modal-primary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog.netasset-form-modal
+    .netasset-form-modal__footer
+    button:last-of-type:hover {
+    background-color: #16beb5 !important;
+    color: #ffffff !important;
+    border-color: #16beb5 !important;
+}
+
+/* FINAL FIX — SAVE CHANGES BUTTON */
+html[data-theme="dark"] body.lifecycle-page .lifecycle-modal-primary,
+html[data-theme="dark"] body.lifecycle-page button.lifecycle-modal-primary,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal
+    button[type="submit"] {
+    background: #1b2d44 !important;
+    background-color: #1b2d44 !important;
+    background-image: none !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body.lifecycle-page .lifecycle-modal-primary:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .netasset-form-modal
+    button[type="submit"]:hover {
+    background: #263c55 !important;
+    background-color: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* =========================================================
+   LIFECYCLE — DELETE STATUS FOOTER BUTTONS
+   Dark Mode only
+   ========================================================= */
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-footer
+    button:first-of-type,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:first-of-type {
+    background: #1b2d44 !important;
+    background-color: #1b2d44 !important;
+    background-image: none !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-footer
+    button:first-of-type:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:first-of-type:hover {
+    background: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* DELETE STATUS — destructive action */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-footer
+    button:last-of-type,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:last-of-type {
+    background: #a9363f !important;
+    background-color: #a9363f !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #c64b54 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-delete-modal
+    .lifecycle-modal-footer
+    button:last-of-type:hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:last-of-type:hover {
+    background: #c3444c !important;
+    color: #ffffff !important;
+    border-color: #e05a63 !important;
+}
+
+/* =========================================================
+   FIX — DELETE STATUS MODAL FOOTER
+   Match the Edit Status dark-mode button style
+   ========================================================= */
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:first-child {
+    background: #1b2d44 !important;
+    background-color: #1b2d44 !important;
+    background-image: none !important;
+    color: #e7eef8 !important;
+    border: 1px solid #405873 !important;
+    box-shadow: none !important;
+}
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:first-child:hover {
+    background: #263c55 !important;
+    background-color: #263c55 !important;
+    color: #ffffff !important;
+    border-color: #58718e !important;
+}
+
+/* Keep Delete Status red */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:last-child {
+    background: #a9363f !important;
+    background-color: #a9363f !important;
+    color: #ffffff !important;
+    border: 1px solid #c64b54 !important;
+    box-shadow: none !important;
+}
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .lifecycle-modal-footer
+    button:last-child:hover {
+    background: #c3444c !important;
+    background-color: #c3444c !important;
+    border-color: #e05a63 !important;
+}
+
+/* =========================================================
+   LIFECYCLE — DELETE STATUS MODAL
+   Fix actual shared-component selectors
+   ========================================================= */
+
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__content {
+    background: #142338 !important;
+    color: #e7eef8 !important;
+    border: 1px solid #344b66 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+/* Header */
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__header {
+    background: #16283d !important;
+    border-bottom: 1px solid #344b66 !important;
+}
+
+/* Main body */
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__body {
+    background: #101e30 !important;
+    color: #dce7f3 !important;
+}
+
+/* Warning panel */
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__warning {
+    background: #192b41 !important;
+    border: 1px solid #344b66 !important;
+    color: #dce7f3 !important;
+    box-shadow: none !important;
+}
+
+/* Warning title */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .netasset-delete-modal__warning-title {
+    color: #ff8d93 !important;
+}
+
+/* Warning descriptions */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .netasset-delete-modal__warning-text,
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .netasset-delete-modal__warning-description {
+    color: #dce7f3 !important;
+}
+
+/* Selected status */
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__target {
+    background: #101e30 !important;
+    border: 1px solid #405873 !important;
+    color: #f1f6fc !important;
+}
+
+/* Confirmation note */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .netasset-delete-modal__confirm-note {
+    background: #192b41 !important;
+    border: 1px solid #344b66 !important;
+    color: #c2d0e0 !important;
+}
+
+/* Footer — target the actual shared component */
+body.lifecycle-page dialog#deleteStatusModal .netasset-delete-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 80px !important;
+    margin: 0 !important;
+    padding: 12px 34px !important;
+    box-sizing: border-box !important;
+    background: #16283d !important;
+    border-top: 1px solid #344b66 !important;
+}
+
+/* Cancel — actual button class */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    button.netasset-delete-modal__cancel {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 122px !important;
+    min-height: 46px !important;
+    padding: 0 20px !important;
+    background: #1b2d44 !important;
+    border: 1px solid #405873 !important;
+    border-radius: 9px !important;
+    color: #e7eef8 !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Cancel hover */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    button.netasset-delete-modal__cancel:hover {
+    background: #263c55 !important;
+    border-color: #58718e !important;
+    color: #ffffff !important;
+}
+
+/* Delete confirmation button */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    button.netasset-delete-modal__confirm {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 142px !important;
+    min-height: 46px !important;
+    padding: 0 20px !important;
+    background: #b93840 !important;
+    border: 1px solid #d3545b !important;
+    border-radius: 9px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+body.lifecycle-page
+    dialog#deleteStatusModal
+    button.netasset-delete-modal__confirm:hover {
+    background: #d0444c !important;
+    border-color: #e5686e !important;
+}
+
+/* Keep buttons consistent */
+body.lifecycle-page
+    dialog#deleteStatusModal
+    .netasset-delete-modal__footer
+    button {
+    flex-shrink: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* =========================================================
+   LIFECYCLE — DELETE STATUS MODAL
+   LIGHT MODE FIX
+   Keep modal dimensions and layout unchanged.
+   ========================================================= */
+
+html[data-theme="light"] body dialog#deleteStatusModal.netasset-delete-modal {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #d5e0eb !important;
+}
+
+/* Modal content */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__content,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+}
+
+/* Header and footer */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__header,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border-color: #d5e0eb !important;
+}
+
+/* Title and description */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__title,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__header
+    h1,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__header
+    h2 {
+    color: #123456 !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__description {
+    color: #607895 !important;
+}
+
+/* Warning panel */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__warning {
+    background: #fff7f7 !important;
+    background-color: #fff7f7 !important;
+    color: #173a5f !important;
+    border: 1px solid #fecaca !important;
+    box-shadow: none !important;
+}
+
+/* Warning text */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__warning
+    :is(p, span, strong, label) {
+    color: #173a5f !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__warning
+    :is(h1, h2, h3, .netasset-delete-modal__warning-title) {
+    color: #b42323 !important;
+}
+
+/* Status name being deleted */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__target {
+    background: #fff0f0 !important;
+    background-color: #fff0f0 !important;
+    color: #a92b35 !important;
+    border: 1px solid #f0caca !important;
+}
+
+/* Confirmation notice */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirmation {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #5c7693 !important;
+    border: 1px solid #d7e2ed !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__notice
+    *,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirmation
+    * {
+    color: #5c7693 !important;
+}
+
+/* Cancel button */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-modal__secondary-btn {
+    background: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-modal__secondary-btn:hover {
+    background: #f4f8fc !important;
+    border-color: #b8cadd !important;
+}
+
+/* Delete button stays red */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    button[type="submit"],
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirm {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    color: #ffffff !important;
+    border: 1px solid #d93636 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    button[type="submit"]:hover,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirm:hover {
+    background: #c92d2d !important;
+    background-color: #c92d2d !important;
+    color: #ffffff !important;
+    border-color: #c92d2d !important;
+}
+
+/* Backdrop */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal::backdrop {
+    background: rgb(18 39 62 / 42%) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* LIFECYCLE DELETE STATUS — FINAL LIGHT MODE OVERRIDE */
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    .netasset-delete-modal__confirmation,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    > p:last-child {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #526b85 !important;
+    border: 1px solid #d5e0eb !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    .netasset-modal__secondary-btn,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button:not([type="submit"]):not(.netasset-delete-modal__confirm) {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    .netasset-modal__secondary-btn:hover,
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button:not([type="submit"]):not(.netasset-delete-modal__confirm):hover {
+    background: #f4f8fc !important;
+    color: #173a5f !important;
+    border-color: #b8cadd !important;
+}
+
+/* Keep Delete Status red */
+html[data-theme="light"]
+    body
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button[type="submit"] {
+    background: #d93636 !important;
+    color: #ffffff !important;
+    border-color: #d93636 !important;
+}
+
+/* =====================================================
+   LIFECYCLE STATUS DELETE — FIX CONFIRMATION NOTICE
+   Light mode only
+   ===================================================== */
+
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body
+    > p:last-child,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__body
+    > div:last-child,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirmation,
+html[data-theme="light"] dialog.netasset-delete-modal .confirmation-message,
+html[data-theme="light"] dialog.netasset-delete-modal .confirmation-notice {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    color: #526b85 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Ensure text inside the confirmation box is also light-mode */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__notice
+    *,
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__confirmation
+    *,
+html[data-theme="light"] dialog.netasset-delete-modal .confirmation-message *,
+html[data-theme="light"] dialog.netasset-delete-modal .confirmation-notice * {
+    background-color: transparent !important;
+    color: #526b85 !important;
+}
+
+/* Cancel button stays white */
+html[data-theme="light"]
+    dialog.netasset-delete-modal
+    .netasset-delete-modal__footer
+    button:not([type="submit"]):not(.netasset-delete-modal__confirm) {
+    background: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+    box-shadow: none !important;
+}
+
+/* =====================================================
+   FINAL FIX — LIFECYCLE DELETE STATUS / LIGHT MODE
+   Target: confirmation notice yang masih biru gelap
+   Layout dan ukuran modal tidak diubah.
+   ===================================================== */
+
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    .netasset-delete-modal__confirm-note,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    .netasset-delete-modal__notice,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    .netasset-delete-modal__confirmation,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    > p:last-child,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__body
+    > div:last-child {
+    background: #f6f9fc !important;
+    background-color: #f6f9fc !important;
+    background-image: none !important;
+    color: #526b85 !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Text inside the confirmation notice */
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirm-note,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirm-note
+    * {
+    color: #526b85 !important;
+}
+
+/* Cancel button */
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__cancel,
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-modal__secondary-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #173a5f !important;
+    border: 1px solid #cddbea !important;
+    box-shadow: none !important;
+}
+
+/* Delete Status remains red */
+html[data-theme="light"]
+    body.lifecycle-page
+    dialog#deleteStatusModal.netasset-delete-modal
+    .netasset-delete-modal__confirm {
+    background: #d93636 !important;
+    background-color: #d93636 !important;
+    color: #ffffff !important;
+    border: 1px solid #d93636 !important;
+}
+
+/* ============================================================
+   NETASSET — LIFECYCLE TABLE DENSITY SETTINGS
+   Settings > Compact Tables
+   Preserve layout, column widths, horizontal padding,
+   theme colors, action buttons, and modal styles.
+   ============================================================ */
+
+/* COMPACT MODE */
+html[data-tables="compact"] body.lifecycle-page .lifecycle-table th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] body.lifecycle-page .lifecycle-table td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE MODE — RESTORE ORIGINAL TABLE SIZES */
+html[data-tables="comfortable"] body.lifecycle-page .lifecycle-table th {
+    height: 56px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] body.lifecycle-page .lifecycle-table td {
+    height: 92px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* =========================================================
+   LIFECYCLE — SWITCH STANDARD TABLE ACTION BUTTONS
+   Edit + Delete
+   ========================================================= */
+
+/* ACTION CONTAINER */
+body.lifecycle-page .lifecycle-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+/* BASE BUTTON */
+body.lifecycle-page .lifecycle-actions .lifecycle-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    border-radius: 9px !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* LIGHT MODE — EDIT */
+html:not([data-theme="dark"])
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn) {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+html:not([data-theme="dark"])
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* LIGHT MODE — DELETE */
+html:not([data-theme="dark"])
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-delete-btn {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+html:not([data-theme="dark"])
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-delete-btn:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ACTIVE */
+body.lifecycle-page .lifecycle-actions .lifecycle-action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   LIFECYCLE — EDIT BUTTON GREEN COLOR
+   ========================================================= */
+
+/* =========================================================
+   LIFECYCLE — FINAL EDIT BUTTON GREEN FIX
+   Target the actual lifecycle action button class
+   ========================================================= */
+
+/* DARK MODE — EDIT BUTTON */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn),
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-action-btn:not(.lifecycle-delete-btn) {
+    background: #103b3b !important;
+    background-color: #103b3b !important;
+    background-image: none !important;
+    border: 1px solid #087f78 !important;
+    color: #36e4d5 !important;
+    box-shadow: none !important;
+}
+
+/* DARK MODE — EDIT HOVER */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-action-btn:not(.lifecycle-delete-btn):hover {
+    background: #164d4b !important;
+    background-color: #164d4b !important;
+    border-color: #12b8ad !important;
+    color: #78fff0 !important;
+}
+
+/* KEEP DELETE BUTTON RED */
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-actions
+    .lifecycle-delete-btn,
+html[data-theme="dark"]
+    body.lifecycle-page
+    .lifecycle-action-buttons
+    .lifecycle-delete-btn {
+    background: #40232d !important;
+    border: 1px solid #87404b !important;
+    color: #ffb8bd !important;
+}

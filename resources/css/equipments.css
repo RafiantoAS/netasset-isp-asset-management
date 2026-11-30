@@ -1,1377 +1,13 @@
-/* ==========================================================================
-   EQUIPMENT PAGE
-========================================================================== */
-
-.equipments-page {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 40px 48px 60px;
-    box-sizing: border-box;
-}
-
-/* ==========================================================================
-   PAGE HEADER
-========================================================================== */
-
-.equipments-page .page-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 32px;
-    margin-bottom: 36px;
-}
-
-.equipments-page .page-header-content {
-    min-width: 0;
-}
-
-.equipments-page .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-    color: #58779a;
-    font-size: 14px;
-}
-
-.equipments-page .breadcrumb-separator {
-    color: #9aaec2;
-}
-
-.equipments-page .page-header h1 {
-    margin: 0 0 10px;
-    color: #0b2d4f;
-    font-size: 42px;
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: -1px;
-}
-
-.equipments-page .page-header p {
-    margin: 0;
-    color: #6c86a3;
-    font-size: 17px;
-    line-height: 1.5;
-}
-
-/* ==========================================================================
-   BUTTONS
-========================================================================== */
-
-.equipments-page .btn {
-    border: 0;
-    border-radius: 9px;
-    min-height: 50px;
-    padding: 0 24px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        box-shadow 0.15s ease,
-        transform 0.15s ease;
-}
-
-.equipments-page .btn-primary {
-    background: #12b8b3;
-    color: #ffffff;
-}
-
-.equipments-page .btn-primary:hover {
-    background: #0fa5a0;
-}
-
-.equipments-page .btn-secondary {
-    background: #ffffff;
-    color: #173a5d;
-    border: 1px solid #cddceb;
-}
-
-.equipments-page .btn-secondary:hover {
-    background: #f5f8fb;
-}
-
-/* ==========================================================================
-   STATISTICS
-========================================================================== */
-
-.equipment-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: #ffffff;
-    border: 1px solid #d4e0ec;
-    border-radius: 10px 10px 0 0;
-    overflow: hidden;
-}
-
-.equipment-stat-card {
-    min-height: 132px;
-    padding: 34px 30px 28px;
-    border-right: 1px solid #d4e0ec;
-    box-sizing: border-box;
-}
-
-.equipment-stat-card:last-child {
-    border-right: 0;
-}
-
-.equipment-stat-card.active-card {
-    border-bottom: 3px solid #12b8b3;
-}
-
-.equipment-stat-card .stat-label {
-    margin-bottom: 14px;
-    color: #58779a;
-    font-size: 13px;
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.equipment-stat-card .stat-value {
-    color: #0b2d4f;
-    font-size: 32px;
-    line-height: 1;
-    font-weight: 700;
-}
-
-/* ==========================================================================
-   TABLE CARD
-========================================================================== */
-
-.equipment-table-card {
-    background: #ffffff;
-    border: 1px solid #d4e0ec;
-    border-top: 0;
-    border-radius: 0 0 10px 10px;
-    overflow: hidden;
-}
-
-/* ==========================================================================
-   TOOLBAR
-========================================================================== */
-
-.equipment-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 255px;
-    gap: 14px;
-    padding: 20px;
-    border-bottom: 1px solid #d4e0ec;
-}
-
-.equipment-search-wrapper {
-    position: relative;
-    min-width: 0;
-}
-
-.equipment-search-icon {
-    position: absolute;
-    top: 50%;
-    left: 17px;
-    transform: translateY(-50%);
-    color: #6f89a4;
-    font-size: 18px;
-    pointer-events: none;
-}
-
-.equipment-search {
-    width: 100%;
-    height: 54px;
-    padding: 0 18px 0 46px;
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-    outline: none;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #173a5d;
-    font-family: inherit;
-    font-size: 15px;
-}
-
-.equipment-search::placeholder {
-    color: #8aa0b8;
-}
-
-.equipment-search:focus {
-    border-color: #12b8b3;
-    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.1);
-}
-
-.equipment-status-filter {
-    width: 100%;
-    height: 54px;
-    padding: 0 16px;
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-    outline: none;
-    background: #ffffff;
-    color: #173a5d;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.equipment-status-filter:focus {
-    border-color: #12b8b3;
-}
-
-/* ==========================================================================
-   RESULT BAR
-========================================================================== */
-
-.equipment-result-bar {
-    display: none;
-}
-
-.equipment-result-bar span {
-    color: #6c86a3;
-    font-size: 14px;
-}
-
-/* ==========================================================================
-   TABLE
-========================================================================== */
-
-.equipment-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.equipment-table {
-    width: 100%;
-    min-width: 0;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-.equipment-table thead th {
-    height: 58px;
-    padding: 0 20px;
-    background: #f7f9fc;
-    border-bottom: 1px solid #d4e0ec;
-    color: #58779a;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.equipment-table tbody td {
-    padding: 20px;
-    border-bottom: 1px solid #e1e9f1;
-    color: #173a5d;
-    font-size: 14px;
-    vertical-align: middle;
-}
-
-.equipment-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-.equipment-table tbody tr:hover {
-    background: #fbfdff;
-}
-
-/* Column widths */
-
-/* Column widths */
-
-/* Equipment table layout */
-.equipment-table-wrapper {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-.equipment-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
-
-.equipment-table th,
-.equipment-table td {
-    box-sizing: border-box;
-    padding-left: 16px;
-    padding-right: 16px;
-    white-space: nowrap;
-}
-
-/* Equipment table column proportions */
-
-/* ==========================================================================
-   TABLE CONTENT
-========================================================================== */
-
-.asset-main {
-    color: #0b2d4f;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.asset-sub {
-    margin-top: 4px;
-    color: #58779a;
-    line-height: 1.4;
-}
-
-.asset-meta {
-    margin-top: 4px;
-    color: #8aa0b8;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-}
-
-.hostname-value,
-.vendor-value,
-.equipment-type-value,
-.location-value {
-    line-height: 1.5;
-}
-
-.model-value {
-    margin-top: 4px;
-    color: #6c86a3;
-    line-height: 1.4;
-}
-
-.technical-value {
-    color: #173a5d;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-}
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 30px;
-    padding: 0 13px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-.status-active {
-    background: #e5f8f5;
-    border: 1px solid #a9e3dc;
-    color: #078b84;
-}
-
-.status-maintenance {
-    background: #fff5df;
-    border: 1px solid #f0d59b;
-    color: #9a6b12;
-}
-
-.status-retired {
-    background: #f1f3f6;
-    border: 1px solid #d4dae1;
-    color: #687585;
-}
-
-.operational-up {
-    color: #078b84;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.operational-down {
-    color: #c94c4c;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.operational-maintenance {
-    color: #9a6b12;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.operational-empty {
-    color: #8aa0b8;
-}
-
-/* ==========================================================================
-   ACTIONS
-========================================================================== */
-
-.equipment-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.action-btn {
-    min-height: 40px;
-    padding: 0 13px;
-    border: 1px solid #cbdbea;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #173a5d;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.action-btn:hover {
-    background: #f5f8fb;
-}
-
-.action-edit {
-    border-color: #12b8b3;
-    color: #078b84;
-}
-
-.action-delete {
-    color: #b74d4d;
-}
-
-.delete-equipment-form {
-    margin: 0;
-}
-
-/* ==========================================================================
-   EMPTY STATE
-========================================================================== */
-
-.equipment-table td.equipment-empty-state {
-    height: 220px;
-    padding: 0 30px !important;
-
-    text-align: center !important;
-    vertical-align: middle !important;
-
-    box-sizing: border-box;
-}
-
-.empty-title {
-    margin: 0;
-    color: #173a5d;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.empty-description {
-    margin-top: 6px;
-    color: #7b93ad;
-    font-size: 14px;
-    line-height: 1.5;
-    text-align: center;
-}
-
-/* ==========================================================================
-   FOOTER
-========================================================================== */
-
-.equipment-table-footer {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    min-height: 54px;
-    padding: 0 20px;
-    border-top: 1px solid #d4e0ec;
-}
-
-.equipment-table-footer span {
-    color: #6c86a3;
-    font-size: 14px;
-}
-
-/* ==========================================================================
-   EQUIPMENT MODAL
-========================================================================== */
-
-.equipment-modal {
-    position: fixed;
-    inset: 0;
-    width: min(900px, calc(100vw - 64px));
-    max-width: 900px;
-    height: min(720px, calc(100vh - 64px));
-    max-height: calc(100vh - 64px);
-    margin: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-    overflow: hidden;
-}
-
-.equipment-modal::backdrop {
-    background: rgba(7, 24, 41, 0.58);
-}
-
-/* ==========================================================================
-   MODAL CONTENT
-========================================================================== */
-
-.equipment-modal-content {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-}
-
-/* ==========================================================================
-   MODAL HEADER
-========================================================================== */
-
-.equipment-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 24px 32px;
-    border-bottom: 1px solid #d4e0ec;
-    flex-shrink: 0;
-}
-
-.equipment-modal-header h2 {
-    margin: 0 0 6px;
-    color: #0b2d4f;
-    font-size: 27px;
-    line-height: 1.2;
-    font-weight: 700;
-}
-
-.equipment-modal-header p {
-    margin: 0;
-    color: #6c86a3;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* ==========================================================================
-   CLOSE BUTTON
-========================================================================== */
-
-.modal-close-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    flex: 0 0 46px;
-    padding: 0;
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #173a5d;
-    font-size: 25px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.modal-close-btn:hover {
-    background: #f5f8fb;
-}
-
-/* ==========================================================================
-   MODAL FORM SCROLL AREA
-========================================================================== */
-
-.equipment-form {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-}
-
-/* ==========================================================================
-   FORM SECTIONS
-========================================================================== */
-
-.equipment-form-section {
-    padding: 27px 32px;
-    border-bottom: 1px solid #d4e0ec;
-}
-
-.form-section-title {
-    margin: 0 0 21px;
-    color: #58779a;
-    font-size: 14px;
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 24px;
-}
-
-.form-field {
-    min-width: 0;
-}
-
-.form-field-full {
-    margin-top: 20px;
-}
-
-.form-field label {
-    display: block;
-    margin-bottom: 8px;
-    color: #31597d;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-    width: 100%;
-    border: 1px solid #cbdbea;
-    border-radius: 8px;
-    outline: none;
-    background: #ffffff;
-    color: #173a5d;
-    font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-.form-field input,
-.form-field select {
-    height: 48px;
-    padding: 0 14px;
-}
-
-.form-field textarea {
-    min-height: 105px;
-    padding: 12px 14px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-    border-color: #12b8b3;
-    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.1);
-}
-
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-    color: #8aa0b8;
-}
-
-/* ==========================================================================
-   MODAL FOOTER
-========================================================================== */
-
-.equipment-form-footer {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    min-height: 72px;
-    padding: 16px 32px;
-    border-top: 1px solid #d4e0ec;
-    background: #ffffff;
-    box-sizing: border-box;
-    flex-shrink: 0;
-}
-
-/* ==========================================================================
-   RESPONSIVE MODAL
-========================================================================== */
-
-@media (max-width: 800px) {
-    .equipment-modal {
-        width: calc(100vw - 32px);
-        height: calc(100vh - 32px);
-        max-height: calc(100vh - 32px);
-    }
-
-    .equipment-modal-header {
-        padding: 22px 24px;
-    }
-
-    .equipment-form-section {
-        padding: 24px;
-    }
-
-    .equipment-form-footer {
-        padding: 15px 24px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 520px) {
-    .equipment-modal {
-        width: calc(100vw - 20px);
-        height: calc(100vh - 20px);
-        max-height: calc(100vh - 20px);
-        border-radius: 11px;
-    }
-
-    .equipment-modal-header {
-        padding: 20px;
-    }
-
-    .equipment-form-section {
-        padding: 21px 20px;
-    }
-
-    .equipment-form-footer {
-        padding: 14px 20px;
-    }
-}
-
-/* ==========================================================================
-   FORM
-========================================================================== */
-
-.equipment-form {
-    overflow-y: auto;
-}
-
-.equipment-form-section {
-    padding: 30px 36px;
-    border-bottom: 1px solid #d4e0ec;
-}
-
-.form-section-title {
-    margin-bottom: 24px;
-    color: #58779a;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 24px;
-}
-
-.form-field {
-    min-width: 0;
-}
-
-.form-field-full {
-    margin-top: 22px;
-}
-
-.form-field label {
-    display: block;
-    margin-bottom: 9px;
-    color: #31597d;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-    width: 100%;
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-    outline: none;
-    background: #ffffff;
-    color: #173a5d;
-    font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-.form-field input,
-.form-field select {
-    height: 50px;
-    padding: 0 14px;
-}
-
-.form-field textarea {
-    min-height: 110px;
-    padding: 13px 14px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-    border-color: #12b8b3;
-    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.1);
-}
-
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-    color: #8aa0b8;
-}
-
-/* ==========================================================================
-   FORM FOOTER
-========================================================================== */
-
-.equipment-form-footer {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 36px;
-    background: #ffffff;
-}
-
-/* ==========================================================================
-   VALIDATION ERROR MODAL
-========================================================================== */
-
-.equipment-error-modal {
-    width: min(520px, calc(100vw - 40px));
-    padding: 0;
-    border: 0;
-    border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-}
-
-.equipment-error-modal::backdrop {
-    background: rgba(7, 24, 41, 0.58);
-}
-
-.equipment-error-content {
-    padding: 0;
-}
-
-.equipment-error-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 26px;
-    border-bottom: 1px solid #d4e0ec;
-}
-
-.equipment-error-header h2 {
-    margin: 0;
-    color: #0b2d4f;
-    font-size: 20px;
-}
-
-.equipment-error-list {
-    padding: 22px 26px;
-    color: #b74d4d;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* ==========================================================================
-   RESPONSIVE
-========================================================================== */
-
-@media (max-width: 1100px) {
-    .equipments-page {
-        padding: 32px 28px 50px;
-    }
-
-    .equipment-toolbar {
-        grid-template-columns: minmax(0, 1fr) 220px;
-    }
-
-    .equipment-form-section {
-        padding-left: 28px;
-        padding-right: 28px;
-    }
-
-    .equipment-modal-header {
-        padding-left: 28px;
-        padding-right: 28px;
-    }
-
-    .equipment-form-footer {
-        padding-left: 28px;
-        padding-right: 28px;
-    }
-}
-
-@media (max-width: 800px) {
-    .equipments-page .page-header {
-        flex-direction: column;
-    }
-
-    .equipment-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .equipment-stat-card:nth-child(2) {
-        border-right: 0;
-    }
-
-    .equipment-stat-card:nth-child(1),
-    .equipment-stat-card:nth-child(2) {
-        border-bottom: 1px solid #d4e0ec;
-    }
-
-    .equipment-toolbar {
-        grid-template-columns: 1fr;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-field-full {
-        margin-top: 0;
-    }
-}
-
-@media (max-width: 520px) {
-    .equipments-page {
-        padding: 24px 18px 40px;
-    }
-
-    .equipments-page .page-header h1 {
-        font-size: 34px;
-    }
-
-    .equipment-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .equipment-stat-card {
-        border-right: 0;
-        border-bottom: 1px solid #d4e0ec;
-    }
-
-    .equipment-stat-card:last-child {
-        border-bottom: 0;
-    }
-
-    .equipment-modal {
-        width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
-    }
-
-    .equipment-modal-header {
-        padding: 22px;
-    }
-
-    .equipment-form-section {
-        padding: 24px 22px;
-    }
-
-    .equipment-form-footer {
-        padding: 18px 22px;
-    }
-}
-
-/* ==========================================================================
-   EQUIPMENT MODAL BUTTONS
-========================================================================== */
-
-.equipment-form-footer .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-/* Cancel */
-
-.equipment-form-footer .btn-secondary {
-    background: #ffffff;
-    border: 1px solid #cbdbea;
-    color: #173a5d;
-}
-
-.equipment-form-footer .btn-secondary:hover {
-    background: #f5f8fb;
-    border-color: #b9ccdf;
-}
-
-/* Create Equipment */
-
-.equipment-form-footer .btn-primary {
-    background: #12b8b3;
-    border: 1px solid #12b8b3;
-    color: #ffffff;
-}
-
-.equipment-form-footer .btn-primary:hover {
-    background: #0fa5a0;
-    border-color: #0fa5a0;
-}
-
-.equipment-form-footer .btn-primary:focus,
-.equipment-form-footer .btn-secondary:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(18, 184, 179, 0.12);
-}
-
-/* ==========================================================================
-   VIEW EQUIPMENT MODAL
-========================================================================== */
-
-.equipment-view-content {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 30px 32px;
-}
-
-.equipment-view-section {
-    margin-bottom: 28px;
-}
-
-.equipment-view-section:last-child {
-    margin-bottom: 0;
-}
-
-.equipment-view-section-title {
-    margin-bottom: 16px;
-    color: #58779a;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.equipment-view-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: 1px solid #d4e0ec;
-    border-radius: 9px;
-    overflow: hidden;
-}
-
-.equipment-view-item {
-    min-width: 0;
-    padding: 17px 18px;
-    border-right: 1px solid #d4e0ec;
-    border-bottom: 1px solid #d4e0ec;
-}
-
-.equipment-view-item:nth-child(2n) {
-    border-right: 0;
-}
-
-.equipment-view-item:nth-last-child(-n + 2) {
-    border-bottom: 0;
-}
-
-.equipment-view-label {
-    margin-bottom: 6px;
-    color: #7690ad;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.equipment-view-value {
-    color: #173a5d;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
-    word-break: break-word;
-}
-
-.equipment-view-value.technical {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-}
-
-.equipment-view-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 240px;
-    color: #7690ad;
-    font-size: 14px;
-    text-align: center;
-}
-
-.equipment-view-error {
-    padding: 20px;
-    border: 1px solid #e4b7b7;
-    border-radius: 9px;
-    background: #fff7f7;
-    color: #b74d4d;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-@media (max-width: 700px) {
-    .equipment-view-content {
-        padding: 24px;
-    }
-
-    .equipment-view-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .equipment-view-item {
-        border-right: 0;
-    }
-
-    .equipment-view-item:nth-last-child(-n + 2) {
-        border-bottom: 1px solid #d4e0ec;
-    }
-
-    .equipment-view-item:last-child {
-        border-bottom: 0;
-    }
-}
+@import "./modal-template.css";
 
 /* ============================================================
-   EQUIPMENT VIEW MODAL
+   NETASSET — EQUIPMENT PAGE
+   CLEAN MASTER VERSION
    ============================================================ */
-
-.equipment-view-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    padding: 4px;
-}
 
 /* ============================================================
-   VIEW SECTION
+   PAGE
    ============================================================ */
-
-.equipment-view-section {
-    min-width: 0;
-    border: 1px solid #d9e3ee;
-    border-radius: 12px;
-    background: #ffffff;
-    overflow: hidden;
-}
-
-.equipment-view-section-title {
-    padding: 15px 18px;
-    background: #f7f9fc;
-    border-bottom: 1px solid #d9e3ee;
-
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #52749b;
-}
-
-/* ============================================================
-   VIEW ITEM
-   ============================================================ */
-
-.equipment-view-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-
-    min-height: 54px;
-    padding: 13px 18px;
-
-    border-bottom: 1px solid #edf1f5;
-}
-
-.equipment-view-item:last-child {
-    border-bottom: none;
-}
-
-.equipment-view-item span {
-    flex: 0 0 auto;
-
-    font-size: 14px;
-    line-height: 1.5;
-    color: #60758d;
-}
-
-.equipment-view-item strong {
-    min-width: 0;
-
-    font-size: 14px;
-    line-height: 1.5;
-    font-weight: 600;
-    color: #102f50;
-
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-/* ============================================================
-   TECHNICAL VALUES
-   ============================================================ */
-
-.equipment-view-item .technical-value {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-}
-
-/* ============================================================
-   FULL WIDTH SECTION
-   ============================================================ */
-
-.equipment-view-full {
-    grid-column: 1 / -1;
-}
-
-/* ============================================================
-   DESCRIPTION / NOTES
-   ============================================================ */
-
-.equipment-view-description {
-    min-height: 70px;
-    padding: 17px 18px;
-
-    font-size: 14px;
-    line-height: 1.7;
-    color: #425d78;
-
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-/* ============================================================
-   LOADING / ERROR
-   ============================================================ */
-
-.equipment-view-loading,
-.equipment-view-error {
-    padding: 40px 20px;
-
-    text-align: center;
-    font-size: 14px;
-    color: #6d8299;
-}
-
-.equipment-view-error {
-    color: #b54747;
-}
-
-/* ============================================================
-   VIEW MODAL CONTENT
-   ============================================================ */
-
-.equipment-view-modal {
-    width: min(980px, calc(100vw - 40px));
-    max-width: 980px;
-
-    max-height: 90vh;
-
-    padding: 0;
-    border: none;
-    border-radius: 16px;
-
-    background: #ffffff;
-
-    overflow: hidden;
-}
-
-/* ============================================================
-   VIEW MODAL BODY
-   ============================================================ */
-
-.equipment-view-modal .equipment-modal-body {
-    padding: 20px 24px;
-
-    max-height: calc(90vh - 150px);
-    overflow-y: auto;
-}
-
-/* ============================================================
-   VIEW MODAL SCROLLBAR
-   ============================================================ */
-
-.equipment-view-modal .equipment-modal-body::-webkit-scrollbar {
-    width: 8px;
-}
-
-.equipment-view-modal .equipment-modal-body::-webkit-scrollbar-track {
-    background: #f1f4f8;
-}
-
-.equipment-view-modal .equipment-modal-body::-webkit-scrollbar-thumb {
-    background: #c4d0dc;
-    border-radius: 8px;
-}
-
-.equipment-view-modal .equipment-modal-body::-webkit-scrollbar-thumb:hover {
-    background: #aebdcb;
-}
-
-/* ============================================================
-   VIEW MODAL FOOTER
-   ============================================================ */
-
-.equipment-view-modal .equipment-modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    padding: 14px 24px;
-
-    border-top: 1px solid #d9e3ee;
-    background: #ffffff;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-@media (max-width: 800px) {
-    .equipment-view-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .equipment-view-full {
-        grid-column: auto;
-    }
-
-    .equipment-view-modal {
-        width: calc(100vw - 24px);
-        max-height: 92vh;
-    }
-
-    .equipment-view-modal .equipment-modal-body {
-        padding: 16px;
-    }
-}
-
-@media (max-width: 520px) {
-    .equipment-view-item {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .equipment-view-item strong {
-        text-align: left;
-    }
-}
-
-/* ======================================================================
-   FINAL EQUIPMENT LIST LAYOUT
-   VMS MASTER TEMPLATE — EQUIPMENT PAGE
-   List-page measurements intentionally match the finalized VMS layout.
-   Modal / view-modal CSS above remains untouched.
-   ====================================================================== */
 
 .equipments-page {
     width: 100%;
@@ -1381,7 +17,10 @@
     box-sizing: border-box;
 }
 
-/* PAGE HEADER */
+/* ============================================================
+   TOPBAR / PAGE HEADER
+   ============================================================ */
+
 .equipments-page .page-header {
     display: flex;
     align-items: flex-start;
@@ -1399,8 +38,8 @@
     font-family: "IBM Plex Mono", monospace;
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.08em;
     line-height: 1.2;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -1421,8 +60,8 @@
     color: #071b35;
     font-family: "Space Grotesk", sans-serif;
     font-size: 38px;
-    font-weight: 700;
     line-height: 1.1;
+    font-weight: 700;
     letter-spacing: -0.025em;
 }
 
@@ -1434,1272 +73,2158 @@
     line-height: 1.6;
 }
 
-.equipments-page .btn-primary {
-    min-height: 44px;
-    padding: 0 17px;
-    border-radius: 8px;
-    background: #12b8ad;
-    color: #fff;
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.08);
-}
+/* ============================================================
+   ADD BUTTON
+   ============================================================ */
 
-.equipments-page .btn-primary:hover {
-    background: #078f88;
-}
-
-/* MAIN CARD — same single-card structure as VMS */
-.equipment-list-card {
-    width: 100%;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid #d5e0eb;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.025);
-}
-
-/* TOOLBAR */
-.equipment-list-card > .equipment-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 16px;
-    padding: 20px 22px;
-    background: #fff;
-    border: 0;
-    border-bottom: 1px solid #d5e0eb;
-    box-sizing: border-box;
-}
-
-.equipment-toolbar .equipment-search-wrapper {
-    min-width: 0;
-}
-
-.equipment-toolbar .equipment-search {
-    width: 100%;
-    height: 48px;
-    padding: 0 16px 0 42px;
-    border: 1px solid #cddceb;
-    border-radius: 9px;
-    box-sizing: border-box;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-}
-
-.equipment-toolbar .equipment-search-icon {
-    left: 15px;
-    font-size: 16px;
-}
-
-.equipment-toolbar .equipment-status-filter {
-    width: 100%;
-    height: 48px;
-    padding: 0 16px;
-    border: 1px solid #cddceb;
-    border-radius: 9px;
-    box-sizing: border-box;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-}
-
-/* STATISTICS — VMS dimensions */
-.equipment-list-card > .equipment-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: #fff;
-    border: 0;
-    border-bottom: 1px solid #d5e0eb;
-    border-radius: 0;
-    overflow: hidden;
-}
-
-.equipment-list-card > .equipment-stats .equipment-stat-card {
-    min-width: 0;
-    min-height: 110px;
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    background: #fff;
-    border: 0;
-    border-right: 1px solid #d5e0eb;
-    box-sizing: border-box;
-    text-align: left;
-}
-
-.equipment-list-card > .equipment-stats .equipment-stat-card:last-child {
-    border-right: 0;
-}
-
-.equipment-list-card > .equipment-stats .equipment-stat-card.active-card {
-    box-shadow: inset 0 -2px 0 #12b8ad;
-}
-
-.equipment-list-card > .equipment-stats .stat-label {
-    margin-bottom: 8px;
-    color: #5b789b;
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
-.equipment-list-card > .equipment-stats .stat-value {
-    color: #092f54;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 31px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.equipment-list-card > .equipment-result-bar {
-    display: none;
-}
-
-/* TABLE — VMS master sizing */
-.equipment-list-card .equipment-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.equipment-list-card .equipment-table {
-    width: 100%;
-    min-width: 1250px;
-    max-width: none;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-.equipment-list-card .equipment-table thead th {
-    height: 56px;
-    padding: 0 22px;
-    background: #f6f8fb;
-    border-bottom: 1px solid #d5e0eb;
-    color: #5d7592;
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    text-align: center;
-    text-transform: uppercase;
-    white-space: nowrap;
-    box-sizing: border-box;
-}
-
-.equipment-list-card .equipment-table tbody td {
-    height: 92px;
-    padding: 16px 22px;
-    border-bottom: 1px solid #e0e7ef;
-    color: #173454;
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-    text-align: center;
-    vertical-align: middle;
-    box-sizing: border-box;
-}
-
-.equipment-list-card .equipment-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-.equipment-list-card .equipment-table tbody tr:hover {
-    background: #fbfdfd;
-}
-
-/* 9-column proportions. Actions receive enough room for 3 x 76px buttons. */
-.equipment-list-card .equipment-table th:nth-child(1),
-.equipment-list-card .equipment-table td:nth-child(1) {
-    width: 11%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(2),
-.equipment-list-card .equipment-table td:nth-child(2) {
-    width: 8%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(3),
-.equipment-list-card .equipment-table td:nth-child(3) {
-    width: 10%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(4),
-.equipment-list-card .equipment-table td:nth-child(4) {
-    width: 10%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(5),
-.equipment-list-card .equipment-table td:nth-child(5) {
-    width: 9%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(6),
-.equipment-list-card .equipment-table td:nth-child(6) {
-    width: 13%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(7),
-.equipment-list-card .equipment-table td:nth-child(7) {
-    width: 10%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(8),
-.equipment-list-card .equipment-table td:nth-child(8) {
-    width: 9%;
-}
-
-.equipment-list-card .equipment-table th:nth-child(9),
-.equipment-list-card .equipment-table td:nth-child(9) {
-    width: 20%;
-}
-
-/* TABLE CONTENT */
-.equipment-list-card .equipment-table .asset-main,
-.equipment-list-card .equipment-table .asset-sub,
-.equipment-list-card .equipment-table .asset-meta,
-.equipment-list-card .equipment-table .hostname-value,
-.equipment-list-card .equipment-table .vendor-value,
-.equipment-list-card .equipment-table .model-value,
-.equipment-list-card .equipment-table .equipment-type-value,
-.equipment-list-card .equipment-table .technical-value,
-.equipment-list-card .equipment-table .location-value {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    box-sizing: border-box;
-}
-
-.equipment-list-card .equipment-table .asset-main {
-    color: #092f54;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.equipment-list-card .equipment-table .asset-sub,
-.equipment-list-card .equipment-table .model-value {
-    margin-top: 3px;
-    color: #7189a4;
-    font-size: 11px;
-    line-height: 1.4;
-}
-
-.equipment-list-card .equipment-table .asset-meta {
-    margin-top: 3px;
-    color: #8aa0b8;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    line-height: 1.3;
-}
-
-.equipment-list-card .equipment-table .technical-value {
-    color: #294766;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-/* STATUS — VMS dimensions */
-.equipment-list-card .equipment-table .status-badge {
+.equipments-page .btn-primary,
+#openAddEquipmentModal {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 88px;
-    height: 34px;
-    min-height: 34px;
-    padding: 0 14px;
-    border-radius: 999px;
+    min-width: 158px;
+    min-height: 46px;
+    padding: 0 18px;
     box-sizing: border-box;
+    border: 0;
+    border-radius: 8px;
+    background: #12b8ad;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.equipments-page .btn-primary:hover,
+#openAddEquipmentModal:hover {
+    background: #0fa59b;
+    box-shadow: 0 4px 12px rgba(18, 184, 173, 0.18);
+}
+
+.equipments-page .btn-primary:active,
+#openAddEquipmentModal:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   MAIN LIST CARD
+   ============================================================ */
+
+.equipment-table-card {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.equipment-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+.equipment-search-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.equipment-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 2;
+    color: #8aa0b8;
+    font-size: 19px;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.equipment-search {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 15px 0 42px;
+    box-sizing: border-box;
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #173452;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.equipment-search::placeholder {
+    color: #8ba0b7;
+}
+
+.equipment-search:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
+}
+
+.equipment-filter-wrapper {
+    min-width: 0;
+}
+
+.equipment-status-filter {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #173452;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.equipment-status-filter:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
+}
+
+/* ============================================================
+   RESULT BAR
+   ============================================================ */
+
+.equipment-result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 34px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e3e9ef;
+    background: #fafbfd;
+    color: #7187a2;
     font-family: "Inter", sans-serif;
     font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
 }
 
-.equipment-list-card .equipment-table .operational-up,
-.equipment-list-card .equipment-table .operational-down,
-.equipment-list-card .equipment-table .operational-maintenance {
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-}
+/* ============================================================
+   STATISTICS
+   ============================================================ */
 
-/* ACTIONS — VMS final soft-button style */
-.equipment-list-card .equipment-actions {
+.equipment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
+    border-bottom: 1px solid #d5e0eb;
+    background: #ffffff;
+}
+
+.equipment-stat-card {
+    min-width: 0;
+    min-height: 106px;
+    padding: 23px 25px;
+    box-sizing: border-box;
+    border-right: 1px solid #d5e0eb;
+    background: #ffffff;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.equipment-stat-card:last-child {
+    border-right: 0;
+}
+
+.equipment-stat-card:hover {
+    background: #fafcfe;
+}
+
+.equipment-stat-card.active-card {
+    border-bottom: 3px solid #12b8ad;
+}
+
+.equipment-stat-card .stat-label {
+    margin-bottom: 12px;
+    color: #607995;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.equipment-stat-card .stat-value {
+    color: #0b2542;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABLE WRAPPER
+   ============================================================ */
+
+/* ============================================================
+   EQUIPMENT TABLE — ROUTER VISUAL STANDARD
+   ============================================================ */
+
+.equipment-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.equipment-table {
+    width: 100%;
+    min-width: 1260px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* TABLE HEADER */
+
+/* ============================================================
+   TABLE HEADER — MATCH ROUTER TEMPLATE
+   ============================================================ */
+
+/* ============================================================
+   TABLE HEADER — MATCH ROUTER TEMPLATE
+   ============================================================ */
+
+.equipments-page .equipment-table thead th {
+    height: 62px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #d5e0eb;
+    background: #f7f9fc;
+    color: #56728f;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+/* COLUMN WIDTHS — EQUIPMENT */
+
+/* ============================================================
+   COLUMN WIDTHS — EQUIPMENT
+   ============================================================ */
+
+/* ============================================================
+   COLUMN WIDTHS — EQUIPMENT
+   ============================================================ */
+
+/* ============================================================
+   COLUMN WIDTHS — EQUIPMENT
+   ============================================================ */
+
+.equipment-table th:nth-child(1),
+.equipment-table td:nth-child(1) {
+    width: 13%;
+}
+
+.equipment-table th:nth-child(2),
+.equipment-table td:nth-child(2) {
+    width: 8%;
+}
+
+.equipment-table th:nth-child(3),
+.equipment-table td:nth-child(3) {
+    width: 13%;
+}
+
+.equipment-table th:nth-child(4),
+.equipment-table td:nth-child(4) {
+    width: 10%;
+}
+
+.equipment-table th:nth-child(5),
+.equipment-table td:nth-child(5) {
+    width: 11%;
+}
+
+.equipment-table th:nth-child(6),
+.equipment-table td:nth-child(6) {
+    width: 10%;
+}
+
+.equipment-table th:nth-child(7),
+.equipment-table td:nth-child(7) {
+    width: 8%;
+}
+
+.equipment-table th:nth-child(8),
+.equipment-table td:nth-child(8) {
+    width: 7%;
+}
+
+.equipment-table th:nth-child(9),
+.equipment-table td:nth-child(9) {
+    width: 22%;
+}
+
+/* TABLE BODY */
+.equipments-page .equipment-table tbody td {
+    height: 96px;
+    padding: 16px 12px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e0e7ef;
+    color: #193753;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+/* ============================================================
+   OPERATIONAL STATUS — OLT TEMPLATE
+   ============================================================ */
+
+.equipments-page .equipment-table .operational-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* STATUS INDICATOR DOT */
+
+.equipments-page .equipment-table .operational-status::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* UP */
+
+.equipments-page .equipment-table .operational-up {
+    color: #07866f;
+}
+
+/* DOWN */
+
+.equipments-page .equipment-table .operational-down {
+    color: #dc2626;
+}
+
+/* MAINTENANCE */
+
+.equipments-page .equipment-table .operational-maintenance {
+    color: #b7791f;
+}
+
+/* UNKNOWN */
+
+.equipments-page .equipment-table .operational-empty {
+    color: #64748b;
+}
+
+.equipment-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.equipment-table tbody tr:hover {
+    background: #fafcfe;
+}
+
+.equipment-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ACTIONS CONTAINER */
+
+/* ============================================================
+   ACTION BUTTONS — MATCH SWITCH MASTER TEMPLATE
+   ============================================================ */
+
+/* ============================================================
+   ACTION BUTTONS — MATCH SWITCH FINAL TEMPLATE
+   ============================================================ */
+
+.equipment-actions {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
     flex-wrap: nowrap;
     white-space: nowrap;
 }
 
-.equipment-list-card .action-btn {
-    width: 76px;
-    min-width: 76px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid #cbdbea;
-    border-radius: 9px;
-    background: #fff;
-    color: #173d62;
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    box-sizing: border-box;
-    cursor: pointer;
+.delete-equipment-form {
+    display: contents;
 }
 
-.equipment-list-card .action-btn:hover {
-    background: #f5f8fb;
+.equipment-table tbody td:last-child {
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 8px;
+    padding-right: 8px;
+    overflow: visible;
 }
 
-.equipment-list-card .action-edit {
-    border-color: #8ddbd5;
-    background: #e9faf8;
-    color: #087f7b;
-}
-
-.equipment-list-card .action-edit:hover {
-    border-color: #12b8b5;
-    background: #d9f7f4;
-    color: #056d69;
-}
-
-.equipment-list-card .action-delete {
-    border-color: #e8baba;
-    background: #fff7f7;
-    color: #b33a3a;
-}
-
-.equipment-list-card .action-delete:hover {
-    border-color: #d99a9a;
-    background: #ffeded;
-    color: #a52f2f;
-}
-
-.equipment-list-card .delete-equipment-form {
-    margin: 0;
-}
-
-/* FOOTER — VMS dimensions */
-.equipment-list-card .equipment-table-footer {
-    min-height: 62px;
-    padding: 0 22px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    border-top: 1px solid #d5e0eb;
-    background: #fff;
-    color: #66809f;
-    font-family: "Inter", sans-serif;
-    font-size: 12px;
-    box-sizing: border-box;
-}
-
-.equipment-list-card .equipment-table-footer span {
-    color: #66809f;
-    font-size: 12px;
-}
-
-/* RESPONSIVE */
-@media (max-width: 1000px) {
-    .equipments-page {
-        padding: 32px 28px 40px;
-    }
-
-    .equipment-list-card > .equipment-toolbar {
-        grid-template-columns: minmax(0, 1fr) 220px;
-    }
-}
-
-@media (max-width: 800px) {
-    .equipments-page .page-header {
-        flex-direction: column;
-    }
-
-    .equipment-list-card > .equipment-toolbar {
-        grid-template-columns: 1fr;
-    }
-
-    .equipment-list-card > .equipment-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .equipment-list-card > .equipment-stats .equipment-stat-card:nth-child(2) {
-        border-right: 0;
-    }
-
-    .equipment-list-card
-        > .equipment-stats
-        .equipment-stat-card:nth-child(-n + 2) {
-        border-bottom: 1px solid #d5e0eb;
-    }
-}
-
-@media (max-width: 600px) {
-    .equipments-page {
-        padding: 24px 18px 32px;
-    }
-
-    .equipments-page .page-header h1 {
-        font-size: 34px;
-    }
-
-    .equipment-list-card > .equipment-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .equipment-list-card > .equipment-stats .equipment-stat-card {
-        border-right: 0;
-        border-bottom: 1px solid #d5e0eb;
-    }
-
-    .equipment-list-card > .equipment-stats .equipment-stat-card:last-child {
-        border-bottom: 0;
-    }
-}
-
-/* ==========================================================================
-   DELETE EQUIPMENT MODAL
-   Compact confirmation dialog
-========================================================================== */
-
-#deleteEquipmentModal {
-    position: fixed;
-
-    width: min(520px, calc(100vw - 32px));
-    max-width: 520px;
-
-    height: auto;
-    max-height: none;
-
-    margin: auto;
-    padding: 0;
-
-    border: 0;
-    border-radius: 14px;
-
-    background: #ffffff;
-
-    box-shadow: 0 24px 70px rgba(7, 30, 52, 0.28);
-
-    overflow: hidden;
-}
-
-#deleteEquipmentModal::backdrop {
-    background: rgba(7, 24, 41, 0.58);
-}
-
-/* --------------------------------------------------------------------------
-   DELETE MODAL CONTENT
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-modal-content {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-
-    display: flex;
-    flex-direction: column;
-}
-
-/* --------------------------------------------------------------------------
-   HEADER
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    padding: 24px 32px;
-
-    border-bottom: 1px solid #d4e0ec;
-
-    flex-shrink: 0;
-}
-
-#deleteEquipmentModal .equipment-modal-header h2 {
-    margin: 0 0 6px;
-
-    color: #0b2d4f;
-
-    font-size: 27px;
-    line-height: 1.2;
-    font-weight: 700;
-}
-
-#deleteEquipmentModal .equipment-modal-header p {
-    margin: 0;
-
-    color: #6c86a3;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* --------------------------------------------------------------------------
-   DELETE MESSAGE / BODY
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-delete-body {
-    padding: 20px 32px;
-
-    color: #294766;
-
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* --------------------------------------------------------------------------
-   FOOTER
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-delete-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 12px;
-
-    padding: 20px 32px;
-
-    border-top: 1px solid #d4e0ec;
-
-    background: #ffffff;
-}
-
-/* --------------------------------------------------------------------------
-   CANCEL BUTTON
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .btn-secondary {
-    min-height: 40px;
-
-    padding: 0 18px;
-
-    border: 1px solid #cbdbea;
-    border-radius: 8px;
-
-    background: #ffffff;
-
-    color: #294766;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-#deleteEquipmentModal .btn-secondary:hover {
-    background: #f5f8fb;
-}
-
-/* --------------------------------------------------------------------------
-   DELETE BUTTON
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .btn-danger,
-#deleteEquipmentModal .action-delete-confirm {
-    min-height: 40px;
-
-    padding: 0 20px;
-
-    border: 1px solid #ef4444;
-    border-radius: 8px;
-
-    background: #ef4444;
-
-    color: #ffffff;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-#deleteEquipmentModal .btn-danger:hover,
-#deleteEquipmentModal .action-delete-confirm:hover {
-    background: #dc2626;
-    border-color: #dc2626;
-}
-
-/* ==========================================================================
-   DELETE MODAL RESPONSIVE
-========================================================================== */
-
-@media (max-width: 600px) {
-    #deleteEquipmentModal {
-        width: calc(100vw - 24px);
-    }
-
-    #deleteEquipmentModal .equipment-modal-header {
-        padding: 20px;
-    }
-
-    #deleteEquipmentModal .equipment-delete-body {
-        padding: 18px 20px;
-    }
-
-    #deleteEquipmentModal .equipment-delete-footer {
-        padding: 16px 20px;
-    }
-}
-
-/* ==========================================================================
-   DELETE EQUIPMENT MODAL
-========================================================================== */
-
-#deleteEquipmentModal {
-    width: min(560px, calc(100vw - 32px));
-    max-width: 560px;
-
-    margin: auto;
-    padding: 0;
-
-    border: none;
-    border-radius: 16px;
-
-    background: #ffffff;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 24px 60px rgba(15, 35, 55, 0.18),
-        0 8px 24px rgba(15, 35, 55, 0.08);
-}
-
-/* --------------------------------------------------------------------------
-   BACKDROP
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal::backdrop {
-    background: rgba(15, 35, 55, 0.58);
-}
-
-/* --------------------------------------------------------------------------
-   CONTENT
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-modal-content {
-    width: 100%;
-    min-height: 0;
-
-    padding: 0;
-
-    background: #ffffff;
-}
-
-/* --------------------------------------------------------------------------
-   HEADER
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 24px;
-
-    padding: 28px 32px 24px;
-
-    border-bottom: 1px solid #dbe5ee;
-
-    background: #ffffff;
-}
-
-#deleteEquipmentModal .equipment-modal-header h2 {
-    margin: 0;
-
-    color: #12395d;
-
-    font-size: 28px;
-    line-height: 1.2;
-    font-weight: 700;
-}
-
-#deleteEquipmentModal .equipment-modal-header p {
-    margin: 8px 0 0;
-
-    color: #6b86a3;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* --------------------------------------------------------------------------
-   CLOSE BUTTON
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .modal-close-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 50px;
-    height: 50px;
-
-    flex: 0 0 50px;
-
-    padding: 0;
-
-    border: 1px solid #cdddea;
-    border-radius: 10px;
-
-    background: #ffffff;
-
-    color: #12395d;
-
-    font-size: 25px;
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
-}
-
-#deleteEquipmentModal .modal-close-btn:hover {
-    background: #f5f8fb;
-
-    border-color: #b8ccdc;
-
-    color: #0d2f4d;
-}
-
-/* --------------------------------------------------------------------------
-   BODY
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-delete-body {
-    padding: 26px 32px;
-
-    background: #ffffff;
-}
-
-#deleteEquipmentModal .equipment-delete-body p {
-    margin: 0;
-
-    color: #294766;
-
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-#deleteEquipmentModal #deleteEquipmentName {
-    color: #122f4d;
-
-    font-weight: 700;
-}
-
-/* --------------------------------------------------------------------------
-   FOOTER
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .equipment-delete-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 12px;
-
-    padding: 20px 32px 24px;
-
-    border-top: 1px solid #dbe5ee;
-
-    background: #ffffff;
-}
-
-/* --------------------------------------------------------------------------
-   CANCEL BUTTON
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .btn-secondary {
-    min-height: 40px;
-
-    padding: 0 20px;
-
-    border: 1px solid #cdddea;
-    border-radius: 8px;
-
-    background: #ffffff;
-
-    color: #294766;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease;
-}
-
-#deleteEquipmentModal .btn-secondary:hover {
-    background: #f5f8fb;
-
-    border-color: #b8ccdc;
-}
-
-/* --------------------------------------------------------------------------
-   DELETE BUTTON
--------------------------------------------------------------------------- */
-
-#deleteEquipmentModal .btn-danger {
-    min-height: 40px;
-
-    padding: 0 20px;
-
-    border: 1px solid #ef4444;
-    border-radius: 8px;
-
-    background: #ef4444;
-
-    color: #ffffff;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease;
-}
-
-#deleteEquipmentModal .btn-danger:hover {
-    background: #dc2626;
-
-    border-color: #dc2626;
-}
-
-/* --------------------------------------------------------------------------
-   RESPONSIVE
--------------------------------------------------------------------------- */
-
-@media (max-width: 600px) {
-    #deleteEquipmentModal {
-        width: calc(100vw - 24px);
-
-        border-radius: 14px;
-    }
-
-    #deleteEquipmentModal .equipment-modal-header {
-        padding: 22px 20px 20px;
-    }
-
-    #deleteEquipmentModal .equipment-modal-header h2 {
-        font-size: 23px;
-    }
-
-    #deleteEquipmentModal .equipment-delete-body {
-        padding: 22px 20px;
-    }
-
-    #deleteEquipmentModal .equipment-delete-footer {
-        padding: 16px 20px 20px;
-    }
-}
-
-/* ================================================================
-   DELETE EQUIPMENT MODAL
-   Compact confirmation modal
-================================================================ */
-
-#deleteEquipmentModal {
-    width: min(560px, calc(100vw - 32px));
-    max-width: 560px;
-    height: auto;
-    max-height: none;
-    padding: 0;
-    border: none;
-    border-radius: 16px;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-/* Remove default dialog spacing */
-#deleteEquipmentModal::backdrop {
-    background: rgba(8, 24, 40, 0.58);
-}
-
-/* Modal container */
-#deleteEquipmentModal .equipment-modal-content {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-/* Header */
-#deleteEquipmentModal .equipment-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-
-    padding: 26px 28px 22px;
-    margin: 0;
-
-    border-bottom: 1px solid #d9e2ec;
-    box-sizing: border-box;
-}
-
-/* Header title */
-#deleteEquipmentModal .equipment-modal-header h2 {
-    margin: 0 0 6px;
-    font-size: 26px;
-    line-height: 1.2;
-    font-weight: 700;
-}
-
-/* Header subtitle */
-#deleteEquipmentModal .equipment-modal-header p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* Close button */
-#deleteEquipmentModal .modal-close-btn {
-    flex: 0 0 auto;
-
-    width: 46px;
-    height: 46px;
-
-    margin: 0;
-    padding: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid #cbd9e8;
-    border-radius: 10px;
-
-    background: #ffffff;
-
-    font-size: 25px;
-    line-height: 1;
-
-    cursor: pointer;
-}
-
-/* Delete confirmation body */
-#deleteEquipmentModal .equipment-delete-content {
-    padding: 22px 28px;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-/* Confirmation text */
-#deleteEquipmentModal .equipment-delete-content p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-/* Equipment name */
-#deleteEquipmentModal .equipment-delete-content strong {
-    font-weight: 700;
-}
-
-/* Footer */
-#deleteEquipmentModal .equipment-form-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-
-    padding: 20px 28px 24px;
-    margin: 0;
-
-    border-top: 1px solid #d9e2ec;
-
-    box-sizing: border-box;
-}
-
-/* Footer buttons */
-#deleteEquipmentModal .equipment-form-footer .btn {
-    min-height: 44px;
-    padding: 0 18px;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-/* Cancel */
-#deleteEquipmentModal .equipment-form-footer .btn-secondary {
-    background: #ffffff;
-    border: 1px solid #cbd9e8;
-}
-
-/* Delete */
-#deleteEquipmentModal .equipment-form-footer .btn-danger {
-    background: #ef4444;
-    border: 1px solid #ef4444;
-    color: #ffffff;
-}
-
-/* Prevent inherited large modal spacing */
-#deleteEquipmentModal .equipment-form,
-#deleteEquipmentModal section,
-#deleteEquipmentModal .equipment-form-section {
-    margin: 0;
-    padding: 0;
-}
-
-/* ================================================================
-   RESPONSIVE
-================================================================ */
-
-@media (max-width: 640px) {
-    #deleteEquipmentModal {
-        width: calc(100vw - 24px);
-        max-width: none;
-    }
-
-    #deleteEquipmentModal .equipment-modal-header {
-        padding: 22px 20px 18px;
-    }
-
-    #deleteEquipmentModal .equipment-delete-content {
-        padding: 20px;
-    }
-
-    #deleteEquipmentModal .equipment-form-footer {
-        padding: 18px 20px 20px;
-    }
-
-    #deleteEquipmentModal .equipment-modal-header h2 {
-        font-size: 22px;
-    }
-}
-
-/* ================================================================
-   FORCE FIX — DELETE EQUIPMENT MODAL
-   Put this at the VERY END of equipments.css
-================================================================ */
-
-/* THE DIALOG ITSELF */
-html body dialog#deleteEquipmentModal {
-    width: 620px !important;
-    max-width: calc(100vw - 40px) !important;
-
-    height: max-content !important;
-    min-height: 0 !important;
-    max-height: none !important;
-
-    block-size: max-content !important;
-    min-block-size: 0 !important;
-    max-block-size: none !important;
-
-    padding: 0 !important;
-    margin: auto !important;
-
-    border: none !important;
-    border-radius: 16px !important;
-
-    overflow: hidden !important;
-
-    box-sizing: border-box !important;
-}
-
-/* REMOVE ANY FIXED HEIGHT FROM THE CONTENT */
-html body dialog#deleteEquipmentModal .equipment-modal-content {
-    width: 100% !important;
-
-    height: max-content !important;
-    min-height: 0 !important;
-    max-height: none !important;
-
-    block-size: max-content !important;
-    min-block-size: 0 !important;
-    max-block-size: none !important;
-
-    padding: 0 !important;
-    margin: 0 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-
-    box-sizing: border-box !important;
-}
-
-/* HEADER */
-html body dialog#deleteEquipmentModal .equipment-modal-header {
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    padding: 26px 28px !important;
-    margin: 0 !important;
-
-    flex: 0 0 auto !important;
-
-    box-sizing: border-box !important;
-}
-
-/* HEADER TITLE */
-html body dialog#deleteEquipmentModal .equipment-modal-header h2 {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* HEADER SUBTITLE */
-html body dialog#deleteEquipmentModal .equipment-modal-header p {
-    margin: 6px 0 0 !important;
-    padding: 0 !important;
-}
-
-/* ================================================================
-   DELETE BODY
-================================================================ */
-
-html body dialog#deleteEquipmentModal .equipment-delete-content,
-html body dialog#deleteEquipmentModal .equipment-delete-body {
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-
-    block-size: auto !important;
-    min-block-size: 0 !important;
-
-    padding: 22px 28px !important;
-    margin: 0 !important;
-
-    flex: 0 0 auto !important;
-
-    box-sizing: border-box !important;
-}
-
-html body dialog#deleteEquipmentModal .equipment-delete-content p,
-html body dialog#deleteEquipmentModal .equipment-delete-body p {
-    margin: 0 !important;
-    padding: 0 !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    line-height: 1.5 !important;
-}
-
-/* ================================================================
-   FOOTER
-================================================================ */
-
-html body dialog#deleteEquipmentModal .equipment-form-footer,
-html body dialog#deleteEquipmentModal .equipment-delete-footer {
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    block-size: auto !important;
-    min-block-size: 0 !important;
-
-    padding: 20px 28px 24px !important;
-    margin: 0 !important;
-
-    display: flex !important;
-    flex-direction: row !important;
-
-    justify-content: flex-end !important;
+/* BASE BUTTON */
+.equipment-actions .action-btn {
+    display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
 
-    gap: 12px !important;
-
-    flex: 0 0 auto !important;
-
-    box-sizing: border-box !important;
-}
-
-/* ================================================================
-   BUTTONS
-================================================================ */
-
-html body dialog#deleteEquipmentModal .equipment-form-footer .btn,
-html body dialog#deleteEquipmentModal .equipment-delete-footer .btn {
-    width: auto !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
 
     height: 44px !important;
     min-height: 44px !important;
 
-    padding: 0 20px !important;
+    padding: 0 15px !important;
     margin: 0 !important;
 
-    flex: 0 0 auto !important;
-
     box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
 }
 
-/* ================================================================
-   CLOSE BUTTON
-================================================================ */
-
-html body dialog#deleteEquipmentModal .modal-close-btn {
-    width: 50px !important;
-    height: 50px !important;
-
-    min-width: 50px !important;
-    min-height: 50px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    flex: 0 0 50px !important;
-
-    box-sizing: border-box !important;
+/* VIEW */
+.equipment-actions .action-view {
+    border: 1px solid #c7d4e2;
+    background: #f6f8fb;
+    color: #315a80;
 }
 
-/* ================================================================
-   EXTRA FORCE:
-   REMOVE FIXED HEIGHT FROM ANY DIRECT CHILD
-================================================================ */
-
-html body dialog#deleteEquipmentModal .equipment-modal-content > * {
-    min-height: 0 !important;
+.equipment-actions .action-view:hover {
+    border-color: #9eb3c8;
+    background: #edf3f8;
+    color: #173f65;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08);
+    transform: translateY(-1px);
 }
 
-/* ================================================================
-   DELETE MODAL BACKDROP
-================================================================ */
+/* EDIT */
+.equipment-actions .action-edit {
+    border: 1px solid #8ddbd5;
+    background: #e9faf8;
+    color: #087f7b;
+}
 
-html body dialog#deleteEquipmentModal::backdrop {
-    background: rgba(7, 24, 42, 0.58) !important;
-    backdrop-filter: blur(3px) !important;
+.equipment-actions .action-edit:hover {
+    border-color: #12b8b5;
+    background: #d9f7f4;
+    color: #056d69;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16);
+    transform: translateY(-1px);
+}
+
+/* DELETE */
+.equipment-actions .action-delete {
+    border: 1px solid #e9aaaa;
+    background: #ffeaea;
+    color: #b33b3b;
+}
+
+.equipment-actions .action-delete:hover {
+    border-color: #d88f8f;
+    background: #ffdede;
+    color: #9f2f2f;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13);
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+.equipment-actions .action-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ============================================================
+   TABLE FOOTER
+   ============================================================ */
+
+.equipment-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 58px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-top: 1px solid #d5e0eb;
+    background: #ffffff;
+    color: #7187a2;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.equipment-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    gap: 7px;
+    text-align: center;
+}
+
+.equipment-empty-title {
+    color: #173452;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.equipment-empty-text {
+    color: #7187a2;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+/* ============================================================
+   MASTER FORM MODAL — CONTENT
+   modal-template.css owns modal shell dimensions
+   ============================================================ */
+/* ============================================================
+   EQUIPMENT FORM MODAL — MASTER
+   Match NETASSET OLT / physical asset form template
+   ============================================================ */
+
+.netasset-form-modal__grid > .equipment-form-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 28px;
+    margin: 0 0 28px;
+    border-bottom: 1px solid #e1e8ef;
+}
+
+.netasset-form-modal__grid > .equipment-form-section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   SECTION TITLE
+   ------------------------------------------------------------ */
+
+.equipment-form-section__title {
+    margin: 0 0 18px;
+    color: #476887;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------
+   FORM GRID — 2 COLUMNS
+   ------------------------------------------------------------ */
+
+.equipment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   FORM FIELD
+   ------------------------------------------------------------ */
+
+.equipment-form-grid .netasset-form-modal__field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+/* FULL WIDTH FIELD
+   Description / Notes
+   ------------------------------------------------------------ */
+
+.netasset-form-modal__field--full {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   LABEL
+   ------------------------------------------------------------ */
+
+.equipment-form-grid .netasset-form-modal__field > label,
+.netasset-form-modal__field--full > label {
+    margin: 0;
+    color: #3e5d7d;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   INPUT / SELECT / TEXTAREA
+   ------------------------------------------------------------ */
+
+.equipment-form-grid .netasset-form-modal__input,
+.equipment-form-grid .netasset-form-modal__select,
+.netasset-form-modal__field--full .netasset-form-modal__textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #173452;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* INPUT + SELECT */
+
+.equipment-form-grid .netasset-form-modal__input,
+.equipment-form-grid .netasset-form-modal__select {
+    height: 46px;
+    min-height: 46px;
+    padding: 10px 13px;
+}
+
+/* TEXTAREA */
+
+.netasset-form-modal__field--full .netasset-form-modal__textarea {
+    min-height: 96px;
+    padding: 10px 13px;
+    resize: vertical;
+}
+
+/* ------------------------------------------------------------
+   FOCUS
+   ------------------------------------------------------------ */
+
+.equipment-form-grid .netasset-form-modal__input:focus,
+.equipment-form-grid .netasset-form-modal__select:focus,
+.netasset-form-modal__field--full .netasset-form-modal__textarea:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
+}
+
+/* ------------------------------------------------------------
+   PLACEHOLDER
+   ------------------------------------------------------------ */
+
+.equipment-form-grid .netasset-form-modal__input::placeholder,
+.netasset-form-modal__field--full .netasset-form-modal__textarea::placeholder {
+    color: #93a5b8;
+}
+
+/* ------------------------------------------------------------
+   FORM ERROR
+   ------------------------------------------------------------ */
+
+.equipment-form-grid
+    .netasset-form-modal__field.has-error
+    .netasset-form-modal__input,
+.equipment-form-grid
+    .netasset-form-modal__field.has-error
+    .netasset-form-modal__select,
+.netasset-form-modal__field--full.has-error .netasset-form-modal__textarea {
+    border-color: #d88f8f;
+    background: #fffafa;
+}
+
+/* ============================================================
+   VIEW MODAL — MASTER
+   ============================================================ */
+
+/*
+ * IMPORTANT:
+ * modal-template.css owns:
+ * - width
+ * - height
+ * - header
+ * - footer
+ * - scrolling
+ *
+ * Equipment CSS only owns content.
+ */
+
+.netasset-view-modal__detail-grid {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================================
+   VIEW SECTION
+   ============================================================ */
+
+.netasset-view-modal__detail-grid > .equipment-view-section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 26px;
+    margin: 0 0 26px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.netasset-view-modal__detail-grid > .equipment-view-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* ============================================================
+   VIEW SECTION TITLE
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-section-title {
+    margin: 0 0 18px;
+    color: #476887;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   VIEW GRID
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 36px;
+    width: 100%;
+}
+
+/* ============================================================
+   VIEW ITEM
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-item {
+    display: block;
+    min-width: 0;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-item > span {
+    display: block;
+    margin: 0 0 6px;
+    color: #7187a0;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-item > strong {
+    display: block;
+    min-width: 0;
+    color: #102a43;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* ============================================================
+   VIEW MONOSPACE
+   ============================================================ */
+
+.netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-mono {
+    color: #334155;
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   VIEW FULL WIDTH
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   VIEW TEXT / DESCRIPTION / NOTES
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-text > div {
+    min-width: 0;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-text > div > span {
+    display: block;
+    margin: 0 0 6px;
+    color: #7187a0;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-text p {
+    margin: 0;
+    min-height: 50px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid #d9e3ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334e68;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ============================================================
+   VIEW STATUS
+   ============================================================ */
+/* ============================================================
+   VIEW MODAL — LIFECYCLE STATUS
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-lifecycle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 28px;
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+/* ACTIVE */
+
+.netasset-view-modal__detail-grid .equipment-view-lifecycle--active {
+    background: #e5f7ef;
+    border-color: #bcebd8;
+    color: #07866f;
+}
+
+/* MAINTENANCE */
+
+.netasset-view-modal__detail-grid .equipment-view-lifecycle--maintenance {
+    background: #fff6e5;
+    border-color: #efd9aa;
+    color: #a16207;
+}
+
+/* RETIRED */
+
+.netasset-view-modal__detail-grid .equipment-view-lifecycle--retired {
+    background: #eef2f6;
+    border-color: #d7e0e9;
+    color: #64748b;
+}
+
+/* UNKNOWN */
+
+.netasset-view-modal__detail-grid .equipment-view-lifecycle--unknown {
+    background: #f1f4f7;
+    border-color: #dce3eb;
+    color: #64748b;
+}
+
+/* ============================================================
+   VIEW MODAL — OPERATIONAL STATUS
+   ============================================================ */
+
+.netasset-view-modal__detail-grid .equipment-view-operational {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+/* STATUS DOT */
+
+.netasset-view-modal__detail-grid .equipment-view-operational::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* UP */
+
+.netasset-view-modal__detail-grid .equipment-view-operational--up {
+    color: #07866f;
+}
+
+/* DOWN */
+
+.netasset-view-modal__detail-grid .equipment-view-operational--down {
+    color: #dc2626;
+}
+
+/* MAINTENANCE */
+
+.netasset-view-modal__detail-grid .equipment-view-operational--maintenance {
+    color: #a16207;
+}
+
+/* UNKNOWN */
+
+.netasset-view-modal__detail-grid .equipment-view-operational--unknown {
+    color: #64748b;
+}
+
+.netasset-view-modal__detail-grid .equipment-view-operational--unknown::before {
+    display: none;
+}
+
+/* ============================================================
+   VIEW LOADING
+   ============================================================ */
+
+/*
+ * JS should fetch first and open the modal after render.
+ * Keep this only as a fallback style if the element exists.
+ */
+
+.netasset-view-modal__detail-grid .equipment-view-loading {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7187a2;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+/* ============================================================
+   VALIDATION ERRORS
+   ============================================================ */
+
+.equipment-field-error {
+    margin-top: 5px;
+    color: #b33b3b;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.netasset-form-modal__grid .form-field.has-error input,
+.netasset-form-modal__grid .form-field.has-error select,
+.netasset-form-modal__grid .form-field.has-error textarea {
+    border-color: #d88f8f;
+    background: #fffafa;
+}
+
+.netasset-form-modal__grid .form-field.has-error input:focus,
+.netasset-form-modal__grid .form-field.has-error select:focus,
+.netasset-form-modal__grid .form-field.has-error textarea:focus {
+    border-color: #c96565;
+    box-shadow: 0 0 0 3px rgba(201, 101, 101, 0.1);
+}
+
+/* ============================================================
+   MASTER MODAL SAFETY
+   ============================================================ */
+
+dialog.netasset-form-modal,
+dialog.netasset-view-modal,
+dialog.netasset-delete-modal {
+    padding: 0;
+}
+
+dialog.netasset-form-modal > .netasset-form-modal__content,
+dialog.netasset-view-modal > .netasset-view-modal__content,
+dialog.netasset-delete-modal > .netasset-delete-modal__content {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   RESPONSIVE — 1000px
+   ============================================================ */
+
+@media (max-width: 1000px) {
+    .equipment-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .equipment-table {
+        min-width: 1050px;
+    }
+
+    .equipment-toolbar {
+        grid-template-columns: minmax(0, 1fr) 220px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 800px
+   ============================================================ */
+
+@media (max-width: 800px) {
+    .equipments-page {
+        padding: 28px 20px 36px;
+    }
+
+    .equipment-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipment-stat-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .equipment-stat-card:nth-child(1),
+    .equipment-stat-card:nth-child(2) {
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .equipment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-form-grid .netasset-form-modal__field--full,
+    .netasset-form-modal__field--full {
+        grid-column: 1 / -1;
+    }
+
+    .netasset-form-modal__grid .form-field.form-field-full {
+        grid-column: auto;
+    }
+
+    .netasset-view-modal__detail-grid .equipment-view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .netasset-view-modal__detail-grid .equipment-view-full {
+        grid-column: auto;
+    }
+
+    .netasset-view-modal__detail-grid .equipment-view-text {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 600px
+   ============================================================ */
+
+@media (max-width: 600px) {
+    .equipments-page {
+        padding: 22px 14px 30px;
+    }
+
+    .equipment-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-stat-card {
+        border-right: 0;
+        border-bottom: 1px solid #d5e0eb;
+    }
+
+    .equipment-stat-card:last-child {
+        border-bottom: 0;
+    }
+
+    .equipment-result-bar {
+        justify-content: flex-start;
+        padding: 0 16px;
+    }
+
+    .equipment-table-footer {
+        justify-content: flex-start;
+        padding: 0 16px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — 480px
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .equipment-actions {
+        gap: 8px;
+    }
+}
+
+/* ============================================================
+   NETASSET — EQUIPMENT DARK MODE
+   CSS ONLY: keep the existing Blade, layout and JavaScript intact.
+   Supports the app theme selectors used elsewhere in NETASSET.
+   Covers list/table, status badges, and Add/Edit/View/Delete CRUD modals.
+   ============================================================ */
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page {
+    color: #e5edf7;
+}
+
+/* Main card and toolbar */
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-table-card {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+    color: #e5edf7 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-toolbar,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-result-bar,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-stats,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-stat-card,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-table-footer {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+    color: #a9bfd5 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-result-bar {
+    background: #142337 !important;
+    color: #91a7c0 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-stat-card:hover {
+    background: #18283d !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .stat-label {
+    color: #91a9c3 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .stat-value {
+    color: #f1f5f9 !important;
+}
+
+/* Search and status filter */
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-search,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-status-filter {
+    background: #1b2d43 !important;
+    border-color: #3a526d !important;
+    color: #e5edf7 !important;
+    color-scheme: dark;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-search::placeholder {
+    color: #91a7c0 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-status-filter
+    option {
+    background: #1b2d43 !important;
+    color: #e5edf7 !important;
+}
+
+/* Table */
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-table
+    thead
+    th {
+    background: #1a2a40 !important;
+    border-color: #2b3f57 !important;
+    color: #91b1d4 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-table
+    tbody
+    td {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+    color: #c5d3e3 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-table
+    tbody
+    tr:hover
+    td {
+    background: #17263a !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .asset-main,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .vendor-value {
+    color: #edf4fc !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .asset-sub,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .hostname-value,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .equipment-type-value,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .location-value,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .technical-value {
+    color: #b7c8dc !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .asset-meta,
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .model-value {
+    color: #8fa5be !important;
+}
+
+/* Status pills: match the teal outlined dark-mode badge used by NETASSET */
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .status-badge.status-active {
+    background: #103b3b !important;
+    border-color: #087f78 !important;
+    color: #32ddd0 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .status-badge.status-maintenance {
+    background: #3a3020 !important;
+    border-color: #8b6a2b !important;
+    color: #f4c76a !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .status-badge.status-retired {
+    background: #3b2630 !important;
+    border-color: #804353 !important;
+    color: #ff9eae !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .operational-up {
+    color: #32d6b2 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .operational-down {
+    color: #ff929b !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .operational-maintenance {
+    color: #f4c76a !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    .equipments-page
+    .operational-empty {
+    color: #8298b1 !important;
+}
+
+/* Action buttons */
+
+/* ============================================================
+   DARK MODE — ACTION BUTTONS MATCH SWITCH
+   ============================================================ */
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-view {
+    background: #1b2d43 !important;
+    border-color: #38516e !important;
+    color: #e5edf7 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-view:hover {
+    background: #243d58 !important;
+    border-color: #52749a !important;
+    color: #ffffff !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-edit {
+    background: #103b3b !important;
+    border-color: #087f78 !important;
+    color: #36e4d5 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-edit:hover {
+    background: #164d4b !important;
+    border-color: #12b8ad !important;
+    color: #78fff0 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-delete {
+    background: #352633 !important;
+    border-color: #704151 !important;
+    color: #ffb5c2 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        [data-bs-theme="dark"],
+        .dark-mode,
+        .dark-theme
+    )
+    .equipments-page
+    .action-delete:hover {
+    background: #4a2b39 !important;
+    border-color: #b45c70 !important;
+    color: #ffc7d0 !important;
+}
+
+/* ============================================================
+   NETASSET — EQUIPMENT ACTIVE STAT CARD ACCENT
+   Match the bright teal indicator in IP Addresses template
+   CSS ONLY — no Blade or JavaScript changes
+   ============================================================ */
+
+/* Light mode */
+.equipments-page .equipment-stat-card.active-card {
+    border-bottom: 3px solid #12cfc3 !important;
+}
+
+/* Dark mode */
+html[data-theme="dark"] .equipments-page .equipment-stat-card.active-card,
+body[data-theme="dark"] .equipments-page .equipment-stat-card.active-card,
+html.dark .equipments-page .equipment-stat-card.active-card,
+body.dark .equipments-page .equipment-stat-card.active-card,
+body.dark-mode .equipments-page .equipment-stat-card.active-card {
+    border-bottom: 3px solid #12cfc3 !important;
+}
+
+/* ============================================================
+   NETASSET — EQUIPMENT TABLE FINAL ALIGNMENT
+   Balanced columns, centered content, compact action spacing
+   ============================================================ */
+
+/* ============================================================
+   EQUIPMENT DELETE MODAL — MATCH THE MASTER SERVER TEMPLATE
+   Keep the modal shell in modal-template.css; page CSS only
+   normalizes the warning target and solid destructive action.
+   ============================================================ */
+
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__target,
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__item,
+html[data-theme="light"] #deleteEquipmentModal .delete-target,
+html[data-theme="light"] #deleteEquipmentModal [class*="target"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #b42323 !important;
+    border: 1px solid #fecaca !important;
+    box-shadow: none !important;
+}
+
+/* The master template uses a filled red confirmation button. */
+#deleteEquipmentModal .netasset-delete-modal__confirm,
+#deleteEquipmentModal .netasset-delete-modal__confirm-btn,
+#deleteEquipmentModal button[type="submit"],
+#deleteEquipmentModal .btn-danger {
+    background: #e53935 !important;
+    background-color: #e53935 !important;
+    background-image: none !important;
+    border: 1px solid #e53935 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+#deleteEquipmentModal .netasset-delete-modal__confirm:hover,
+#deleteEquipmentModal .netasset-delete-modal__confirm-btn:hover,
+#deleteEquipmentModal button[type="submit"]:hover,
+#deleteEquipmentModal .btn-danger:hover {
+    background: #d92d2a !important;
+    background-color: #d92d2a !important;
+    border-color: #d92d2a !important;
+    color: #ffffff !important;
+}
+
+/* Ensure the delete dialog remains in the light template in light mode. */
+html[data-theme="light"] dialog.netasset-delete-modal#deleteEquipmentModal,
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__content,
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__header,
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__body,
+html[data-theme="light"] #deleteEquipmentModal .netasset-delete-modal__footer {
+    background: #ffffff !important;
+    color: #173452 !important;
+    border-color: #d5e0eb !important;
+}
+
+/* ============================================================
+   NETASSET — EQUIPMENT TABLE DENSITY SETTINGS
+   Compact Tables: reduce vertical spacing only.
+   Preserve column widths, horizontal padding, and theme styles.
+   ============================================================ */
+
+/* COMPACT TABLES */
+html[data-tables="compact"] .equipments-page .equipment-table thead th {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html[data-tables="compact"] .equipments-page .equipment-table tbody td {
+    height: auto !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* COMFORTABLE TABLES — restore original Equipment dimensions */
+html[data-tables="comfortable"] .equipments-page .equipment-table thead th {
+    height: 54px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html[data-tables="comfortable"] .equipments-page .equipment-table tbody td {
+    height: 86px !important;
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+}
+
+/* ============================================================
+   TABLE VALUES — TYPOGRAPHY HIERARCHY
+   ============================================================ */
+
+/* ============================================================
+   TABLE VALUES — TYPOGRAPHY HIERARCHY
+   ============================================================ */
+
+/* Main information */
+.asset-main,
+.hostname-value,
+.vendor-value,
+.equipment-type-value,
+.location-value {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #102d4c;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+}
+
+/* Asset code keeps its technical font */
+.asset-main {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Supporting information */
+.asset-sub,
+.model-value {
+    display: block;
+    max-width: 100%;
+    margin-top: 4px;
+    overflow: hidden;
+    color: #66809f;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+}
+
+/* Serial number */
+.asset-meta {
+    display: block;
+    max-width: 100%;
+    margin-top: 4px;
+    overflow: hidden;
+    color: #879ab0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+}
+
+/* Management IP */
+.technical-value {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #294866;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   EQUIPMENT VIEW MODAL — FINAL STATUS COLOR FIX
+   Match Equipment Table Status Appearance
+   ============================================================ */
+
+/* ============================================================
+   EQUIPMENT VIEW MODAL — STATUS FINAL OVERRIDE
+   Scoped directly to View Equipment Modal
+   ============================================================ */
+
+/* ============================================================
+   LIFECYCLE STATUS — BASE
+   ============================================================ */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 88px !important;
+    min-height: 34px !important;
+
+    padding: 0 14px !important;
+    box-sizing: border-box;
+
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* ACTIVE */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--active {
+    background-color: #effaf8 !important;
+    border-color: #a5e7df !important;
+    color: #078f83 !important;
+}
+
+/* MAINTENANCE */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--maintenance {
+    background-color: #fff6e5 !important;
+    border-color: #efd9aa !important;
+    color: #a16207 !important;
+}
+
+/* RETIRED */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--retired {
+    background-color: #eef2f6 !important;
+    border-color: #d7e0e9 !important;
+    color: #64748b !important;
+}
+
+/* UNKNOWN */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--unknown {
+    background-color: #f1f4f7 !important;
+    border-color: #dce3eb !important;
+    color: #64748b !important;
+}
+
+/* ============================================================
+   OPERATIONAL STATUS — BASE
+   ============================================================ */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+
+    white-space: nowrap !important;
+}
+
+/* DOT */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational::before {
+    content: "" !important;
+
+    display: inline-block !important;
+
+    width: 8px !important;
+    height: 8px !important;
+    min-width: 8px !important;
+
+    border-radius: 50% !important;
+    background-color: currentColor !important;
+}
+
+/* UP */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--up {
+    color: #078f83 !important;
+}
+
+/* DOWN */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--down {
+    color: #dc2626 !important;
+}
+
+/* MAINTENANCE */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--maintenance {
+    color: #b7791f !important;
+}
+
+/* UNKNOWN */
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--unknown {
+    color: #64748b !important;
+}
+
+#viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--unknown::before {
+    display: none !important;
+}
+
+/* ============================================================
+   DARK MODE — STATUS OVERRIDE
+   ============================================================ */
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--active {
+    background: #103b3b !important;
+    border-color: #087f78 !important;
+    color: #32ddd0 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--maintenance {
+    background: #3a3020 !important;
+    border-color: #8b6a2b !important;
+    color: #f4c76a !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-lifecycle--retired {
+    background: #3b2630 !important;
+    border-color: #804353 !important;
+    color: #ff9eae !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--up {
+    color: #32d6b2 !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--down {
+    color: #ff929b !important;
+}
+
+:where(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode
+    )
+    #viewEquipmentModal
+    .netasset-view-modal__detail-grid
+    .equipment-view-item
+    > strong.equipment-view-operational--maintenance {
+    color: #f4c76a !important;
 }

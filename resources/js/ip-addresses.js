@@ -6,101 +6,264 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
-   ADD IP ADDRESS MODAL
-============================================================ */
+       HELPERS
+    ============================================================ */
 
-    const addModal = document.getElementById("addIpAddressModal");
-    const openAddButton = document.getElementById("openAddIpAddressModal");
-    const closeAddButton = document.getElementById("closeAddIpAddressModal");
-    const cancelAddButton = document.getElementById("cancelAddIpAddress");
+    function openModal(modal) {
+        if (!modal) {
+            return;
+        }
 
-    function openAddModal() {
-        if (addModal) {
-            addModal.showModal();
+        if (typeof modal.showModal === "function" && !modal.open) {
+            modal.showModal();
         }
     }
 
-    function closeAddModal() {
-        if (addModal?.open) {
-            addModal.close();
+    function closeModal(modal) {
+        if (modal?.open) {
+            modal.close();
         }
     }
 
-    if (openAddButton) {
-        openAddButton.addEventListener("click", openAddModal);
-    }
-
-    if (closeAddButton) {
-        closeAddButton.addEventListener("click", closeAddModal);
-    }
-
-    if (cancelAddButton) {
-        cancelAddButton.addEventListener("click", closeAddModal);
+    function escapeHtml(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
 
     /* ============================================================
-   CLOSE ADD MODAL WHEN CLICKING BACKDROP
-============================================================ */
+       ADD / EDIT IP ADDRESS — MASTER MODAL
+    ============================================================ */
 
-    if (addModal) {
-        addModal.addEventListener("click", (event) => {
-            const rect = addModal.getBoundingClientRect();
+    const ipAddressModal = document.getElementById("ipAddressModal");
+    const ipAddressForm = document.getElementById("ipAddressForm");
+    const openAddButton = document.getElementById("openAddIpAddressModal");
 
-            const clickedInside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom;
+    /*
+     * The modal is shared by:
+     * ADD  -> Create IP Address
+     * EDIT -> Update IP Address
+     */
 
-            if (!clickedInside) {
-                closeAddModal();
-            }
-        });
+    const modalTitle = ipAddressModal?.querySelector(
+        ".netasset-form-modal__title",
+    );
+
+    const modalDescription = ipAddressModal?.querySelector(
+        ".netasset-form-modal__description",
+    );
+
+    const modalSubmitButton = ipAddressModal?.querySelector(
+        'button[type="submit"]',
+    );
+
+    const ipPoolInput = document.getElementById("ip_pool_id");
+    const addressInput = document.getElementById("address");
+    const statusInput = document.getElementById("status");
+    const hostnameInput = document.getElementById("hostname");
+    const assignedAssetInput = document.getElementById("assigned_asset_id");
+    const descriptionInput = document.getElementById("description");
+    const notesInput = document.getElementById("notes");
+
+    /*
+     * Remember original CREATE configuration.
+     */
+
+    const createFormAction = ipAddressForm?.getAttribute("action") || "";
+    const createFormMethod = ipAddressForm?.getAttribute("method") || "POST";
+
+    const createTitle = modalTitle?.textContent?.trim() || "Add IP Address";
+
+    const createDescription =
+        modalDescription?.textContent?.trim() ||
+        "Create a new IP address resource.";
+
+    const createSubmitText =
+        modalSubmitButton?.textContent?.trim() || "Create IP Address";
+
+    function resetIpAddressFormForCreate() {
+        if (!ipAddressForm) {
+            return;
+        }
+
+        ipAddressForm.reset();
+
+        /*
+         * Restore Laravel create endpoint.
+         */
+
+        if (createFormAction) {
+            ipAddressForm.setAttribute("action", createFormAction);
+        }
+
+        ipAddressForm.setAttribute("method", createFormMethod);
+
+        /*
+         * Remove PUT/PATCH method override if one was added.
+         */
+
+        const methodOverride = ipAddressForm.querySelector(
+            'input[name="_method"]',
+        );
+
+        if (methodOverride) {
+            methodOverride.remove();
+        }
+
+        if (modalTitle) {
+            modalTitle.textContent = createTitle;
+        }
+
+        if (modalDescription) {
+            modalDescription.textContent = createDescription;
+        }
+
+        if (modalSubmitButton) {
+            modalSubmitButton.textContent = createSubmitText;
+        }
     }
+
+    function prepareIpAddressFormForEdit(ip, updateUrl) {
+        if (!ipAddressForm) {
+            return;
+        }
+
+        /*
+         * Laravel update endpoint.
+         */
+
+        ipAddressForm.setAttribute("action", updateUrl);
+        ipAddressForm.setAttribute("method", "POST");
+
+        /*
+         * Add Laravel PUT method override.
+         */
+
+        let methodOverride = ipAddressForm.querySelector(
+            'input[name="_method"]',
+        );
+
+        if (!methodOverride) {
+            methodOverride = document.createElement("input");
+            methodOverride.type = "hidden";
+            methodOverride.name = "_method";
+
+            ipAddressForm.appendChild(methodOverride);
+        }
+
+        methodOverride.value = "PUT";
+
+        /*
+         * Change modal header.
+         */
+
+        if (modalTitle) {
+            modalTitle.textContent = "Edit IP Address";
+        }
+
+        if (modalDescription) {
+            modalDescription.textContent = "Update IP address information.";
+        }
+
+        if (modalSubmitButton) {
+            modalSubmitButton.textContent = "Update IP Address";
+        }
+
+        /*
+         * Populate fields.
+         */
+
+        if (ipPoolInput) {
+            ipPoolInput.value = ip.ip_pool_id ?? "";
+        }
+
+        if (addressInput) {
+            addressInput.value = ip.address ?? "";
+        }
+
+        if (statusInput) {
+            statusInput.value = ip.status ?? "available";
+        }
+
+        if (hostnameInput) {
+            hostnameInput.value = ip.hostname ?? "";
+        }
+
+        if (assignedAssetInput) {
+            assignedAssetInput.value = ip.assigned_asset_id ?? "";
+        }
+
+        if (descriptionInput) {
+            descriptionInput.value = ip.description ?? "";
+        }
+
+        if (notesInput) {
+            notesInput.value = ip.notes ?? "";
+        }
+    }
+
+    /*
+     * OPEN ADD
+     */
+
+    openAddButton?.addEventListener("click", () => {
+        resetIpAddressFormForCreate();
+        openModal(ipAddressModal);
+    });
+
+    /*
+     * CLOSE / CANCEL buttons inside master form modal.
+     *
+     * We deliberately use the reusable component's modal-close
+     * attributes/classes instead of inventing another modal.
+     */
+
+    ipAddressModal
+        ?.querySelectorAll("[data-modal-close], .netasset-modal__close")
+        .forEach((button) => {
+            button.addEventListener("click", () => {
+                closeModal(ipAddressModal);
+            });
+        });
+
+    /*
+     * Backdrop click.
+     */
+
+    ipAddressModal?.addEventListener("click", (event) => {
+        if (event.target === ipAddressModal) {
+            closeModal(ipAddressModal);
+        }
+    });
+
+    /*
+     * ESC.
+     */
+
+    ipAddressModal?.addEventListener("cancel", () => {
+        closeModal(ipAddressModal);
+    });
 
     /* ============================================================
        SEARCH
     ============================================================ */
 
     const searchInput = document.getElementById("ipAddressSearch");
-
-    /* ============================================================
-       STATUS FILTER
-    ============================================================ */
-
     const statusFilter = document.getElementById("ipAddressStatusFilter");
-
-    /* ============================================================
-       IP POOL FILTER
-    ============================================================ */
-
     const poolFilter = document.getElementById("ipAddressPoolFilter");
 
-    /* ============================================================
-       TABLE ROWS
-    ============================================================ */
-
     const rows = Array.from(page.querySelectorAll(".ip-address-row"));
-
-    /* ============================================================
-       RESULT COUNTERS
-    ============================================================ */
 
     const resultCount = document.getElementById("ipAddressResultCount");
 
     const footerCount = document.getElementById("ipAddressFooterCount");
 
-    /* ============================================================
-       STAT CARDS
-    ============================================================ */
-
     const statCards = Array.from(
         page.querySelectorAll(".ip-address-stat-card"),
     );
-
-    /* ============================================================
-       FILTER FUNCTION
-    ============================================================ */
 
     function filterIpAddresses() {
         const searchValue = (searchInput?.value || "").trim().toLowerCase();
@@ -147,48 +310,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* ============================================================
-       SEARCH EVENT
-    ============================================================ */
+    searchInput?.addEventListener("input", filterIpAddresses);
 
-    if (searchInput) {
-        searchInput.addEventListener("input", filterIpAddresses);
-    }
+    statusFilter?.addEventListener("change", () => {
+        const selectedStatus = (statusFilter.value || "all").toLowerCase();
 
-    /* ============================================================
-       STATUS FILTER EVENT
-    ============================================================ */
+        statCards.forEach((card) => {
+            const cardStatus = (
+                card.dataset.statusFilter || "all"
+            ).toLowerCase();
 
-    /* ============================================================
-   STATUS FILTER EVENT
-============================================================ */
-
-    if (statusFilter) {
-        statusFilter.addEventListener("change", () => {
-            const selectedStatus = (statusFilter.value || "all").toLowerCase();
-
-            statCards.forEach((card) => {
-                const cardStatus = (
-                    card.dataset.statusFilter || "all"
-                ).toLowerCase();
-
-                card.classList.toggle(
-                    "active-card",
-                    cardStatus === selectedStatus,
-                );
-            });
-
-            filterIpAddresses();
+            card.classList.toggle("active-card", cardStatus === selectedStatus);
         });
-    }
 
-    /* ============================================================
-       IP POOL FILTER EVENT
-    ============================================================ */
+        filterIpAddresses();
+    });
 
-    if (poolFilter) {
-        poolFilter.addEventListener("change", filterIpAddresses);
-    }
+    poolFilter?.addEventListener("change", filterIpAddresses);
 
     /* ============================================================
        STAT CARD FILTER
@@ -202,13 +340,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusFilter.value = status;
             }
 
-            filterIpAddresses();
-
             statCards.forEach((item) => {
                 item.classList.remove("active-card");
             });
 
             card.classList.add("active-card");
+
+            filterIpAddresses();
         });
 
         card.addEventListener("keydown", (event) => {
@@ -220,43 +358,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ============================================================
-       MODAL HELPER
+       VIEW IP ADDRESS — MASTER VIEW MODAL
     ============================================================ */
 
-    function createModal(id, className = "ip-address-modal") {
-        const existing = document.getElementById(id);
-
-        if (existing) {
-            existing.remove();
-        }
-
-        const modal = document.createElement("dialog");
-
-        modal.id = id;
-        modal.className = className;
-
-        document.body.appendChild(modal);
-
-        return modal;
-    }
-
-    function closeModal(modal) {
-        if (modal?.open) {
-            modal.close();
-        }
-    }
-
-    /* ============================================================
-       VIEW IP ADDRESS
-    ============================================================ */
+    const viewModal = document.getElementById("viewIpAddressModal");
 
     const viewButtons = page.querySelectorAll(".action-view");
+
+    const viewIpAddress = document.getElementById("viewIpAddress");
+
+    const viewIpPool = document.getElementById("viewIpPool");
+
+    const viewIpStatus = document.getElementById("viewIpStatus");
+
+    const viewIpHostname = document.getElementById("viewIpHostname");
+
+    const viewIpAssignedAsset = document.getElementById("viewIpAssignedAsset");
+
+    const viewIpDescription = document.getElementById("viewIpDescription");
+
+    const viewIpNotes = document.getElementById("viewIpNotes");
+
+    function setViewValue(element, value) {
+        if (element) {
+            element.textContent =
+                value === null || value === undefined || value === ""
+                    ? "—"
+                    : value;
+        }
+    }
 
     viewButtons.forEach((button) => {
         button.addEventListener("click", async () => {
             const id = button.dataset.ipAddressId;
 
-            if (!id) {
+            if (!id || !viewModal) {
                 return;
             }
 
@@ -271,138 +407,38 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error("Failed to load IP address.");
                 }
 
-                const ip = await response.json();
+                const data = await response.json();
 
-                const modal = createModal("viewIpAddressModal");
+                /*
+                 * Laravel may return either:
+                 * { address: ... }
+                 * OR
+                 * { ipAddress: {...} }
+                 */
 
-                const poolName = ip.ip_pool?.name || "—";
+                const ip = data.ipAddress || data;
+
+                const poolName = ip.ip_pool?.name || ip.ipPool?.name || "—";
 
                 const status = ip.status
                     ? ip.status.charAt(0).toUpperCase() + ip.status.slice(1)
                     : "—";
 
-                modal.innerHTML = `
-                    <div class="ip-address-modal-content">
+                setViewValue(viewIpAddress, ip.address);
 
-                        <div class="ip-address-modal-header">
+                setViewValue(viewIpPool, poolName);
 
-                            <div>
-                                <h2>IP Address</h2>
+                setViewValue(viewIpStatus, status);
 
-                                <p>
-                                    IP address resource details.
-                                </p>
-                            </div>
+                setViewValue(viewIpHostname, ip.hostname);
 
-                            <button
-                                type="button"
-                                class="modal-close-btn view-modal-close"
-                            >
-                                ×
-                            </button>
+                setViewValue(viewIpAssignedAsset, ip.assigned_asset_id);
 
-                        </div>
+                setViewValue(viewIpDescription, ip.description);
 
-                        <div class="form-section">
+                setViewValue(viewIpNotes, ip.notes);
 
-                            <div class="form-section-title">
-                                CORE INFORMATION
-                            </div>
-
-                            <div class="form-grid">
-
-                                <div class="form-group">
-                                    <label>IP Address</label>
-                                    <div class="modal-value technical-text">
-                                        ${escapeHtml(ip.address || "—")}
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label>IP Pool</label>
-                                    <div class="modal-value">
-                                        ${escapeHtml(poolName)}
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label>Status</label>
-                                    <div class="modal-value">
-                                        <span class="status-badge status-${escapeHtml(
-                                            ip.status || "",
-                                        )}">
-                                            ${escapeHtml(status)}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label>Hostname</label>
-                                    <div class="modal-value">
-                                        ${escapeHtml(ip.hostname || "—")}
-                                    </div>
-                                </div>
-
-                                <div class="form-group form-group-full">
-                                    <label>Assigned Asset ID</label>
-                                    <div class="modal-value">
-                                        ${escapeHtml(
-                                            ip.assigned_asset_id ?? "—",
-                                        )}
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-section">
-
-                            <div class="form-section-title">
-                                DESCRIPTION
-                            </div>
-
-                            <div class="modal-text">
-                                ${escapeHtml(ip.description || "—")}
-                            </div>
-
-                        </div>
-
-                        <div class="form-section">
-
-                            <div class="form-section-title">
-                                NOTES
-                            </div>
-
-                            <div class="modal-text">
-                                ${escapeHtml(ip.notes || "—")}
-                            </div>
-
-                        </div>
-
-                        <div class="ip-address-modal-footer">
-
-                            <button
-                                type="button"
-                                class="secondary-btn view-modal-close"
-                            >
-                                Close
-                            </button>
-
-                        </div>
-
-                    </div>
-                `;
-
-                modal
-                    .querySelectorAll(".view-modal-close")
-                    .forEach((closeButton) => {
-                        closeButton.addEventListener("click", () =>
-                            closeModal(modal),
-                        );
-                    });
-
-                modal.showModal();
+                openModal(viewModal);
             } catch (error) {
                 console.error(error);
 
@@ -411,8 +447,30 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    /*
+     * View modal close buttons.
+     */
+
+    viewModal
+        ?.querySelectorAll("[data-modal-close], .netasset-modal__close")
+        .forEach((button) => {
+            button.addEventListener("click", () => {
+                closeModal(viewModal);
+            });
+        });
+
+    viewModal?.addEventListener("click", (event) => {
+        if (event.target === viewModal) {
+            closeModal(viewModal);
+        }
+    });
+
+    viewModal?.addEventListener("cancel", () => {
+        closeModal(viewModal);
+    });
+
     /* ============================================================
-       EDIT IP ADDRESS
+       EDIT IP ADDRESS — USE MASTER FORM
     ============================================================ */
 
     const editButtons = page.querySelectorAll(".action-edit");
@@ -421,12 +479,12 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", async () => {
             const id = button.dataset.ipAddressId;
 
-            if (!id) {
+            if (!id || !ipAddressModal) {
                 return;
             }
 
+            const editUrl = `/ip-addresses/${id}/edit`;
             const updateUrl = `/ip-addresses/${id}`;
-            const editUrl = `${updateUrl}/edit`;
 
             try {
                 const response = await fetch(editUrl, {
@@ -441,302 +499,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const data = await response.json();
 
-                const ip = data.ipAddress;
+                const ip = data.ipAddress || data;
 
-                const ipPools = data.ipPools || [];
+                prepareIpAddressFormForEdit(ip, updateUrl);
 
-                const modal = createModal("editIpAddressModal");
-
-                modal.innerHTML = `
-                    <div class="ip-address-modal-content">
-
-                        <div class="ip-address-modal-header">
-
-                            <div>
-                                <h2>Edit IP Address</h2>
-
-                                <p>
-                                    Update IP address information.
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                class="modal-close-btn edit-modal-close"
-                            >
-                                ×
-                            </button>
-
-                        </div>
-
-                        <form
-                            method="POST"
-                            action="${escapeHtml(updateUrl)}"
-                            class="ip-address-form"
-                        >
-
-                            <input
-                                type="hidden"
-                                name="_token"
-                                value="${escapeHtml(
-                                    document.querySelector(
-                                        'meta[name="csrf-token"]',
-                                    )?.content || "",
-                                )}"
-                            >
-
-                            <input
-                                type="hidden"
-                                name="_method"
-                                value="PUT"
-                            >
-
-                            <div class="form-section">
-
-                                <div class="form-section-title">
-                                    CORE INFORMATION
-                                </div>
-
-                                <div class="form-grid">
-
-                                    <div class="form-group">
-
-                                        <label>
-                                            IP Pool
-                                        </label>
-
-                                        <select
-                                            name="ip_pool_id"
-                                        >
-
-                                            <option value="">
-                                                No IP Pool
-                                            </option>
-
-                                            ${ipPools
-                                                .map(
-                                                    (pool) => `
-                                                        <option
-                                                            value="${pool.id}"
-                                                            ${
-                                                                String(
-                                                                    pool.id,
-                                                                ) ===
-                                                                String(
-                                                                    ip.ip_pool_id,
-                                                                )
-                                                                    ? "selected"
-                                                                    : ""
-                                                            }
-                                                        >
-                                                            ${escapeHtml(
-                                                                pool.name,
-                                                            )}
-                                                        </option>
-                                                    `,
-                                                )
-                                                .join("")}
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="form-group">
-
-                                        <label>
-                                            IP Address
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="address"
-                                            value="${escapeHtml(
-                                                ip.address || "",
-                                            )}"
-                                            required
-                                        >
-
-                                    </div>
-
-                                    <div class="form-group">
-
-                                        <label>
-                                            Status
-                                        </label>
-
-                                        <select
-                                            name="status"
-                                            required
-                                        >
-
-                                            <option
-                                                value="available"
-                                                ${
-                                                    ip.status === "available"
-                                                        ? "selected"
-                                                        : ""
-                                                }
-                                            >
-                                                Available
-                                            </option>
-
-                                            <option
-                                                value="assigned"
-                                                ${
-                                                    ip.status === "assigned"
-                                                        ? "selected"
-                                                        : ""
-                                                }
-                                            >
-                                                Assigned
-                                            </option>
-
-                                            <option
-                                                value="reserved"
-                                                ${
-                                                    ip.status === "reserved"
-                                                        ? "selected"
-                                                        : ""
-                                                }
-                                            >
-                                                Reserved
-                                            </option>
-
-                                            <option
-                                                value="disabled"
-                                                ${
-                                                    ip.status === "disabled"
-                                                        ? "selected"
-                                                        : ""
-                                                }
-                                            >
-                                                Disabled
-                                            </option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="form-group">
-
-                                        <label>
-                                            Hostname
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="hostname"
-                                            value="${escapeHtml(
-                                                ip.hostname || "",
-                                            )}"
-                                        >
-
-                                    </div>
-
-                                    <div class="form-group form-group-full">
-
-                                        <label>
-                                            Assigned Asset ID
-                                        </label>
-
-                                        <input
-                                            type="number"
-                                            name="assigned_asset_id"
-                                            value="${escapeHtml(
-                                                ip.assigned_asset_id ?? "",
-                                            )}"
-                                        >
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="form-section">
-
-                                <div class="form-section-title">
-                                    DESCRIPTION
-                                </div>
-
-                                <div class="form-grid">
-
-                                    <div class="form-group form-group-full">
-
-                                        <label>
-                                            Description
-                                        </label>
-
-                                        <textarea
-                                            name="description"
-                                        >${escapeHtml(
-                                            ip.description || "",
-                                        )}</textarea>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="form-section">
-
-                                <div class="form-section-title">
-                                    NOTES
-                                </div>
-
-                                <div class="form-grid">
-
-                                    <div class="form-group form-group-full">
-
-                                        <label>
-                                            Notes
-                                        </label>
-
-                                        <textarea
-                                            name="notes"
-                                        >${escapeHtml(
-                                            ip.notes || "",
-                                        )}</textarea>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="ip-address-modal-footer">
-
-                                <button
-                                    type="button"
-                                    class="secondary-btn edit-modal-close"
-                                >
-                                    Cancel
-                                </button>
-
-                                <button
-                                    type="submit"
-                                    class="primary-btn"
-                                >
-                                    Update IP Address
-                                </button>
-
-                            </div>
-
-                        </form>
-
-                    </div>
-                `;
-
-                modal
-                    .querySelectorAll(".edit-modal-close")
-                    .forEach((closeButton) => {
-                        closeButton.addEventListener("click", () =>
-                            closeModal(modal),
-                        );
-                    });
-
-                modal.showModal();
+                openModal(ipAddressModal);
             } catch (error) {
                 console.error(error);
 
@@ -746,36 +513,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ============================================================
-       DELETE CONFIRMATION
+       DELETE IP ADDRESS — MASTER DELETE MODAL
     ============================================================ */
 
-    /* =========================================================
-   DELETE IP ADDRESS MODAL
-========================================================= */
-
     const deleteIpAddressModal = document.getElementById(
-        "deleteIpAddressModal",
+        "ipAddressDeleteModal",
     );
 
-    const deleteIpAddressValue = document.getElementById(
-        "deleteIpAddressValue",
+    /*
+     * We support both the new reusable component
+     * and the old IDs in case the rendered component
+     * still contains them.
+     */
+
+    const deleteValue = deleteIpAddressModal?.querySelector(
+        ".netasset-delete-modal__target",
     );
 
-    const closeDeleteIpAddressModal = document.getElementById(
+    const closeDeleteButton = document.getElementById(
         "closeDeleteIpAddressModal",
     );
 
-    const cancelDeleteIpAddress = document.getElementById(
-        "cancelDeleteIpAddress",
-    );
+    const cancelDeleteButton = document.getElementById("cancelDeleteIpAddress");
 
-    const confirmDeleteIpAddress = document.getElementById(
+    const confirmDeleteButton = document.getElementById(
         "confirmDeleteIpAddress",
     );
 
     let pendingDeleteForm = null;
 
-    /* OPEN DELETE MODAL */
+    /*
+     * Open delete confirmation.
+     */
 
     document.querySelectorAll(".delete-ip-address-form").forEach((form) => {
         form.addEventListener("submit", (event) => {
@@ -787,23 +556,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const ipAddress =
                 row?.querySelector(".technical-text")?.textContent?.trim() ||
-                "this IP address";
+                "Unknown IP address";
 
-            if (deleteIpAddressValue) {
-                deleteIpAddressValue.textContent = ipAddress;
+            if (deleteValue) {
+                deleteValue.textContent = ipAddress;
             }
 
             if (deleteIpAddressModal) {
-                deleteIpAddressModal.showModal();
-
-                document.body.style.overflow = "hidden";
+                openModal(deleteIpAddressModal);
             }
         });
     });
 
-    /* CONFIRM DELETE */
+    /*
+     * Confirm delete.
+     */
 
-    confirmDeleteIpAddress?.addEventListener("click", () => {
+    confirmDeleteButton?.addEventListener("click", () => {
         if (!pendingDeleteForm) {
             return;
         }
@@ -811,52 +580,71 @@ document.addEventListener("DOMContentLoaded", () => {
         pendingDeleteForm.submit();
     });
 
-    /* CLOSE */
+    /*
+     * Close delete.
+     */
 
-    function closeDeleteIpAddress() {
+    function closeDeleteModal() {
         if (!deleteIpAddressModal) {
             return;
         }
 
-        deleteIpAddressModal.close();
-
-        document.body.style.overflow = "";
+        closeModal(deleteIpAddressModal);
 
         pendingDeleteForm = null;
     }
 
-    closeDeleteIpAddressModal?.addEventListener("click", closeDeleteIpAddress);
+    closeDeleteButton?.addEventListener("click", closeDeleteModal);
 
-    cancelDeleteIpAddress?.addEventListener("click", closeDeleteIpAddress);
+    cancelDeleteButton?.addEventListener("click", closeDeleteModal);
 
-    /* CLICK OUTSIDE */
+    /*
+     * Reusable delete component close buttons.
+     */
+
+    deleteIpAddressModal
+        ?.querySelectorAll("[data-modal-close], .netasset-modal__close")
+        .forEach((button) => {
+            button.addEventListener("click", closeDeleteModal);
+        });
+
+    /*
+     * Backdrop.
+     */
 
     deleteIpAddressModal?.addEventListener("click", (event) => {
         if (event.target === deleteIpAddressModal) {
-            closeDeleteIpAddress();
+            closeDeleteModal();
         }
     });
 
-    /* ESC */
+    /*
+     * ESC.
+     */
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && deleteIpAddressModal?.open) {
-            closeDeleteIpAddress();
-        }
-    });
+    deleteIpAddressModal?.addEventListener("cancel", closeDeleteModal);
 
     /* ============================================================
-       ESCAPE HTML
+       GLOBAL ESCAPE
     ============================================================ */
 
-    function escapeHtml(value) {
-        return String(value ?? "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") {
+            return;
+        }
+
+        if (ipAddressModal?.open) {
+            closeModal(ipAddressModal);
+        }
+
+        if (viewModal?.open) {
+            closeModal(viewModal);
+        }
+
+        if (deleteIpAddressModal?.open) {
+            closeDeleteModal();
+        }
+    });
 
     /* ============================================================
        INITIALIZE
