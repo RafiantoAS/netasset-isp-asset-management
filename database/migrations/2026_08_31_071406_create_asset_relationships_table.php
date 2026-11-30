@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -14,10 +15,7 @@ return new class extends Migration
         Schema::create('asset_relationships', function (Blueprint $table) {
             $table->id();
 
-            // =========================
             // ASSET RELATIONSHIP
-            // =========================
-
             $table->foreignId('source_asset_id')
                 ->constrained('assets')
                 ->cascadeOnDelete();
@@ -26,22 +24,22 @@ return new class extends Migration
                 ->constrained('assets')
                 ->cascadeOnDelete();
 
-            // =========================
             // RELATIONSHIP INFORMATION
-            // =========================
-
             $table->string('relationship_type', 50);
 
             $table->text('description')->nullable();
 
             $table->timestamps();
 
-            // Prevent duplicate relationship records
-            $table->unique([
-                'source_asset_id',
-                'target_asset_id',
-                'relationship_type',
-            ]);
+                      // Prevent duplicate relationship records
+            $table->unique(
+                [
+                    'source_asset_id',
+                    'target_asset_id',
+                    'relationship_type',
+                ],
+                'asset_rel_source_target_type_unique'
+            );
         });
     }
 

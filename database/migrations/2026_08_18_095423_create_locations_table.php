@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,64 +13,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('locations', function (Blueprint $table) {
-
             $table->id();
 
-            /*
-            |--------------------------------------------------------------------------
-            | Basic Location Information
-            |--------------------------------------------------------------------------
-            */
-
+            // Basic Location Information
             $table->string('location_code')->unique();
-
             $table->string('name');
 
-            $table->string('type');
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Location Hierarchy
-            |--------------------------------------------------------------------------
-            |
-            | A location can have another location as its parent.
-            |
-            | Example:
-            |
-            | Jakarta Data Center
-            |      └── POP Jakarta
-            |              └── Rack A
-            |
-            */
-
-            $table->foreignId('parent_id')
-                ->nullable()
-                ->constrained('locations')
-                ->nullOnDelete();
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Location Details
-            |--------------------------------------------------------------------------
-            */
-
-            $table->string('coordinates')->nullable();
-
+            // Location Details
             $table->text('address')->nullable();
-
             $table->string('status')->default('active');
 
-            $table->text('description')->nullable();
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Timestamps
-            |--------------------------------------------------------------------------
-            */
-
+            // Timestamps
             $table->timestamps();
         });
     }

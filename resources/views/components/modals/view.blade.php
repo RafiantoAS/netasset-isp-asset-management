@@ -16,7 +16,7 @@
         ====================================================== --}}
         <header class="netasset-view-modal__header">
             <div>
-                <p class="netasset-form-modal__eyebrow">
+                <p class="netasset-view-modal__eyebrow">
                     {{ $eyebrow }}
                 </p>
 
