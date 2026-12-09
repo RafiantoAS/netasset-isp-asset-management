@@ -1,52 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071d35">
 
     <title>Login | NETASSET</title>
 
-    @vite([
-        'resources/css/auth.css'
-    ])
-
+    @vite(['resources/css/auth.css'])
 </head>
 
 <body>
 
-    <main class="auth-page">
 
-        <div class="auth-container">
+<main class="auth-layout">
 
-            {{-- BRAND --}}
-            <div class="auth-brand">
+    {{-- FULL PAGE BACKGROUND --}}
+    <div class="auth-background-layer" aria-hidden="true">
+        <img
+            src="{{ asset('image/isp-network-bg.png') }}"
+            alt=""
+        >
+    </div>
 
-                <h1 class="auth-logo">
-                    NETASSET
-                </h1>
 
-                <p class="auth-subtitle">
-                    ISP Asset Management System
-                </p>
+    {{-- LEFT: BRANDING & ISP VISUAL --}}
+    
+<section class="auth-visual">
 
+    <div class="visual-content">
+
+        <div class="visual-brand">
+            <div class="brand-symbol">
+                <span>N</span>
             </div>
 
+            <div class="brand-divider"></div>
 
-            {{-- LOGIN CARD --}}
-            <section class="auth-card">
+            <div class="brand-information">
+                <h1>NETASSET</h1>
+                <p>ISP Asset Management System</p>
+            </div>
+        </div>
 
+        <div class="visual-hero">
+
+            <span class="visual-kicker">
+                ISP INFRASTRUCTURE MANAGEMENT
+            </span>
+
+            <h2>
+                Complete Control.<br>
+                <span>Connected Infrastructure.</span>
+            </h2>
+
+            <p class="visual-description">
+                Manage physical assets, network resources,
+                and infrastructure in one integrated platform.
+            </p>
+
+        </div>
+
+        <div class="visual-bottom">
+            <div class="visual-bottom-line"></div>
+
+            <div class="visual-bottom-info">
+                <span>ASSET MANAGEMENT</span>
+                <span>NETWORK RESOURCES</span>
+                <span>INFRASTRUCTURE</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    {{-- RIGHT: LOGIN --}}
+    <section class="auth-panel">
+
+        <div class="auth-panel-inner">
+
+            <div class="auth-card">
+
+                {{-- LOGIN BRAND --}}
+                <div class="login-brand">
+
+                    <div class="login-brand-symbol">
+                        <span>N</span>
+                    </div>
+
+                    <div>
+                        <h2>NETASSET</h2>
+                        <p>ISP Asset Management System</p>
+                    </div>
+
+                </div>
+
+
+                {{-- HEADER --}}
                 <div class="auth-card-header">
 
-                    <h2 class="auth-card-title">
-                        Welcome back
-                    </h2>
+                    <span class="auth-eyebrow">
+                        ACCOUNT ACCESS
+                    </span>
 
-                    <p class="auth-card-description">
+                    <h1>Welcome back</h1>
+
+                    <p>
                         Sign in to access your NETASSET dashboard.
                     </p>
 
@@ -56,14 +119,12 @@
                 {{-- ERRORS --}}
                 @if ($errors->any())
 
-                    <div class="auth-errors">
+                    <div class="auth-errors" role="alert">
+
+                        <strong>Unable to sign in</strong>
 
                         @foreach ($errors->all() as $error)
-
-                            <p>
-                                {{ $error }}
-                            </p>
-
+                            <p>{{ $error }}</p>
                         @endforeach
 
                     </div>
@@ -71,7 +132,7 @@
                 @endif
 
 
-                {{-- FORM --}}
+                {{-- LOGIN FORM --}}
                 <form
                     class="auth-form"
                     method="POST"
@@ -80,15 +141,12 @@
 
                     @csrf
 
-
                     {{-- EMAIL --}}
                     <div class="auth-field">
 
-                        <label
-                            class="auth-label"
-                            for="email"
-                        >
-                            Email
+                        <label for="email">
+                            <span class="field-icon">✉</span>
+                            Email address
                         </label>
 
                         <input
@@ -97,7 +155,7 @@
                             type="email"
                             name="email"
                             value="{{ old('email') }}"
-                            placeholder="Enter your email"
+                            placeholder="name@company.com"
                             autocomplete="email"
                             required
                             autofocus
@@ -109,10 +167,8 @@
                     {{-- PASSWORD --}}
                     <div class="auth-field">
 
-                        <label
-                            class="auth-label"
-                            for="password"
-                        >
+                        <label for="password">
+                            <span class="field-icon">♙</span>
                             Password
                         </label>
 
@@ -129,56 +185,104 @@
                     </div>
 
 
-                   {{-- OPTIONS --}}
-<div class="auth-options">
+                    {{-- OPTIONS --}}
+                    <div class="auth-options">
 
-    <label class="auth-checkbox">
+                        <label class="auth-checkbox">
 
-        <input
-            type="checkbox"
-            name="remember"
-            value="1"
-        >
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                value="1"
+                                {{ old('remember') ? 'checked' : '' }}
+                            >
 
-        <span>
-            Remember me
-        </span>
+                            <span>Remember me</span>
 
-    </label>
+                        </label>
 
-    <a
-        href="{{ route('password.request') }}"
-        class="auth-forgot"
-    >
-        Forgot password?
-    </a>
+                        <a
+                            href="{{ route('password.request') }}"
+                            class="auth-forgot"
+                        >
+                            Forgot password?
+                        </a>
 
-</div>
+                    </div>
 
 
-                    {{-- LOGIN BUTTON --}}
-                    <button
-                        class="auth-button"
-                        type="submit"
-                    >
-                        Sign In
+                    {{-- SUBMIT --}}
+                    <button type="submit" class="auth-button">
+
+                        <span>Sign In</span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
                     </button>
 
                 </form>
 
-            </section>
+                {{-- EXPLORE DEMO --}}
+<div class="demo-access">
+    <a href="{{ route('demo.access') }}" class="demo-access-button">
+        <span class="demo-access-icon" aria-hidden="true">
+    N
+</span>
+
+        <span class="demo-access-content">
+            <strong>Explore Demo</strong>
+            <small>Explore NETASSET without creating an account</small>
+        </span>
+
+        <span class="demo-access-arrow">→</span>
+    </a>
+</div>
+
+<div class="register-login-link">
+    <span>Don't have an account?</span>
+
+    <a href="{{ route('register') }}">
+        Create an account
+    </a>
+</div>
 
 
-            {{-- FOOTER --}}
-            <div class="auth-footer">
+                {{-- LOGIN FOOTER --}}
+                <div class="login-card-footer">
 
-                NETASSET • ISP Asset Management
+                    <div class="footer-decoration">
+                        <span></span>
+                        <div class="footer-city">
+                            <span>▥</span>
+                            <span>▥</span>
+                            <span>⌁</span>
+                            <span>▤</span>
+                            <span>⌂</span>
+                        </div>
+                        <span></span>
+                    </div>
 
+                    <p>
+                        <strong>NETASSET</strong>
+                        <span class="footer-divider">|</span>
+                        ISP Asset Management System
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="auth-panel-footer">
+                © {{ date('Y') }} NETASSET. All rights reserved.
             </div>
 
         </div>
 
-    </main>
+    </section>
+
+</main>
 
 </body>
 </html>

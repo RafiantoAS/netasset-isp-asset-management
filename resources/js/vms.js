@@ -332,25 +332,40 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        let emptyRow = document.getElementById("filteredVmEmptyRow");
+        // Empty row rendered by Blade when the database has no VMs.
+        const serverEmptyRow = document.getElementById("emptyVmRow");
+
+        // Empty row created by JavaScript when filters return no results.
+        let filteredEmptyRow = document.getElementById("filteredVmEmptyRow");
 
         if (visibleCount === 0) {
-            if (!emptyRow) {
-                emptyRow = document.createElement("tr");
-
-                emptyRow.id = "filteredVmEmptyRow";
-
-                emptyRow.innerHTML = `
-                    <td colspan="8" class="empty-state">
-                        No VMs found.
-                    </td>
-                `;
-
-                tableBody.appendChild(emptyRow);
+            // Reuse the Blade empty row instead of creating a duplicate.
+            if (serverEmptyRow) {
+                serverEmptyRow.style.display = "";
+                return;
             }
+
+            if (!filteredEmptyRow) {
+                filteredEmptyRow = document.createElement("tr");
+                filteredEmptyRow.id = "filteredVmEmptyRow";
+
+                filteredEmptyRow.innerHTML = `
+                <td colspan="8" class="empty-state">
+                    No VMs found.
+                </td>
+            `;
+
+                tableBody.appendChild(filteredEmptyRow);
+            }
+
+            filteredEmptyRow.style.display = "";
         } else {
-            if (emptyRow) {
-                emptyRow.remove();
+            if (serverEmptyRow) {
+                serverEmptyRow.style.display = "none";
+            }
+
+            if (filteredEmptyRow) {
+                filteredEmptyRow.remove();
             }
         }
     }

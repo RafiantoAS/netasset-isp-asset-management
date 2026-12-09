@@ -2,150 +2,141 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Provider;
+use Illuminate\Database\Seeder;
 
 class ProviderSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $providers = [
             [
                 'provider_code' => 'PRV-0001',
-                'name' => 'PT Telkom Indonesia',
+                'name' => 'PT Nusantara Fiber Network',
                 'provider_type' => 'ISP',
-                'asn' => 'AS7713',
+                'asn' => 'AS64512',
                 'contact' => 'Network Operations',
-                'email' => 'noc@telkom.co.id',
-                'phone' => '+62 21 5215109',
+                'email' => 'noc@nusantarafiber.test',
+                'phone' => '+62 21 5550 1001',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0002',
-                'name' => 'PT Indosat Tbk',
+                'name' => 'PT Digital Connect Indonesia',
                 'provider_type' => 'ISP',
-                'asn' => 'AS4761',
+                'asn' => 'AS64513',
                 'contact' => 'Network Operations',
-                'email' => 'noc@indosat.com',
-                'phone' => '+62 21 30003001',
+                'email' => 'noc@digitalconnect.test',
+                'phone' => '+62 21 5550 1002',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0003',
-                'name' => 'PT XL Axiata Tbk',
+                'name' => 'PT Cakrawala Data Network',
                 'provider_type' => 'ISP',
-                'asn' => 'AS24203',
+                'asn' => 'AS64514',
                 'contact' => 'Network Operations',
-                'email' => 'noc@xl.co.id',
-                'phone' => '+62 21 5761881',
-                'address' => 'Jakarta, Indonesia',
+                'email' => 'noc@cakrawaladata.test',
+                'phone' => '+62 21 5550 1003',
+                'address' => 'Bandung, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0004',
-                'name' => 'PT Lintasarta',
+                'name' => 'PT Prima Network Exchange',
                 'provider_type' => 'NAP',
-                'asn' => 'AS4800',
+                'asn' => 'AS64515',
                 'contact' => 'Network Operations',
-                'email' => 'noc@lintasarta.co.id',
-                'phone' => '+62 21 2302345',
+                'email' => 'noc@primanetwork.test',
+                'phone' => '+62 21 5550 1004',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0005',
-                'name' => 'PT Biznet Networks',
+                'name' => 'PT Metro Digital Access',
                 'provider_type' => 'ISP',
-                'asn' => 'AS17451',
+                'asn' => 'AS64516',
                 'contact' => 'Network Operations',
-                'email' => 'noc@biznetnetworks.com',
-                'phone' => '+62 21 57998888',
-                'address' => 'Jakarta, Indonesia',
+                'email' => 'noc@metrodigital.test',
+                'phone' => '+62 21 5550 1005',
+                'address' => 'Surabaya, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0006',
-                'name' => 'PT Cyberindo Aditama',
+                'name' => 'PT Arunika Broadband',
                 'provider_type' => 'ISP',
-                'asn' => 'AS7597',
+                'asn' => 'AS64517',
                 'contact' => 'Network Operations',
-                'email' => 'noc@cbn.net.id',
-                'phone' => '+62 21 29999999',
-                'address' => 'Jakarta, Indonesia',
+                'email' => 'noc@arunikabroadband.test',
+                'phone' => '+62 21 5550 1006',
+                'address' => 'Yogyakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0007',
-                'name' => 'PT Data Center Indonesia',
+                'name' => 'PT Sentra Data Center',
                 'provider_type' => 'Datacenter',
-                'asn' => 'AS136052',
+                'asn' => 'AS64518',
                 'contact' => 'Data Center Operations',
-                'email' => 'noc@datacenterindonesia.com',
-                'phone' => '+62 21 55555555',
+                'email' => 'noc@sentradatacenter.test',
+                'phone' => '+62 21 5550 1007',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0008',
-                'name' => 'PT Example Cloud Indonesia',
+                'name' => 'PT Awan Digital Nusantara',
                 'provider_type' => 'Cloud',
-                'asn' => 'AS139999',
+                'asn' => 'AS64519',
                 'contact' => 'Cloud Operations',
-                'email' => 'support@examplecloud.id',
-                'phone' => '+62 21 66666666',
+                'email' => 'support@awandigital.test',
+                'phone' => '+62 21 5550 1008',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0009',
-                'name' => 'PT Legacy Network',
+                'name' => 'PT Lintas Teknologi Mandiri',
                 'provider_type' => 'Vendor',
-                'asn' => 'AS65001',
-                'contact' => 'Network Support',
-                'email' => 'support@legacynetwork.id',
-                'phone' => '+62 21 77777777',
-                'address' => 'Jakarta, Indonesia',
+                'asn' => 'AS64520',
+                'contact' => 'Technical Support',
+                'email' => 'support@lintasteknologi.test',
+                'phone' => '+62 21 5550 1009',
+                'address' => 'Semarang, Indonesia',
                 'status' => 'inactive',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
-
             [
                 'provider_code' => 'PRV-0010',
-                'name' => 'PT Network Equipment Indonesia',
+                'name' => 'PT Solusi Infrastruktur Digital',
                 'provider_type' => 'Vendor',
-                'asn' => 'AS65002',
+                'asn' => 'AS64521',
                 'contact' => 'Technical Support',
-                'email' => 'support@networkequipment.id',
-                'phone' => '+62 21 88888888',
+                'email' => 'support@solusiinfrastruktur.test',
+                'phone' => '+62 21 5550 1010',
                 'address' => 'Jakarta, Indonesia',
                 'status' => 'active',
-                'notes' => null,
+                'notes' => 'Simulated provider record for demonstration.',
             ],
         ];
 
         foreach ($providers as $provider) {
-            Provider::create($provider);
+            Provider::updateOrCreate(
+                ['provider_code' => $provider['provider_code']],
+                $provider
+            );
         }
     }
 }

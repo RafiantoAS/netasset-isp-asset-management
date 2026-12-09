@@ -12,11 +12,31 @@ use Illuminate\Support\Facades\DB;
 
 class EquipmentController extends Controller
 {
+
+    /**
+     * Ensure the authenticated user has the requested equipment permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        // Demo Workspace may preview all controls; DemoAccess middleware
+        // separately blocks every non-read-only HTTP request.
+        if (session('netasset_demo', false)) {
+            return;
+        }
+
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
     /**
      * Display a listing of equipment.
      */
     public function index()
     {
+        $this->authorizePermission('equipments.view');
         $equipments = Equipment::with([
             'asset.location',
             'asset.provider',
@@ -58,6 +78,7 @@ class EquipmentController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('equipments.create');
         $validated = $request->validate([
             /*
             |--------------------------------------------------------------------------
@@ -260,6 +281,7 @@ class EquipmentController extends Controller
      */
     public function show(Equipment $equipment)
     {
+        $this->authorizePermission('equipments.view');
         $equipment->load([
             'asset.location',
             'asset.provider',
@@ -273,6 +295,7 @@ class EquipmentController extends Controller
      */
     public function edit(Equipment $equipment)
     {
+        $this->authorizePermission('equipments.edit');
         $equipment->load([
             'asset.location',
             'asset.provider',
@@ -286,6 +309,7 @@ class EquipmentController extends Controller
      */
     public function update(Request $request, Equipment $equipment)
     {
+        $this->authorizePermission('equipments.edit');
         $validated = $request->validate([
             'asset_code' => [
                 'required',
@@ -455,6 +479,7 @@ class EquipmentController extends Controller
      */
     public function destroy(Equipment $equipment)
     {
+        $this->authorizePermission('equipments.delete');
         DB::transaction(function () use ($equipment) {
 
             $asset = $equipment->asset;

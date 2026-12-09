@@ -18,6 +18,7 @@
 
 @section('topbar_actions')
 
+    @if(session('netasset_demo', false) || auth()->user()?->can('servers.create'))
     <button
 
         type="button"
@@ -31,6 +32,7 @@
         + Add Server
 
     </button>
+    @endcan
 
 @endsection
 
@@ -504,6 +506,7 @@
 
                                     </button>
 
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('servers.edit'))
                                     <button
 
                                         type="button"
@@ -521,7 +524,9 @@
                                         ✎
 
                                     </button>
+                                    @endcan
 
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('servers.delete'))
                                     <button
 
     type="button"
@@ -543,6 +548,7 @@
     Delete
 
 </button>
+                                    @endcan
 
                                 </div>
 
@@ -620,6 +626,7 @@
      ADD / EDIT SERVER MODAL — MASTER
      ========================================================= --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->canAny(['servers.create', 'servers.edit']))
 <x-modals.form
     id="addServerModal"
     eyebrow="PHYSICAL ASSET"
@@ -1356,6 +1363,7 @@
                  ===================================================== --}}
 
 </x-modals.form>
+@endcanany
 
 {{-- =========================================================
      VIEW SERVER MODAL — MASTER
@@ -1687,6 +1695,7 @@
      DELETE SERVER MODAL — MASTER
      ========================================================= --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('servers.delete'))
 <x-modals.delete
     id="deleteServerModal"
     title="Delete Server"
@@ -1696,6 +1705,7 @@
     confirmText="Delete Server"
     formId="deleteServerForm"
 />
+@endif
 
 @vite('resources/js/servers.js')
 

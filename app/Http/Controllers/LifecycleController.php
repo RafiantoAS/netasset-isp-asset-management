@@ -12,8 +12,13 @@ class LifecycleController extends Controller
      * Display lifecycle/status registry.
      */
     public function index(Request $request)
-    {
-        $query = Status::query();
+{
+    abort_unless(
+        $request->user()->can('lifecycle.view'),
+        403
+    );
+
+    $query = Status::query();
 
         /*
         |--------------------------------------------------------------------------
@@ -107,8 +112,13 @@ class LifecycleController extends Controller
      * Store a new status.
      */
     public function store(Request $request)
-    {
-        $validated = $request->validate([
+{
+    abort_unless(
+        $request->user()->can('lifecycle.create'),
+        403
+    );
+
+    $validated = $request->validate([
             'name' => [
                 'required',
                 'string',
@@ -178,11 +188,16 @@ class LifecycleController extends Controller
     /**
      * Update an existing status.
      */
-    public function update(
-        Request $request,
-        Status $lifecycle
-    ) {
-        $validated = $request->validate([
+  public function update(
+    Request $request,
+    Status $lifecycle
+) {
+    abort_unless(
+        $request->user()->can('lifecycle.edit'),
+        403
+    );
+
+    $validated = $request->validate([
             'name' => [
                 'required',
                 'string',
@@ -252,8 +267,12 @@ class LifecycleController extends Controller
     /**
      * Delete a status.
      */
-    public function destroy(Status $lifecycle)
-    {
+    public function destroy(Request $request, Status $lifecycle)
+{
+    abort_unless(
+        $request->user()->can('lifecycle.delete'),
+        403
+    );
         /*
         |--------------------------------------------------------------------------
         | STORE NAME BEFORE DELETE

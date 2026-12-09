@@ -1,3 +1,4 @@
+
 @props([
     'id' => 'deleteModal',
     'title' => 'Delete Asset',
@@ -7,15 +8,21 @@
     'confirmText' => 'Delete',
     'formId' => null,
     'formAction' => null,
-    'formMethod' => 'POST',
+    'formMethod' => 'DELETE',
 ])
 
-<dialog class="netasset-delete-modal" id="{{ $id }}">
+<dialog
+    class="netasset-delete-modal"
+    id="{{ $id }}"
+>
     <div class="netasset-delete-modal__content">
 
+        {{-- HEADER --}}
         <header class="netasset-delete-modal__header">
             <div>
-                <h2 class="netasset-delete-modal__title">{{ $title }}</h2>
+                <h2 class="netasset-delete-modal__title">
+                    {{ $title }}
+                </h2>
 
                 <p class="netasset-delete-modal__description">
                     {{ $description }}
@@ -32,6 +39,7 @@
             </button>
         </header>
 
+        {{-- BODY --}}
         <section class="netasset-delete-modal__body">
             <div class="netasset-delete-modal__warning">
 
@@ -40,15 +48,16 @@
                 </h3>
 
                 <p class="netasset-delete-modal__warning-text">
-                    You are about to delete the following {{ strtolower($targetLabel) }}:
+                    You are about to delete the following
+                    {{ strtolower($targetLabel) }}:
                 </p>
 
-               <div
-    class="netasset-delete-modal__target"
-    data-delete-target
->
-    {{ $target }}
-</div>
+                <div
+                    class="netasset-delete-modal__target"
+                    data-delete-target
+                >
+                    {{ $target }}
+                </div>
 
                 <p class="netasset-delete-modal__warning-description">
                     This action may permanently remove the
@@ -64,16 +73,22 @@
             </div>
         </section>
 
+        {{-- FOOTER / DELETE FORM --}}
         @if ($formId)
+            @php
+                $method = strtoupper($formMethod);
+                $spoofMethod = in_array($method, ['PUT', 'PATCH', 'DELETE']);
+            @endphp
+
             <form
                 id="{{ $formId }}"
-                method="{{ strtoupper($formMethod) === 'GET' ? 'GET' : 'POST' }}"
-                @if ($formAction) action="{{ $formAction }}" @endif
+                method="POST"
+                action="{{ $formAction ?? '' }}"
             >
                 @csrf
 
-                @if (!in_array(strtoupper($formMethod), ['GET', 'POST']))
-                    @method($formMethod)
+                @if ($spoofMethod)
+                    @method($method)
                 @endif
 
                 <footer class="netasset-delete-modal__footer">

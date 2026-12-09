@@ -33,13 +33,15 @@
         ↻ Reset View
     </button>
 
-    <button
-        type="button"
-        class="topbar-action-primary"
-        id="openAddStatus"
-    >
-        + Add Status
-    </button>
+    @can('lifecycle.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddStatus"
+        >
+            + Add Status
+        </button>
+    @endcan
 @endsection
 
 @section('content')
@@ -423,41 +425,42 @@
             </td>
 
 
-            {{-- ACTIONS --}}
-            <td class="actions-column">
+           {{-- ACTIONS --}}
+<td class="actions-column">
+    <div class="lifecycle-actions">
 
-                <div class="lifecycle-actions">
+        @can('lifecycle.edit')
+            <button
+                type="button"
+                class="lifecycle-action-btn"
+                onclick="openEditStatus(
+                    {{ $status->id }},
+                    @js($status->name),
+                    @js($status->group),
+                    @js($status->color),
+                    {{ $status->sort_order }},
+                    {{ $status->is_active ? 'true' : 'false' }}
+                )"
+            >
+                Edit
+            </button>
+        @endcan
 
-                    <button
-                        type="button"
-                        class="lifecycle-action-btn"
-                        onclick="openEditStatus(
-                            {{ $status->id }},
-                            @js($status->name),
-                            @js($status->group),
-                            @js($status->color),
-                            {{ $status->sort_order }},
-                            {{ $status->is_active ? 'true' : 'false' }}
-                        )"
-                    >
-                        Edit
-                    </button>
+        @can('lifecycle.delete')
+            <button
+                type="button"
+                class="lifecycle-action-btn lifecycle-delete-btn"
+                data-status-action="delete"
+                data-status-id="{{ $status->id }}"
+                data-status-name="{{ $status->name }}"
+                data-status-url="{{ route('lifecycle.destroy', $status) }}"
+            >
+                Delete
+            </button>
+        @endcan
 
-
-                    <button
-    type="button"
-    class="lifecycle-action-btn lifecycle-delete-btn"
-    data-status-action="delete"
-    data-status-id="{{ $status->id }}"
-    data-status-name="{{ $status->name }}"
-    data-status-url="{{ route('lifecycle.destroy', $status) }}"
->
-    Delete
-</button>
-
-                </div>
-
-            </td>
+    </div>
+</td>
 
         </tr>
 

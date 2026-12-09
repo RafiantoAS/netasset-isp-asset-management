@@ -1,5 +1,10 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
@@ -41,33 +46,41 @@ use App\Http\Controllers\AssetTypeFieldController;
 |--------------------------------------------------------------------------
 */
 
+/*
+|--------------------------------------------------------------------------
+| AUTHENTICATION
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/login', [AuthController::class, 'showLogin'])
+    ->middleware(['main.workspace', 'guest'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
+    ->middleware(['main.workspace', 'guest', 'throttle:6,1'])
     ->name('login.submit');
 
+// REGISTRATION ROUTES
+Route::get('/register', [AuthController::class, 'showRegister'])
+    ->middleware(['main.workspace', 'guest'])
+    ->name('register');
+
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['main.workspace', 'guest', 'throttle:6,1'])
+    ->name('register.submit');
+
 Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('main.workspace')
     ->name('logout');
 
-Route::get('/asset-type-fields', [AssetTypeFieldController::class, 'index'])
-    ->name('asset-type-fields.index');
 
-Route::post('/asset-type-fields', [AssetTypeFieldController::class, 'store'])
-    ->name('asset-type-fields.store');
-
-Route::put('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'update'])
-    ->name('asset-type-fields.update');
-
-Route::delete('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'destroy'])
-    ->name('asset-type-fields.destroy');
 /*
 |--------------------------------------------------------------------------
 | PROTECTED NETASSET ROUTES
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['demo.access', 'auth'])->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
         ->name('dashboard');
@@ -170,6 +183,18 @@ Route::middleware('auth')->group(function () {
             'update',
             'destroy',
         ]);
+
+        Route::get('/asset-type-fields', [AssetTypeFieldController::class, 'index'])
+    ->name('asset-type-fields.index');
+
+Route::post('/asset-type-fields', [AssetTypeFieldController::class, 'store'])
+    ->name('asset-type-fields.store');
+
+Route::put('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'update'])
+    ->name('asset-type-fields.update');
+
+Route::delete('/asset-type-fields/{assetTypeField}', [AssetTypeFieldController::class, 'destroy'])
+    ->name('asset-type-fields.destroy');
 
 
     /*
@@ -341,7 +366,7 @@ Route::get(
 
 Route::get('/forgot-password', function () {
     return view('auth.forgot-password');
-})->middleware('guest')->name('password.request');
+})->middleware(['main.workspace', 'guest'])->name('password.request');
 
 Route::post('/forgot-password', function (Request $request) {
     $request->validate([
@@ -355,7 +380,7 @@ Route::post('/forgot-password', function (Request $request) {
     return $status === Password::RESET_LINK_SENT
         ? back()->with(['status' => __($status)])
         : back()->withErrors(['email' => __($status)]);
-})->middleware('guest')->name('password.email');
+})->middleware(['main.workspace', 'guest'])->name('password.email');
 
 // =========================================================
 // RESET PASSWORD
@@ -365,7 +390,7 @@ Route::get('/reset-password/{token}', function ($token) {
     return view('auth.reset-password', [
         'token' => $token,
     ]);
-})->middleware('guest')->name('password.reset');
+})->middleware(['main.workspace', 'guest'])->name('password.reset');
 
 // =========================================================
 // HANDLE RESET PASSWORD
@@ -406,4 +431,44 @@ Route::post('/reset-password', function (Request $request) {
                 'email' => [__($status)],
             ]);
 
-})->middleware('guest')->name('password.update');
+})->middleware(['main.workspace', 'guest'])->name('password.update');
+
+
+
+Route::get('/demo', function (Request $request) {
+
+    // Pastikan koneksi awal adalah User Workspace.
+    config(['database.default' => 'mysql']);
+    DB::setDefaultConnection('mysql');
+
+    // Bersihkan autentikasi workspace sebelumnya.
+    Auth::logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    // Pindah ke Demo Workspace.
+    $request->session()->put('netasset_demo', true);
+
+    config(['database.default' => 'mysql_demo']);
+    DB::setDefaultConnection('mysql_demo');
+
+    $demoUser = User::on('mysql_demo')->firstOrCreate(
+        ['email' => 'demo@netasset.local'],
+        [
+            'employee_id' => 'DEMO-ACCESS',
+            'name' => 'Demo Recruiter',
+            'department' => 'Demo',
+            'role' => 'Administrator',
+            'status' => 'active',
+            'password' => Hash::make(Str::random(40)),
+        ]
+    );
+
+    Auth::login($demoUser);
+
+    $request->session()->regenerate();
+
+    return redirect()->route('dashboard');
+
+})->name('demo.access');

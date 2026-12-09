@@ -3675,9 +3675,16 @@ html[data-tables="comfortable"] .providers-page .provider-table tbody td {
 }
 
 /* =========================================================
-   PROVIDERS — TABLE ACTION BUTTONS
-   Exact match with Users page — Dark Mode
+   PROVIDERS — FINAL ACTION BUTTON STANDARD
+   Match Departments / Users
+   Scoped to Providers only
    ========================================================= */
+
+.providers-page .provider-actions-cell {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 14px 18px !important;
+}
 
 .providers-page .provider-row-actions {
     display: flex !important;
@@ -3689,6 +3696,7 @@ html[data-tables="comfortable"] .providers-page .provider-table tbody td {
     margin: 0 !important;
     padding: 0 !important;
     white-space: nowrap !important;
+    box-sizing: border-box !important;
 }
 
 .providers-page .provider-row-actions .provider-row-action {
@@ -3705,8 +3713,8 @@ html[data-tables="comfortable"] .providers-page .provider-table tbody td {
     min-height: 44px !important;
     max-height: 44px !important;
 
-    padding: 0 15px !important;
     margin: 0 !important;
+    padding: 0 12px !important;
 
     box-sizing: border-box !important;
     border-radius: 9px !important;
@@ -3733,83 +3741,338 @@ html[data-tables="comfortable"] .providers-page .provider-table tbody td {
         transform 0.18s ease !important;
 }
 
-/* VIEW */
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-view] {
+/* LIGHT MODE — VIEW */
+.providers-page .provider-row-action-view {
+    background: #f5f8fb !important;
+    border: 1px solid #cbd8e4 !important;
+    color: #31516c !important;
+}
+
+.providers-page .provider-row-action-view:hover {
+    background: #eaf1f7 !important;
+    border-color: #aebfd0 !important;
+    color: #173f65 !important;
+}
+
+/* LIGHT MODE — EDIT */
+.providers-page .provider-row-action-edit {
+    background: #e8f8f7 !important;
+    border: 1px solid #9adbd7 !important;
+    color: #087f7b !important;
+}
+
+.providers-page .provider-row-action-edit:hover {
+    background: #d8f2f0 !important;
+    border-color: #70c9c3 !important;
+    color: #056d69 !important;
+}
+
+/* LIGHT MODE — DELETE */
+.providers-page .provider-row-action-danger {
+    background: #fcebec !important;
+    border: 1px solid #e6b6b9 !important;
+    color: #ad4145 !important;
+}
+
+.providers-page .provider-row-action-danger:hover {
+    background: #f8dfe1 !important;
+    border-color: #d99a9e !important;
+    color: #96353a !important;
+}
+
+/* DARK MODE — VIEW */
+html[data-theme="dark"] .providers-page .provider-row-action-view {
     background: #17283e !important;
-    border: 1px solid #405772 !important;
+    border-color: #405772 !important;
     color: #dce7f5 !important;
 }
 
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-view]:hover {
+html[data-theme="dark"] .providers-page .provider-row-action-view:hover {
     background: #20344c !important;
     border-color: #58718c !important;
     color: #ffffff !important;
 }
 
-/* EDIT */
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-edit] {
+/* DARK MODE — EDIT */
+html[data-theme="dark"] .providers-page .provider-row-action-edit {
     background: #173b37 !important;
-    border: 1px solid #286c61 !important;
+    border-color: #286c61 !important;
     color: #6ee7c8 !important;
 }
 
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-edit]:hover {
+html[data-theme="dark"] .providers-page .provider-row-action-edit:hover {
     background: #1b4a43 !important;
     border-color: #348b7c !important;
     color: #a4f5dc !important;
 }
 
-/* DELETE */
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-delete] {
+/* DARK MODE — DELETE */
+html[data-theme="dark"] .providers-page .provider-row-action-danger {
     background: #3a222c !important;
-    border: 1px solid #75414b !important;
+    border-color: #75414b !important;
     color: #ffb4b4 !important;
 }
 
-html[data-theme="dark"]
-    body
-    .providers-page
-    .provider-row-actions
-    [data-provider-delete]:hover {
+html[data-theme="dark"] .providers-page .provider-row-action-danger:hover {
     background: #512833 !important;
     border-color: #a85864 !important;
     color: #ffd0d0 !important;
 }
 
-/* ACTIVE & FOCUS */
-.providers-page .provider-row-actions .provider-row-action:active {
-    transform: none !important;
+/* INTERACTION */
+.providers-page .provider-row-action:active {
+    transform: translateY(0) !important;
     box-shadow: none !important;
 }
 
-.providers-page .provider-row-actions .provider-row-action:focus-visible {
-    outline: 2px solid rgba(18, 184, 173, 0.5) !important;
+.providers-page .provider-row-action:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
     outline-offset: 2px !important;
 }
 
 /* RESPONSIVE */
 @media (max-width: 680px) {
     .providers-page .provider-row-actions {
-        gap: 6px !important;
+        gap: 8px !important;
+    }
+}
+
+/* =========================================================
+   PROVIDERS — DELETE CONFIRM BUTTON FIX
+   Solid Red NETASSET Destructive Button
+   ========================================================= */
+
+html body dialog#providerDeleteModal .netasset-delete-modal__confirm {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 160px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 22px !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #c43b3b !important;
+    border-radius: 9px !important;
+
+    background: #c43b3b !important;
+    background-color: #c43b3b !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* HOVER */
+html body dialog#providerDeleteModal .netasset-delete-modal__confirm:hover {
+    background: #a92f2f !important;
+    background-color: #a92f2f !important;
+    border-color: #a92f2f !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
+}
+
+/* ACTIVE */
+html body dialog#providerDeleteModal .netasset-delete-modal__confirm:active {
+    background: #922626 !important;
+    background-color: #922626 !important;
+    border-color: #922626 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   PROVIDERS — ADD / EDIT FORM MODAL
+   FIX: ALIGN CSS WITH x-modals.form BLADE STRUCTURE
+   ========================================================= */
+
+/* FORM BODY */
+html body dialog#providerModal .netasset-form-modal__body {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+html body dialog#providerModal #providerForm {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+/* FORM SECTIONS */
+html body dialog#providerModal #providerForm .form-section {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 26px 28px !important;
+
+    background: #ffffff !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d9e3ed !important;
+
+    box-sizing: border-box !important;
+}
+
+html body dialog#providerModal #providerForm .form-section:last-of-type {
+    border-bottom: 0 !important;
+}
+
+/* SECTION TITLES */
+html body dialog#providerModal #providerForm .form-section-title {
+    display: block !important;
+    margin: 0 0 20px !important;
+
+    color: #567496 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+}
+
+/* TWO-COLUMN GRID */
+html body dialog#providerModal #providerForm .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    column-gap: 28px !important;
+    row-gap: 20px !important;
+
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    align-items: start !important;
+    box-sizing: border-box !important;
+}
+
+/* FIELD */
+html body dialog#providerModal #providerForm .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+
+    gap: 8px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+/* LABEL */
+html body dialog#providerModal #providerForm .form-group label {
+    display: block !important;
+    margin: 0 !important;
+
+    color: #315a80 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+}
+
+html body dialog#providerModal #providerForm .form-group label span {
+    color: #c43b3b !important;
+}
+
+/* INPUT / SELECT / TEXTAREA */
+html body dialog#providerModal #providerForm .form-group input,
+html body dialog#providerModal #providerForm .form-group select,
+html body dialog#providerModal #providerForm .form-group textarea {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 14px !important;
+
+    border: 1px solid #cddceb !important;
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+    color: #173c62 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+
+    box-sizing: border-box !important;
+}
+
+/* INPUT AND SELECT HEIGHT */
+html body dialog#providerModal #providerForm .form-group input,
+html body dialog#providerModal #providerForm .form-group select {
+    height: 44px !important;
+    min-height: 44px !important;
+}
+
+/* TEXTAREA */
+html body dialog#providerModal #providerForm .form-group textarea {
+    min-height: 110px !important;
+    padding: 12px 14px !important;
+    resize: vertical !important;
+}
+
+/* PLACEHOLDER */
+html body dialog#providerModal #providerForm .form-group input::placeholder,
+html body dialog#providerModal #providerForm .form-group textarea::placeholder {
+    color: #91a8c1 !important;
+    opacity: 1 !important;
+}
+
+/* FOCUS */
+html body dialog#providerModal #providerForm .form-group input:focus,
+html body dialog#providerModal #providerForm .form-group select:focus,
+html body dialog#providerModal #providerForm .form-group textarea:focus {
+    border-color: #12b8b5 !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 181, 0.12) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+    html body dialog#providerModal #providerForm .form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 16px !important;
+    }
+
+    html body dialog#providerModal #providerForm .form-section {
+        padding: 22px 18px !important;
     }
 }

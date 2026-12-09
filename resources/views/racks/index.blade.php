@@ -28,13 +28,15 @@
 
 
 @section('topbar_actions')
-    <button
-        type="button"
-        class="topbar-action-primary"
-        id="openAddRackModal"
-    >
-        + Add Rack
-    </button>
+    @can('racks.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddRackModal"
+        >
+            + Add Rack
+        </button>
+    @endcan
 @endsection
 
 
@@ -402,27 +404,30 @@
                                     </button>
 
 
-                                    <button
-                                        type="button"
-                                        class="rack-action rack-action-edit"
-                                        data-rack-id="{{ $rack->rack_id }}"
-                                        data-rack-name="{{ $rack->rack_name ?? '' }}"
-                                        data-location-id="{{ $rack->location_id ?? '' }}"
-                                        data-rack-type="{{ $rack->rack_type ?? '' }}"
-                                        data-row="{{ $rack->row ?? '' }}"
-                                    >
-                                        Edit
-                                    </button>
+                                    @can('racks.edit')
+                                        <button
+                                            type="button"
+                                            class="rack-action rack-action-edit"
+                                            data-rack-id="{{ $rack->rack_id }}"
+                                            data-rack-name="{{ $rack->rack_name ?? '' }}"
+                                            data-location-id="{{ $rack->location_id ?? '' }}"
+                                            data-rack-type="{{ $rack->rack_type ?? '' }}"
+                                            data-row="{{ $rack->row ?? '' }}"
+                                        >
+                                            Edit
+                                        </button>
+                                    @endcan
 
-
-                                    <button
-                                        type="button"
-                                        class="rack-action rack-action-delete"
-                                        data-rack-id="{{ $rack->rack_id }}"
-                                        data-rack-name="{{ $rack->rack_name ?? 'Rack' }}"
-                                    >
-                                        Delete
-                                    </button>
+                                    @can('racks.delete')
+                                        <button
+                                            type="button"
+                                            class="rack-action rack-action-delete"
+                                            data-rack-id="{{ $rack->rack_id }}"
+                                            data-rack-name="{{ $rack->rack_name ?? 'Rack' }}"
+                                        >
+                                            Delete
+                                        </button>
+                                    @endcan
 
                                 </div>
 
@@ -482,6 +487,7 @@
      ADD / EDIT RACK MODAL — MASTER FORM
 ============================================================= --}}
 
+@canany(['racks.create', 'racks.edit'])
 <x-modals.form
     id="rackModal"
     eyebrow="PHYSICAL ASSET"
@@ -597,6 +603,7 @@
     </div>
 
 </x-modals.form>
+@endcanany
 
 
 {{-- =============================================================
@@ -672,6 +679,7 @@
      DELETE RACK MODAL — MASTER DELETE
 ============================================================= --}}
 
+@can('racks.delete')
 <x-modals.delete
     id="rackDeleteModal"
     title="Delete Rack"
@@ -681,6 +689,7 @@
     confirmText="Delete Rack"
     formId="rackDeleteForm"
 />
+@endcan
 
 
 @endsection

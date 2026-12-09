@@ -3452,3 +3452,115 @@ html[data-tables="comfortable"] .locations-page .locations-table tbody td {
     padding-top: 16px !important;
     padding-bottom: 16px !important;
 }
+
+/* =========================================================
+   LOCATION — MASTER DELETE MODAL CONFIRM BUTTON
+   ========================================================= */
+
+dialog#deleteLocationModal .netasset-delete-modal__confirm:not(:disabled) {
+    min-width: 160px !important;
+    min-height: 48px !important;
+    padding: 0 22px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #c92f3b !important;
+    border-radius: 9px !important;
+
+    background: #d93645 !important;
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+dialog#deleteLocationModal
+    .netasset-delete-modal__confirm:not(:disabled):hover {
+    background: #b92332 !important;
+    border-color: #a91e2c !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+dialog#deleteLocationModal .netasset-delete-modal__confirm:disabled {
+    background: #fbe4e6 !important;
+    border-color: #efb3b9 !important;
+    color: #a92735 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+}
+
+/* =========================================================
+   LOCATIONS — FORCE SOLID RED DELETE CONFIRM BUTTON
+   ========================================================= */
+
+#deleteLocationModal .netasset-delete-modal__confirm:not(:disabled) {
+    min-width: 168px !important;
+    min-height: 48px !important;
+    padding: 0 22px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #c92f3b !important;
+    border-radius: 9px !important;
+
+    background: #d93645 !important;
+    background-color: #d93645 !important;
+
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+#deleteLocationModal .netasset-delete-modal__confirm:not(:disabled):hover {
+    background: #b92332 !important;
+    background-color: #b92332 !important;
+    border-color: #a91e2c !important;
+    color: #ffffff !important;
+
+    transform: translateY(-1px);
+}
+
+#deleteLocationModal .netasset-delete-modal__confirm:disabled {
+    background: #fbe4e6 !important;
+    border-color: #efb3b9 !important;
+    color: #a92735 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+}

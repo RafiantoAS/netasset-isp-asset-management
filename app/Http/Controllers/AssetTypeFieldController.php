@@ -1,17 +1,33 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\Models\AssetType;
 use App\Models\AssetTypeField;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AssetTypeFieldController extends Controller
 {
+    /**
+     * Check Settings Master Data permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /**
+     * Get all asset type fields.
+     */
     public function index()
     {
+        $this->authorizePermission('settings.master-data.view');
+
         $fields = AssetTypeField::with('assetType:id,name')
             ->orderBy('sort_order')
             ->orderBy('field_label')
@@ -23,8 +39,13 @@ class AssetTypeFieldController extends Controller
         ]);
     }
 
+    /**
+     * Store a new asset type field.
+     */
     public function store(Request $request)
     {
+        $this->authorizePermission('settings.master-data.edit');
+
         $validated = $request->validate([
             'asset_type_id' => [
                 'required',
@@ -86,8 +107,15 @@ class AssetTypeFieldController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, AssetTypeField $assetTypeField)
-    {
+    /**
+     * Update an existing asset type field.
+     */
+    public function update(
+        Request $request,
+        AssetTypeField $assetTypeField
+    ) {
+        $this->authorizePermission('settings.master-data.edit');
+
         $validated = $request->validate([
             'asset_type_id' => [
                 'required',
@@ -152,8 +180,13 @@ class AssetTypeFieldController extends Controller
         ]);
     }
 
+    /**
+     * Delete an asset type field.
+     */
     public function destroy(AssetTypeField $assetTypeField)
     {
+        $this->authorizePermission('settings.master-data.edit');
+
         $assetTypeField->delete();
 
         return response()->json([

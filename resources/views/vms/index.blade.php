@@ -39,6 +39,7 @@
 
 @section('topbar_actions')
 
+    @can('vms.create')
     <button
 
         type="button"
@@ -52,6 +53,7 @@
         + Add VM
 
     </button>
+    @endcan
 
 @endsection
 
@@ -489,6 +491,7 @@
 
 
 
+                                    @can('vms.edit')
                                     <button
 
                                         type="button"
@@ -526,9 +529,11 @@
                                         Edit
 
                                     </button>
+                                    @endcan
 
 
 
+                                    @can('vms.delete')
                                     <form
 
     action="{{ route('vms.destroy', $vm) }}"
@@ -560,6 +565,7 @@
     </button>
 
 </form>
+                                    @endcan
 
 
 
@@ -625,6 +631,7 @@
 
 
 
+@can('vms.create')
 <dialog id="addVmModal" class="netasset-form-modal" aria-labelledby="addVmModalTitle">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -1188,6 +1195,7 @@
         </footer>
     </div>
 </dialog>
+@endcan
 
 
 
@@ -1618,6 +1626,7 @@
 
 
 
+@can('vms.edit')
 <dialog id="editVmModal" class="netasset-form-modal" aria-labelledby="editVmModalTitle">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -2137,6 +2146,7 @@
         </footer>
     </div>
 </dialog>
+@endcan
 
 
 
@@ -2148,6 +2158,7 @@
 
 
 
+@can('vms.delete')
 <dialog id="deleteVmModal" class="netasset-delete-modal" aria-labelledby="deleteVmModalTitle">
     <div class="netasset-delete-modal__content">
         <header class="netasset-delete-modal__header">
@@ -2232,6 +2243,7 @@
         </footer>
     </div>
 </dialog>
+@endcan
 
 @endsection
 

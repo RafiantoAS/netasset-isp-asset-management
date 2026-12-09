@@ -31,21 +31,15 @@
 @endsection
 
 @section('topbar_actions')
-
-    <button
-
-        type="button"
-
-        class="topbar-action-primary"
-
-        id="openAddLocationModal"
-
-    >
-
-        + Add Location
-
-    </button>
-
+    @can('locations.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddLocationModal"
+        >
+            + Add Location
+        </button>
+    @endcan
 @endsection
 
 @section('content')
@@ -617,60 +611,43 @@
                                 {{-- ACTIONS --}}
 
                                 <td>
+<div class="location-actions">
 
-                                    <div class="location-actions">
+    {{-- VIEW --}}
+    @can('locations.view')
+        <button
+            type="button"
+            class="locations-button locations-button-view js-view-location"
+            data-location-id="{{ $location->id }}"
+        >
+            View
+        </button>
+    @endcan
 
-                                        {{-- VIEW --}}
+    {{-- EDIT --}}
+    @can('locations.edit')
+        <button
+            type="button"
+            class="locations-button locations-button-edit js-edit-location"
+            data-location-id="{{ $location->id }}"
+        >
+            Edit
+        </button>
+    @endcan
 
-                                        <button
+    {{-- DELETE --}}
+    @can('locations.delete')
+        <button
+            type="button"
+            class="locations-button locations-button-delete js-delete-location"
+            data-location-id="{{ $location->id }}"
+            data-location-name="{{ $location->name }}"
+        >
+            Delete
+        </button>
+    @endcan
 
-                                            type="button"
-
-                                            class="locations-button locations-button-view js-view-location"
-
-                                            data-location-id="{{ $location->id }}"
-
-                                        >
-
-                                            View
-
-                                        </button>
-
-                                        {{-- EDIT --}}
-
-                                        <button
-
-                                            type="button"
-
-                                            class="locations-button locations-button-edit js-edit-location"
-
-                                            data-location-id="{{ $location->id }}"
-
-                                        >
-
-                                            Edit
-
-                                        </button>
-
-                                        {{-- DELETE --}}
-
-                                        <button
-
-                                            type="button"
-
-                                            class="locations-button locations-button-delete js-delete-location"
-
-                                            data-location-id="{{ $location->id }}"
-
-                                            data-location-name="{{ $location->name }}"
-
-                                        >
-
-                                            Delete
-
-                                        </button>
-
-                                    </div>
+</div>
 
                                 </td>
 
@@ -706,19 +683,15 @@
 
                                     </p>
 
-                                    <button
-
-                                        type="button"
-
-                                        class="topbar-action-primary"
-
-                                        id="openAddLocationModalEmpty"
-
-                                    >
-
-                                        + Add Location
-
-                                    </button>
+                                  @can('locations.create')
+    <button
+        type="button"
+        class="topbar-action-primary"
+        id="openAddLocationModalEmpty"
+    >
+        + Add Location
+    </button>
+@endcan
 
                                 </td>
 
@@ -1675,7 +1648,7 @@
     formId="deleteLocationForm"
     formMethod="DELETE"
 >
-</x-modals.deleted>
+</x-modals.delete>
 
 @php
 

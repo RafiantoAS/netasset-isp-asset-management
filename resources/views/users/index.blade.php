@@ -235,7 +235,8 @@
 
 
 
-    <button
+    @role('Administrator')
+<button
 
         type="button"
 
@@ -248,6 +249,7 @@
         + Add User
 
     </button>
+    @endrole
 
 
 
@@ -909,7 +911,9 @@
 
 
 
-                                        {{-- VIEW --}}
+                                        @role('Administrator')
+
+{{-- VIEW --}}
 
                                         <button
 
@@ -1015,7 +1019,9 @@
 
 
 
-                                    </div>
+                                    @endrole
+
+</div>
 
 
 
@@ -1127,6 +1133,8 @@
 
 </div>
 
+
+@role('Administrator')
 
 {{-- =============================================================
     ADD / EDIT USER MODAL — shared form template
@@ -1257,5 +1265,7 @@
     formAction=""
     formMethod="DELETE"
 />
+
+@endrole
 
 @endsection

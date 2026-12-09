@@ -21,6 +21,7 @@
 @endsection
 
 @section('topbar_actions')
+    @can('vlans.create')
     <button
         type="button"
         class="topbar-action-primary"
@@ -28,6 +29,7 @@
     >
         + Add VLAN
     </button>
+    @endcan
 @endsection
 
 @section('content')
@@ -232,6 +234,7 @@
 
 
                                     {{-- EDIT --}}
+                                    @can('vlans.edit')
                                     <button
                                         type="button"
                                         class="action-btn action-edit edit-vlan-btn"
@@ -248,9 +251,11 @@
                                     >
                                         Edit
                                     </button>
+                                    @endcan
 
 
                                     {{-- DELETE --}}
+                            @can('vlans.delete')
                             <button
     type="button"
     class="delete-vlan-btn"
@@ -261,6 +266,7 @@
 >
     Delete
 </button>
+                            @endcan
 
                                 </div>
 
@@ -309,6 +315,7 @@
      ADD VLAN — MASTER FORM MODAL
 ================================================================= --}}
 
+@can('vlans.create')
 <x-modals.form
     id="addVlanModal"
     eyebrow="NETWORK RESOURCE"
@@ -522,6 +529,7 @@
     </div>
 
 </x-modals.form>
+@endcan
 
 
 {{-- =============================================================
@@ -702,6 +710,7 @@
      EDIT VLAN — MASTER FORM MODAL
 ========================================================= --}}
 
+@can('vlans.edit')
 <x-modals.form
     id="editVlanModal"
     eyebrow="NETWORK RESOURCE"
@@ -924,12 +933,14 @@
     </section>
 
 </x-modals.form>
+@endcan
 
 
 {{-- ================================================================
      DELETE VLAN — MASTER DELETE MODAL
 ================================================================= --}}
 
+@can('vlans.delete')
 <x-modals.delete
     id="deleteVlanModal"
     title="Delete VLAN"
@@ -940,6 +951,7 @@
     formId="deleteVlanForm"
     formMethod="DELETE"
 />
+@endcan
 
 
 @endsection

@@ -21,6 +21,7 @@
 @endsection
 
 @section('topbar_actions')
+    @can('asns.create')
     <button
         type="button"
         class="topbar-action-primary"
@@ -28,6 +29,7 @@
     >
         + Add ASN
     </button>
+    @endcan
 @endsection
 
 @section('content')
@@ -216,6 +218,7 @@
 
 
                                     {{-- EDIT --}}
+                                    @can('asns.edit')
                                     <button
                                         type="button"
                                         class="action-btn action-edit edit-asn-btn"
@@ -230,9 +233,10 @@
                                     >
                                         Edit
                                     </button>
-
+                                    @endcan
 
                                     {{-- DELETE --}}
+                                    @can('asns.delete')
                                     <form
     action="{{ route('asns.destroy', $asn) }}"
     method="POST"
@@ -251,6 +255,7 @@
         Delete
     </button>
 </form>
+                                    @endcan
 
                                 </div>
 
@@ -303,6 +308,7 @@
      ADD ASN MODAL
 ====================================================== --}}
 
+@can('asns.create')
 <x-modals.form
     id="addAsnModal"
     eyebrow="NETWORK RESOURCE"
@@ -520,6 +526,7 @@
     </div>
 
 </x-modals.form>
+@endcan
     
 
 
@@ -667,6 +674,7 @@
      EDIT ASN MODAL
 ====================================================== --}}
 
+@can('asns.edit')
 <x-modals.form
     id="editAsnModal"
     eyebrow="NETWORK RESOURCE"
@@ -891,6 +899,7 @@
     </div>
 
 </x-modals.form>
+@endcan
    
 
     {{-- =====================================================
@@ -900,6 +909,7 @@
      DELETE ASN — MASTER DELETE
 ========================================================= --}}
 
+@can('asns.delete')
 <x-modals.delete
     id="deleteAsnModal"
     title="Delete ASN"
@@ -910,6 +920,7 @@
     formId="deleteAsnForm"
     formMethod="DELETE"
 />
+@endcan
     
 
 @endsection

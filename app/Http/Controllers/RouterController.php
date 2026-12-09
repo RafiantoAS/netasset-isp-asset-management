@@ -12,10 +12,24 @@ use Illuminate\Validation\Rule;
 class RouterController extends Controller
 {
     /**
+     * Stop requests from users who do not have the required permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /**
      * Display a listing of routers.
      */
     public function index()
     {
+        $this->authorizePermission('routers.view');
+
         $routers = Router::with([
             'asset.location',
             'asset.provider',
@@ -59,6 +73,8 @@ $retiredRouters = $routers
      */
     public function create()
     {
+        $this->authorizePermission('routers.create');
+
         return redirect()->route('routers.index');
     }
 
@@ -67,6 +83,8 @@ $retiredRouters = $routers
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('routers.create');
+
 
     $requireUniqueAssetCode = $this->settingEnabled('requireUniqueAssetCode');
         $validated = $request->validate([
@@ -264,6 +282,8 @@ $retiredRouters = $routers
      */
     public function show(string $id)
     {
+        $this->authorizePermission('routers.view');
+
         return redirect()->route('routers.index');
     }
 
@@ -274,6 +294,8 @@ $retiredRouters = $routers
      */
     public function edit(string $id)
     {
+        $this->authorizePermission('routers.edit');
+
         return redirect()->route('routers.index');
     }
 
@@ -282,6 +304,8 @@ $retiredRouters = $routers
      */
     public function update(Request $request, string $id)
     {
+        $this->authorizePermission('routers.edit');
+
         $router = Router::with('asset')->findOrFail($id);
 
         $asset = $router->asset;
@@ -501,6 +525,9 @@ $retiredRouters = $routers
      */
     public function destroy(string $id)
 {
+    $this->authorizePermission('routers.delete');
+
+
     $router = Router::with('asset')->findOrFail($id);
 
     $asset = $router->asset;

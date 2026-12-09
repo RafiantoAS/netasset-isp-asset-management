@@ -146,19 +146,15 @@
 
 @section('topbar_actions')
 
-    <button
-
-        type="button"
-
-        class="topbar-action-primary"
-
-        id="openAddCustomerModal"
-
-    >
-
-        + Add Customer
-
-    </button>
+    @can('customers.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddCustomerModal"
+        >
+            + Add Customer
+        </button>
+    @endcan
 
 @endsection
 
@@ -639,70 +635,46 @@
                                     <div class="table-actions">
 
                                         {{-- VIEW --}}
-
-                                        <button
-
-                                            type="button"
-
-                                            class="action-btn view-btn"
-
-                                            data-customer-id="{{ $customer->id }}"
-
-                                        >
-
-                                            View
-
-                                        </button>
+                                        @can('customers.view')
+                                            <button
+                                                type="button"
+                                                class="action-btn view-btn"
+                                                data-customer-id="{{ $customer->id }}"
+                                            >
+                                                View
+                                            </button>
+                                        @endcan
 
                                         {{-- EDIT --}}
-
-                                        <button
-
-                                            type="button"
-
-                                            class="action-btn edit-btn"
-
-                                            data-customer-id="{{ $customer->id }}"
-
-                                        >
-
-                                            Edit
-
-                                        </button>
+                                        @can('customers.edit')
+                                            <button
+                                                type="button"
+                                                class="action-btn edit-btn"
+                                                data-customer-id="{{ $customer->id }}"
+                                            >
+                                                Edit
+                                            </button>
+                                        @endcan
 
                                         {{-- DELETE --}}
-
-                                        <form
-
-    action="{{ route('customers.destroy', $customer) }}"
-
-    method="POST"
-
-    class="customer-delete-form"
-
-    data-customer-id="{{ $customer->id }}"
-
-    data-customer-name="{{ $customer->name }}"
-
->
-
-                                            @csrf
-
-                                            @method('DELETE')
-
-                                            <button
-
-                                                type="submit"
-
-                                                class="action-btn delete-btn"
-
+                                        @can('customers.delete')
+                                            <form
+                                                action="{{ route('customers.destroy', $customer) }}"
+                                                method="POST"
+                                                class="customer-delete-form"
+                                                data-customer-id="{{ $customer->id }}"
+                                                data-customer-name="{{ $customer->name }}"
                                             >
-
-                                                Delete
-
-                                            </button>
-
-                                        </form>
+                                                @csrf
+                                                @method('DELETE')
+                                                <button
+                                                    type="submit"
+                                                    class="action-btn delete-btn"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        @endcan
 
                                     </div>
 

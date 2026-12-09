@@ -1408,3 +1408,54 @@ html[data-theme="dark"] .vlans-page .action-buttons .action-delete {
     background: #3b2029 !important;
     color: #ffb4bf !important;
 }
+
+/* =========================================================
+   VLAN DELETE MODAL — SOLID RED CONFIRM BUTTON
+   Scoped exclusively to Delete VLAN modal
+========================================================= */
+
+/* LIGHT MODE */
+html[data-theme="light"]
+    body
+    dialog#deleteVlanModal
+    .netasset-delete-modal__confirm {
+    background: #e53935 !important;
+    background-color: #e53935 !important;
+    color: #ffffff !important;
+    border: 1px solid #e53935 !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#deleteVlanModal
+    .netasset-delete-modal__confirm:hover {
+    background: #c62828 !important;
+    background-color: #c62828 !important;
+    color: #ffffff !important;
+    border-color: #c62828 !important;
+}
+
+/* DARK MODE */
+html[data-theme="dark"]
+    body
+    dialog#deleteVlanModal
+    .netasset-delete-modal__confirm {
+    background: #e53935 !important;
+    background-color: #e53935 !important;
+    color: #ffffff !important;
+    border: 1px solid #e53935 !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+html[data-theme="dark"]
+    body
+    dialog#deleteVlanModal
+    .netasset-delete-modal__confirm:hover {
+    background: #c62828 !important;
+    background-color: #c62828 !important;
+    color: #ffffff !important;
+    border-color: #c62828 !important;
+}

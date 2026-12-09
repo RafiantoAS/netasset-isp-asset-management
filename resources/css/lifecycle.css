@@ -5762,3 +5762,344 @@ html[data-theme="dark"]
     border: 1px solid #87404b !important;
     color: #ffb8bd !important;
 }
+
+/* ============================================================
+   NETASSET — LIFECYCLE ADD / EDIT STATUS FORM
+   Match the shared NETASSET form modal template.
+   CSS only — scoped to Add Status and Edit Status.
+============================================================ */
+
+dialog#addStatusModal.netasset-form-modal,
+dialog#editStatusModal.netasset-form-modal {
+    box-sizing: border-box !important;
+    width: min(760px, calc(100vw - 40px)) !important;
+    max-width: 760px !important;
+    max-height: calc(100dvh - 40px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Modal content */
+dialog#addStatusModal .netasset-form-modal__content,
+dialog#editStatusModal .netasset-form-modal__content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-height: calc(100dvh - 40px) !important;
+    overflow: hidden !important;
+}
+
+/* Form body */
+dialog#addStatusModal .netasset-form-modal__body,
+dialog#editStatusModal .netasset-form-modal__body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 24px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Form section */
+dialog#addStatusModal .form-section,
+dialog#editStatusModal .form-section {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* Section heading */
+dialog#addStatusModal .form-section-title,
+dialog#editStatusModal .form-section-title {
+    display: block !important;
+    margin: 0 0 18px !important;
+    color: #537292 !important;
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+/* Two-column field layout */
+dialog#addStatusModal .form-grid,
+dialog#editStatusModal .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    column-gap: 20px !important;
+    row-gap: 18px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* Full-width fields */
+dialog#addStatusModal .form-group--full,
+dialog#editStatusModal .form-group--full {
+    grid-column: 1 / -1 !important;
+}
+
+/* Individual field */
+dialog#addStatusModal .form-group,
+dialog#editStatusModal .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* Labels */
+dialog#addStatusModal .form-group > label,
+dialog#editStatusModal .form-group > label {
+    display: block !important;
+    margin: 0 !important;
+    color: #3e5d7d !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+}
+
+/* Required marker */
+dialog#addStatusModal .required,
+dialog#editStatusModal .required {
+    color: #dc5555 !important;
+}
+
+/* Text and number inputs */
+dialog#addStatusModal
+    .form-group
+    > input:not([type="checkbox"]):not([type="color"]),
+dialog#editStatusModal
+    .form-group
+    > input:not([type="checkbox"]):not([type="color"]),
+dialog#addStatusModal .form-group > select,
+dialog#editStatusModal .form-group > select {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 13px !important;
+    border: 1px solid #c8d7e6 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #173452 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color-scheme: light;
+}
+
+/* Focus */
+dialog#addStatusModal .form-group > input:focus,
+dialog#addStatusModal .form-group > select:focus,
+dialog#editStatusModal .form-group > input:focus,
+dialog#editStatusModal .form-group > select:focus {
+    border-color: #12b8ad !important;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.12) !important;
+}
+
+/* Color input */
+dialog#addStatusModal input[type="color"],
+dialog#editStatusModal input[type="color"] {
+    display: block !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-width: 0 !important;
+    padding: 4px !important;
+    border: 1px solid #c8d7e6 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    cursor: pointer !important;
+}
+
+/* Active toggle */
+dialog#addStatusModal .lifecycle-toggle,
+dialog#editStatusModal .lifecycle-toggle {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    color: #3e5d7d !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+}
+
+/* Dark mode */
+html[data-theme="dark"] dialog#addStatusModal .form-section-title,
+html[data-theme="dark"] dialog#editStatusModal .form-section-title {
+    color: #dce7f4 !important;
+}
+
+html[data-theme="dark"] dialog#addStatusModal .form-group > label,
+html[data-theme="dark"] dialog#editStatusModal .form-group > label,
+html[data-theme="dark"] dialog#addStatusModal .lifecycle-toggle,
+html[data-theme="dark"] dialog#editStatusModal .lifecycle-toggle {
+    color: #c5d4e5 !important;
+}
+
+html[data-theme="dark"]
+    dialog#addStatusModal
+    .form-group
+    > input:not([type="checkbox"]):not([type="color"]),
+html[data-theme="dark"]
+    dialog#editStatusModal
+    .form-group
+    > input:not([type="checkbox"]):not([type="color"]),
+html[data-theme="dark"] dialog#addStatusModal .form-group > select,
+html[data-theme="dark"] dialog#editStatusModal .form-group > select {
+    background: #0b1626 !important;
+    border-color: #344761 !important;
+    color: #e5edf7 !important;
+    color-scheme: dark !important;
+}
+
+html[data-theme="dark"] dialog#addStatusModal input[type="color"],
+html[data-theme="dark"] dialog#editStatusModal input[type="color"] {
+    background: #0b1626 !important;
+    border-color: #344761 !important;
+    color-scheme: dark !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    dialog#addStatusModal.netasset-form-modal,
+    dialog#editStatusModal.netasset-form-modal {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+    }
+
+    dialog#addStatusModal .form-grid,
+    dialog#editStatusModal .form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    dialog#addStatusModal .netasset-form-modal__body,
+    dialog#editStatusModal .netasset-form-modal__body {
+        padding: 20px !important;
+    }
+}
+
+/* =========================================================
+   LIFECYCLE — TOPBAR ACTION BUTTONS
+   ========================================================= */
+
+body.lifecycle-page #refreshStatuses,
+body.lifecycle-page #openAddStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 19px !important;
+    margin: 0 !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+    cursor: pointer !important;
+
+    box-shadow: 0 2px 5px rgba(15, 35, 55, 0.09) !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* RESET VIEW — NAVY */
+
+body.lifecycle-page #refreshStatuses {
+    min-width: 138px !important;
+
+    background: #182a40 !important;
+    border: 1px solid #182a40 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.lifecycle-page #refreshStatuses:hover {
+    background: #243d58 !important;
+    border-color: #243d58 !important;
+
+    box-shadow: 0 4px 10px rgba(24, 42, 64, 0.16) !important;
+
+    transform: translateY(-1px);
+}
+
+/* ADD STATUS — TURQUOISE */
+
+body.lifecycle-page #openAddStatus {
+    min-width: 150px !important;
+
+    background: #12b8ad !important;
+    border: 1px solid #12b8ad !important;
+
+    color: #083b4b !important;
+    -webkit-text-fill-color: #083b4b !important;
+}
+
+body.lifecycle-page #openAddStatus:hover {
+    background: #0fa69d !important;
+    border-color: #0fa69d !important;
+
+    box-shadow: 0 4px 10px rgba(18, 184, 173, 0.2) !important;
+
+    transform: translateY(-1px);
+}
+
+/* ACTIVE */
+
+body.lifecycle-page #refreshStatuses:active,
+body.lifecycle-page #openAddStatus:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+body.lifecycle-page #refreshStatuses:focus-visible,
+body.lifecycle-page #openAddStatus:focus-visible {
+    outline: 3px solid rgba(18, 184, 173, 0.28) !important;
+    outline-offset: 3px !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    body.lifecycle-page #refreshStatuses,
+    body.lifecycle-page #openAddStatus {
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 0 13px !important;
+        font-size: 12px !important;
+    }
+}

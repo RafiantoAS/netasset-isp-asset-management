@@ -36,7 +36,12 @@
     {{-- =====================================================
          PAGE CONTENT
     ====================================================== --}}
-    <main class="page-content">
+    <main class="page-content"
+        data-can-edit-general="{{ auth()->user()?->can('settings.general.edit') ? '1' : '0' }}"
+        data-can-edit-master-data="{{ auth()->user()?->can('settings.master-data.edit') ? '1' : '0' }}"
+        data-can-edit-integrations="{{ auth()->user()?->can('settings.integrations.edit') ? '1' : '0' }}"
+        data-can-view-audit-retention="{{ auth()->user()?->can('settings.audit-retention.view') ? '1' : '0' }}"
+        data-can-view-system-health="{{ auth()->user()?->can('settings.system-health.view') ? '1' : '0' }}">
 
         {{-- =================================================
              PAGE HEADER
@@ -336,7 +341,8 @@
                         </div>
 
 
-                        <div class="settings-actions">
+                        @can('settings.general.edit')
+<div class="settings-actions">
 
                             <button
                                 type="button"
@@ -355,6 +361,7 @@
                             </button>
 
                         </div>
+@endcan
 
                     </div>
 
@@ -825,7 +832,11 @@
                                     class="master-data-open"
                                     data-master-data="asset-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -858,7 +869,11 @@
                                     class="master-data-open"
                                     data-master-data="asset-type-fields"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -891,7 +906,11 @@
                                     class="master-data-open"
                                     data-master-data="asset-status"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -924,7 +943,11 @@
                                     class="master-data-open"
                                     data-master-data="operational-status"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -957,7 +980,11 @@
                                     class="master-data-open"
                                     data-master-data="location-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -990,7 +1017,11 @@
                                     class="master-data-open"
                                     data-master-data="relationship-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -1023,7 +1054,11 @@
                                     class="master-data-open"
                                     data-master-data="ip-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -1056,7 +1091,11 @@
                                     class="master-data-open"
                                     data-master-data="vlan-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -1089,7 +1128,11 @@
                                     class="master-data-open"
                                     data-master-data="interface-types"
                                 >
-                                    Manage
+                                    @can('settings.master-data.edit')
+                                        Manage
+                                    @else
+                                        View
+                                    @endcan
                                 </button>
 
                             </div>
@@ -1109,6 +1152,8 @@
                     data-settings-panel="users-roles"
                     hidden
                 >
+                    @can('users.view')
+
 
                     <div class="settings-panel-header">
 
@@ -1176,7 +1221,11 @@ currently registered in NETASSET.
 
                     </div>
 
-                </section>
+                
+                    @else
+                        <div class="settings-card"><p class="settings-access-note">Access restricted. Users &amp; Roles is available to Administrators only.</p></div>
+                    @endcan
+</section>
 
 
                 {{-- =================================================
@@ -1255,6 +1304,7 @@ currently registered in NETASSET.
 
 </div>
 
+@can('settings.asset-configuration.edit')
 <div class="settings-actions">
     <button
         type="button"
@@ -1264,6 +1314,7 @@ currently registered in NETASSET.
         Save Changes
     </button>
 </div>
+@endcan
 
                     </div>
 
@@ -1349,7 +1400,8 @@ currently registered in NETASSET.
                         </div>
 
 
-                        <div class="settings-actions">
+                        @can('settings.network-configuration.edit')
+<div class="settings-actions">
 
                             <button
                                 type="button"
@@ -1360,6 +1412,7 @@ currently registered in NETASSET.
                             </button>
 
                         </div>
+@endcan
 
                     </div>
 
@@ -1459,7 +1512,8 @@ currently registered in NETASSET.
 
     </div>
 
-    <div class="settings-actions">
+    @can('settings.location-configuration.edit')
+<div class="settings-actions">
         <button
             type="button"
             class="button button-primary"
@@ -1468,6 +1522,7 @@ currently registered in NETASSET.
             Save Changes
         </button>
     </div>
+@endcan
 
 </div>
 
@@ -1500,6 +1555,10 @@ currently registered in NETASSET.
 
                     </div>
 
+
+                    @unless(auth()->user()?->can('settings.integrations.edit'))
+                        <p class="settings-access-note">Read-only access. Integration settings can be viewed but not modified.</p>
+                    @endunless
 
                     <div class="integration-grid">
 
@@ -1657,6 +1716,8 @@ currently registered in NETASSET.
                     data-settings-panel="audit-logs"
                     hidden
                 >
+                    @can('settings.audit-retention.view')
+
 
                     <div class="settings-panel-header">
 
@@ -1737,7 +1798,11 @@ currently registered in NETASSET.
 
                     </div>
 
-                </section>
+                
+                    @else
+                        <div class="settings-card"><p class="settings-access-note">Access restricted. Audit Retention is available to Administrators only.</p></div>
+                    @endcan
+</section>
 
 
                 {{-- =================================================
@@ -1858,7 +1923,8 @@ currently registered in NETASSET.
 
 
     {{-- SYSTEM HEALTH --}}
-    <div class="settings-card">
+    @can('settings.system-health.view')
+<div class="settings-card">
 
         <div class="settings-card-header">
 
@@ -1920,7 +1986,12 @@ currently registered in NETASSET.
 
 
     {{-- DANGER ZONE --}}
-    <div class="settings-card danger-zone">
+    @else
+    <div class="settings-card"><p class="settings-access-note">Access restricted. You do not have permission to view System Health.</p></div>
+@endcan
+
+@can('settings.edit')
+<div class="settings-card danger-zone">
 
         <div class="settings-card-header">
 
@@ -1963,6 +2034,8 @@ currently registered in NETASSET.
 
     </div>
 
+
+@endcan
 </section>
 
 
@@ -2033,13 +2106,9 @@ currently registered in NETASSET.
                 Close
             </button>
 
-            <button
-                type="button"
-                id="saveMasterData"
-                class="button button-primary"
-            >
-                Save
-            </button>
+            @can('settings.master-data.edit')
+                <button type="button" id="saveMasterData" class="button button-primary">Save</button>
+            @endcan
 
         </div>
 
@@ -2088,13 +2157,9 @@ currently registered in NETASSET.
                 Cancel
             </button>
 
-            <button
-                type="submit"
-                id="saveIntegration"
-                class="button button-primary"
-            >
-                Save Configuration
-            </button>
+            @can('settings.integrations.edit')
+                <button type="submit" id="saveIntegration" class="button button-primary">Save Configuration</button>
+            @endcan
         </div>
     </form>
 </dialog>

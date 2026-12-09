@@ -44,6 +44,8 @@
 
 @section('topbar_actions')
 
+    @can('licenses.create')
+
     <button
 
         type="button"
@@ -57,6 +59,8 @@
         + Add License
 
     </button>
+
+    @endcan
 
 @endsection
 
@@ -1092,6 +1096,7 @@
 
 
 
+                                    @can('licenses.edit')
                                     <button
 
                                         type="button"
@@ -1192,11 +1197,14 @@
 
 
 
+                                    @endcan
+
                                     {{-- DELETE --}}
 
 
 
-                                    <form
+                                                                        @can('licenses.delete')
+<form
 
     action="{{ route('licenses.destroy', $license) }}"
 
@@ -1235,6 +1243,7 @@
 
 
 </form>
+                                    @endcan
 
 
 
@@ -1352,6 +1361,7 @@
 
 
 
+@can('licenses.create')
 <x-modals.form
     id="addLicenseModal"
     eyebrow="VIRTUAL RESOURCES"
@@ -2277,6 +2287,7 @@
         </div>
 
 </x-modals.form>
+@endcan
 
 
 
@@ -3166,6 +3177,7 @@
 
 
 
+@can('licenses.edit')
 <x-modals.form
     id="editLicenseModal"
     eyebrow="VIRTUAL RESOURCES"
@@ -3966,6 +3978,7 @@
         </div>
 
 </x-modals.form>
+@endcan
 
 
 
@@ -3975,6 +3988,7 @@
 
 ============================================================= --}}
 
+@can('licenses.delete')
 <x-modals.delete
     id="deleteLicenseModal"
     title="Delete License"
@@ -3985,6 +3999,7 @@
     formId="deleteLicenseConfirmForm"
     formMethod="DELETE"
 />
+@endcan
 
 
 

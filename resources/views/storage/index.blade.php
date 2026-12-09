@@ -36,13 +36,15 @@
 
 @section('topbar_actions')
 
- <button
-    type="button"
-    class="topbar-action-primary"
-    onclick="openStorageModal()"
->
-    + Add Storage
-</button>
+    @can('storage.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            onclick="openStorageModal()"
+        >
+            + Add Storage
+        </button>
+    @endcan
 
 @endsection
 
@@ -1150,6 +1152,7 @@
 
 
 
+                                    @can('storage.edit')
                                     <button
 
                                         type="button"
@@ -1172,6 +1175,9 @@
 
 
 
+                                    @endcan
+
+                                    @can('storage.delete')
                                     <button
 
                                         type="button"
@@ -1189,8 +1195,7 @@
                                         Delete
 
                                     </button>
-
-
+                                    @endcan
 
                                 </div>
 
@@ -1332,6 +1337,7 @@
 
 {{-- ADD STORAGE MODAL --}}
 
+@can('storage.create')
 <x-modals.form
     id="storageAddModal"
     eyebrow="VIRTUAL RESOURCES"
@@ -1597,7 +1603,9 @@
     </div>
 
 </x-modals.form>
+@endcan
 
+@can('storage.edit')
 {{-- EDIT STORAGE — SHARED MASTER FORM --}}
 @foreach($storages as $storage)
 <x-modals.form
@@ -1670,6 +1678,7 @@
     </div>
 </x-modals.form>
 @endforeach
+@endcan
 
 
 
@@ -1786,6 +1795,7 @@
 
 
 
+@can('storage.delete')
 {{-- DELETE STORAGE — SHARED MASTER CONFIRMATION --}}
 <x-modals.delete
     id="storageDeleteModal"
@@ -1795,7 +1805,7 @@
     targetLabel="STORAGE"
     confirmText="Delete Storage"
     formId="storageDeleteForm"
-    formAction="{{ url('/storage') }}"
+   formAction="" 
     formMethod="DELETE"
 >
     <div class="delete-resource-box" data-delete-target>
@@ -1808,6 +1818,7 @@
         This action will permanently delete this storage record and cannot be undone.
     </div>
 </x-modals.delete>
+@endcan
 
 
 

@@ -9,18 +9,26 @@ use Illuminate\Http\Request;
 class VpnController extends Controller
 {
     /**
-     * Display a listing of VPNs.
+     * Ensure the authenticated user has the required VPN permission.
      */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /** Display a listing of VPNs. */
     public function index(Request $request)
     {
+        $this->authorizePermission('vpns.view');
+
         $vpns = Vpn::latest()->get();
-
         $totalVpns = Vpn::count();
-
         $activeVpns = Vpn::where('status', 'active')->count();
-
         $inactiveVpns = Vpn::where('status', 'inactive')->count();
-
         $disabledVpns = Vpn::where('status', 'disabled')->count();
 
         return view('vpns.index', compact(
@@ -32,52 +40,31 @@ class VpnController extends Controller
         ));
     }
 
-    /**
-     * Show the form for creating a new VPN.
-     *
-     * Form is handled inside vpns.index.
-     */
+    /** Show the VPN creation entry point. */
     public function create()
     {
+        $this->authorizePermission('vpns.create');
+
         return redirect()->route('vpns.index');
     }
 
-    /**
-     * Store a newly created VPN.
-     */
+    /** Store a newly created VPN. */
     public function store(Request $request)
     {
+        $this->authorizePermission('vpns.create');
+
         $validated = $request->validate([
             'asset_id' => 'nullable|exists:assets,id',
-
             'name' => 'required|string|max:255',
-
             'vpn_type' => 'nullable|string|max:255',
-
             'endpoint' => 'nullable|string|max:255',
-
             'peer' => 'nullable|string|max:255',
-
             'status' => 'required|in:active,inactive,disabled',
-
             'description' => 'nullable|string',
-
             'notes' => 'nullable|string',
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | CREATE VPN
-        |--------------------------------------------------------------------------
-        */
-
         $vpn = Vpn::create($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -90,68 +77,42 @@ class VpnController extends Controller
 
         return redirect()
             ->route('vpns.index')
-            ->with(
-                'success',
-                'VPN created successfully.'
-            );
+            ->with('success', 'VPN created successfully.');
     }
 
-    /**
-     * Display the specified VPN.
-     *
-     * Not used because VPN details are handled inside index.
-     */
+    /** Display the specified VPN. */
     public function show(Vpn $vpn)
     {
+        $this->authorizePermission('vpns.view');
+
         return redirect()->route('vpns.index');
     }
 
-    /**
-     * Show the form for editing the specified VPN.
-     *
-     * Form is handled inside vpns.index.
-     */
+    /** Show the edit entry point (the form is handled in the index modal). */
     public function edit(Vpn $vpn)
     {
+        $this->authorizePermission('vpns.edit');
+
         return redirect()->route('vpns.index');
     }
 
-    /**
-     * Update the specified VPN.
-     */
+    /** Update the specified VPN. */
     public function update(Request $request, Vpn $vpn)
     {
+        $this->authorizePermission('vpns.edit');
+
         $validated = $request->validate([
             'asset_id' => 'nullable|exists:assets,id',
-
             'name' => 'required|string|max:255',
-
             'vpn_type' => 'nullable|string|max:255',
-
             'endpoint' => 'nullable|string|max:255',
-
             'peer' => 'nullable|string|max:255',
-
             'status' => 'required|in:active,inactive,disabled',
-
             'description' => 'nullable|string',
-
             'notes' => 'nullable|string',
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | UPDATE VPN
-        |--------------------------------------------------------------------------
-        */
-
         $vpn->update($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -164,38 +125,16 @@ class VpnController extends Controller
 
         return redirect()
             ->route('vpns.index')
-            ->with(
-                'success',
-                'VPN updated successfully.'
-            );
+            ->with('success', 'VPN updated successfully.');
     }
 
-    /**
-     * Remove the specified VPN.
-     */
+    /** Remove the specified VPN. */
     public function destroy(Vpn $vpn)
     {
-        /*
-        |--------------------------------------------------------------------------
-        | STORE NAME BEFORE DELETE
-        |--------------------------------------------------------------------------
-        */
+        $this->authorizePermission('vpns.delete');
 
         $vpnName = $vpn->name;
-
-        /*
-        |--------------------------------------------------------------------------
-        | DELETE VPN
-        |--------------------------------------------------------------------------
-        */
-
         $vpn->delete();
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -208,9 +147,6 @@ class VpnController extends Controller
 
         return redirect()
             ->route('vpns.index')
-            ->with(
-                'success',
-                'VPN deleted successfully.'
-            );
+            ->with('success', 'VPN deleted successfully.');
     }
 }

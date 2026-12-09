@@ -8,247 +8,97 @@ use Illuminate\Http\Request;
 
 class AsnController extends Controller
 {
-    /**
-     * Display a listing of ASNs.
-     */
-    public function index()
+    private function authorizePermission(string $permission): void
     {
-        $asns = Asn::orderBy('id', 'desc')->get();
-
-        $totalAsns = Asn::count();
-
-        $activeAsns = Asn::where(
-            'status',
-            'active'
-        )->count();
-
-        $inactiveAsns = Asn::where(
-            'status',
-            'inactive'
-        )->count();
-
-        return view('asns.index', compact(
-            'asns',
-            'totalAsns',
-            'activeAsns',
-            'inactiveAsns'
-        ));
+        abort_unless(auth()->user()?->can($permission), 403, 'You do not have permission to perform this action.');
     }
 
-    /**
-     * Show the form for creating a new ASN.
-     */
+    public function index()
+    {
+        $this->authorizePermission('asns.view');
+        $asns = Asn::orderBy('id', 'desc')->get();
+        $totalAsns = Asn::count();
+        $activeAsns = Asn::where('status', 'active')->count();
+        $inactiveAsns = Asn::where('status', 'inactive')->count();
+
+        return view('asns.index', compact('asns', 'totalAsns', 'activeAsns', 'inactiveAsns'));
+    }
+
     public function create()
     {
+        $this->authorizePermission('asns.create');
         return view('asns.create');
     }
 
-    /**
-     * Store a newly created ASN.
-     */
     public function store(Request $request)
     {
+        $this->authorizePermission('asns.create');
         $validated = $request->validate([
-            'asn' => [
-                'required',
-                'integer',
-                'min:1',
-                'max:4294967295',
-                'unique:asns,asn',
-            ],
-
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'organization' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'description' => [
-                'nullable',
-                'string',
-            ],
-
-            'status' => [
-                'required',
-                'in:active,inactive',
-            ],
-
-            'notes' => [
-                'nullable',
-                'string',
-            ],
+            'asn' => ['required', 'integer', 'min:1', 'max:4294967295', 'unique:asns,asn'],
+            'name' => ['required', 'string', 'max:255'],
+            'organization' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['required', 'in:active,inactive'],
+            'notes' => ['nullable', 'string'],
         ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | CREATE ASN
-        |--------------------------------------------------------------------------
-        */
 
         $asn = Asn::create($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
-
         Activity::create([
-            'user_id' => auth()->id(),
-            'action' => 'created',
-            'module' => 'ASN',
+            'user_id' => auth()->id(), 'action' => 'created', 'module' => 'ASN',
             'title' => 'ASN created',
-            'description' => "ASN {$asn->asn} ({$asn->name}) was created.",
-            'type' => 'success',
+            'description' => "ASN {$asn->asn} ({$asn->name}) was created.", 'type' => 'success',
         ]);
 
-        return redirect()
-            ->route('asns.index')
-            ->with(
-                'success',
-                'ASN created successfully.'
-            );
+        return redirect()->route('asns.index')->with('success', 'ASN created successfully.');
     }
 
-    /**
-     * Display the specified ASN.
-     */
     public function show(Asn $asn)
     {
+        $this->authorizePermission('asns.view');
         return view('asns.show', compact('asn'));
     }
 
-    /**
-     * Show the form for editing the specified ASN.
-     */
     public function edit(Asn $asn)
     {
+        $this->authorizePermission('asns.edit');
         return view('asns.edit', compact('asn'));
     }
 
-    /**
-     * Update the specified ASN.
-     */
-    public function update(
-        Request $request,
-        Asn $asn
-    ) {
+    public function update(Request $request, Asn $asn)
+    {
+        $this->authorizePermission('asns.edit');
         $validated = $request->validate([
-            'asn' => [
-                'required',
-                'integer',
-                'min:1',
-                'max:4294967295',
-                'unique:asns,asn,' . $asn->id,
-            ],
-
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'organization' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'description' => [
-                'nullable',
-                'string',
-            ],
-
-            'status' => [
-                'required',
-                'in:active,inactive',
-            ],
-
-            'notes' => [
-                'nullable',
-                'string',
-            ],
+            'asn' => ['required', 'integer', 'min:1', 'max:4294967295', 'unique:asns,asn,' . $asn->id],
+            'name' => ['required', 'string', 'max:255'],
+            'organization' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['required', 'in:active,inactive'],
+            'notes' => ['nullable', 'string'],
         ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | UPDATE ASN
-        |--------------------------------------------------------------------------
-        */
 
         $asn->update($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
-
         Activity::create([
-            'user_id' => auth()->id(),
-            'action' => 'updated',
-            'module' => 'ASN',
+            'user_id' => auth()->id(), 'action' => 'updated', 'module' => 'ASN',
             'title' => 'ASN updated',
-            'description' => "ASN {$asn->asn} ({$asn->name}) was updated.",
-            'type' => 'info',
+            'description' => "ASN {$asn->asn} ({$asn->name}) was updated.", 'type' => 'info',
         ]);
 
-        return redirect()
-            ->route('asns.index')
-            ->with(
-                'success',
-                'ASN updated successfully.'
-            );
+        return redirect()->route('asns.index')->with('success', 'ASN updated successfully.');
     }
 
-    /**
-     * Remove the specified ASN.
-     */
     public function destroy(Asn $asn)
     {
-        /*
-        |--------------------------------------------------------------------------
-        | SAVE ASN INFORMATION BEFORE DELETE
-        |--------------------------------------------------------------------------
-        */
-
+        $this->authorizePermission('asns.delete');
         $asnNumber = $asn->asn;
         $asnName = $asn->name;
-
-        /*
-        |--------------------------------------------------------------------------
-        | DELETE ASN
-        |--------------------------------------------------------------------------
-        */
-
         $asn->delete();
 
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
-
         Activity::create([
-            'user_id' => auth()->id(),
-            'action' => 'deleted',
-            'module' => 'ASN',
+            'user_id' => auth()->id(), 'action' => 'deleted', 'module' => 'ASN',
             'title' => 'ASN deleted',
-            'description' => "ASN {$asnNumber} ({$asnName}) was deleted.",
-            'type' => 'danger',
+            'description' => "ASN {$asnNumber} ({$asnName}) was deleted.", 'type' => 'danger',
         ]);
 
-        return redirect()
-            ->route('asns.index')
-            ->with(
-                'success',
-                'ASN deleted successfully.'
-            );
+        return redirect()->route('asns.index')->with('success', 'ASN deleted successfully.');
     }
 }

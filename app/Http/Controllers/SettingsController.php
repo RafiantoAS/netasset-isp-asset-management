@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\AppSetting;
@@ -10,6 +11,18 @@ use Illuminate\Support\Facades\Crypt;
 
 class SettingsController extends Controller
 {
+
+    /**
+     * Ensure the authenticated user has the required Settings permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
     /**
      * Display the NETASSET General Settings page.
      */
@@ -19,6 +32,8 @@ class SettingsController extends Controller
  */
 public function index()
 {
+    $this->authorizePermission('settings.view');
+
     $defaults = [
         'systemName' => 'NETASSET',
         'organizationName' => 'ISP Network',
@@ -64,10 +79,88 @@ public function index()
 }
 
 /**
+ * Update NETASSET General Settings.
+ */
+public function updateGeneral(Request $request)
+{
+    $this->authorizePermission('settings.general.edit');
+
+    $validated = $request->validate([
+        'settings' => ['required', 'array'],
+        'settings.systemName' => ['required', 'string', 'max:255'],
+        'settings.organizationName' => ['required', 'string', 'max:255'],
+        'settings.systemDescription' => ['nullable', 'string', 'max:1000'],
+        'settings.environment' => ['required', Rule::in(['development', 'staging', 'production'])],
+        'settings.timezone' => ['required', 'timezone'],
+        'settings.dateFormat' => ['required', Rule::in(['DD MMM YYYY', 'YYYY-MM-DD'])],
+        'settings.timeFormat' => ['required', Rule::in(['12', '24'])],
+        'settings.firstDay' => ['required', Rule::in(['monday', 'sunday'])],
+    ]);
+
+    $settings = $validated['settings'];
+
+    DB::transaction(function () use ($settings) {
+        foreach ($settings as $key => $value) {
+            AppSetting::updateOrCreate(
+                ['key' => $key],
+                ['value' => (string) ($value ?? '')]
+            );
+        }
+    });
+
+    return response()->json([
+        'success' => true,
+        'message' => 'General Settings saved successfully.',
+        'settings' => $settings,
+    ]);
+}
+
+/**
+ * Update NETASSET Notification Settings.
+ */
+public function updateNotifications(Request $request)
+{
+    $this->authorizePermission('settings.notifications.edit');
+
+    $validated = $request->validate([
+        'settings' => ['required', 'array'],
+        'settings.certificateWarning' => [
+            'required',
+            'integer',
+            Rule::in([7, 30, 60, 90]),
+        ],
+        'settings.licenseWarning' => [
+            'required',
+            'integer',
+            Rule::in([7, 30, 60, 90]),
+        ],
+    ]);
+
+    $settings = $validated['settings'];
+
+    DB::transaction(function () use ($settings) {
+        foreach ($settings as $key => $value) {
+            AppSetting::updateOrCreate(
+                ['key' => $key],
+                ['value' => (string) $value]
+            );
+        }
+    });
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Notification Settings saved successfully.',
+        'settings' => $settings,
+    ]);
+}
+
+/**
  * Update NETASSET Asset Configuration.
  */
 public function updateAssetConfiguration(Request $request)
 {
+    $this->authorizePermission('settings.asset-configuration.edit');
+
     $validated = $request->validate([
         'settings' => ['required', 'array'],
 
@@ -82,10 +175,7 @@ public function updateAssetConfiguration(Request $request)
         ],
     ]);
 
-    $settings = array_merge(
-    $existing ?? [],
-    $validated['settings']
-);
+    $settings = $validated['settings'];
 
     DB::transaction(function () use ($settings) {
         foreach ($settings as $key => $value) {
@@ -108,6 +198,8 @@ public function updateAssetConfiguration(Request $request)
  */
 public function updateNetworkConfiguration(Request $request)
 {
+    $this->authorizePermission('settings.network-configuration.edit');
+
     $validated = $request->validate([
         'settings' => ['required', 'array'],
 
@@ -150,6 +242,8 @@ public function updateNetworkConfiguration(Request $request)
  */
 public function updateLocationConfiguration(Request $request)
 {
+    $this->authorizePermission('settings.location-configuration.edit');
+
     $validated = $request->validate([
         'settings' => ['required', 'array'],
 
@@ -192,6 +286,8 @@ public function updateLocationConfiguration(Request $request)
  */
 public function showIntegration(string $integration)
 {
+    $this->authorizePermission('settings.integrations.view');
+
     $allowedIntegrations = [
         'rest-api',
         'ldap',
@@ -259,6 +355,8 @@ public function updateIntegration(
     Request $request,
     string $integration
 ) {
+    $this->authorizePermission('settings.integrations.edit');
+
     $rules = match ($integration) {
         'rest-api' => [
             'settings' => ['required', 'array'],
@@ -369,6 +467,8 @@ $settings = array_merge(
  */
 public function showAuditRetention()
 {
+    $this->authorizePermission('settings.audit-retention.view');
+
     $retention = AppSetting::where(
         'key',
         'audit_retention'
@@ -385,6 +485,8 @@ public function showAuditRetention()
  */
 public function updateAuditRetention(Request $request)
 {
+    $this->authorizePermission('settings.audit-retention.edit');
+
     $validated = $request->validate([
         'retention' => [
             'required',
@@ -410,6 +512,8 @@ public function updateAuditRetention(Request $request)
  */
 public function systemInformation()
 {
+    $this->authorizePermission('settings.system-information.view');
+
     $databaseConnected = false;
 
     try {
@@ -452,6 +556,8 @@ public function systemInformation()
  */
 public function systemHealth()
 {
+    $this->authorizePermission('settings.system-health.view');
+
     $checks = [];
 
     // Database connection
@@ -509,6 +615,7 @@ public function systemHealth()
         'checks' => array_values($checks),
     ]);
 }
+
 
     
 }

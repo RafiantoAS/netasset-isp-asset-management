@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\AssetType;
@@ -8,10 +9,24 @@ use Illuminate\Validation\Rule;
 class AssetTypeController extends Controller
 {
     /**
+     * Check Settings Master Data permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /**
      * Get all asset types.
      */
     public function index()
     {
+        $this->authorizePermission('settings.master-data.view');
+
         $assetTypes = AssetType::withCount('fields')
             ->orderBy('sort_order')
             ->orderBy('name')
@@ -28,6 +43,8 @@ class AssetTypeController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('settings.master-data.edit');
+
         $validated = $request->validate([
             'code' => [
                 'required',
@@ -64,6 +81,8 @@ class AssetTypeController extends Controller
      */
     public function update(Request $request, AssetType $assetType)
     {
+        $this->authorizePermission('settings.master-data.edit');
+
         $validated = $request->validate([
             'code' => [
                 'required',
@@ -100,6 +119,8 @@ class AssetTypeController extends Controller
      */
     public function destroy(AssetType $assetType)
     {
+        $this->authorizePermission('settings.master-data.edit');
+
         if ($assetType->fields()->exists()) {
             return response()->json([
                 'success' => false,

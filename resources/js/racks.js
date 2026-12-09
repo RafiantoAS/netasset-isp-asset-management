@@ -202,6 +202,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (rackForm) {
         rackForm.addEventListener("submit", function (event) {
+            // Determine the correct HTTP method
+            const currentAction = rackForm.getAttribute("action") || "";
+            const isUpdate = /\/racks\/\d+\/?$/.test(currentAction);
+
+            setFormMethod(isUpdate ? "PUT" : "POST");
+
             let hasError = false;
 
             const requiredFields = rackForm.querySelectorAll(

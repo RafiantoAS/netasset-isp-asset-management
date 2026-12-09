@@ -10,23 +10,27 @@ use Illuminate\Validation\Rule;
 class UserController extends Controller
 {
     /**
+     * Allow access to Users module only for Administrator.
+     */
+    private function authorizeAdministrator(): void
+    {
+        abort_unless(
+            auth()->user()?->hasRole('Administrator'),
+            403
+        );
+    }
+
+    /**
      * Display a listing of users.
      */
     public function index()
     {
+        $this->authorizeAdministrator();
+
         $users = User::orderBy('name')->get();
-
         $totalUsers = User::count();
-
-        $activeUsers = User::where(
-            'status',
-            'active'
-        )->count();
-
-        $inactiveUsers = User::where(
-            'status',
-            'inactive'
-        )->count();
+        $activeUsers = User::where('status', 'active')->count();
+        $inactiveUsers = User::where('status', 'inactive')->count();
 
         return view(
             'users.index',
@@ -40,20 +44,22 @@ class UserController extends Controller
     }
 
     /**
-     * Show the form for creating a new user.
-     *
      * Users use a modal, so no separate create page is needed.
      */
     public function create()
     {
+        $this->authorizeAdministrator();
+
         return redirect()->route('users.index');
     }
 
     /**
-     * Store a newly created user in storage.
+     * Store a newly created user.
      */
     public function store(Request $request)
     {
+        $this->authorizeAdministrator();
+
         $validated = $request->validate([
             'employee_id' => [
                 'required',
@@ -61,37 +67,31 @@ class UserController extends Controller
                 'max:50',
                 'unique:users,employee_id',
             ],
-
             'name' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'email' => [
                 'required',
                 'email',
                 'max:255',
                 'unique:users,email',
             ],
-
             'department' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'role' => [
                 'required',
                 'string',
                 'max:100',
             ],
-
             'status' => [
                 'required',
                 'in:active,inactive',
             ],
-
             'password' => [
                 'required',
                 'string',
@@ -99,19 +99,7 @@ class UserController extends Controller
             ],
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | CREATE USER
-        |--------------------------------------------------------------------------
-        */
-
         $user = User::create($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -124,39 +112,36 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with(
-                'success',
-                'User successfully created.'
-            );
+            ->with('success', 'User successfully created.');
     }
 
     /**
      * Display the specified user.
-     *
-     * Users use a details modal, so the page itself remains index.
      */
     public function show(string $id)
     {
+        $this->authorizeAdministrator();
+
         return redirect()->route('users.index');
     }
 
     /**
      * Show the form for editing the specified user.
-     *
-     * Users use an edit modal, so no separate edit page is needed.
      */
     public function edit(string $id)
     {
+        $this->authorizeAdministrator();
+
         return redirect()->route('users.index');
     }
 
     /**
-     * Update the specified user in storage.
+     * Update the specified user.
      */
-    public function update(
-        Request $request,
-        string $id
-    ) {
+    public function update(Request $request, string $id)
+    {
+        $this->authorizeAdministrator();
+
         $user = User::findOrFail($id);
 
         $validated = $request->validate([
@@ -164,59 +149,36 @@ class UserController extends Controller
                 'required',
                 'string',
                 'max:255',
-                Rule::unique(
-                    'users',
-                    'employee_id'
-                )->ignore($user->id),
+                Rule::unique('users', 'employee_id')->ignore($user->id),
             ],
-
             'name' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique(
-                    'users',
-                    'email'
-                )->ignore($user->id),
+                Rule::unique('users', 'email')->ignore($user->id),
             ],
-
             'department' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'role' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'status' => [
                 'required',
                 'in:active,inactive',
             ],
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | UPDATE USER
-        |--------------------------------------------------------------------------
-        */
-
         $user->update($validated);
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -229,40 +191,20 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with(
-                'success',
-                'User berhasil diperbarui.'
-            );
+            ->with('success', 'User berhasil diperbarui.');
     }
 
     /**
-     * Remove the specified user from storage.
+     * Remove the specified user.
      */
     public function destroy(string $id)
     {
+        $this->authorizeAdministrator();
+
         $user = User::findOrFail($id);
-
-        /*
-        |--------------------------------------------------------------------------
-        | STORE NAME BEFORE DELETE
-        |--------------------------------------------------------------------------
-        */
-
         $userName = $user->name;
 
-        /*
-        |--------------------------------------------------------------------------
-        | DELETE USER
-        |--------------------------------------------------------------------------
-        */
-
         $user->delete();
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECENT ACTIVITY
-        |--------------------------------------------------------------------------
-        */
 
         Activity::create([
             'user_id' => auth()->id(),
@@ -275,9 +217,6 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with(
-                'success',
-                'User berhasil dihapus.'
-            );
+            ->with('success', 'User berhasil dihapus.');
     }
 }

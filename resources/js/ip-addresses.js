@@ -530,14 +530,14 @@ document.addEventListener("DOMContentLoaded", () => {
         ".netasset-delete-modal__target",
     );
 
-    const closeDeleteButton = document.getElementById(
-        "closeDeleteIpAddressModal",
+    const closeDeleteButton = deleteIpAddressModal?.querySelector(
+        ".netasset-delete-modal__close",
     );
 
     const cancelDeleteButton = document.getElementById("cancelDeleteIpAddress");
 
-    const confirmDeleteButton = document.getElementById(
-        "confirmDeleteIpAddress",
+    const confirmDeleteButton = deleteIpAddressModal?.querySelector(
+        ".netasset-delete-modal__confirm",
     );
 
     let pendingDeleteForm = null;
@@ -572,14 +572,19 @@ document.addEventListener("DOMContentLoaded", () => {
      * Confirm delete.
      */
 
-    confirmDeleteButton?.addEventListener("click", () => {
+    confirmDeleteButton?.addEventListener("click", (event) => {
+        event.preventDefault();
+
         if (!pendingDeleteForm) {
             return;
         }
 
-        pendingDeleteForm.submit();
-    });
+        const formToSubmit = pendingDeleteForm;
 
+        pendingDeleteForm = null;
+
+        formToSubmit.submit();
+    });
     /*
      * Close delete.
      */

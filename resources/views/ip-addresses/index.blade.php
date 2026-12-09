@@ -21,6 +21,7 @@
 @endsection
 
 @section('topbar_actions')
+    @if(session('netasset_demo', false) || auth()->user()?->can('ip-addresses.create'))
     <button
         type="button"
         class="topbar-action-primary"
@@ -28,6 +29,7 @@
     >
         + Add IP Address
     </button>
+    @endif
 @endsection
 @section('content')
 
@@ -362,6 +364,7 @@
                                     </button>
 
 
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('ip-addresses.edit'))
                                     <button
                                         type="button"
                                         class="action-btn action-edit"
@@ -370,8 +373,10 @@
                                     >
                                         Edit
                                     </button>
+                                    @endif
 
 
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('ip-addresses.delete'))
                                     <form
                                         method="POST"
                                         action="{{ route('ip-addresses.destroy', $ipAddress) }}"
@@ -390,6 +395,7 @@
                                         </button>
 
                                     </form>
+                                    @endif
 
                                 </div>
 
@@ -453,6 +459,7 @@
      ADD / EDIT IP ADDRESS MODAL — MASTER FORM
 ============================================================= --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('ip-addresses.create') || auth()->user()?->can('ip-addresses.edit'))
 <x-modals.form
     id="ipAddressModal"
     eyebrow="IP ADDRESS"
@@ -679,6 +686,7 @@
     </div>
 
 </x-modals.form>
+@endif
 
 {{-- ============================================================
      VIEW IP ADDRESS MODAL — MASTER VIEW
@@ -800,6 +808,7 @@
      DELETE IP ADDRESS MODAL — MASTER DELETE
 ============================================================= --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('ip-addresses.delete'))
 <x-modals.delete
     id="ipAddressDeleteModal"
     title="Delete IP Address"
@@ -810,6 +819,7 @@
     formId="ipAddressDeleteForm"
     formMethod="DELETE"
 />
+@endif
 
 
     {{-- ============================================================

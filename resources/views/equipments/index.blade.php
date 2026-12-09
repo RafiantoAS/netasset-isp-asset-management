@@ -42,7 +42,8 @@
 
 @section('topbar_actions')
 
-    <button
+    @if(session('netasset_demo', false) || auth()->user()?->can('equipments.create'))
+<button
 
         type="button"
 
@@ -55,6 +56,7 @@
         + Add Equipment
 
     </button>
+    @endif
 
 @endsection
 
@@ -720,7 +722,8 @@
 
                                     {{-- EDIT --}}
 
-                                    <button
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('equipments.edit'))
+<button
 
                                         type="button"
 
@@ -735,12 +738,14 @@
                                         Edit
 
                                     </button>
+                                    @endif
 
 
 
                                     {{-- DELETE --}}
 
-                                    <form
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('equipments.delete'))
+<form
 
                                         method="POST"
 
@@ -773,6 +778,7 @@
                                         </button>
 
                                     </form>
+                                    @endif
 
 
 
@@ -859,6 +865,7 @@
 {{-- ================================================================
      ADD EQUIPMENT — MASTER FORM MODAL
 ================================================================= --}}
+@if(session('netasset_demo', false) || auth()->user()?->can('equipments.create'))
 <x-modals.form
     id="addEquipmentModal"
     eyebrow="PHYSICAL ASSET"
@@ -1759,6 +1766,7 @@
 
             </section>
 </x-modals.form>
+@endif
 
 {{-- ================================================================
      VIEW EQUIPMENT — MASTER VIEW MODAL
@@ -1777,6 +1785,7 @@
 {{-- ================================================================
      EDIT EQUIPMENT — MASTER FORM MODAL
 ================================================================= --}}
+@if(session('netasset_demo', false) || auth()->user()?->can('equipments.edit'))
 <x-modals.form
     id="editEquipmentModal"
     eyebrow="PHYSICAL ASSET"
@@ -2503,10 +2512,12 @@
 
             </section>
 </x-modals.form>
+@endif
 
 {{-- ================================================================
      DELETE EQUIPMENT — MASTER DELETE MODAL
 ================================================================= --}}
+@if(session('netasset_demo', false) || auth()->user()?->can('equipments.delete'))
 <x-modals.delete
     id="deleteEquipmentModal"
     title="Delete Equipment"
@@ -2517,6 +2528,7 @@
     formId="deleteEquipmentForm"
     formMethod="DELETE"
 />
+@endif
 
 {{-- ================================================================
 

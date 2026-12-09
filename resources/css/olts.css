@@ -4366,3 +4366,218 @@ html[data-theme="light"] #viewOltModal .status-badge.status-retired {
     transform: translateY(0) !important;
     box-shadow: none !important;
 }
+
+/* ============================================================
+   OLT VIEW MODAL — DARK MODE FOOTER & CLOSE BUTTON
+   Match Server View Modal
+   ============================================================ */
+
+/* Footer */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    min-height: 84px !important;
+    height: auto !important;
+    padding: 14px 32px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: #162438 !important;
+    background-color: #162438 !important;
+
+    border-top: 1px solid #344963 !important;
+}
+
+/* Close Button */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+
+    height: 46px !important;
+    min-height: 46px !important;
+
+    padding: 0 20px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    border: 1px solid #344963 !important;
+    border-radius: 9px !important;
+
+    color: #173452 !important;
+    -webkit-text-fill-color: #173452 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* Hover */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover {
+    background: #edf3f8 !important;
+    background-color: #edf3f8 !important;
+    border-color: #58718c !important;
+    color: #173452 !important;
+    -webkit-text-fill-color: #173452 !important;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 12%) !important;
+}
+
+/* ============================================================
+   OLT VIEW MODAL — CLOSE BUTTON
+   EXACT DARK STYLE REFERENCE: SWITCH VIEW MODAL
+   ============================================================ */
+
+html:not([data-theme="light"])
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #172a40 !important;
+    background-color: #172a40 !important;
+    border-top: 1px solid #304963 !important;
+}
+
+/* Close Button — Dark Navy */
+html:not([data-theme="light"])
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 124px !important;
+    min-width: 124px !important;
+    max-width: 124px !important;
+
+    height: 46px !important;
+    min-height: 46px !important;
+
+    padding: 0 20px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: #1b3049 !important;
+    background-color: #1b3049 !important;
+    background-image: none !important;
+
+    border: 1px solid #34516f !important;
+    border-radius: 9px !important;
+
+    color: #eaf2fa !important;
+    -webkit-text-fill-color: #eaf2fa !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    opacity: 1 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+
+/* Hover */
+html:not([data-theme="light"])
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover {
+    background: #223b57 !important;
+    background-color: #223b57 !important;
+    border-color: #466583 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   OLT VIEW MODAL — LIGHT MODE CLOSE BUTTON
+   ============================================================ */
+
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-top: 1px solid #dce3ea !important;
+}
+
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+
+    border: 1px solid #d3dce5 !important;
+    border-radius: 9px !important;
+
+    color: #173452 !important;
+    -webkit-text-fill-color: #173452 !important;
+
+    width: 140px !important;
+    min-width: 140px !important;
+    height: 46px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    #viewOltModal.netasset-view-modal
+    .netasset-view-modal__footer
+    button:hover {
+    background: #f1f5f9 !important;
+    background-color: #f1f5f9 !important;
+    border-color: #b9c7d5 !important;
+}

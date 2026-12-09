@@ -4270,3 +4270,59 @@ html[data-tables="comfortable"] .interfaces-page .interface-table td {
     margin: 0 !important;
     padding: 0 !important;
 }
+
+/* ============================================================
+   INTERFACES — DELETE CONFIRM BUTTON FINAL OVERRIDE
+   Solid destructive button — match NETASSET master style
+   ============================================================ */
+
+#deleteInterfaceModal button.netasset-delete-modal__confirm,
+#deleteInterfaceModal #deleteInterfaceConfirmForm button[type="submit"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 160px !important;
+    min-height: 44px !important;
+    padding: 0 20px !important;
+
+    border: 1px solid #c43b3b !important;
+    border-radius: 8px !important;
+
+    background: #c43b3b !important;
+    background-color: #c43b3b !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+#deleteInterfaceModal button.netasset-delete-modal__confirm:hover,
+#deleteInterfaceModal #deleteInterfaceConfirmForm button[type="submit"]:hover {
+    border-color: #a92f2f !important;
+    background: #a92f2f !important;
+    background-color: #a92f2f !important;
+    color: #ffffff !important;
+
+    box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
+}
+
+#deleteInterfaceModal button.netasset-delete-modal__confirm:active,
+#deleteInterfaceModal #deleteInterfaceConfirmForm button[type="submit"]:active {
+    background: #922d2d !important;
+    border-color: #922d2d !important;
+    transform: translateY(0) !important;
+}

@@ -446,15 +446,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ============================================================ */
 
     function openAddCertificate() {
-        if (!formModal) {
-            console.error("Certificate form modal not found.");
+        if (!formModal || !form) {
+            console.error("Certificate form modal or form not found.");
             return;
         }
 
         resetForm();
 
-        if (form) {
-            form.action = form.dataset.storeAction || form.action;
+        // Set the correct store URL from the modal method container.
+        const storeAction = methodContainer?.dataset.storeAction;
+
+        if (storeAction) {
+            form.action = storeAction;
+        } else {
+            console.error("Certificate store action not found.");
+            return;
         }
 
         if (formTitle) {
@@ -468,7 +474,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (submitButton) {
             submitButton.textContent = "Add Certificate";
-
             submitButton.disabled = false;
         }
 

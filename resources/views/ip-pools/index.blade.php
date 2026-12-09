@@ -21,6 +21,7 @@
 @endsection
 
 @section('topbar_actions')
+    @can('ip-pools.create')
     <button
         type="button"
         class="topbar-action-primary"
@@ -28,6 +29,7 @@
     >
         + Add IP Pool
     </button>
+    @endcan
 @endsection
 
 @section('content')
@@ -240,6 +242,7 @@
 
 
                                     {{-- EDIT --}}
+                                    @can('ip-pools.edit')
                                     <button
                                         type="button"
                                         class="action-btn action-edit"
@@ -249,9 +252,11 @@
                                     >
                                         Edit
                                     </button>
+                                    @endcan
 
 
                                     {{-- DELETE --}}
+                                    @can('ip-pools.delete')
                                     <form
                                         method="POST"
                                         action="{{ route('ip-pools.destroy', $ipPool) }}"
@@ -270,6 +275,7 @@
                                             Delete
                                         </button>
                                     </form>
+                                    @endcan
 
                                 </div>
 
@@ -316,6 +322,7 @@
      ADD IP POOL — MASTER FORM MODAL
 ========================================================= --}}
 
+@can('ip-pools.create')
 <x-modals.form
     id="addIpPoolModal"
     eyebrow="IP POOL"
@@ -559,6 +566,7 @@
     </div>
 
 </x-modals.form>
+@endcan
 
 
 
@@ -754,6 +762,7 @@
      EDIT IP POOL — MASTER FORM MODAL
 ========================================================= --}}
 
+@can('ip-pools.edit')
 <x-modals.form
     id="editIpPoolModal"
     eyebrow="IP POOL"
@@ -993,6 +1002,7 @@
     </div>
 
 </x-modals.form>
+@endcan
 
 
 
@@ -1000,6 +1010,7 @@
      DELETE IP POOL — MASTER DELETE MODAL
 ========================================================= --}}
 
+@can('ip-pools.delete')
 <x-modals.delete
     id="deleteIpPoolModal"
     title="Delete IP Pool"
@@ -1010,6 +1021,7 @@
     formId="confirmDeleteIpPoolForm"
     formMethod="DELETE"
 />
+@endcan
     
 
     {{-- ============================================================

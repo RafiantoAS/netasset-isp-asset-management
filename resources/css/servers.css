@@ -6801,3 +6801,277 @@ dialog#viewServerModal .netasset-modal__secondary-btn {
     border-color: #854454 !important;
     color: #ff9aaa !important;
 }
+
+/* =========================================================
+   FINAL FIX — SERVER VIEW MODAL CLOSE BUTTON
+   Match the reference screenshot
+   ========================================================= */
+
+/* Footer */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    min-height: 84px !important;
+    padding: 14px 32px !important;
+
+    background: #16263b !important;
+    border-top: 1px solid #30465f !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Close button */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 154px !important;
+    min-width: 154px !important;
+    max-width: 154px !important;
+
+    height: 50px !important;
+    min-height: 50px !important;
+
+    padding: 0 24px !important;
+    margin: 0 !important;
+
+    border: 1px solid #dce5ee !important;
+    border-radius: 10px !important;
+
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    color: #173d62 !important;
+    -webkit-text-fill-color: #173d62 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+
+    opacity: 1 !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* Hover */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:hover {
+    background: #f1f5f9 !important;
+    border-color: #b9c9d9 !important;
+    color: #173d62 !important;
+    -webkit-text-fill-color: #173d62 !important;
+}
+
+/* Keyboard focus */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:focus-visible {
+    outline: 2px solid #12b8b5 !important;
+    outline-offset: 3px !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__footer {
+        padding: 12px 18px !important;
+    }
+
+    dialog#viewServerModal.netasset-view-modal[open]
+        .netasset-view-modal__footer
+        .netasset-modal__secondary-btn {
+        width: 132px !important;
+        min-width: 132px !important;
+        max-width: 132px !important;
+        height: 46px !important;
+        min-height: 46px !important;
+    }
+}
+
+/* =========================================================
+   SERVER VIEW MODAL — MATCH SWITCH VIEW MODAL
+   ========================================================= */
+
+/* Footer */
+dialog#viewServerModal.netasset-view-modal[open] .netasset-view-modal__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    width: 100% !important;
+    height: 78px !important;
+    min-height: 78px !important;
+
+    padding: 12px 28px !important;
+    margin: 0 !important;
+
+    background: #16263b !important;
+    border-top: 1px solid #30465f !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Close Button — Dark Navy */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 123px !important;
+    min-width: 123px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+
+    padding: 0 20px !important;
+    margin: 0 !important;
+
+    background: #1b3048 !important;
+    background-color: #1b3048 !important;
+
+    border: 1px solid #38516e !important;
+    border-radius: 9px !important;
+
+    color: #e5edf7 !important;
+    -webkit-text-fill-color: #e5edf7 !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    opacity: 1 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease !important;
+}
+
+/* Hover */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:hover {
+    background: #243d58 !important;
+    border-color: #5a7898 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Focus */
+dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    .netasset-modal__secondary-btn:focus-visible {
+    outline: 2px solid #12b8b5 !important;
+    outline-offset: 3px !important;
+}
+
+/* =========================================================
+   SERVER VIEW MODAL — DARK MODE OUTER BORDER FIX
+   Match Switch View Modal
+   ========================================================= */
+
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal.netasset-view-modal[open] {
+    border: 1px solid #344963 !important;
+    outline: none !important;
+
+    background: #162438 !important;
+    background-color: #162438 !important;
+
+    box-shadow: 0 24px 70px rgb(0 0 0 / 35%) !important;
+}
+
+/* Keep modal content inside the same dark surface */
+:is(
+        html[data-theme="dark"],
+        body[data-theme="dark"],
+        html.dark,
+        body.dark,
+        body.dark-mode,
+        .dark-mode
+    )
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__content {
+    background: #162438 !important;
+    background-color: #162438 !important;
+
+    border: 0 !important;
+    outline: none !important;
+}
+
+/* ============================================================
+   SERVER VIEW MODAL — FINAL LIGHT MODE OVERRIDE
+   Higher specificity than previous Close Button rules
+   ============================================================ */
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-top: 1px solid #dce3ea !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    button.netasset-modal__secondary-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    border: 1px solid #d3dce5 !important;
+    border-radius: 9px !important;
+
+    color: #173452 !important;
+    -webkit-text-fill-color: #173452 !important;
+
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+
+    height: 46px !important;
+    min-height: 46px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+    body
+    dialog#viewServerModal.netasset-view-modal[open]
+    .netasset-view-modal__footer
+    button.netasset-modal__secondary-btn:hover {
+    background: #f1f5f9 !important;
+    border-color: #b9c7d5 !important;
+    color: #173452 !important;
+    -webkit-text-fill-color: #173452 !important;
+}

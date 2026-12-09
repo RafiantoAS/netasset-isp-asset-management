@@ -2127,33 +2127,27 @@ dialog#deleteAsnModal .delete-asn-cancel:hover {
 }
 
 /* DELETE BUTTON */
+/* DELETE BUTTON — MASTER DELETE COMPONENT */
 
-dialog#deleteAsnModal .delete-asn-confirm-btn {
+dialog#deleteAsnModal .netasset-delete-modal__confirm {
     display: inline-flex !important;
-
     align-items: center !important;
     justify-content: center !important;
 
     min-width: 132px !important;
-
     height: 44px !important;
-
     padding: 0 20px !important;
 
     box-sizing: border-box !important;
 
     border: 1px solid #c43b3b !important;
-
     border-radius: 9px !important;
 
     background: #c43b3b !important;
-
     color: #ffffff !important;
 
-    font-family: "Inter", sans-serif;
-
+    font-family: "Inter", sans-serif !important;
     font-size: 14px !important;
-
     font-weight: 600 !important;
 
     cursor: pointer !important;
@@ -2164,11 +2158,9 @@ dialog#deleteAsnModal .delete-asn-confirm-btn {
         box-shadow 0.18s ease;
 }
 
-dialog#deleteAsnModal .delete-asn-confirm-btn:hover {
+dialog#deleteAsnModal .netasset-delete-modal__confirm:hover {
     border-color: #a92f2f !important;
-
     background: #a92f2f !important;
-
     box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
 }
 
@@ -3662,4 +3654,189 @@ html:not([data-theme="dark"])
 /* ACTIVE */
 .asns-page .action-buttons button.action-btn:active {
     transform: translateY(0) !important;
+}
+
+/* ============================================================
+   NETASSET — ASN ADD / EDIT FORM
+   FINAL FIELD STYLE FIX
+   Compatible with x-modals.form
+   ============================================================ */
+
+/* FORM BODY */
+#addAsnModal .modal-body,
+#editAsnModal .modal-body {
+    padding: 28px 28px 24px !important;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* FORM SECTION */
+#addAsnModal .form-section,
+#editAsnModal .form-section {
+    width: 100%;
+    margin: 0;
+    padding: 20px 0 22px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e1e8ef;
+    background: #ffffff;
+}
+
+#addAsnModal .form-section:first-child,
+#editAsnModal .form-section:first-child {
+    padding-top: 0;
+}
+
+#addAsnModal .form-section:last-child,
+#editAsnModal .form-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* SECTION TITLE */
+#addAsnModal .form-section-title,
+#editAsnModal .form-section-title {
+    margin: 0 0 16px;
+    color: #476887;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+/* FORM GRID */
+#addAsnModal .form-grid,
+#editAsnModal .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* FORM GROUP */
+#addAsnModal .form-group,
+#editAsnModal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+}
+
+/* LABEL */
+#addAsnModal .form-group label,
+#editAsnModal .form-group label {
+    display: block;
+    margin: 0;
+    color: #3e5d7d;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* INPUT, SELECT, TEXTAREA */
+#addAsnModal .form-group input,
+#addAsnModal .form-group select,
+#addAsnModal .form-group textarea,
+#editAsnModal .form-group input,
+#editAsnModal .form-group select,
+#editAsnModal .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 13px;
+    box-sizing: border-box;
+
+    border: 1px solid #c8d7e6;
+    border-radius: 8px;
+
+    outline: none;
+    background: #ffffff;
+    color: #173452;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+
+    box-shadow: none;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* TEXTAREA */
+#addAsnModal .form-group textarea,
+#editAsnModal .form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* FOCUS */
+#addAsnModal .form-group input:focus,
+#addAsnModal .form-group select:focus,
+#addAsnModal .form-group textarea:focus,
+#editAsnModal .form-group input:focus,
+#editAsnModal .form-group select:focus,
+#editAsnModal .form-group textarea:focus {
+    border-color: #12b8ad;
+    box-shadow: 0 0 0 3px rgba(18, 184, 173, 0.1);
+}
+
+/* PLACEHOLDER */
+#addAsnModal .form-group input::placeholder,
+#addAsnModal .form-group textarea::placeholder,
+#editAsnModal .form-group input::placeholder,
+#editAsnModal .form-group textarea::placeholder {
+    color: #93a5b8;
+}
+
+/* VALIDATION */
+#addAsnModal .form-error,
+#editAsnModal .form-error {
+    color: #dc4545;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+    #addAsnModal .form-grid,
+    #editAsnModal .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #addAsnModal .modal-body,
+    #editAsnModal .modal-body {
+        padding: 22px 20px !important;
+    }
+}
+
+/* DARK MODE */
+html[data-theme="dark"] #addAsnModal .modal-body,
+html[data-theme="dark"] #editAsnModal .modal-body,
+html[data-theme="dark"] #addAsnModal .form-section,
+html[data-theme="dark"] #editAsnModal .form-section {
+    background: #111c2d !important;
+    border-color: #2b3a50 !important;
+}
+
+html[data-theme="dark"] #addAsnModal .form-section-title,
+html[data-theme="dark"] #editAsnModal .form-section-title,
+html[data-theme="dark"] #addAsnModal .form-group label,
+html[data-theme="dark"] #editAsnModal .form-group label {
+    color: #c4d2e3 !important;
+}
+
+html[data-theme="dark"] #addAsnModal .form-group input,
+html[data-theme="dark"] #addAsnModal .form-group select,
+html[data-theme="dark"] #addAsnModal .form-group textarea,
+html[data-theme="dark"] #editAsnModal .form-group input,
+html[data-theme="dark"] #editAsnModal .form-group select,
+html[data-theme="dark"] #editAsnModal .form-group textarea {
+    background: #1b2b40 !important;
+    color: #e5edf7 !important;
+    border-color: #344a64 !important;
 }

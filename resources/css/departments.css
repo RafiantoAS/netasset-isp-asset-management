@@ -8951,3 +8951,384 @@ html[data-tables="comfortable"] .departments-page .department-table tbody td {
     padding-top: 16px !important;
     padding-bottom: 16px !important;
 }
+
+/* =========================================================
+   DEPARTMENTS — FINAL ACTION BUTTON STANDARD
+   Match USERS page
+   ========================================================= */
+
+.departments-page .department-table-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+.departments-page .department-table-actions .department-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    padding: 0 15px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* VIEW */
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ) {
+    border: 1px solid #c7d4e2 !important;
+    background: #f6f8fb !important;
+    color: #315a80 !important;
+}
+
+.departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ):hover {
+    border-color: #9eb3c8 !important;
+    background: #edf3f8 !important;
+    color: #173f65 !important;
+    box-shadow: 0 3px 8px rgba(20, 55, 85, 0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* EDIT */
+.departments-page .department-table-actions .department-action-edit {
+    border: 1px solid #8ddbd5 !important;
+    background: #e9faf8 !important;
+    color: #087f7b !important;
+}
+
+.departments-page .department-table-actions .department-action-edit:hover {
+    border-color: #12b8b5 !important;
+    background: #d9f7f4 !important;
+    color: #056d69 !important;
+    box-shadow: 0 3px 9px rgba(18, 184, 181, 0.16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* DELETE */
+.departments-page .department-table-actions .department-action-delete {
+    border: 1px solid #e9aaaa !important;
+    background: #ffeaea !important;
+    color: #b33b3b !important;
+}
+
+.departments-page .department-table-actions .department-action-delete:hover {
+    border-color: #d88f8f !important;
+    background: #ffdede !important;
+    color: #9f2f2f !important;
+    box-shadow: 0 3px 9px rgba(179, 59, 59, 0.13) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ACTIVE & FOCUS */
+.departments-page .department-table-actions .department-action-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+.departments-page
+    .department-table-actions
+    .department-action-btn:focus-visible {
+    outline: 2px solid rgba(7, 159, 157, 0.35) !important;
+    outline-offset: 2px !important;
+}
+
+/* DARK MODE — VIEW */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ) {
+    background: #17283e !important;
+    border-color: #405772 !important;
+    color: #dce7f5 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ):hover {
+    background: #20344c !important;
+    border-color: #58718c !important;
+    color: #ffffff !important;
+}
+
+/* DARK MODE — EDIT */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-edit {
+    background: #173b37 !important;
+    border-color: #286c61 !important;
+    color: #6ee7c8 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-edit:hover {
+    background: #1b4a43 !important;
+    border-color: #348b7c !important;
+    color: #a4f5dc !important;
+}
+
+/* DARK MODE — DELETE */
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-delete {
+    background: #3a222c !important;
+    border-color: #75414b !important;
+    color: #ffb4b4 !important;
+}
+
+html[data-theme="dark"]
+    body
+    .departments-page
+    .department-table-actions
+    .department-action-delete:hover {
+    background: #512833 !important;
+    border-color: #a85864 !important;
+    color: #ffd0d0 !important;
+}
+
+/* =========================================================
+   DEPARTMENTS — FINAL BUTTON OVERRIDE
+   Match Users page button appearance
+   Scoped to Departments only
+   ========================================================= */
+
+/* ADD DEPARTMENT */
+body #addDepartmentButton {
+    min-height: 44px !important;
+    padding: 0 20px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #12b8b5 !important;
+    border-radius: 9px !important;
+
+    background: #12b8b5 !important;
+    color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+
+body #addDepartmentButton:hover {
+    background: #0e9f9c !important;
+    border-color: #0e9f9c !important;
+}
+
+/* ACTION BUTTON BASE */
+body .departments-page .department-table-actions .department-action-btn {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 12px !important;
+    margin: 0 !important;
+
+    border-radius: 9px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* VIEW */
+body
+    .departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ) {
+    background: #f5f8fb !important;
+    border: 1px solid #cbd8e4 !important;
+    color: #31516c !important;
+}
+
+body
+    .departments-page
+    .department-table-actions
+    .department-action-btn:not(.department-action-edit):not(
+        .department-action-delete
+    ):hover {
+    background: #eaf1f7 !important;
+    border-color: #aebfd0 !important;
+    color: #173f65 !important;
+}
+
+/* EDIT */
+body .departments-page .department-table-actions .department-action-edit {
+    background: #e8f8f7 !important;
+    border: 1px solid #9adbd7 !important;
+    color: #087f7b !important;
+}
+
+body .departments-page .department-table-actions .department-action-edit:hover {
+    background: #d8f2f0 !important;
+    border-color: #70c9c3 !important;
+    color: #056d69 !important;
+}
+
+/* DELETE */
+body .departments-page .department-table-actions .department-action-delete {
+    background: #fcebec !important;
+    border: 1px solid #e6b6b9 !important;
+    color: #ad4145 !important;
+}
+
+body
+    .departments-page
+    .department-table-actions
+    .department-action-delete:hover {
+    background: #f8dfe1 !important;
+    border-color: #d99a9e !important;
+    color: #96353a !important;
+}
+
+/* =========================================================
+   DEPARTMENTS — DELETE CONFIRM BUTTON
+   NETASSET SOLID RED DESTRUCTIVE BUTTON
+   ========================================================= */
+
+html body dialog#deleteDepartmentModal .netasset-delete-modal__confirm,
+html body dialog#deleteDepartmentModal .delete-confirm-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 180px !important;
+    min-width: 180px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #c43b3b !important;
+    border-radius: 9px !important;
+
+    background: #c43b3b !important;
+    background-color: #c43b3b !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+/* HOVER */
+html body dialog#deleteDepartmentModal .netasset-delete-modal__confirm:hover,
+html body dialog#deleteDepartmentModal .delete-confirm-btn:hover {
+    background: #a92f2f !important;
+    background-color: #a92f2f !important;
+    border-color: #a92f2f !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
+}
+
+/* ACTIVE */
+html body dialog#deleteDepartmentModal .netasset-delete-modal__confirm:active,
+html body dialog#deleteDepartmentModal .delete-confirm-btn:active {
+    background: #922626 !important;
+    border-color: #922626 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    box-shadow: none !important;
+}

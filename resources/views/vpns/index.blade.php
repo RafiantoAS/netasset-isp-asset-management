@@ -32,6 +32,7 @@
 
 @section('topbar_actions')
 
+    @can('vpns.create')
     <button
 
         type="button"
@@ -45,6 +46,7 @@
         + Add VPN
 
     </button>
+    @endcan
 
 @endsection
 
@@ -502,6 +504,7 @@
 
                                     {{-- EDIT --}}
 
+                                    @can('vpns.edit')
                                     <button
 
                                         type="button"
@@ -533,9 +536,11 @@
                                         Edit
 
                                     </button>
+                                    @endcan
 
                                     {{-- DELETE --}}
 
+                                    @can('vpns.delete')
                                     <form
 
     action="{{ route('vpns.destroy', $vpn) }}"
@@ -565,6 +570,7 @@
     </button>
 
 </form>
+                                    @endcan
 
                                 </div>
 
@@ -621,6 +627,7 @@
 {{-- =============================================================
      ADD VPN MODAL
 ============================================================= --}}
+@can('vpns.create')
 <dialog id="addVpnModal" class="netasset-form-modal">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -689,6 +696,7 @@
         </form>
     </div>
 </dialog>
+@endcan
 
 {{-- =============================================================
      VIEW VPN MODAL
@@ -740,6 +748,7 @@
 {{-- =============================================================
      EDIT VPN MODAL
 ============================================================= --}}
+@can('vpns.edit')
 <dialog id="editVpnModal" class="netasset-form-modal">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -806,10 +815,12 @@
         </form>
     </div>
 </dialog>
+@endcan
 
 {{-- =============================================================
      DELETE VPN MODAL
 ============================================================= --}}
+@can('vpns.delete')
 <dialog id="deleteVpnModal" class="netasset-delete-modal">
     <div class="netasset-delete-modal__content">
         <header class="netasset-delete-modal__header">
@@ -838,6 +849,7 @@
         </footer>
     </div>
 </dialog>
+@endcan
 
 @endsection
 

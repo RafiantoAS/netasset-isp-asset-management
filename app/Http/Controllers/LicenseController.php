@@ -9,6 +9,18 @@ use Illuminate\Support\Carbon;
 
 class LicenseController extends Controller
 {
+    /**
+     * Ensure the authenticated user has permission to perform the action.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
     private function getDisplayStatus(
         License $license,
         Carbon $today,
@@ -46,6 +58,8 @@ class LicenseController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizePermission('licenses.view');
+
         /*
         |--------------------------------------------------------------------------
         | EXPIRATION WARNING SETTING
@@ -236,6 +250,8 @@ class LicenseController extends Controller
      */
     public function create()
     {
+        $this->authorizePermission('licenses.create');
+
         return view('licenses.create');
     }
 
@@ -244,6 +260,8 @@ class LicenseController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('licenses.create');
+
         $validated = $request->validate([
             'license_code' =>
                 'required|string|max:255|unique:licenses,license_code',
@@ -333,6 +351,8 @@ class LicenseController extends Controller
      */
     public function show(License $license)
     {
+        $this->authorizePermission('licenses.view');
+
         return view(
             'licenses.show',
             compact('license')
@@ -344,6 +364,8 @@ class LicenseController extends Controller
      */
     public function edit(License $license)
     {
+        $this->authorizePermission('licenses.edit');
+
         return view(
             'licenses.edit',
             compact('license')
@@ -357,6 +379,8 @@ class LicenseController extends Controller
         Request $request,
         License $license
     ) {
+        $this->authorizePermission('licenses.edit');
+
         $validated = $request->validate([
             'license_code' =>
                 'required|string|max:255|unique:licenses,license_code,' . $license->id,
@@ -446,6 +470,8 @@ class LicenseController extends Controller
      */
     public function destroy(License $license)
     {
+        $this->authorizePermission('licenses.delete');
+
         /*
         |--------------------------------------------------------------------------
         | STORE NAME BEFORE DELETE

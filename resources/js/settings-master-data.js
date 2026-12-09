@@ -11,6 +11,18 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================================== */
 
     const STORAGE_KEY = "netasset_settings_master_data";
+    const settingsRoot = document.querySelector(".page-content");
+    const canEditGeneral = settingsRoot?.dataset.canEditGeneral === "1";
+    const canEditMasterData = settingsRoot?.dataset.canEditMasterData === "1";
+    const canEditIntegrations =
+        settingsRoot?.dataset.canEditIntegrations === "1";
+    const canViewAuditRetention =
+        settingsRoot?.dataset.canViewAuditRetention === "1";
+    const canViewSystemHealth =
+        settingsRoot?.dataset.canViewSystemHealth === "1";
+    const canResetAll = Boolean(
+        document.querySelector('[data-settings-action="reset-all"]'),
+    );
 
     /* =====================================================
        DEFAULT MASTER DATA
@@ -444,6 +456,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         vlanMaximum: 4094,
 
+        allowHierarchicalLocations: true,
+        requireLocationCode: true,
+        requireLocationAddress: false,
         auditRetention: "365",
 
         requireUniqueAssetCode: true,
@@ -1122,6 +1137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================================== */
 
     async function openMasterData(type) {
+        // All configured roles can view Master Data; mutation controls are permission-gated.
         const config = masterDataConfig[type];
 
         if (!config) {
@@ -1203,13 +1219,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
 
-                    <button
-                        type="button"
-                        class="button button-primary"
-                        id="addMasterData"
-                    >
-                        + Add
-                    </button>
+                    ${
+                        canEditMasterData
+                            ? `<button type="button" class="button button-primary" id="addMasterData">+ Add</button>`
+                            : ""
+                    }
 
                 </div>
 
@@ -1246,9 +1260,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     )
                                     .join("")}
 
-                                <th class="md-actions-heading">
-                                    Actions
-                                </th>
+                                ${canEditMasterData ? '<th class="md-actions-heading">Actions</th>' : ""}
 
                             </tr>
 
@@ -1272,7 +1284,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                                             <td
                                                 colspan="${
-                                                    config.columns.length + 1
+                                                    config.columns.length +
+                                                    (canEditMasterData ? 1 : 0)
                                                 }"
                                                 class="md-empty"
                                             >
@@ -1404,27 +1417,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 ${cells}
 
-                <td class="md-actions">
-
-                    <button
-                        type="button"
-                        class="md-action-button"
-                        data-edit-master-data="${record.id}"
-                        title="Edit"
-                    >
-                        Edit
-                    </button>
-
-                    <button
-                        type="button"
-                        class="md-action-button md-action-danger"
-                        data-delete-master-data="${record.id}"
-                        title="Delete"
-                    >
-                        Delete
-                    </button>
-
-                </td>
+                ${
+                    canEditMasterData
+                        ? `<td class="md-actions">
+                            <button type="button" class="md-action-button" data-edit-master-data="${record.id}" title="Edit">Edit</button>
+                            <button type="button" class="md-action-button md-action-danger" data-delete-master-data="${record.id}" title="Delete">Delete</button>
+                        </td>`
+                        : ""
+                }
 
             </tr>
         `;
@@ -1471,6 +1471,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================================== */
 
     function openMasterDataForm(id = null) {
+        if (!canEditMasterData) {
+            showToast(
+                "You do not have permission to modify Master Data.",
+                "error",
+            );
+            return;
+        }
         const config = masterDataConfig[activeMasterData];
 
         const records = state.masterData[activeMasterData] || [];
@@ -1667,6 +1674,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function handleMasterDataSubmit(event) {
         event.preventDefault();
+        if (!canEditMasterData) {
+            showToast(
+                "You do not have permission to modify Master Data.",
+                "error",
+            );
+            return;
+        }
 
         const config = masterDataConfig[activeMasterData];
 
@@ -1805,6 +1819,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================================== */
 
     async function deleteMasterDataRecord(id) {
+        if (!canEditMasterData) {
+            showToast(
+                "You do not have permission to delete Master Data.",
+                "error",
+            );
+            return;
+        }
         const config = masterDataConfig[activeMasterData];
 
         const records = state.masterData[activeMasterData];
@@ -1998,12 +2019,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const isNetworkConfiguration =
                     activeSection === "network-configuration";
+                const isLocationConfiguration =
+                    activeSection === "location-configuration";
 
                 if (
                     !isGeneral &&
                     !isNotifications &&
                     !isAssetConfiguration &&
-                    !isNetworkConfiguration
+                    !isNetworkConfiguration &&
+                    !isLocationConfiguration
                 ) {
                     saveState();
                     applyGlobalSettings();
@@ -2035,7 +2059,9 @@ document.addEventListener("DOMContentLoaded", () => {
                           ? "/settings/asset-configuration"
                           : isNetworkConfiguration
                             ? "/settings/network-configuration"
-                            : "/settings/general";
+                            : isLocationConfiguration
+                              ? "/settings/location-configuration"
+                              : "/settings/general";
 
                     const payload = isNotifications
                         ? {
@@ -2063,20 +2089,33 @@ document.addEventListener("DOMContentLoaded", () => {
                                       maximumVlan: state.settings.vlanMaximum,
                                   },
                               }
-                            : {
-                                  settings: {
-                                      systemName: state.settings.systemName,
-                                      organizationName:
-                                          state.settings.organizationName,
-                                      systemDescription:
-                                          state.settings.systemDescription,
-                                      environment: state.settings.environment,
-                                      timezone: state.settings.timezone,
-                                      dateFormat: state.settings.dateFormat,
-                                      timeFormat: state.settings.timeFormat,
-                                      firstDay: state.settings.firstDay,
-                                  },
-                              };
+                            : isLocationConfiguration
+                              ? {
+                                    settings: {
+                                        allowHierarchicalLocations:
+                                            state.settings
+                                                .allowHierarchicalLocations,
+                                        requireLocationCode:
+                                            state.settings.requireLocationCode,
+                                        requireLocationAddress:
+                                            state.settings
+                                                .requireLocationAddress,
+                                    },
+                                }
+                              : {
+                                    settings: {
+                                        systemName: state.settings.systemName,
+                                        organizationName:
+                                            state.settings.organizationName,
+                                        systemDescription:
+                                            state.settings.systemDescription,
+                                        environment: state.settings.environment,
+                                        timezone: state.settings.timezone,
+                                        dateFormat: state.settings.dateFormat,
+                                        timeFormat: state.settings.timeFormat,
+                                        firstDay: state.settings.firstDay,
+                                    },
+                                };
 
                     const response = await fetch(endpoint, {
                         method: "POST",
@@ -2085,9 +2124,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             Accept: "application/json",
                             "X-CSRF-TOKEN": csrfToken,
                         },
-                        body: JSON.stringify({
-                            settings: payload,
-                        }),
+                        body: JSON.stringify(payload),
                     });
 
                     const result = await response.json();
@@ -2181,6 +2218,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         state.settings.enableAssetAudit = getChecked("enableAssetAudit");
 
+        state.settings.allowHierarchicalLocations = document.getElementById(
+            "allowHierarchicalLocations",
+        )
+            ? getChecked("allowHierarchicalLocations")
+            : state.settings.allowHierarchicalLocations;
+        state.settings.requireLocationCode = document.getElementById(
+            "requireLocationCode",
+        )
+            ? getChecked("requireLocationCode")
+            : state.settings.requireLocationCode;
+        state.settings.requireLocationAddress = document.getElementById(
+            "requireLocationAddress",
+        )
+            ? getChecked("requireLocationAddress")
+            : state.settings.requireLocationAddress;
+
         state.settings.vlanMinimum =
             Number(getValue("vlanMinimum")) || state.settings.vlanMinimum;
 
@@ -2199,6 +2252,13 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelectorAll('[data-settings-action="reset"]')
         .forEach((button) => {
             button.addEventListener("click", () => {
+                if (!canEditGeneral) {
+                    showToast(
+                        "You do not have permission to reset General Settings.",
+                        "error",
+                    );
+                    return;
+                }
                 const confirmed = window.confirm(
                     "Reset this settings section to its default values?",
                 );
@@ -2229,6 +2289,13 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelectorAll('[data-settings-action="reset-all"]')
         .forEach((button) => {
             button.addEventListener("click", () => {
+                if (!canResetAll) {
+                    showToast(
+                        "You do not have permission to reset all configuration.",
+                        "error",
+                    );
+                    return;
+                }
                 const confirmed = window.confirm(
                     "Reset all NETASSET prototype settings and master data to their default values?",
                 );
@@ -2295,7 +2362,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setValue("vlanMaximum", settings.vlanMaximum);
 
         setValue("auditRetention", settings.auditRetention);
-
+        setChecked(
+            "allowHierarchicalLocations",
+            settings.allowHierarchicalLocations,
+        );
+        setChecked("requireLocationCode", settings.requireLocationCode);
+        setChecked("requireLocationAddress", settings.requireLocationAddress);
         setChecked("expandedSidebar", settings.expandedSidebar);
 
         setChecked("compactTables", settings.compactTables);
@@ -2475,6 +2547,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     value="${escapeHtml(value)}"
                     placeholder="${escapeHtml(field.placeholder || "")}"
                     ${field.required ? "required" : ""}
+                    ${canEditIntegrations ? "" : "disabled"}
                 >
 
                 ${
@@ -2494,7 +2567,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     Authentication Type
                 </label>
 
-                <select id="integration_auth_type" name="auth_type">
+                <select id="integration_auth_type" name="auth_type" ${canEditIntegrations ? "" : "disabled"}>
                     <option value="none" ${config.auth_type === "none" ? "selected" : ""}>
                         None
                     </option>
@@ -2521,6 +2594,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     name="api_key"
                     type="password"
                     placeholder="Enter API Key or Token"
+                    ${canEditIntegrations ? "" : "disabled"}
                 >
 
                 ${
@@ -2538,6 +2612,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     name="username"
                     type="text"
                     value="${escapeHtml(config.username || "")}"
+                    ${canEditIntegrations ? "" : "disabled"}
                 >
             </div>
 
@@ -2549,6 +2624,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     name="password"
                     type="password"
                     placeholder="Enter Password"
+                    ${canEditIntegrations ? "" : "disabled"}
                 >
 
                 ${
@@ -2569,6 +2645,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         name="use_ssl"
                         id="integration_use_ssl"
                         ${config.use_ssl ? "checked" : ""}
+                        ${canEditIntegrations ? "" : "disabled"}
                     >
                     Enable SSL
                 </label>
@@ -2577,6 +2654,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         integrationDialogBody.innerHTML = html;
+        if (saveIntegrationButton) {
+            saveIntegrationButton.hidden = !canEditIntegrations;
+        }
     }
 
     async function openIntegrationDialog(integration) {
@@ -2637,8 +2717,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function submitIntegrationConfiguration(event) {
         event.preventDefault();
-
-        if (!activeIntegration || !integrationForm) {
+        if (!canEditIntegrations) {
+            showToast("You have read-only access to Integrations.", "error");
+            return;
+        }
+        if (!activeIntegration || !integrationForm || !saveIntegrationButton) {
             return;
         }
 
@@ -2735,7 +2818,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ====================================================== */
 
     async function loadAuditRetention() {
-        if (!auditRetentionSelect) return;
+        if (!canViewAuditRetention || !auditRetentionSelect) return;
 
         try {
             const response = await fetch("/settings/audit-retention", {
@@ -2769,7 +2852,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function saveAuditRetention() {
-        if (!auditRetentionSelect || !auditRetentionSaveButton) return;
+        if (
+            !canViewAuditRetention ||
+            !auditRetentionSelect ||
+            !auditRetentionSaveButton
+        )
+            return;
 
         const retention = auditRetentionSelect.value;
 
@@ -2940,6 +3028,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ====================================================== */
 
     async function loadSystemHealth() {
+        if (!canViewSystemHealth) return;
         const healthTitle = document.getElementById("systemHealthTitle");
 
         const healthMessage = document.getElementById("systemHealthMessage");
@@ -3035,15 +3124,19 @@ document.addEventListener("DOMContentLoaded", () => {
     // Load current system information.
     loadSystemInformation();
 
-    // Load current system health.
-    loadSystemHealth();
+    // Load current system health only for authorized roles.
+    if (canViewSystemHealth) {
+        loadSystemHealth();
+    }
     // Load Asset Types after application state is initialized.
     loadAssetTypes().catch((error) => {
         console.error("Unable to load Asset Types:", error);
     });
 
-    // Load Audit Retention from database.
-    loadAuditRetention();
+    // Load Audit Retention only for authorized roles.
+    if (canViewAuditRetention) {
+        loadAuditRetention();
+    }
 
     /* =====================================================
        DEBUG ACCESS

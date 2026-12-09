@@ -14,10 +14,24 @@ use Illuminate\Validation\Rule;
 class NetworkSwitchController extends Controller
 {
     /**
+     * Ensure the authenticated user has the required Switch permission.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /**
      * Display a listing of switches.
      */
     public function index()
     {
+        $this->authorizePermission('switches.view');
+
         $switches = NetworkSwitch::with([
     'asset.location',
     'asset.provider',
@@ -62,6 +76,8 @@ class NetworkSwitchController extends Controller
      */
     public function create()
     {
+        $this->authorizePermission('switches.create');
+
         return redirect()->route('switches.index');
     }
 
@@ -71,6 +87,8 @@ class NetworkSwitchController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('switches.create');
+
         $validated = $request->validate([
 
             // ==========================================================
@@ -265,6 +283,15 @@ class NetworkSwitchController extends Controller
                 'notes' =>
                     $validated['notes'] ?? null,
             ]);
+
+            Activity::create([
+                'user_id' => auth()->id(),
+                'action' => 'created',
+                'module' => 'switches',
+                'title' => 'Switch created',
+                'description' => "Switch {$asset->asset_code} ({$asset->name}) was created.",
+                'type' => 'success',
+            ]);
         });
 
 
@@ -281,6 +308,8 @@ class NetworkSwitchController extends Controller
      */
    public function show(NetworkSwitch $switch)
 {
+    $this->authorizePermission('switches.view');
+
     $switch->load([
         'asset.location',
         'asset.provider',
@@ -297,6 +326,8 @@ class NetworkSwitchController extends Controller
      */
     public function edit(NetworkSwitch $switch)
 {
+    $this->authorizePermission('switches.edit');
+
     $switch->load([
         'asset.location',
         'asset.provider',
@@ -310,6 +341,8 @@ class NetworkSwitchController extends Controller
      */
     public function update(Request $request, NetworkSwitch $switch)
     {
+        $this->authorizePermission('switches.edit');
+
         $switch->load('asset');
 
         $asset = $switch->asset;
@@ -534,6 +567,8 @@ $asset->update([
      */
     public function destroy(NetworkSwitch $switch)
     {
+        $this->authorizePermission('switches.delete');
+
         DB::transaction(function () use ($switch) {
 
             $asset = $switch->asset;
@@ -566,17 +601,5 @@ $asset->update([
         return redirect()
             ->route('switches.index')
             ->with('success', 'Switch successfully deleted.');
-
-
-            Activity::create([
-    'user_id' => auth()->id(),
-    'action' => 'created',
-    'module' => 'switches',
-    'title' => 'Switch created',
-    'description' => "Switch {$asset->asset_code} ({$asset->name}) was created.",
-    'type' => 'success',
-]);
     }
-
-    
 }

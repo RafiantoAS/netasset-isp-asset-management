@@ -18,26 +18,19 @@
     Manage Optical Line Terminals, PON interfaces, and fiber access infrastructure across NETASSET.
 @endsection
 
-
 @section('topbar_actions')
 
-    <button
-
-        type="button"
-
-        class="topbar-action-primary"
-
-        id="openAddOltModal"
-
-    >
-
-        + Add OLT
-
-    </button>
+    @if(session('netasset_demo', false) || auth()->user()?->can('olts.create'))
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddOltModal"
+        >
+            + Add OLT
+        </button>
+    @endif
 
 @endsection
-
-
 
 @push('styles')
     @vite(['resources/css/olts.css'])
@@ -707,7 +700,8 @@
 
 
 
-                                    <button
+                                    @if(session('netasset_demo', false) || auth()->user()?->can('olts.edit'))
+<button
 
                                         type="button"
 
@@ -724,9 +718,11 @@
                                         Edit
 
                                     </button>
+@endif
 
 
 
+@if(session('netasset_demo', false) || auth()->user()?->can('olts.delete'))
 <button
 
     type="button"
@@ -748,6 +744,7 @@
     Delete
 
 </button>
+@endif
 
 
 
@@ -859,6 +856,7 @@
      ADD OLT MODAL
 ========================================================== --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('olts.create'))
 <x-modals.form
     id="addOltModal"
     eyebrow="PHYSICAL ASSET"
@@ -1832,6 +1830,7 @@
 
         </div>
 </x-modals.form>
+@endif
 
 {{-- =========================================================
      VIEW OLT MODAL
@@ -1852,6 +1851,7 @@
      EDIT OLT MODAL
 ========================================================== --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('olts.edit'))
 <x-modals.form
     id="editOltModal"
     eyebrow="PHYSICAL ASSET"
@@ -2818,11 +2818,13 @@
 
         </div>
 </x-modals.form>
+@endif
 
 {{-- =========================================================
      DELETE OLT MODAL
 ========================================================== --}}
 
+@if(session('netasset_demo', false) || auth()->user()?->can('olts.delete'))
 <x-modals.delete
     id="deleteOltModal"
     title="Delete OLT"
@@ -2833,5 +2835,6 @@
     formId="deleteOltForm"
     formMethod="DELETE"
 />
+@endif
 
 @endsection

@@ -350,9 +350,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.deleteStorage = function (id) {
         const modal = document.getElementById("storageDeleteModal");
+        const form = document.getElementById("storageDeleteForm");
 
-        if (!modal) {
-            console.error("Storage delete modal was not found.");
+        if (!modal || !form || !id) {
+            console.error("Storage delete modal/form or ID is missing.");
             return;
         }
 
@@ -364,7 +365,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const assetCode = storage.asset?.asset_code || "#" + storage.storage_id;
-
         const assetName =
             storage.asset?.name || "Storage Resource #" + storage.storage_id;
 
@@ -376,13 +376,11 @@ document.addEventListener("DOMContentLoaded", () => {
             targetElement.textContent = assetCode + " — " + assetName;
         }
 
-        const confirmButton = modal.querySelector(
-            ".netasset-delete-modal__confirm",
-        );
-
-        if (confirmButton) {
-            confirmButton.dataset.storageId = String(id);
-        }
+        // Set the existing form's actual record-specific URL.
+        form.action =
+            deleteBase.replace(/\/+$/, "") +
+            "/" +
+            encodeURIComponent(storage.storage_id);
 
         openModal(modal);
     };

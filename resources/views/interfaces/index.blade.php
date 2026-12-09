@@ -96,6 +96,7 @@
 @endsection
 
 @section('topbar_actions')
+    @can('interfaces.create')
 
     <button
 
@@ -110,6 +111,7 @@
         + Add Interface
 
     </button>
+    @endcan
 
 @endsection
 
@@ -375,6 +377,7 @@
 
 </button>
 
+                                  @can('interfaces.edit')
                                   <button
 
     type="button"
@@ -404,7 +407,9 @@
     Edit
 
 </button>
+                                  @endcan
 
+                                  @can('interfaces.delete')
                                     <form
 
                                         action="{{ route('interfaces.destroy', $interface) }}"
@@ -434,6 +439,7 @@
 </button>
 
                                     </form>
+                                  @endcan
 
                                 </div>
 
@@ -486,6 +492,7 @@
 {{-- ========================================================= --}}
 {{-- ADD INTERFACE MODAL --}}
 {{-- ========================================================= --}}
+@can('interfaces.create')
 <dialog id="addInterfaceModal" class="netasset-form-modal">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -555,10 +562,12 @@
             </form>
     </div>
 </dialog>
+@endcan
 
 {{-- ========================================================= --}}
 {{-- EDIT INTERFACE MODAL --}}
 {{-- ========================================================= --}}
+@can('interfaces.edit')
 <dialog id="editInterfaceModal" class="netasset-form-modal">
     <div class="netasset-form-modal__content">
         <header class="netasset-form-modal__header">
@@ -629,6 +638,7 @@
             </form>
     </div>
 </dialog>
+@endcan
 
 {{-- ========================================================= --}}
 {{-- VIEW INTERFACE MODAL --}}
@@ -681,6 +691,7 @@
 {{-- ========================================================= --}}
 {{-- DELETE INTERFACE MODAL --}}
 {{-- ========================================================= --}}
+@can('interfaces.delete')
 <dialog id="deleteInterfaceModal" class="netasset-delete-modal">
     <div class="netasset-delete-modal__content">
         <header class="netasset-delete-modal__header">
@@ -711,6 +722,7 @@
         </footer>
     </div>
 </dialog>
+@endcan
 
 @endsection
 

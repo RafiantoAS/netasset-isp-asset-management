@@ -101,32 +101,19 @@
     TOPBAR ACTION
 
 \========================================================= --}}
-
 @section('topbar_actions')
 
-
-
-    <button
-
-        type="button"
-
-        class="topbar-action-primary"
-
-        id="addDepartmentButton"
-
-    >
-
-        + Add Department
-
-    </button>
-
-
+    @can('departments.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="addDepartmentButton"
+        >
+            + Add Department
+        </button>
+    @endcan
 
 @endsection
-
-
-
-
 
 {{-- =========================================================
 
@@ -702,68 +689,38 @@
 
                                         </button>
 
+                                        @can('departments.edit')
+    {{-- EDIT --}}
+    <button
+        type="button"
+        class="department-action-btn department-action-edit"
+        title="Edit"
+        data-department-edit
+        data-department-id="{{ $department->id }}"
+        data-department-code="{{ $department->code }}"
+        data-department-name="{{ $department->name }}"
+        data-department-description="{{ $department->description ?? '' }}"
+        data-department-status="{{ $department->status }}"
+    >
+        Edit
+    </button>
+@endcan
 
 
-
-
-                                        {{-- EDIT --}}
-
-                                        <button
-
-                                            type="button"
-
-                                            class="department-action-btn department-action-edit"
-
-                                            title="Edit"
-
-                                            data-department-edit
-
-
-
-                                            data-department-id="{{ $department->id }}"
-
-                                            data-department-code="{{ $department->code }}"
-
-                                            data-department-name="{{ $department->name }}"
-
-                                            data-department-description="{{ $department->description ?? '' }}"
-
-                                            data-department-status="{{ $department->status }}"
-
-                                        >
-
-                                            Edit
-
-                                        </button>
-
-
-
-
-
-                                        {{-- DELETE --}}
-
-<button
-
-    type="button"
-
-    class="department-action-btn department-action-delete"
-
-    title="Delete"
-
-    data-department-delete
-
-    data-department-id="{{ $department->id }}"
-
-    data-department-code="{{ $department->code }}"
-
-    data-department-name="{{ $department->name }}"
-
->
-
-    Delete
-
-</button>
-
+              @can('departments.delete')
+    {{-- DELETE --}}
+    <button
+        type="button"
+        class="department-action-btn department-action-delete"
+        title="Delete"
+        data-department-delete
+        data-department-id="{{ $department->id }}"
+        data-department-code="{{ $department->code }}"
+        data-department-name="{{ $department->name }}"
+    >
+        Delete
+    </button>
+@endcan
 
 
 

@@ -454,46 +454,52 @@
 
                                 ================================== --}}
 
-                                <td class="provider-actions-cell">
-<div class="provider-row-actions">
-    {{-- VIEW --}}
-    <button
-        type="button"
-        class="provider-row-action provider-row-action-view"
-        title="View Provider"
-        data-provider-view
-        data-provider-id="{{ $provider->id }}"
-    >
-        View
-    </button>
+                         <td class="provider-actions-cell">
+    <div class="provider-row-actions">
 
-    {{-- EDIT --}}
-    <button
-        type="button"
-        class="provider-row-action provider-row-action-edit"
-        title="Edit Provider"
-        data-provider-edit
-        data-provider-id="{{ $provider->id }}"
-    >
-        Edit
-    </button>
+        {{-- VIEW: tersedia untuk pengguna dengan permission view --}}
+        @can('providers.view')
+            <button
+                type="button"
+                class="provider-row-action provider-row-action-view"
+                title="View Provider"
+                data-provider-view
+                data-provider-id="{{ $provider->id }}"
+            >
+                View
+            </button>
+        @endcan
 
-    {{-- DELETE --}}
-    <button
-        type="button"
-        class="provider-row-action provider-row-action-danger"
-        title="Delete Provider"
-        data-provider-delete
-        data-provider-id="{{ $provider->id }}"
-        data-provider-name="{{ $provider->name }}"
-        data-provider-code="{{ $provider->provider_code }}"
-    >
-        Delete
-    </button>
-</div>
-                                   
+        {{-- EDIT: hanya pengguna dengan permission edit --}}
+        @can('providers.edit')
+            <button
+                type="button"
+                class="provider-row-action provider-row-action-edit"
+                title="Edit Provider"
+                data-provider-edit
+                data-provider-id="{{ $provider->id }}"
+            >
+                Edit
+            </button>
+        @endcan
 
-                                </td>
+        {{-- DELETE: hanya pengguna dengan permission delete --}}
+        @can('providers.delete')
+            <button
+                type="button"
+                class="provider-row-action provider-row-action-danger"
+                title="Delete Provider"
+                data-provider-delete
+                data-provider-id="{{ $provider->id }}"
+                data-provider-name="{{ $provider->name }}"
+                data-provider-code="{{ $provider->provider_code }}"
+            >
+                Delete
+            </button>
+        @endcan
+
+    </div>
+</td>
 
                             </tr>
 

@@ -1419,3 +1419,57 @@ html[data-theme="dark"] .licenses-page .action-edit:hover {
     border-color: #2b9691 !important;
     color: #a5f3eb !important;
 }
+
+/* ============================================================
+   LICENSES — DELETE MODAL CONFIRM BUTTON
+   Solid destructive button — NETASSET standard
+   Scope: Delete License modal only
+   ============================================================ */
+
+dialog#deleteLicenseModal .netasset-delete-modal__confirm {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    background: #c43b3b !important;
+    background-color: #c43b3b !important;
+    background-image: none !important;
+
+    border: 1px solid #c43b3b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+
+    font-weight: 600 !important;
+    cursor: pointer !important;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+
+dialog#deleteLicenseModal .netasset-delete-modal__confirm:hover {
+    background: #a92f2f !important;
+    background-color: #a92f2f !important;
+    border-color: #a92f2f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    box-shadow: 0 4px 10px rgba(196, 59, 59, 0.18) !important;
+}
+
+dialog#deleteLicenseModal .netasset-delete-modal__confirm:active {
+    background: #922727 !important;
+    background-color: #922727 !important;
+    border-color: #922727 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+dialog#deleteLicenseModal .netasset-delete-modal__confirm:focus-visible {
+    outline: 2px solid #12b8b5 !important;
+    outline-offset: 3px !important;
+}

@@ -27,6 +27,7 @@
 
 
 @section('topbar_actions')
+    @can('switches.create')
 
     <button
 
@@ -44,6 +45,7 @@
 
     </button>
 
+    @endcan
 @endsection
 
 
@@ -578,27 +580,22 @@
 
 
 
+                                    @can('switches.view')
                                     <button
-
                                         type="button"
-
                                         class="switch-action-button"
-
                                         title="View"
-
                                         data-action="view"
-
                                         data-id="{{ $switch->id }}"
-
                                     >
-
                                         View
-
                                     </button>
+                                    @endcan
 
 
 
-                                    <button
+                                    @can('switches.edit')
+<button
 
                                         type="button"
 
@@ -615,10 +612,12 @@
                                         Edit
 
                                     </button>
+@endcan
 
 
 
-      <button
+      @can('switches.delete')
+<button
                                             type="button"
                                             class="switch-action-button switch-action-delete"
                                             title="Delete Switch"
@@ -628,6 +627,7 @@
                                         >
                                             Delete
                                         </button>
+@endcan
 
 
 
@@ -730,6 +730,8 @@
 {{-- =========================================================
      SWITCH CREATE / EDIT MODAL
 ========================================================= --}}
+
+@if (auth()->user()->can('switches.create') || auth()->user()->can('switches.edit'))
 
 <x-modals.form
     id="addSwitchModal"
@@ -1032,11 +1034,14 @@
     </div>
 </x-modals.form>
 
+@endif
+
 
 {{-- =========================================================
      SWITCH VIEW MODAL
 ========================================================= --}}
 
+@can('switches.view')
 <x-modals.view
     id="switchDetailModal"
     eyebrow="NETWORK ASSET"
@@ -1143,6 +1148,7 @@
         </div>
     </section>
 </x-modals.view>
+@endcan
 
 
 {{-- =========================================================

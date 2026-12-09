@@ -44,19 +44,15 @@
 
 @section('topbar_actions')
 
-    <button
-
-        type="button"
-
-        class="topbar-action-primary"
-
-        id="openAddCertificateModal"
-
-    >
-
-        + Add Certificate
-
-    </button>
+    @can('certificates.create')
+        <button
+            type="button"
+            class="topbar-action-primary"
+            id="openAddCertificateModal"
+        >
+            + Add Certificate
+        </button>
+    @endcan
 
 @endsection
 
@@ -865,94 +861,53 @@
                                 {{-- ACTIONS --}}
 
                                 <td>
-
 <div class="table-actions">
 
-
-
     {{-- VIEW --}}
-
-    <button
-
-        type="button"
-
-        class="action-btn view-btn"
-
-        data-certificate-id="{{ $certificate->id }}"
-
-    >
-
-        View
-
-    </button>
-
-
-
-
+    @can('certificates.view')
+        <button
+            type="button"
+            class="action-btn view-btn"
+            data-certificate-id="{{ $certificate->id }}"
+        >
+            View
+        </button>
+    @endcan
 
     {{-- EDIT --}}
-
-    <button
-
-        type="button"
-
-        class="action-btn edit-btn"
-
-        data-certificate-id="{{ $certificate->id }}"
-
-    >
-
-        Edit
-
-    </button>
-
-
-
-
+    @can('certificates.edit')
+        <button
+            type="button"
+            class="action-btn edit-btn"
+            data-certificate-id="{{ $certificate->id }}"
+        >
+            Edit
+        </button>
+    @endcan
 
     {{-- DELETE --}}
-
-    <form
-
-    action="{{ route('certificates.destroy', $certificate) }}"
-
-    method="POST"
-
-    class="delete-certificate-form"
-
-    data-certificate-code="{{ $certificate->certificate_code }}"
-
-    data-certificate-name="{{ $certificate->name }}"
-
->
-
-
-
-        @csrf
-
-        @method('DELETE')
-
-
-
-        <button
-
-            type="submit"
-
-            class="action-btn delete-btn"
-
+    @can('certificates.delete')
+        <form
+            action="{{ route('certificates.destroy', $certificate) }}"
+            method="POST"
+            class="delete-certificate-form"
+            data-certificate-code="{{ $certificate->certificate_code }}"
+            data-certificate-name="{{ $certificate->name }}"
         >
+            @csrf
+            @method('DELETE')
 
-            Delete
-
-        </button>
-
-
-
-    </form>
-
-
+            <button
+                type="submit"
+                class="action-btn delete-btn"
+            >
+                Delete
+            </button>
+        </form>
+    @endcan
 
 </div>
+
 
 
 
@@ -1087,16 +1042,12 @@
 
 
                             <input
-
-                                type="text"
-
-                                name="certificate_code"
-
-                                id="form_certificate_code"
-
-                                placeholder="CERT-0001"
-
-                            >
+    type="text"
+    name="certificate_code"
+    id="form_certificate_code"
+    required
+    placeholder="CERT-0001"
+>
 
 
 
@@ -1560,65 +1511,29 @@
 
 
 
-                            <select
+<select
+    name="lifecycle_status" 
+    id="form_lifecycle_status"
+    required
+>
+    <option value="">
+        Select lifecycle
+    </option>
 
-                                name="lifecycle_status"
+    <option value="provisioned">
+        Provisioned
+    </option>
 
-                                id="form_lifecycle_status"
+    <option value="active">
+        Active
+    </option>
 
-                            >
-
-
-
-                                <option value="">
-
-                                    Select lifecycle
-
-                                </option>
-
-
-
-                                <option value="provisioned">
-
-                                    Provisioned
-
-                                </option>
+    <option value="maintenance">
+        Maintenance
+    </option>
+</select>
 
 
-
-                                <option value="active">
-
-                                    Active
-
-                                </option>
-
-
-
-                                <option value="maintenance">
-
-                                    Maintenance
-
-                                </option>
-
-
-
-                                <option value="expiring soon">
-
-                                    Expiring Soon
-
-                                </option>
-
-
-
-                                <option value="expired">
-
-                                    Expired
-
-                                </option>
-
-
-
-                            </select>
 
 
 

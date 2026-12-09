@@ -19,6 +19,8 @@
 
 @section('topbar_actions')
 
+    @can('routers.create')
+
     <button
 
         type="button"
@@ -35,6 +37,8 @@
 
     </button>
 
+
+    @endcan
 @endsection
 
 
@@ -925,7 +929,8 @@
 
                             {{-- EDIT --}}
 
-                            <button
+                            @can('routers.edit')
+<button
 
                                 type="button"
 
@@ -986,6 +991,7 @@
                                 Edit
 
                             </button>
+@endcan
 
 
 
@@ -993,7 +999,8 @@
 
                             {{-- DELETE --}}
 
-                            <form
+                            @can('routers.delete')
+<form
 
                                 method="POST"
 
@@ -1029,6 +1036,7 @@
 </button>
 
                             </form>
+@endcan
 
 
 
@@ -1149,6 +1157,8 @@
 ========================================================= --}}
 
 
+
+@can('routers.create')
 
 <x-modals.form
 
@@ -2152,6 +2162,8 @@
 
 </x-modals.form>
 
+@endcan
+
 
 
 {{-- =========================================================
@@ -2509,6 +2521,8 @@
 ========================================================= --}}
 
 
+
+@can('routers.edit')
 
 <x-modals.form
 
@@ -3430,6 +3444,8 @@
 
 </x-modals.form>
 
+@endcan
+
 
 
 {{-- =========================================================
@@ -3439,6 +3455,8 @@
 ========================================================= --}}
 
 
+
+@can('routers.delete')
 
 <x-modals.delete
 
@@ -3455,6 +3473,8 @@
     confirmText="Delete Router"
 
 />
+
+@endcan
 
 
 

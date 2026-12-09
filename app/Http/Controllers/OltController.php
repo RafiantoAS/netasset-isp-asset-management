@@ -58,6 +58,8 @@ class OltController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('olts.create');
+
         $validated = $request->validate([
 
             /*
@@ -318,6 +320,8 @@ class OltController extends Controller
      */
     public function edit(Olt $olt)
     {
+        $this->authorizePermission('olts.edit');
+
         $olt->load([
             'asset.location',
             'asset.provider',
@@ -331,6 +335,8 @@ class OltController extends Controller
      */
     public function update(Request $request, Olt $olt)
     {
+        $this->authorizePermission('olts.edit');
+
         $validated = $request->validate([
 
             /*
@@ -574,6 +580,8 @@ class OltController extends Controller
      */
     public function destroy(Olt $olt)
     {
+        $this->authorizePermission('olts.delete');
+
         DB::transaction(function () use ($olt) {
 
             $asset = $olt->asset;
@@ -607,4 +615,24 @@ Activity::create([
             ->route('olts.index')
             ->with('success', 'OLT successfully deleted.');
     }
+
+    /**
+     * Enforce OLT permissions.
+     *
+     * Demo Workspace may preview protected controls and GET edit data,
+     * while DemoAccess middleware blocks all write requests.
+     */
+    private function authorizePermission(string $permission): void
+    {
+        if (session('netasset_demo', false)) {
+            return;
+        }
+
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
 }

@@ -14,10 +14,33 @@ use Illuminate\Validation\Rule;
 class ServerController extends Controller
 {
     /**
+     * Ensure the authenticated user has the required Server permission.
+     */
+    private function authorizePermission(
+        string $permission,
+        bool $allowDemoPreview = false
+    ): void {
+        // Demo Workspace may preview read-only pages and open the edit form.
+        // All write actions are separately blocked in store/update/destroy
+        // and by the DemoAccess middleware.
+        if ($allowDemoPreview && session('netasset_demo', false)) {
+            return;
+        }
+
+        abort_unless(
+            auth()->user()?->can($permission),
+            403,
+            'You do not have permission to perform this action.'
+        );
+    }
+
+    /**
      * Display a listing of servers.
      */
     public function index()
     {
+        $this->authorizePermission('servers.view', true);
+
         $servers = Server::with([
             'asset.location',
             'asset.provider',
@@ -59,6 +82,9 @@ class ServerController extends Controller
      */
     public function store(Request $request)
     {
+        abort_if(session('netasset_demo', false), 403, 'Demo Workspace is read-only.');
+        $this->authorizePermission('servers.create');
+
         $validated = $request->validate([
             /*
             |--------------------------------------------------------------------------
@@ -308,6 +334,8 @@ class ServerController extends Controller
      */
     public function show(Server $server)
     {
+        $this->authorizePermission('servers.view', true);
+
         $server->load([
             'asset.location',
             'asset.provider',
@@ -321,6 +349,8 @@ class ServerController extends Controller
      */
     public function edit(Server $server)
     {
+        $this->authorizePermission('servers.edit', true);
+
         $server->load([
             'asset.location',
             'asset.provider',
@@ -334,6 +364,8 @@ class ServerController extends Controller
      */
    public function update(Request $request, Server $server)
 {
+        $this->authorizePermission('servers.edit');
+
     $validated = $request->validate([
         /*
         |--------------------------------------------------------------------------
@@ -583,6 +615,9 @@ class ServerController extends Controller
      */
     public function destroy(Server $server)
     {
+        abort_if(session('netasset_demo', false), 403, 'Demo Workspace is read-only.');
+        $this->authorizePermission('servers.delete');
+
         DB::transaction(function () use ($server) {
 
     $asset = $server->asset;
